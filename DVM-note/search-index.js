@@ -519,6 +519,132 @@ const SEARCH_INDEX = [
     snippet: "考試方向為推測。余品奐老師的考題每年換、重理解（反芻與大外考古的經驗）。"
   },
   {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 9, weekTitle: "馬匹照護與護理技術",
+    url: "大四上/大動物外科手術及實習/week09_馬匹照護與護理技術.html",
+    section: "abstract", sectionName: "大方向與重點摘要",
+    keywords: "馬匹 羅筱茜 馬匹照護 重點摘要 抬腳 晶片 體重 理學檢查 留置針",
+    snippet: "整堂課的大方向：識別馬匹、體重估算、保定與安全、理學檢查、注射與留置針；上課只講到第 69 頁。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 9, weekTitle: "馬匹照護與護理技術",
+    url: "大四上/大動物外科手術及實習/week09_馬匹照護與護理技術.html",
+    section: "nature", sectionName: "行為與感官",
+    keywords: "馬 視力 表情 fight or flight 逃跑 獵物動物",
+    snippet: "馬是永遠準備逃跑的獵物動物，視野寬廣有盲區，表情與耳朵可判讀情緒與疼痛。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 9, weekTitle: "馬匹照護與護理技術",
+    url: "大四上/大動物外科手術及實習/week09_馬匹照護與護理技術.html",
+    section: "breed", sectionName: "品種、體型、毛色",
+    keywords: "品種 弗里斯蘭 Friesian 哈福林格 Haflinger 純血馬 迷你馬 Pony Miniature horse 148 cm 鬐甲 withers 白馬 青馬 Gray Bay Chestnut Palomino 黑色素瘤",
+    snippet: "肩高從鬐甲量到地面；≥148 cm 為 horse、<148 為 pony、<100 為 miniature；真白馬皮膚粉紅眼睛藍，青馬皮膚黑、出生黑或棕、3–4 歲褪色。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 9, weekTitle: "馬匹照護與護理技術",
+    url: "大四上/大動物外科手術及實習/week09_馬匹照護與護理技術.html",
+    section: "identity", sectionName: "身分識別：護照、烙印、晶片",
+    keywords: "馬匹護照 passport 烙印 晶片 microchip 項韌帶 nuchal ligament 左側 特徵紀錄 Blaze Star 唇刺青",
+    snippet: "晶片 15 碼打在左側項韌帶；烙印在左肩或左後大腿；護照由獸醫畫特徵；台灣僅比賽馬須護照與晶片。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 9, weekTitle: "馬匹照護與護理技術",
+    url: "大四上/大動物外科手術及實習/week09_馬匹照護與護理技術.html",
+    section: "life", sectionName: "生命週期與身體部位",
+    keywords: "生命週期 壽命 25-30 老馬 15歲 withers 鬐甲 hock 飛節 fetlock 球節 carpus palmar plantar 蹄冠 蹄叉 蹄踵 白線 蹄葉",
+    snippet: "馬壽命 25–30 年、5–6 歲成年；palmar／plantar 只用在腕與飛節以下；蹄部構造與白線。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 9, weekTitle: "馬匹照護與護理技術",
+    url: "大四上/大動物外科手術及實習/week09_馬匹照護與護理技術.html",
+    section: "teeth", sectionName: "牙齒與年齡判讀",
+    keywords: "齒式 恆齒 36-44 乳齒 24 狼齒 wolf tooth 犬齒 馬齒徒長 門牙 2.5 3.5 4.5 歲 7 years hook 磨牙 牙科 Triadan",
+    snippet: "恆齒 36–44、乳齒 24、狼齒；門齒更換 2.5／3.5／4.5 歲；牙齒是被往外推；每半年到一年磨牙。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 9, weekTitle: "馬匹照護與護理技術",
+    url: "大四上/大動物外科手術及實習/week09_馬匹照護與護理技術.html",
+    section: "weight", sectionName: "體況與體重",
+    keywords: "BCS 體況 9分制 Kentucky Equine Research 體重公式 胸圍 體長 11877 肩高 450kg",
+    snippet: "BCS 9 分制理想 4–5；體重＝胸圍²×體長÷11877；肩高 150 cm 至少 450 kg。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 9, weekTitle: "馬匹照護與護理技術",
+    url: "大四上/大動物外科手術及實習/week09_馬匹照護與護理技術.html",
+    section: "feeding", sectionName: "馬 vs 牛羊與飼養",
+    keywords: "馬 單胃 後腸發酵 盲腸 不能嘔吐 每日總量 1.5-2% 主食草 提摩西 苜蓿 甜菜根 少量多餐 馬科 驢 騾",
+    snippet: "馬是單胃、後腸發酵、不能嘔吐；每日總量約體重 1.5–2%，主食草 70–90%，少量多餐。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 9, weekTitle: "馬匹照護與護理技術",
+    url: "大四上/大動物外科手術及實習/week09_馬匹照護與護理技術.html",
+    section: "stall", sectionName: "馬房與墊料",
+    keywords: "馬房 墊料 木屑 稻稈 紙屑 粗糠 躺臥時間 海綿墊",
+    snippet: "墊料緩衝、吸尿、增加摩擦力；成馬一天只躺約 2 小時；馬會吃墊料造成阻塞。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 9, weekTitle: "馬匹照護與護理技術",
+    url: "大四上/大動物外科手術及實習/week09_馬匹照護與護理技術.html",
+    section: "restraint", sectionName: "保定、龍頭與安全守則",
+    keywords: "保定 保定架 stocks 龍頭 halter 扭鼻棒 twitch 腦內啡 扭耳 抬腳 馬房門 扣環 牽繩 蹲 安全守則 幼馬 拉皮",
+    snippet: "後腳要保定抬同側前腳、前腳要保定抬對側前腳、面向後方；扭鼻棒往馬匹方向轉；手指不放進扣環、牽繩不纏手、馬房門不上鎖。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 9, weekTitle: "馬匹照護與護理技術",
+    url: "大四上/大動物外科手術及實習/week09_馬匹照護與護理技術.html",
+    section: "history", sectionName: "病患資料收集與常規醫療",
+    keywords: "病患資料 病程 特急性 急性 亞急性 慢性 騸馬 驅蟲 糞檢 FECRT 削蹄 6週 核心疫苗 破傷風 日本腦炎 運動傷害",
+    snippet: "只去勢公馬；運動傷害 6–7 成；驅蟲 3–4 次／年；每 6 週削蹄；核心疫苗破傷風與日本腦炎每年補強。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 9, weekTitle: "馬匹照護與護理技術",
+    url: "大四上/大動物外科手術及實習/week09_馬匹照護與護理技術.html",
+    section: "pain", sectionName: "精神與疼痛評估",
+    keywords: "疼痛 Horse Grimace Scale HGS 臉部疼痛 眼周 咬肌 耳朵 頸部直立 警覺",
+    snippet: "HGS 臉部疼痛指數：眼周、咬肌、耳朵；頸部不能直立、焦躁或異常冷靜。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 9, weekTitle: "馬匹照護與護理技術",
+    url: "大四上/大動物外科手術及實習/week09_馬匹照護與護理技術.html",
+    section: "exam", sectionName: "理學檢查",
+    keywords: "理學檢查 脈搏 顏面動脈 趾動脈 淋巴結 下頷淋巴結 心跳 28-44 呼吸 腹脅部 張口呼吸 腸音 四象限 CRT 拉皮 體溫 肛溫 37.2",
+    snippet: "心跳 28–44、呼吸看側腹、張口呼吸＝快倒、腸音四象限、CRT<2 秒、只量肛溫 37.2–38.0。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 9, weekTitle: "馬匹照護與護理技術",
+    url: "大四上/大動物外科手術及實習/week09_馬匹照護與護理技術.html",
+    section: "procedures", sectionName: "注射、給藥與留置針",
+    keywords: "靜脈注射 頸靜脈 採血 20G 肌肉注射 斜方肌 前胸肌 半膜半腱肌 皮下注射 口服 眼藥 留置針 12G 沖洗 heparin 血管炎 血栓 血腫",
+    snippet: "頸靜脈入針避開動脈；採血不小於 20G；肌肉注射上限 5／5–10／10–15 mL；成馬留置針 12G；每 4–6 小時沖洗；血管炎與血栓。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 9, weekTitle: "馬匹照護與護理技術",
+    url: "大四上/大動物外科手術及實習/week09_馬匹照護與護理技術.html",
+    section: "notcovered", sectionName: "第 70–101 頁（上課沒講）",
+    keywords: "包紮 安樂 外傷 縫合黃金時間 破傷風 肉芽腫 皮膚疾病 蚊蟲過敏 蕁麻疹 疝痛 colic 鼓脹 腸阻塞 齒科 Hook Ramp Step Diastema",
+    snippet: "講義有、課堂沒講：包紮、安樂流程、外傷處理（黃金時間 2–4 小時）、皮膚疾病、疝痛與疝痛後照護、齒科問題。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 9, weekTitle: "馬匹照護與護理技術",
+    url: "大四上/大動物外科手術及實習/week09_馬匹照護與護理技術.html",
+    section: "summary", sectionName: "學習重點整理",
+    keywords: "重點整理 馬 抬腳 體重 保定 理學檢查 留置針",
+    snippet: "十點學習重點與容易混淆的對照。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 9, weekTitle: "馬匹照護與護理技術",
+    url: "大四上/大動物外科手術及實習/week09_馬匹照護與護理技術.html",
+    section: "quiz", sectionName: "練習題",
+    keywords: "練習題 馬匹 選擇題 是非題 臨床情境",
+    snippet: "22 題練習題，涵蓋抬腳、體重公式、晶片、牙齒、呼吸與張口呼吸、頸靜脈入針、留置針。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 9, weekTitle: "馬匹照護與護理技術・上課錄音逐字稿",
+    url: "大四上/大動物外科手術及實習/week09_馬匹照護與護理技術_逐字稿.html",
+    section: "about", sectionName: "怎麼讀這份逐字稿",
+    keywords: "馬匹 逐字稿 上課錄音 羅筱茜 錄音 轉寫 11/4 11/11",
+    snippet: "羅筱茜獸醫師 11/4、11/11 兩堂課錄音的逐字稿（4 段、約 3 小時），繁體、依停頓分段並有主題跳轉；語音辨識未逐句校對。"
+  },
+  {
     subject: "大動物外科手術及實習", semester: "大四上", week: null, weekTitle: "期中考古",
     url: "大四上/大動物外科手術及實習/期中考古.html",
     section: "overview", sectionName: "總覽：年份 × 老師",
