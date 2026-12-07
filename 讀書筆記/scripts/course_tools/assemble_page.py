@@ -16,6 +16,8 @@
   @@sec id|icon|目錄文字|h2 標題 HTML
   ……該節內容 HTML……
   [[F:頁碼|圖說]] → 自動展開成 .figure（含「來源：課程講義 p.N」）
+  [[S:投影片號|圖說]] → 講義一頁多張投影片時用（需 @@meta slides_per_page=2）；圖檔 img/<imgdir>/<prefix>_sNNN.jpg，
+                       來源寫「課程講義 p.<頁>（投影片 N）」
 
 功能：產生 section 與編號、左側目錄、SECTION_NAMES；內文「p.N」自動變成 PDF 側欄連結；
 模板沒有 PDF 側欄時自動插入（pdfpanel.css／pdfpanel.html）；印出沒用到的圖檔。
@@ -48,9 +50,18 @@ def fig(m):
     used.add(fn); alt = re.sub(r'<[^>]+>', '', cap)[:60]
     return (f'<div class="figure"><img src="{fn}" alt="{html.escape(alt)}" loading="lazy">'
             f'<div class="figure-caption">{cap}</div><div class="figure-source">來源：課程講義 p.{p}</div></div>')
+spp = int(meta.get('slides_per_page', 0) or 0)
+def sfig(m):
+    n = int(m.group(1)); cap = m.group(2).strip(); pg = (n + spp - 1) // spp
+    fn = f'img/{imgdir}/{prefix}_s{n:03d}.jpg'
+    assert spp and os.path.exists(ROOT + fn), '找不到圖檔 ' + fn
+    used.add(fn); alt = re.sub(r'<[^>]+>', '', cap)[:60]
+    return (f'<div class="figure"><img src="{fn}" alt="{html.escape(alt)}" loading="lazy">'
+            f'<div class="figure-caption">{cap}</div><div class="figure-source">來源：課程講義 p.{pg}（投影片 {n}）</div></div>')
 body = ''
 for s in secs:
     b = re.sub(r'\[\[F:(\d+)\|(.*?)\]\]', fig, '\n'.join(s['body']).strip('\n'), flags=re.S)
+    b = re.sub(r'\[\[S:(\d+)\|(.*?)\]\]', sfig, b, flags=re.S)
     body += (f'\n    <!-- {s["id"].upper()} -->\n    <div class="section" id="section-{s["id"]}">\n'
              f'      <div class="section-head"><div class="section-num">{s["n"]}</div><h2>{s["h2"]}</h2></div>\n{b}\n    </div>\n')
 parts = re.split(r'(<a\b.*?</a>|<[^>]+>)', body, flags=re.S)

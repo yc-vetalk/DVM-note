@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>犬貓貧血與輸血實務 - 上群動物醫院</title>
+<link rel="stylesheet" href="../assets/nav.css?v=3">
+<link rel="stylesheet" href="../assets/ah.css?v=6">
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="上群動物醫院" class="brand-logo">
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../" data-current="研討會"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../index.html">上群動物醫院 首頁</a>
+      <span class="sep">›</span>
+      <a href="../FASAVA2026/index.html#1102">FASAVA 2026</a>
+      <span class="sep">›</span>
+      <span class="current">犬貓貧血與輸血實務</span>
+    </div>
+
+    <div class="page-head">
+      <h1 class="page-title">犬貓貧血與輸血實務</h1>
+      <p class="page-subtitle">先分清楚是貧血還是灌流不良，再分再生性與非再生性；IMHA、氧化傷害、缺鐵、CKD 貧血，以及印度常見的鉤蟲與焦蟲病例。什麼時候該輸血、犬貓血型與交叉配合試驗、怎麼挑捐血犬貓、四個人怎麼抽血、全血與濃縮紅血球的劑量與速度、輸血反應怎麼處理——一位在印度經營動物血庫的講者的實戰經驗（FASAVA 2026 GR Baranidharan 第 3 節）。</p>
+    </div>
+    <div class="pagehead__actions">
+      <a class="btn fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=1" data-label="第3講（犬貧血與出血版） p.1">📄 第3講投影片（完整版，122 頁）</a>
+      <a class="btn fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia.pdf#page=1" data-label="第3講 p.1">📄 第3講投影片（精簡版，107 頁）</a>
+    </div>
+    <div class="fas-sources" data-sessions="1102|F|3"></div>
+
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">場次</div><div class="meta-value">FASAVA 2026 台北｜11/2（一）F 廳 輸血醫學（Transfusion medicine）第 3 節 14:00–15:30（英語）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">Baranidharan 投影片兩個版本（122 頁完整版為主、107 頁精簡版）；沒有錄音</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-03</div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">依投影片整理；第 4 節：<a href="出血犬的凝血異常與血品選擇.html">出血犬的凝血異常與血品選擇</a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 重點摘要</a>
+    <a onclick="showSection('talks')" id="nav-talks"><span class="nav-icon">🎤</span> 講者與兩個版本</a>
+    <div class="section-label">貧血</div>
+    <a onclick="showSection('define')" id="nav-define"><span class="nav-icon">🩸</span> 定義、分級與灌流不良</a>
+    <a onclick="showSection('types')" id="nav-types"><span class="nav-icon">🔬</span> 再生性 vs 非再生性與紅血球型態</a>
+    <a onclick="showSection('causes')" id="nav-causes"><span class="nav-icon">🧩</span> IMHA、氧化、缺鐵、CKD 貧血</a>
+    <a onclick="showSection('cases')" id="nav-cases"><span class="nav-icon">🐕</span> 病例：外傷、鉤蟲、焦蟲、艾利希體</a>
+    <div class="section-label">輸血</div>
+    <a onclick="showSection('decide')" id="nav-decide"><span class="nav-icon">🚦</span> 什麼時候輸血</a>
+    <a onclick="showSection('groups')" id="nav-groups"><span class="nav-icon">🧪</span> 血型與交叉配合試驗</a>
+    <a onclick="showSection('donor')" id="nav-donor"><span class="nav-icon">🐶</span> 捐血犬貓與抽血</a>
+    <a onclick="showSection('products')" id="nav-products"><span class="nav-icon">💉</span> 全血、濃縮紅血球：劑量與速度</a>
+    <a onclick="showSection('reactions')" id="nav-reactions"><span class="nav-icon">⚠️</span> 輸血反應與注意事項</a>
+    <a onclick="showSection('setup')" id="nav-setup"><span class="nav-icon">🏥</span> 診所怎麼建立輸血能力</a>
+    <div class="section-label">複習</div>
+    <a onclick="showSection('further')" id="nav-further"><span class="nav-icon">🔭</span> 延伸學習與查找方向</a>
+    <a onclick="showSection('glossary')" id="nav-glossary"><span class="nav-icon">🔤</span> 縮寫與名詞對照</a>
+    <a onclick="showSection('quiz')" id="nav-quiz"><span class="nav-icon">📝</span> 練習題</a>
+    <a onclick="showSection('references')" id="nav-references"><span class="nav-icon">📚</span> 參考資料</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <!-- ABSTRACT -->
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>重點摘要 <span style="font-weight:400;font-size:.62em;opacity:.75;">Key points</span></h2></div>
+
+      <h3 style="margin:4px 0 10px;">臨床速覽：看完這堂，臨床要改什麼</h3>
+      <div class="glance">
+        <div class="card"><h4>現在的方向</h4><ul style="margin:6px 0 0;padding-left:1.1em;line-height:1.75;font-size:.92em;">
+          <li><strong>輸血不是治療</strong>：是幫漏油的油箱加油，在修好油箱（找到病因）之前可以一直加。</li>
+          <li><strong>黏膜蒼白不一定是貧血</strong>：可能是灌流不良，先分清楚。</li>
+          <li><strong>貧血會讓人緊張，血小板低才會要命</strong>（Anemia thrills, thrombocytopenia kills）。</li>
+          <li><strong>犬第一次輸血不一定要先驗血型，貓一定要</strong>：貓的天然抗體可讓血型不合的輸血立即致死。</li>
+        </ul></div>
+        <div class="card"><h4>臨床怎麼做</h4><ol style="margin:6px 0 0;padding-left:1.2em;line-height:1.75;font-size:.92em;">
+          <li>看臨床：黏膜、呼吸（喘、端坐呼吸）、脈搏（強跳）、收縮期雜音，再看 Hb/PCV。</li>
+          <li>Hb &lt; 4 g/dL（犬）、&lt; 3 g/dL（貓）且有缺氧症狀 → 考慮輸血。</li>
+          <li>捐血犬用 DEA 1 陰性；貓先驗 A/B 血型並做交叉配合。</li>
+          <li>前 30 分鐘慢速、每 15 分鐘量 TPR；整袋在 4 小時內輸完；輸血管路不要同時走鈣或低張液。</li>
+          <li>全血不超過 20 mL/kg，避免循環負荷過重（TACO）。</li>
+        </ol></div>
+        <div class="card"><h4>值得記的數字</h4><ul style="margin:6px 0 0;padding-left:1.1em;line-height:1.75;font-size:.92em;">
+          <li>犬全血量（mL）＝ 體重 × 90 ×（目標 PCV − 病患 PCV）÷ 捐血者 PCV；貓用 60。</li>
+          <li>經驗法則：全血 2 mL/kg 讓 PCV 升 1%（貓 2–3 mL/kg）；投影片寫濃縮紅血球 1.5 mL/kg 升 1%。</li>
+          <li>濃縮紅血球保存 42 天、全血 28 天；血小板只在採血後 6 小時內有功能。</li>
+        </ul></div>
+      </div>
+
+      <h3 style="margin:18px 0 10px;">五個重點</h3>
+      <div class="alert alert-info">
+        <div class="alert-label">重點</div>
+        <ul style="margin:8px 0 0 0;padding-left:1.2em;line-height:1.85;">
+          <li><strong>先確定是貧血，再找原因：</strong>再生性（失血、溶血）還是非再生性（骨髓、發炎、CKD、內分泌、營養）；網狀紅血球、紅血球指數、RDW、抹片型態（球形紅血球、自體凝集、Heinz 小體、偏心紅血球）一起看。</li>
+          <li><strong>球形紅血球不一定是 IMHA：</strong>用生理食鹽水凝集試驗區分錢串與自體凝集——加更多生理食鹽水會散開的是錢串，不散的才是凝集。</li>
+          <li><strong>在焦蟲流行區，黃疸加貧血要先想到焦蟲：</strong>講者的多個「IMHA？」病例最後都是 <em>Babesia gibsoni</em> 或 <em>B. vogeli</em>，用新鮮全血支持並治療焦蟲。</li>
+          <li><strong>輸血前的關鍵：</strong>犬 DEA 1.1 抗原性最強，DEA 1 陰性犬實務上可當萬用捐血者；犬第一次輸血通常不需要先驗血型，但之後的輸血要配血。貓 A 型最常見、B 型罕見、AB 型極罕見，AB 型貓不能當捐血者。</li>
+          <li><strong>流程和速度比產品還重要：</strong>前 30 分鐘慢速並每 15 分鐘量 TPR、4 小時內輸完、只用 0.9% 生理食鹽水同管、全血不超過 20 mL/kg；常見反應是嘔吐與下痢，蕁麻疹要想到急性反應。</li>
+        </ul>
+      </div>
+      <div class="alert alert-danger">
+        <div class="alert-label">投影片中要小心的劑量</div>
+        <p>① 輸血反應的處理寫成固定體積：「Adrenaline（1:1000）5–8 mL IM、類固醇 3–5 mL IV、chlorpheniramine 5–10 mL IM」，<strong>沒有依體重</strong>，不能直接照用。1:1000 腎上腺素是 1 mg/mL，5–8 mL 就是 5–8 mg；小動物過敏性休克常見的參考劑量是 0.01 mg/kg IM（這個數字不是出自投影片，用藥前請查藥典與院內規範）。② Imidocarb 前給 atropine「0.5 mg/kg SC」也明顯高於一般 atropine 劑量（常見 0.02–0.04 mg/kg），很可能是筆誤，同樣請先查核。</p>
+      </div>
+      <div class="alert alert-warn">
+        <div class="alert-label">資料來源</div>
+        <p>這堂<strong>沒有錄音</strong>，依投影片整理。講者提供兩個版本：122 頁完整版（含病例、焦蟲治療、CKD 貧血、交叉配合、血漿產品）與 107 頁精簡版，本頁以完整版為主。講者聲明無利益衝突，捐血犬為飼主同意的捐血犬。講者在印度執業，部分做法（例如當地參考範圍、價格、藥品）反映當地環境；投影片中的第三方資料：開放取用期刊（講者自己發表在 JVIM 的摘要）與講者引用來源的投影片附上出處截圖；沒有標示來源的教科書表格（例如焦蟲用藥表）與 eClinPath 參考範圍表仍改寫成文字。</p>
+      </div>
+    </div>
+
+    <!-- TALKS -->
+    <div class="section" id="section-talks">
+      <div class="section-head"><div class="section-num">2</div><h2>講者與兩個版本 <span style="font-weight:400;font-size:.62em;opacity:.75;">Speaker and decks</span></h2></div>
+      <p>GR Baranidharan（印度），Madras Veterinary College、Tamil Nadu Veterinary and Animal Sciences University（TANUVAS），經營 TANUVAS 動物血庫；致謝 George Lubas（比薩大學）、Urs Giger（賓州大學）、Guillermo Couto（俄亥俄）。講者在最後一張投影片歡迎同業以電話或 WhatsApp 討論病例與轉診。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>版本</th><th>內容</th></tr></thead>
+          <tbody>
+            <tr><td>完整版（122 頁，檔名「Anemia &amp; bleeding dogs」）</td><td>貧血分類、紅血球指數與型態、7 個病例（外傷、鉤蟲、焦蟲、艾利希體）、焦蟲用藥、CKD 貧血、血型、交叉配合、捐血、全血與濃縮紅血球、血小板、FFP、冷凍沉澱品、貓的輸血、輸血反應</td></tr>
+            <tr><td>精簡版（107 頁，檔名「Anemia」）</td><td>同樣架構，但病例與用藥細節較少；多了缺鐵的口服鐵劑劑量</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>血小板、FFP、冷凍沉澱品在第 4 節有更完整的內容，見<a href="出血犬的凝血異常與血品選擇.html">第 4 節頁面</a>。</p>
+    </div>
+
+    <!-- DEFINE -->
+    <div class="section" id="section-define">
+      <div class="section-head"><div class="section-num">3</div><h2>定義、分級與灌流不良 <span style="font-weight:400;font-size:.62em;opacity:.75;">Definition and grading</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=8" data-label="第3講（犬貧血與出血版） p.8">第3講（犬貧血與出血版） p.8–18</a>、<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=28" data-label="第3講（犬貧血與出血版） p.28">第3講（犬貧血與出血版） p.28</a></p>
+      <p>貧血：循環中紅血球質量下降，表現為 PCV／HCT、血紅素濃度、或紅血球數低於該物種參考範圍；也就是攜氧能力下降。</p>
+      <figure class="figure">
+        <img src="img/baranidharan_anemia/D3_p08.jpg" alt="貧血的分級（PCV %）" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>貧血的分級（PCV %）</strong>　犬：正常 41–58、輕度 30–40、中度 20–30、重度 &lt; 20；貓：正常 31–48、輕度 25–30、中度 15–25、重度 &lt; 15。</figcaption>
+        <div class="figure-source">來源：GR Baranidharan，FASAVA 2026 第3講（犬貧血與出血版）投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=8" data-label="第3講（犬貧血與出血版） p.8">講義第 8 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <p>講者另一張投影片用的是較簡單的分法：PCV &lt; 18% 重度、18–29% 中度、30–36% 輕度。<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=68" data-label="第3講（犬貧血與出血版） p.68">第3講（犬貧血與出血版） p.68</a></p>
+      <div class="alert alert-info"><div class="alert-label">參考範圍與「不要恐慌」</div><p>講者對照康乃爾 eClinPath 的參考範圍（犬 HCT 41–58%、Hb 14.1–20.1 g/dL；貓 HCT 31–48%）與印度當地的經驗值（犬 HCT 35–40%、RBC 4.5–5 ×10⁶/µL、Hb 10–12 g/dL），提醒在他們的環境中<strong>輕度或中度貧血不必恐慌</strong>。這是講者對當地族群的觀察，不是通用的參考範圍。<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=18" data-label="第3講（犬貧血與出血版） p.18">第3講（犬貧血與出血版） p.18</a></p></div>
+      <p><strong>貧血還是灌流不良？</strong>黏膜蒼白也可能是休克、血管收縮造成的灌流不良，不一定是紅血球不夠。<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=28" data-label="第3講（犬貧血與出血版） p.28">第3講（犬貧血與出血版） p.28</a><a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=54" data-label="第3講（犬貧血與出血版） p.54">第3講（犬貧血與出血版） p.54</a></p>
+    </div>
+
+    <!-- TYPES -->
+    <div class="section" id="section-types">
+      <div class="section-head"><div class="section-num">4</div><h2>再生性 vs 非再生性與紅血球型態 <span style="font-weight:400;font-size:.62em;opacity:.75;">Regenerative vs non-regenerative</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=14" data-label="第3講（犬貧血與出血版） p.14">第3講（犬貧血與出血版） p.14–17</a>、<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=25" data-label="第3講（犬貧血與出血版） p.25">第3講（犬貧血與出血版） p.25–30</a></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>類型</th><th>機轉</th><th>原因</th></tr></thead>
+          <tbody>
+            <tr><td>再生性</td><td>骨髓增加紅血球生成來回應紅血球減少（網狀紅血球增多）</td><td><strong>失血</strong>：血小板疾病、腸胃道出血、凝血異常、外傷或手術、脾臟破裂。<strong>溶血</strong>：免疫媒介、毒物、紅血球內在缺陷、破碎、感染</td></tr>
+            <tr><td>非再生性</td><td>骨髓反應不足，紅血球或血紅素生成減少或無效</td><td>缺鐵或骨髓問題、發炎性疾病貧血、腫瘤、營養缺乏（鐵、銅、鈷、葉酸）、再生不良、內分泌或代謝疾病（甲狀腺功能低下、副腎皮質功能低下）、慢性疾病（細菌、病毒、黴菌、壁蝨傳播疾病如艾利希體、焦蟲）、牙齦炎、膿瘍、皮膚病、腸胃道慢性出血、CKD、肝衰竭、藥物（chloramphenicol、雌激素、抗癲癇藥、methimazole、griseofulvin）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>完整清單：再生性、非再生性、IMHA、純紅血球再生不良、氧化性溶血、破碎性溶血、缺鐵、發炎性疾病貧血、CKD 貧血、內分泌疾病、感染、遺傳缺陷、組織球疾病、醫院獲得性貧血。<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=14" data-label="第3講（犬貧血與出血版） p.14">第3講（犬貧血與出血版） p.14</a></p>
+      <h3>紅血球指數與 RDW</h3>
+      <ul style="margin:0 0 8px 0;padding-left:1.2em;line-height:1.85;">
+        <li><strong>MCV</strong>：大球性、正球性、小球性。<strong>MCHC</strong>：高色素性（通常是假性升高，例如脂血）、正色素性、低色素性。投影片提到：近期研究顯示再生性貧血中，只有不到三分之一呈現大球性低色素性。</li>
+        <li><strong>RDW</strong>：紅血球體積的變異程度（抹片上的大小不均）；再生性貧血時 RDW 上升通常是因為大型紅血球。</li>
+      </ul>
+      <h3>抹片上的線索</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>型態</th><th>提示</th></tr></thead>
+          <tbody>
+            <tr><td>有核紅血球、多染性、嗜鹼性斑點</td><td>再生性反應</td></tr>
+            <tr><td>球形紅血球、自體凝集</td><td>免疫媒介溶血（但球形紅血球不一定是 IMHA）</td></tr>
+            <tr><td>Heinz 小體</td><td>貓：acetaminophen 中毒、淋巴瘤、胰臟炎、甲狀腺功能亢進</td></tr>
+            <tr><td>偏心紅血球（eccentrocyte）</td><td>氧化傷害，例如洋蔥中毒</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CAUSES -->
+    <div class="section" id="section-causes">
+      <div class="section-head"><div class="section-num">5</div><h2>IMHA、氧化、缺鐵、CKD 貧血 <span style="font-weight:400;font-size:.62em;opacity:.75;">Selected causes</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=19" data-label="第3講（犬貧血與出血版） p.19">第3講（犬貧血與出血版） p.19–24</a>、<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia.pdf#page=7" data-label="第3講 p.7">第3講 p.7</a>、<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia.pdf#page=12" data-label="第3講 p.12">第3講 p.12–17</a></p>
+      <h3>免疫媒介溶血性貧血（IMHA）</h3>
+      <ul style="margin:0 0 8px 0;padding-left:1.2em;line-height:1.85;">
+        <li>急性發生的再生性貧血；要排除焦蟲、<em>Mycoplasma haemofelis</em> 等感染。</li>
+        <li>中度球形紅血球、生理食鹽水凝集陽性、犬 Coombs 試驗陽性；發炎性白血球像（嗜中性球增多與左移、單核球增多）。</li>
+      </ul>
+      <figure class="figure">
+        <img src="img/baranidharan_anemia/D3_p21.jpg" alt="IMHA 的判斷" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>IMHA 的判斷</strong>　球形紅血球不一定是 IMHA。生理食鹽水凝集試驗：看到錢串就多加生理食鹽水，會散開的是錢串、不散的才是凝集；試管法也可以看自體凝集。</figcaption>
+        <div class="figure-source">來源：GR Baranidharan，FASAVA 2026 第3講（犬貧血與出血版）投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=21" data-label="第3講（犬貧血與出血版） p.21">講義第 21 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <p><strong>治療</strong>（投影片列出，沒有給劑量）：高劑量 prednisolone（犬貓）、azathioprine（犬；部分犬會骨髓抑制）、cyclosporine（犬貓）、mycophenolate。通常 2–4 週內看到反應（網狀紅血球與 HCT 上升），可能需要長期治療；<strong>不要太快減藥</strong>，會復發並變得難治。<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia.pdf#page=14" data-label="第3講 p.14">第3講 p.14</a></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>其他類型</th><th>重點</th></tr></thead>
+          <tbody>
+            <tr><td>非再生性免疫媒介貧血</td><td>長期嚴重正球性正色素性貧血（HCT &lt; 15–20%），白血球與血小板正常；需要骨髓抽吸：紅血球系增生、骨髓鐵增加（犬），合併輕度反應性淋巴球與漿細胞增多</td></tr>
+            <tr><td>純紅血球再生不良（PRCA）</td><td>骨髓中幾乎沒有紅血球前驅細胞（&lt; 5%），犬罕見；<strong>可能是給犬貓人類重組紅血球生成素的直接後果</strong></td></tr>
+            <tr><td>氧化性溶血</td><td>植物：洋蔥（犬貓）；礦物：鋅（犬）、銅蓄積（貝林登㹴）；化學物：萘樟腦丸（犬）、臭鼬分泌物；藥物：acetaminophen（貓）、維生素 K（犬）。抹片見偏心紅血球</td></tr>
+            <tr><td>缺鐵性貧血</td><td>通常在慢性失血、鐵儲存耗盡後發生；低色素。Iron dextran IM，每 3–4 週一次：犬 10–20 mg/kg、貓 50 mg/隻（精簡版寫 10 mg/kg IM q3 週）；會痛，<strong>不可 IV</strong>（過敏性休克風險）。口服硫酸亞鐵：總量 50–300 mg PO q24h，餵食前 1 小時給，不要和碳酸鈣等制酸劑同時給（Naigamwalla、Webb、Giger，Can Vet J 2012）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>CKD 貧血：紅血球生成刺激劑（ESA）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>藥物</th><th>投影片劑量</th></tr></thead>
+          <tbody>
+            <tr><td>人類（重組）紅血球生成素</td><td>負荷 100 U/kg SC 每週一次，直到 PCV 25%；維持 50 U/kg SC 每 2 週</td></tr>
+            <tr><td>Darbepoetin alfa</td><td>0.45 或 0.75 µg/kg 每週（投影片沒有寫途徑）</td></tr>
+            <tr><td>Iron dextran</td><td>同上，配合 ESA 補鐵</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>人類紅血球生成素可能誘發抗體而造成 PRCA（見上表）。<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=19" data-label="第3講（犬貧血與出血版） p.19">第3講（犬貧血與出血版） p.19</a></p>
+      <figure class="figure">
+        <img src="img/baranidharan_anemia/D3_p19.jpg" alt="CKD 貧血" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>CKD 貧血</strong>　ESA 與鐵劑劑量；鐵是攜氧等代謝功能的必要元素，缺鐵性貧血通常在慢性失血、鐵儲存耗盡後發生。</figcaption>
+        <div class="figure-source">投影片中的圖表出自：講者引用 Naigamwalla DZ, Webb JA, Giger U. Iron deficiency anemia. <em>Can Vet J</em> 2012;53(3):250–256（投影片只放標題）。來源：GR Baranidharan，FASAVA 2026 第3講（犬貧血與出血版）投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=19" data-label="第3講（犬貧血與出血版） p.19">講義第 19 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+    </div>
+
+    <!-- CASES -->
+    <div class="section" id="section-cases">
+      <div class="section-head"><div class="section-num">6</div><h2>病例：外傷、鉤蟲、焦蟲、艾利希體 <span style="font-weight:400;font-size:.62em;opacity:.75;">Cases</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=31" data-label="第3講（犬貧血與出血版） p.31">第3講（犬貧血與出血版） p.31–42</a></p>
+      <figure class="figure">
+        <img src="img/baranidharan_anemia/D3_p31.jpg" alt="病例 1：外傷失血" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>病例 1：外傷失血</strong>　Hb 2.8 g/dL、HCT 12%、血小板 85,000；輸全血後 Hb 4.8、HCT 18%、血小板 185,000。</figcaption>
+        <div class="figure-source">來源：GR Baranidharan，FASAVA 2026 第3講（犬貧血與出血版）投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=31" data-label="第3講（犬貧血與出血版） p.31">講義第 31 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <figure class="figure">
+        <img src="img/baranidharan_anemia/D3_p32.jpg" alt="病例 2：鉤蟲" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>病例 2：鉤蟲</strong>　2 個月大的拉布拉多幼犬 Terry：Hb 1.8 g/dL、HCT 12%、血小板 15 萬、嗜酸性球增多；牙齦蒼白、虛弱、體重減輕、血便、被毛粗糙、腳掌周圍皮膚刺激、咳嗽。可用新鮮或保存全血、或濃縮紅血球。</figcaption>
+        <div class="figure-source">來源：GR Baranidharan，FASAVA 2026 第3講（犬貧血與出血版）投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=32" data-label="第3講（犬貧血與出血版） p.32">講義第 32 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <p><strong>鉤蟲治療</strong>（投影片）：fenbendazole 50 mg/kg PO q24h × 3 天＋pyrantel pamoate 5 mg/kg PO；可用的藥物類別有 benzimidazole（fenbendazole）、巨環內酯（ivermectin、milbemycin）、四氫嘧啶（pyrantel）。糞便檢查蟲卵或抗原診斷；部分種類是人畜共通。<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=33" data-label="第3講（犬貧血與出血版） p.33">第3講（犬貧血與出血版） p.33</a></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>病例</th><th>數值</th><th>診斷與處理</th></tr></thead>
+          <tbody>
+            <tr><td>4 個月大 Tiger</td><td>Hb 4.5、RBC 1 ×10⁶、PCV 18、血小板 50K</td><td><em>Babesia gibsoni</em>；全血或濃縮紅血球</td></tr>
+            <tr><td>艾利希體</td><td>Hb 5.8、PCV 28、血小板 20K</td><td><em>Ehrlichia canis</em>（另提 <em>Anaplasma platys</em> 的循環性血小板減少）；doxycycline 10 mg/kg PO q24h × 28 天；慢性病例 prednisone、營養、IV 輸液</td></tr>
+            <tr><td>病例 4「貧血黃疸，IMHA？」</td><td>Hb 3.5、PCV 15、血小板 50K、ALT 60、T.Bil 7.5</td><td>犬焦蟲症</td></tr>
+            <tr><td>病例 5「黃疸，IMHA」</td><td>Hb 9.0、PCV 35、血小板 50K、ALT 1250、T.Bil 6.5</td><td>犬焦蟲症；FFP</td></tr>
+            <tr><td>病例 6 嚴重貧血黃疸</td><td>Hb 2.5、PCV 10、血小板 15 萬、ALT 755、T.Bil 12.5</td><td><em>Babesia vogeli</em>；新鮮或保存全血</td></tr>
+            <tr><td>病例 7 嚴重貧血黃疸，缺氧、呼吸窘迫、端坐呼吸</td><td>Hb 1.5、PCV 8、血小板 15,000、ALT 210、T.Bil 9.5</td><td><em>Babesia gibsoni</em>；新鮮全血</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="figure">
+        <img src="img/baranidharan_anemia/D3_p40.jpg" alt="病例 7：嚴重貧血、黃疸、呼吸窘迫" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>病例 7：嚴重貧血、黃疸、呼吸窘迫</strong>　<em>Babesia gibsoni</em>；Hb 1.5 g/dL、PCV 8%、血小板 15,000；輸新鮮全血。</figcaption>
+        <div class="figure-source">來源：GR Baranidharan，FASAVA 2026 第3講（犬貧血與出血版）投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=40" data-label="第3講（犬貧血與出血版） p.40">講義第 40 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <h3>焦蟲用藥（投影片表格）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>菌種</th><th>藥物</th><th>劑量與途徑</th><th>療程</th></tr></thead>
+          <tbody>
+            <tr><td><em>B. canis</em></td><td>Diminazene aceturate</td><td>3.5 mg/kg IM/SC</td><td>單次</td></tr>
+            <tr><td><em>B. canis</em></td><td>Trypan blue</td><td>10 mg/kg，<strong>只能 IV</strong></td><td>單次，1 週後接 imidocarb 或 diminazene</td></tr>
+            <tr><td><em>B. canis</em></td><td>Imidocarb dipropionate</td><td>7 mg/kg IM</td><td>兩次，間隔 14 天</td></tr>
+            <tr><td><em>B. gibsoni</em></td><td>Atovaquone＋azithromycin</td><td>13.3 mg/kg PO q8h＋10 mg/kg PO q24h</td><td>連續 10 天</td></tr>
+            <tr><td><em>B. felis</em></td><td>Primaquine phosphate</td><td>0.5 mg/kg IM</td><td>每天，1–3 天</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Imidocarb</strong>：主要用於大型焦蟲與 <em>Hepatozoon canis</em>；7.5 mg/kg 單次（在 diminazene 3.5 mg/kg 的隔天）也能清除感染；另一用法 6.5 mg/kg 每 2 週一次 × 3 次。急性副作用來自抗膽鹼酯酶作用：嘔吐、顫抖、流涎、流淚、下痢、躁動、嗜睡、發燒、眼周腫脹；可能與急性腎小管壞死有關；10 倍過量曾造成大量肝壞死。投影片寫事先給 atropine 可減輕副作用，但寫的劑量（0.5 mg/kg SC）請見頁首的提醒。<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=42" data-label="第3講（犬貧血與出血版） p.42">第3講（犬貧血與出血版） p.42</a></p>
+      <div class="alert alert-info"><div class="alert-label">講者自己的研究：木瓜葉萃取</div><p>Rengaswamy、Nambi、Baranidharan 在 ECVIM-CA 2017 發表的摘要：口服木瓜（<em>Carica papaya</em>）葉萃取用於感染性血小板減少出血犬的支持治療（60 隻艾利希體、焦蟲、鉤端螺旋體病例，同時接受 doxycycline、prednisone、imidocarb 等標準治療）。這是研討會摘要層級的資料，沒有對照組的細節，投影片沒有給結論數字。<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=43" data-label="第3講（犬貧血與出血版） p.43">第3講（犬貧血與出血版） p.43</a></p></div>
+      <figure class="figure">
+        <img src="img/baranidharan_anemia/D3_p43.jpg" alt="講者的研討會摘要" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>講者的研討會摘要</strong>　ESVIM-P-3：口服木瓜葉萃取用於感染性血小板減少出血犬的支持治療（Rengaswamy、Nambi、Baranidharan）。</figcaption>
+        <div class="figure-source">投影片中的圖表出自：Research Communications of the 27th ECVIM-CA Congress, <em>J Vet Intern Med</em> 2017，開放取用（CC 授權；授權依期刊政策（我沒有逐篇核對授權頁））。來源：GR Baranidharan，FASAVA 2026 第3講（犬貧血與出血版）投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=43" data-label="第3講（犬貧血與出血版） p.43">講義第 43 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+    </div>
+
+    <!-- DECIDE -->
+    <div class="section" id="section-decide">
+      <div class="section-head"><div class="section-num">7</div><h2>什麼時候輸血 <span style="font-weight:400;font-size:.62em;opacity:.75;">Decision to transfuse</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=48" data-label="第3講（犬貧血與出血版） p.48">第3講（犬貧血與出血版） p.48–54</a>、<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=68" data-label="第3講（犬貧血與出血版） p.68">第3講（犬貧血與出血版） p.68–70</a>、<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia.pdf#page=56" data-label="第3講 p.56">第3講 p.56–60</a></p>
+      <figure class="figure">
+        <img src="img/baranidharan_anemia/D3_p68.jpg" alt="決定輸血" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>決定輸血</strong>　臨床檢查：黏膜蒼白、黃疸、瘀斑、點狀出血；呼吸困難、呼吸急促；強跳的脈搏、I/II 級收縮期雜音；脾臟、肝臟、淋巴結腫大。實驗室：PCV &lt; 18% 重度、18–29% 中度、30–36% 輕度。<strong>犬 Hb &lt; 4 g/dL、貓 Hb &lt; 3 g/dL</strong>。</figcaption>
+        <div class="figure-source">來源：GR Baranidharan，FASAVA 2026 第3講（犬貧血與出血版）投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=68" data-label="第3講（犬貧血與出血版） p.68">講義第 68 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <ul style="margin:0 0 8px 0;padding-left:1.2em;line-height:1.85;">
+        <li>精簡版的決定輸血徵象：黏膜蒼白、缺氧、呼吸窘迫、呼吸困難、腹部摸得到主動脈搏動、脈搏細弱。<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia.pdf#page=56" data-label="第3講 p.56">第3講 p.56</a></li>
+        <li>精簡版的貓輸血門檻寫 <strong>Hb &lt; 2.5 g/dL</strong>（例如 <em>M. haemofelis</em>），和完整版的 &lt; 3 g/dL 不同。<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia.pdf#page=42" data-label="第3講 p.42">第3講 p.42</a></li>
+        <li>常見適應症：黏膜蒼白、嚴重鼻出血失血、IMHA、壁蝨（Acarus）、手術失血、鉤端螺旋體、敗血症、鉤蟲、焦蟲病的瘀斑、敗血症造成的 DIC、出血性疾病。</li>
+        <li><strong>蕁麻疹還是瘀斑？</strong>用玻片壓：過敏會變白（blanching），出血不會。<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=51" data-label="第3講（犬貧血與出血版） p.51">第3講（犬貧血與出血版） p.51</a></li>
+      </ul>
+      <figure class="figure">
+        <img src="img/baranidharan_anemia/D3_p54.jpg" alt="輸血不是治療" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>輸血不是治療</strong>　輸血是幫漏油的油箱加油，油箱修好之前可以一直加；不是所有蒼白的黏膜都是貧血，可能是灌流不良。<strong>想辦法修好疾病。</strong></figcaption>
+        <div class="figure-source">來源：GR Baranidharan，FASAVA 2026 第3講（犬貧血與出血版）投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=54" data-label="第3講（犬貧血與出血版） p.54">講義第 54 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <p>講者的案例：子宮蓄膿合併 SIRS（Hb 3.5、PCV 9、血小板 20,000、ALT 600、WBC 54,000）術前輸全血；Hb 1.5、PCV 6 的犬。<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=70" data-label="第3講（犬貧血與出血版） p.70">第3講（犬貧血與出血版） p.70</a><a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=90" data-label="第3講（犬貧血與出血版） p.90">第3講（犬貧血與出血版） p.90</a></p>
+    </div>
+
+    <!-- GROUPS -->
+    <div class="section" id="section-groups">
+      <div class="section-head"><div class="section-num">8</div><h2>血型與交叉配合試驗 <span style="font-weight:400;font-size:.62em;opacity:.75;">Blood types and cross-matching</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=45" data-label="第3講（犬貧血與出血版） p.45">第3講（犬貧血與出血版） p.45–47</a>、<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=72" data-label="第3講（犬貧血與出血版） p.72">第3講（犬貧血與出血版） p.72</a>、<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=104" data-label="第3講（犬貧血與出血版） p.104">第3講（犬貧血與出血版） p.104–106</a>、<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia.pdf#page=25" data-label="第3講 p.25">第3講 p.25–27</a></p>
+      <h3>犬（DEA）</h3>
+      <ul style="margin:0 0 8px 0;padding-left:1.2em;line-height:1.85;">
+        <li>超過 13 種犬紅血球抗原（DEA）；重要的是 DEA 1.1、1.2、3、4、5、7。8 種 DEA 是國際標準，6 種（1.1、1.2、3、4、5、7）有同種免疫產生的分型血清。</li>
+        <li><strong>DEA 1.1 抗原性最強</strong>：致敏後再次輸血會造成溶血反應甚至死亡。</li>
+        <li>DEA 3、5、7 有天然抗體：體內抗原抗體反應使紅血球在 3–5 天內被永久隔離與清除。DEA 1.1 與 1.2 的反應造成急性溶血性輸血反應。DEA 4 的反應不影響紅血球存活。</li>
+        <li>只有 DEA 4、沒有其他抗原的犬是「萬用」捐血者；<strong>實務上 DEA 1.1 陰性犬可視為萬用捐血者</strong>。</li>
+        <li>捐血犬不需要同品種（投影片舉印度本土犬 Chipparai 與大麥町為例）。</li>
+      </ul>
+      <h3>貓（AB 系統）</h3>
+      <figure class="figure">
+        <img src="img/baranidharan_anemia/D3_p104.jpg" alt="貓的血型" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>貓的血型</strong>　A 型最常見；B 型很少；AB 型極罕見，不能當捐血者。A → A、B → B、AB → AB；AB 型受血者可接受 A 型的紅血球（只給紅血球）。</figcaption>
+        <div class="figure-source">來源：GR Baranidharan，FASAVA 2026 第3講（犬貧血與出血版）投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=104" data-label="第3講（犬貧血與出血版） p.104">講義第 104 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <div class="alert alert-warn"><div class="alert-label">第一次輸血要不要擔心血型？</div><p><strong>犬：不用；貓：要。</strong>貓血型不合的輸血可能立即死亡。<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=106" data-label="第3講（犬貧血與出血版） p.106">第3講（犬貧血與出血版） p.106</a><a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=116" data-label="第3講（犬貧血與出血版） p.116">第3講（犬貧血與出血版） p.116</a></p></div>
+      <p><strong>異種輸血</strong>（狗血輸給貓）：講者的答案是「危及生命的緊急狀況：可以」。<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=105" data-label="第3講（犬貧血與出血版） p.105">第3講（犬貧血與出血版） p.105</a></p>
+      <h3>交叉配合試驗（主要配合）</h3>
+      <figure class="figure">
+        <img src="img/baranidharan_anemia/D3_p72.jpg" alt="主要交叉配合試驗" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>主要交叉配合試驗</strong>　捐血者 EDTA 血以最低轉速離心約 10 分鐘；取 0.2 mL 壓積紅血球加入 4.8 mL 0.9% 生理食鹽水混合；與受血者血清混合後分三管培養 15 分鐘：37°C、室溫（25°C）、冰箱（4°C）；看上清液有沒有溶血與凝集——有凝集或溶血就是不相容。主要配合＝捐血者紅血球＋受血者血清；次要配合＝受血者紅血球＋捐血者血漿。</figcaption>
+        <div class="figure-source">來源：GR Baranidharan，FASAVA 2026 第3講（犬貧血與出血版）投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=72" data-label="第3講（犬貧血與出血版） p.72">講義第 72 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+    </div>
+
+    <!-- DONOR -->
+    <div class="section" id="section-donor">
+      <div class="section-head"><div class="section-num">9</div><h2>捐血犬貓與抽血 <span style="font-weight:400;font-size:.62em;opacity:.75;">Donors and collection</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=71" data-label="第3講（犬貧血與出血版） p.71">第3講（犬貧血與出血版） p.71–89</a>、<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=107" data-label="第3講（犬貧血與出血版） p.107">第3講（犬貧血與出血版） p.107–110</a></p>
+      <figure class="figure">
+        <img src="img/baranidharan_anemia/D3_p71.jpg" alt="理想捐血犬的條件" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>理想捐血犬的條件</strong>　健康、1–8 歲、有疫苗、沒有用藥、感染症與血液原蟲陰性、體內外寄生蟲陰性；DEA 1 陰性。</figcaption>
+        <div class="figure-source">來源：GR Baranidharan，FASAVA 2026 第3講（犬貧血與出血版）投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=71" data-label="第3講（犬貧血與出血版） p.71">講義第 71 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <p><strong>一分鐘臨床檢查</strong>：BCS、TPR、淋巴結、黏膜、心跳、呼吸、個性。<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=73" data-label="第3講（犬貧血與出血版） p.73">第3講（犬貧血與出血版） p.73</a></p>
+      <figure class="figure">
+        <img src="img/baranidharan_anemia/D3_p79.jpg" alt="四個人抽一袋血" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>四個人抽一袋血</strong>　兩個人保定、一個人抽血（頸靜脈）、一個人搖血袋（讓抗凝劑混勻）。</figcaption>
+        <div class="figure-source">來源：GR Baranidharan，FASAVA 2026 第3講（犬貧血與出血版）投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=79" data-label="第3講（犬貧血與出血版） p.79">講義第 79 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <figure class="figure">
+        <img src="img/baranidharan_anemia/D3_p83.jpg" alt="鎮靜與實用技巧" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>鎮靜與實用技巧</strong>　捐血者鎮靜選擇：① butorphanol 0.1–0.2 mg/kg ± diazepam 0.5 mg/kg IV（同一支針筒）；② acepromazine 0.04 mg/kg IM；③ diazepam 0.2 mg/kg＋ketamine 5 mg/kg IV（或 1:1 體積混合）。不要把合格的捐血者送回家；拉布拉多與肥胖犬不是好捐血者；抽貓血時不要讓飼主在場。</figcaption>
+        <div class="figure-source">來源：GR Baranidharan，FASAVA 2026 第3講（犬貧血與出血版）投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=83" data-label="第3講（犬貧血與出血版） p.83">講義第 83 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>抽血注意事項</th><th>內容</th></tr></thead>
+          <tbody>
+            <tr><td>不要做的事</td><td><strong>不要用 xylazine 鎮靜捐血者</strong>；最多嘗試 3 次靜脈穿刺</td></tr>
+            <tr><td>實務問題</td><td>針不要握死；狗在 2–3 分鐘內就會開始緊張；需要冷靜的狗和非常冷靜的飼主</td></tr>
+            <tr><td>意外</td><td>血管迷走性昏厥——包括飼主昏倒，要有人照顧飼主</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>捐血貓</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>條件</th></tr></thead>
+          <tbody>
+            <tr><td>健康、沒有心雜音；至少 4 kg；疫苗完整；室內貓；無寄生蟲；FIV、FeLV、<em>Mycoplasma haemofelis</em> 篩檢陰性；PCV &gt; 35%；沒有懷孕或泌乳；個性溫和</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>貓需要的捐血量 ＝ 60 × 體重 ×（目標 PCV − 受血者 PCV）÷ 捐血者 PCV；全血 2–3 mL/kg 讓 PCV 上升 1%。貓要驗血型並做交叉配合。<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=108" data-label="第3講（犬貧血與出血版） p.108">第3講（犬貧血與出血版） p.108</a><a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=110" data-label="第3講（犬貧血與出血版） p.110">第3講（犬貧血與出血版） p.110</a></p>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="section" id="section-products">
+      <div class="section-head"><div class="section-num">10</div><h2>全血、濃縮紅血球：劑量與速度 <span style="font-weight:400;font-size:.62em;opacity:.75;">Products, dose, and rate</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=88" data-label="第3講（犬貧血與出血版） p.88">第3講（犬貧血與出血版） p.88–103</a>、<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=113" data-label="第3講（犬貧血與出血版） p.113">第3講（犬貧血與出血版） p.113</a></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>犬全血</th><th>濃縮紅血球（pRBC）</th></tr></thead>
+          <tbody>
+            <tr><td>內容</td><td>CPDA 抗凝；紅血球、血小板、白血球</td><td>CPDA 抗凝，加 100 mL Optisol／SAGM 紅血球保存液</td></tr>
+            <tr><td>保存</td><td>室溫最多 4 小時（每半小時輕搖保持血小板活性），之後 1–6°C；<strong>血小板只在採血後 6 小時內有功能</strong>；可用家用冰箱替代</td><td>1–6°C；可用家用冰箱；<strong>保存期 42 天</strong>（全血 28 天）</td></tr>
+            <tr><td>適應症</td><td>需要補充容量與紅血球的出血；沒有成分血時</td><td>失去攜氧能力但沒有明顯低血容或凝血異常；急性（外傷、手術出血、急性 IMHA）或慢性（寄生蟲、骨髓衰竭、慢性 IMHA）；腎衰竭；<strong>正常血容的 IMHA 首選</strong></td></tr>
+            <tr><td>優點</td><td>—</td><td>避免容量負荷過重；避免對血漿蛋白的免疫反應；較少發燒性非溶血性反應</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="figure">
+        <img src="img/baranidharan_anemia/D3_p103.jpg" alt="全血劑量計算" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>全血劑量計算</strong>　血量（mL）＝ [體重（kg）× 90] ×（目標 PCV − 病患 PCV）÷ 捐血者 PCV。例：30 kg 犬 PCV 10%，目標 20%，捐血者 50% → 30 × 90 × 10/50 ＝ 540 mL（犬血量約 85–90 mL/kg）。經驗法則：全血 2 mL/kg 讓 PCV 升 1%、或 Hb 升 0.3 g/dL。</figcaption>
+        <div class="figure-source">來源：GR Baranidharan，FASAVA 2026 第3講（犬貧血與出血版）投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=103" data-label="第3講（犬貧血與出血版） p.103">講義第 103 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <p>投影片寫濃縮紅血球 <strong>1.5 mL/kg 讓 PCV 上升 1%</strong>。<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=91" data-label="第3講（犬貧血與出血版） p.91">第3講（犬貧血與出血版） p.91</a></p>
+      <h3>輸注速度</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>情況</th><th>投影片建議</th></tr></thead>
+          <tbody>
+            <tr><td>開始</td><td>輸血管路<strong>不要同時給其他輸液或藥物</strong>；前 30 分鐘 1 mL/kg/h（另一張投影片寫前 30 分鐘總共 0.25 mL/kg）；每 15 分鐘量 TPR</td></tr>
+            <tr><td>監測</td><td>體溫、心跳、呼吸上升；血壓下降；蕁麻疹、臉腫</td></tr>
+            <tr><td>正常血容</td><td>5–10 mL/kg/h；計算劑量在 3 小時內輸完</td></tr>
+            <tr><td>低血容</td><td>可在 2 小時內輸完；嚴重低血容最多 20 mL/kg/h；急性低血容 4–6 mL/min；出血性休克可依需要盡快</td></tr>
+            <tr><td>心臟或腎臟功能差</td><td>可降到 2 mL/kg/h；全血用於心臟病患要非常小心</td></tr>
+            <tr><td>時限</td><td>整袋在 3–4 小時內輸完（避免細菌污染），<strong>不超過 4 小時</strong>；血袋在室溫不超過 4 小時；結束後用 20 mL 無菌生理食鹽水沖管</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="figure">
+        <img src="img/baranidharan_anemia/D3_p111.jpg" alt="輸血監測表" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>輸血監測表</strong>　每 15 分鐘記錄體溫、脈搏、呼吸、CRT、血壓、嘔吐、呼吸困難、蕁麻疹等。</figcaption>
+        <div class="figure-source">來源：GR Baranidharan，FASAVA 2026 第3講（犬貧血與出血版）投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=111" data-label="第3講（犬貧血與出血版） p.111">講義第 111 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+    </div>
+
+    <!-- REACTIONS -->
+    <div class="section" id="section-reactions">
+      <div class="section-head"><div class="section-num">11</div><h2>輸血反應與注意事項 <span style="font-weight:400;font-size:.62em;opacity:.75;">Transfusion reactions</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=113" data-label="第3講（犬貧血與出血版） p.113">第3講（犬貧血與出血版） p.113–119</a></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>分類</th><th>反應</th></tr></thead>
+          <tbody>
+            <tr><td>立即、免疫媒介</td><td>溶血性輸血反應、發燒反應、蕁麻疹、非心因性肺水腫</td></tr>
+            <tr><td>立即、非免疫媒介</td><td>敗血症、循環負荷過重、檸檬酸中毒、溶血、高血氨</td></tr>
+            <tr><td>延遲</td><td>延遲性免疫輸血反應、經輸血傳染疾病</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="figure">
+        <img src="img/baranidharan_anemia/D3_p115.jpg" alt="輸血反應的樣子" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>輸血反應的樣子</strong>　顫抖、低體溫、嘔吐、下痢、寒顫、蕁麻疹（照片：大麥町、臉部腫脹的幼犬）。講者經驗中最常見的是<strong>嘔吐與下痢</strong>；急性溶血反應可見蕁麻疹；貓血型不合可能立即死亡。<strong>圖中右下角的處理劑量是不分體重的固定體積，不要照用</strong>（見頁首提醒）。</figcaption>
+        <div class="figure-source">來源：GR Baranidharan，FASAVA 2026 第3講（犬貧血與出血版）投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=115" data-label="第3講（犬貧血與出血版） p.115">講義第 115 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <div class="alert alert-danger"><div class="alert-label">投影片的處理劑量要換算</div><p>投影片寫「Adrenaline（1:1000）5–8 mL IM、類固醇 3–5 mL IV、chlorpheniramine maleate 5–10 mL IM」，是不分體重的固定體積，不能直接照用（理由見頁首）。實際劑量請依體重查藥典與院內急救表。</p></div>
+      <h3>藥物準備（投影片）</h3>
+      <p>抗組織胺（chlorpheniramine，預防性）；類固醇（prednisolone、dexamethasone，預防性）；腎上腺素（輸血後過敏性休克）；NSAID（輸血後需要時抗發炎）；利尿劑 furosemide（TRALI 相關的肺充血）；heparin（極少用，疑似危及生命的血栓）；輸液；鎮靜用 butorphanol、diazepam、ketamine。<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=66" data-label="第3講（犬貧血與出血版） p.66">第3講（犬貧血與出血版） p.66</a></p>
+      <h3>一般注意事項與不要做的事</h3>
+      <ul style="margin:0 0 8px 0;padding-left:1.2em;line-height:1.85;">
+        <li>非免疫性反應也可能來自血品處理、給予或保存不當：預先混勻與加溫（溫水浴或加溫器），除了緊急情況維持連續但緩慢的速度，使用過濾器，留置管與管路維持無菌，依體重、需要與血液數值給量並密切監測。</li>
+        <li>曾發生嚴重反應、之後仍需輸血的病患：要交叉配合，並在輸血前與輸血中給抗組織胺及／或類固醇。</li>
+        <li><strong>避免 TACO：全血不超過 20 mL/kg。</strong></li>
+        <li><strong>低張液（例如 D5W）會造成溶血；含鈣溶液（例如 LRS）會抵消檸檬酸抗凝、造成凝血</strong>；0.9% 生理食鹽水是唯一和紅血球產品相容的輸液。</li>
+      </ul>
+    </div>
+
+    <!-- SETUP -->
+    <div class="section" id="section-setup">
+      <div class="section-head"><div class="section-num">12</div><h2>診所怎麼建立輸血能力 <span style="font-weight:400;font-size:.62em;opacity:.75;">Building a transfusion service</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=55" data-label="第3講（犬貧血與出血版） p.55">第3講（犬貧血與出血版） p.55–65</a>、<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=121" data-label="第3講（犬貧血與出血版） p.121">第3講（犬貧血與出血版） p.121</a></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>層級</th><th>設備</th></tr></thead>
+          <tbody>
+            <tr><td>基本</td><td>玻片與蓋玻片、顯微鏡、聽診器、桌上型離心機、剃毛刀、血紅素計、試管、冰箱、血袋、輸血管路、血型試劑卡</td></tr>
+            <tr><td>全血血庫</td><td>採血監測器、血袋封口機、血袋冰箱、導管剝離器</td></tr>
+            <tr><td>成分血血庫</td><td>血袋離心機、血漿分離器、血小板振盪器、血漿冷凍櫃（以及上面全部）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>血袋：350 mL 單袋、成分分離多聯袋、貓用採血袋（小容量）。投影片列有印度盧比價格，這裡不列。</p>
+      <div class="alert alert-info"><div class="alert-label">私人診所的做法：新鮮全血＋捐血者資料庫</div><p>建立客戶犬貓資料庫：DEA 1 陰性與陽性的狗、A 型與 B 型的貓；透過捐血者 WhatsApp 群組串連獸醫師、NGO、獸醫師公會、捐血者飼主、學校機構，並給捐血犬誘因。<a class="fig-link" href="../../研討會講義/FASAVA2026/Baranidharan_L3_Anemia_Bleeding_Dogs.pdf#page=121" data-label="第3講（犬貧血與出血版） p.121">第3講（犬貧血與出血版） p.121</a></p></div>
+    </div>
+
+    <!-- FURTHER -->
+    <div class="section" id="section-further">
+      <div class="section-head"><div class="section-num">13</div><h2>延伸學習與查找方向 <span style="font-weight:400;font-size:.62em;opacity:.75;">Further study</span></h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>主題</th><th>為什麼值得</th><th>從哪裡找</th></tr></thead>
+          <tbody>
+            <tr><td>IMHA 治療共識</td><td>投影片只列藥名沒有劑量</td><td>ACVIM 犬 IMHA 治療共識（JVIM 2019）</td></tr>
+            <tr><td>輸血反應的定義與處理</td><td>投影片的劑量需要換算</td><td>搜尋 ACVIM／Association of Veterinary Hematology and Transfusion Medicine 的輸血反應共識</td></tr>
+            <tr><td>缺鐵性貧血</td><td>口服與注射鐵劑</td><td>Naigamwalla DZ, Webb JA, Giger U. Can Vet J 2012;53(3):250–256</td></tr>
+            <tr><td>焦蟲治療</td><td>台灣也有 <em>B. gibsoni</em></td><td>犬焦蟲治療回顧（atovaquone＋azithromycin、imidocarb）</td></tr>
+            <tr><td>貓血型與異種輸血</td><td>貓的緊急輸血</td><td>Feline transfusion medicine 回顧</td></tr>
+            <tr><td>參考範圍</td><td>講者引用</td><td>康乃爾 eClinPath 網站</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="alert alert-warn"><div class="alert-label">可以回院內做的事</div><p>① 建立院內捐血犬貓名單與 DEA 1／貓 A、B 血型紀錄；② 輸血監測表：每 15 分鐘 TPR、前 30 分鐘慢速；③ 依體重製作輸血反應急救劑量表（取代投影片的固定體積）；④ 把「輸血管路只走 0.9% 生理食鹽水」貼在輸液架旁。</p></div>
+    </div>
+
+    <!-- GLOSSARY -->
+    <div class="section" id="section-glossary">
+      <div class="section-head"><div class="section-num">14</div><h2>縮寫與名詞對照 <span style="font-weight:400;font-size:.62em;opacity:.75;">Glossary</span></h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>縮寫／名詞</th><th>英文全名</th><th>中文</th></tr></thead>
+          <tbody>
+            <tr><td>PCV／HCT／Hb</td><td>Packed cell volume／Hematocrit／Hemoglobin</td><td>血球容積比／血比容／血紅素</td></tr>
+            <tr><td>MCV／MCHC／RDW</td><td>Mean corpuscular volume／Mean corpuscular hemoglobin concentration／Red cell distribution width</td><td>平均紅血球體積／平均紅血球血紅素濃度／紅血球分布寬度</td></tr>
+            <tr><td>IMHA</td><td>Immune-mediated hemolytic anemia</td><td>免疫媒介溶血性貧血</td></tr>
+            <tr><td>PRCA</td><td>Pure red cell aplasia</td><td>純紅血球再生不良</td></tr>
+            <tr><td>ESA</td><td>Erythropoiesis-stimulating agent</td><td>紅血球生成刺激劑</td></tr>
+            <tr><td>DEA</td><td>Dog erythrocyte antigen</td><td>犬紅血球抗原</td></tr>
+            <tr><td>FWB／pRBC</td><td>Fresh whole blood／Packed red blood cells</td><td>新鮮全血／濃縮紅血球</td></tr>
+            <tr><td>CPDA／SAGM</td><td>Citrate-phosphate-dextrose-adenine／Saline-adenine-glucose-mannitol</td><td>抗凝保存液／紅血球保存液</td></tr>
+            <tr><td>FFP</td><td>Fresh frozen plasma</td><td>新鮮冷凍血漿</td></tr>
+            <tr><td>TACO／TRALI</td><td>Transfusion-associated circulatory overload／Transfusion-related acute lung injury</td><td>輸血相關循環負荷過重／輸血相關急性肺損傷</td></tr>
+            <tr><td>TPR</td><td>Temperature, pulse, respiration</td><td>體溫、脈搏、呼吸</td></tr>
+            <tr><td>SIRS</td><td>Systemic inflammatory response syndrome</td><td>全身性發炎反應症候群</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="section" id="section-quiz">
+      <div class="section-head"><div class="section-num">15</div><h2>練習題 <span style="font-weight:400;font-size:.62em;opacity:.75;">Practice questions</span></h2></div>
+      <p class="section-desc">臨床情境題，先自己作答再展開答案。</p>
+
+      <div class="quiz-item">
+        <span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q1. 一隻 30 kg 犬 PCV 10%，呼吸急促、強跳脈搏。院內捐血犬 PCV 50%。目標 PCV 20%，要準備多少全血？怎麼輸？</div>
+        <details class="quiz-reveal"><summary></summary>
+          <p class="quiz-explain">30 × 90 ×（20 − 10）÷ 50 ＝ 540 mL（經驗法則 2 mL/kg 升 1%：30 × 2 × 10 ＝ 600 mL，相近）。全血不超過 20 mL/kg（30 kg 為 600 mL）以免 TACO。前 30 分鐘慢速（1 mL/kg/h），每 15 分鐘量 TPR；沒有反應再加快，正常血容 5–10 mL/kg/h，整袋 4 小時內輸完；管路只走 0.9% 生理食鹽水。犬第一次輸血通常不需先驗血型，優先用 DEA 1 陰性捐血犬。</p>
+        </details>
+      </div>
+
+      <div class="quiz-item">
+        <span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q2. 一隻貧血黃疸犬，抹片看到很多球形紅血球，玻片上有團塊。學弟說「IMHA，馬上上類固醇」。你會先做什麼？</div>
+        <details class="quiz-reveal"><summary></summary>
+          <p class="quiz-explain">球形紅血球不一定是 IMHA。先做生理食鹽水凝集試驗：多加生理食鹽水會散開的是錢串、不散才是自體凝集；可做 Coombs。同時排除感染：在焦蟲流行區，講者多個「IMHA？」病例最後都是 <em>B. gibsoni</em> 或 <em>B. vogeli</em>（抹片、PCR），也要排除 <em>Mycoplasma</em>。確診 IMHA 後用高劑量 prednisolone 等免疫抑制，2–4 週看反應，不要太快減藥。</p>
+        </details>
+      </div>
+
+      <div class="quiz-item">
+        <span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q3. 一隻貓 PCV 9%，呼吸急促。院內有一隻健康的捐血貓，但沒有血型試劑。可以直接輸嗎？</div>
+        <details class="quiz-reveal"><summary></summary>
+          <p class="quiz-explain">不行。貓有天然抗體，第一次輸血就可能因血型不合立即死亡；講者明確說「貓第一次輸血要擔心血型」。至少要做交叉配合（主要＋次要），最好驗 A/B 血型（A 最常見、B 罕見、AB 極罕見，AB 型可接受 A 型紅血球）。捐血貓條件：≥ 4 kg、PCV &gt; 35%、FIV／FeLV／<em>M. haemofelis</em> 陰性、室內、無心雜音。真正危及生命又沒有貓血時，講者認為異種輸血可以作為最後手段。</p>
+        </details>
+      </div>
+
+      <div class="quiz-item">
+        <span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q4. 輸血 20 分鐘後，狗開始嘔吐、臉腫、蕁麻疹。護理師拿起一支 1:1000 腎上腺素，說「投影片寫 5 mL IM」。你怎麼處理？</div>
+        <details class="quiz-reveal"><summary></summary>
+          <p class="quiz-explain">先停止輸血，評估生命徵象（血壓、心跳、呼吸、體溫）。投影片寫的是不分體重的固定體積；1:1000 是 1 mg/mL，5 mL 就是 5 mg，對多數犬過量。依體重查院內急救表（常見參考 0.01 mg/kg IM，請依藥典確認）；只有蕁麻疹時以抗組織胺為主，有低血壓或呼吸窘迫才給腎上腺素。之後若要再輸血：交叉配合，並在輸血前與輸血中給抗組織胺及／或類固醇。</p>
+        </details>
+      </div>
+
+      <div class="quiz-item">
+        <span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q5. 一隻 CKD 犬 PCV 18%、網狀紅血球很低，主人問有沒有打針可以改善貧血。</div>
+        <details class="quiz-reveal"><summary></summary>
+          <p class="quiz-explain">CKD 貧血可用紅血球生成刺激劑：投影片給人類重組紅血球生成素負荷 100 U/kg SC 每週直到 PCV 25%、維持 50 U/kg SC 每 2 週；或 darbepoetin 0.45–0.75 µg/kg 每週；並補鐵（iron dextran IM，犬 10–20 mg/kg 每 3–4 週，不可 IV）。要告知風險：人類紅血球生成素可能誘發抗體、造成純紅血球再生不良（PRCA）。同時檢查其他貧血原因（腸胃道出血、缺鐵）。</p>
+        </details>
+      </div>
+
+      <div class="quiz-item">
+        <span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q6. 你要幫一隻 30 kg 拉布拉多捐血者抽血，牠很緊張。同事說「打一點 xylazine 就好」。你怎麼安排？</div>
+        <details class="quiz-reveal"><summary></summary>
+          <p class="quiz-explain">講者明確說不要用 xylazine 鎮靜捐血者。投影片的選擇：butorphanol 0.1–0.2 mg/kg ± diazepam 0.5 mg/kg IV、acepromazine 0.04 mg/kg IM、或 diazepam 0.2 mg/kg＋ketamine 5 mg/kg IV。四個人：兩人保定、一人抽頸靜脈、一人搖血袋；針不要握死，狗 2–3 分鐘就會緊張，最多穿刺 3 次。另外講者提醒：拉布拉多與肥胖犬不是好捐血者；理想捐血犬 1–8 歲、健康、有疫苗、無用藥、無血液原蟲、DEA 1 陰性。注意飼主可能昏倒。</p>
+        </details>
+      </div>
+    </div>
+
+    <!-- REFERENCES -->
+    <div class="section" id="section-references">
+      <div class="section-head"><div class="section-num">16</div><h2>參考資料 <span style="font-weight:400;font-size:.62em;opacity:.75;">References</span></h2></div>
+      <h3>課程資料</h3>
+      <ul style="padding-left:1.2em;line-height:1.85;">
+        <li>Baranidharan GR. Transfusion medicine / When red cells go missing: clinical approach and practical strategies for evaluating anemia in dogs &amp; cats. FASAVA 2026, Taipei, 2 Nov 2026（完整版 122 頁、精簡版 107 頁；無錄音）。</li>
+      </ul>
+      <h3>投影片引用的資料（依投影片；我沒有另外查證）</h3>
+      <ul style="padding-left:1.2em;line-height:1.85;">
+        <li>Naigamwalla DZ, Webb JA, Giger U. Iron deficiency anemia. Can Vet J 2012;53(3):250–256。</li>
+        <li>Rengaswamy B, Nambi AP, Baranidharan GR. Oral <em>Carica papaya</em> in the supportive care of infectious thrombocytopenia in bleeding dogs. ECVIM-CA Congress 2017 研究摘要（JVIM 2017 刊登）。</li>
+        <li>Cornell University eClinPath（參考範圍）。</li>
+      </ul>
+    </div>
+
+    <footer class="note-footer">
+      本頁整理自 FASAVA 2026 台北 GR Baranidharan 醫師的投影片（無錄音），投影片經講者同意轉載（依使用者回報）；僅供院內教學複習使用，不作為正式診斷或用藥依據。
+    </footer>
+
+  </main>
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+  document.querySelectorAll('nav.toc a.toc-sub').forEach(x => x.classList.toggle('open', x.dataset.sec === id));
+}
+function goSub(hid) {
+  const el = document.getElementById(hid);
+  if (el) el.scrollIntoView({ block: 'start' });
+  document.querySelectorAll('nav.toc a.toc-sub').forEach(x => x.classList.toggle('active', x.id === 'nav-' + hid));
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+  const hio = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) document.querySelectorAll('nav.toc a.toc-sub').forEach(x => x.classList.toggle('active', x.id === 'nav-' + e.target.id)); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  document.querySelectorAll('.section h3[id^="h3-"]').forEach(h => hio.observe(h));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  abstract: '重點摘要',
+  talks: '講者與兩個版本',
+  define: '定義、分級與灌流不良',
+  types: '再生性 vs 非再生性與紅血球型態',
+  causes: 'IMHA、氧化、缺鐵、CKD 貧血',
+  cases: '病例：外傷、鉤蟲、焦蟲、艾利希體',
+  decide: '什麼時候輸血',
+  groups: '血型與交叉配合試驗',
+  donor: '捐血犬貓與抽血',
+  products: '全血、濃縮紅血球：劑量與速度',
+  reactions: '輸血反應與注意事項',
+  setup: '診所怎麼建立輸血能力',
+  further: '延伸學習與查找方向',
+  glossary: '縮寫與名詞對照',
+  quiz: '練習題',
+  references: '參考資料'
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js?v=4"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+<script src="../FASAVA2026/fasava-files.js?v=3"></script>
+<script src="../assets/fasava-sources.js?v=3"></script>
+<script src="../assets/pdf-panel.js?v=3"></script>
+
+</body>
+</html>

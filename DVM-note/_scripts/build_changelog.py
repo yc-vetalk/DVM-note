@@ -81,6 +81,12 @@ def parse():
         kind = 'push' if re.search(r'^\s*-\s*(push|改了並 push)', rest, re.M) or 'commit `' in rest else 'edit'
         entries.append({'d': date, 't': tm, 'note': note, 'who': who, 'base': re.sub(r'（.*）', '', who),
                         'html': to_html(lines), 'q': (head + ' ' + plain).lower(), 'kind': kind})
+    # 本機限定的私人關鍵字（changelog_private.txt，不進 git）：含這些字的條目與待交接不寫進公開的 logbook
+    pf = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'changelog_private.txt')
+    priv = [l.strip().lower() for l in open(pf, encoding='utf-8') if l.strip() and not l.startswith('#')] if os.path.exists(pf) else []
+    entries = [e for e in entries if not any(k in e['q'] or k in e['html'].lower() for k in priv)]
+    if priv and m:
+        handoff = to_html([l for l in items if not any(k in l.lower() for k in priv)])
     entries.sort(key=lambda e: (e['d'], e['t'] or '00:00'), reverse=True)
     return entries, handoff
 

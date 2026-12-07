@@ -29,9 +29,35 @@ class H(http.server.SimpleHTTPRequestHandler):
             self.send_header('Set-Cookie', f'notes_key={KEY}; Path=/; Max-Age=31536000; SameSite=Lax')
         # 每次都向伺服器確認是否有新版（沒變就回 304，很快），避免手機一直用舊的 JS／CSS
         self.send_header('Cache-Control', 'no-cache')
+        self.send_header('Accept-Ranges', 'bytes')
         super().end_headers()
     def do_GET(self):
-        if self._check(): super().do_GET()
+        if not self._check(): return
+        if self.headers.get('Range') and self._range(): return
+        super().do_GET()
+    # 音檔要能跳到指定時間（逐字稿點時間戳），瀏覽器會送 Range: bytes=起-訖，SimpleHTTPRequestHandler 不支援
+    def _range(self):
+        p = self.translate_path(self.path)
+        m = __import__('re').match(r'bytes=(\d*)-(\d*)$', self.headers['Range'].strip())
+        if not m or not os.path.isfile(p): return False
+        size = os.path.getsize(p)
+        a, b = m.groups()
+        if a == '': start, end = max(0, size - int(b or 0)), size - 1
+        else: start, end = int(a), min(int(b) if b else size - 1, size - 1)
+        if start >= size or start > end:
+            self.send_response(416); self.send_header('Content-Range', f'bytes */{size}'); self.end_headers(); return True
+        self.send_response(206)
+        self.send_header('Content-Type', self.guess_type(p))
+        self.send_header('Content-Range', f'bytes {start}-{end}/{size}')
+        self.send_header('Content-Length', str(end - start + 1))
+        self.end_headers()
+        with open(p, 'rb') as f:
+            f.seek(start); left = end - start + 1
+            while left > 0:
+                chunk = f.read(min(1 << 16, left))
+                if not chunk: break
+                self.wfile.write(chunk); left -= len(chunk)
+        return True
     def do_HEAD(self):
         if self._check(): super().do_HEAD()
 

@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>禽病學：家禽生產 - yc._vetalk</title>
+<link rel="stylesheet" href="../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/ah.css?v=5">
+<style>
+.pdf-link{color:inherit;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}
+.pdf-link:hover{color:var(--accent)}
+.exam-card .figure img{max-width:460px}
+.exam-card .quiz-type{white-space:nowrap}
+:root{--pdfw:46vw}
+#pdfPanel{position:fixed;top:0;right:0;bottom:0;width:var(--pdfw);z-index:900;display:none;flex-direction:column;background:var(--bg,#fff);border-left:1px solid var(--line,#ddd);box-shadow:-6px 0 18px rgba(0,0,0,.08)}
+body.pdf-open #pdfPanel{display:flex}
+body.pdf-open{padding-right:var(--pdfw)}
+#pdfPanel .pdfbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line,#ddd);font-size:.85rem;background:var(--bg-soft,#f7f4ef)}
+#pdfPanel .pdfbar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdfPanel .pdfbar button,#pdfPanel .pdfbar a{font:inherit;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:var(--fg,#333);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none}
+#pdfPanel iframe{flex:1;width:100%;border:0;background:#525659}
+#pdfDrag{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2}
+#pdfDrag::after{content:"";position:absolute;left:4px;top:50%;width:2px;height:48px;margin-top:-24px;border-radius:2px;background:var(--line,#bbb)}
+body.pdf-dragging iframe{pointer-events:none}
+body.pdf-dragging{user-select:none;cursor:col-resize}
+@media (max-width:900px){:root{--pdfw:100vw}body.pdf-open{padding-right:0}}
+</style>
+
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../../index.html">
+    <h1>yc._vetalk</h1>
+    <div class="subtitle">DVM Course Notes · 大一～大四</div>
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../../" data-current="大四"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../../index.html">網頁筆記首頁</a><span class="sep">›</span><a href="index.html">禽病學</a><span class="sep">›</span><span class="current">家禽生產</span>
+    </div>
+    <div class="page-head">
+      <h1 class="page-title">家禽生產 Poultry Production</h1>
+      <p class="page-subtitle">白肉雞的育種金字塔（GGP→GP→PS→肉雞，A／B 公系、C／D 母系）、遺傳率高低的性狀；有色肉雞沒有育種計畫；蛋雞流程與性連遺傳鑑別雌雄；孵化 21 天的溫濕度；動福蛋與溯源編碼；鴨鵝產業</p>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">科目</div><div class="meta-value">禽病學（大四上・課堂）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">《禽病學》課程講義〈家禽生產 Poultry Production〉（王金和 DVM PhD，台大獸醫系名譽教授）</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-07</div></div>
+      <div class="meta-item"><div class="meta-label">講義 PDF</div><div class="meta-value"><a class="pdf-open-link" href="pdf/家禽生產.pdf#page=1">在右側開啟講義</a></div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">完整筆記（期末考導向）</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 大方向與重點摘要</a>
+    <div class="section-label" style="margin-top:8px;">家禽與產業</div>
+    <a onclick="showSection('kinds')" id="nav-kinds"><span class="nav-icon">🐔</span> 家禽種類與產業概況</a>
+    <div class="section-label" style="margin-top:8px;">白肉雞</div>
+    <a onclick="showSection('broiler')" id="nav-broiler"><span class="nav-icon">🧬</span> 白肉雞育種與遺傳率</a>
+    <a onclick="showSection('breederfarm')" id="nav-breederfarm"><span class="nav-icon">🏠</span> 種雞場與肉雞場</a>
+    <div class="section-label" style="margin-top:8px;">有色肉雞</div>
+    <a onclick="showSection('colored')" id="nav-colored"><span class="nav-icon">🐓</span> 有色肉雞（土雞）</a>
+    <div class="section-label" style="margin-top:8px;">蛋雞</div>
+    <a onclick="showSection('layer')" id="nav-layer"><span class="nav-icon">🥚</span> 蛋雞產業</a>
+    <a onclick="showSection('sexing')" id="nav-sexing"><span class="nav-icon">🪶</span> 性連遺傳鑑別雌雄</a>
+    <a onclick="showSection('hatchery')" id="nav-hatchery"><span class="nav-icon">🐣</span> 孵化場與飼養方式</a>
+    <div class="section-label" style="margin-top:8px;">水禽</div>
+    <a onclick="showSection('waterfowl')" id="nav-waterfowl"><span class="nav-icon">🦆</span> 水禽產業：鴨與鵝</a>
+    <div class="section-label" style="margin-top:8px;">複習</div>
+    <a onclick="showSection('think')" id="nav-think"><span class="nav-icon">💭</span> 講義的問題思考</a>
+    <a onclick="showSection('focus')" id="nav-focus"><span class="nav-icon">🎯</span> 考試方向（推測）</a>
+    <a onclick="showSection('quiz')" id="nav-quiz"><span class="nav-icon">✏️</span> 練習題</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <!-- ABSTRACT -->
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>大方向與重點摘要</h2></div>
+      <div class="overview">
+        <div class="overview__title">家禽生產的大方向</div>
+        <dl>
+          <dt>這章在講什麼</dt>
+          <dd>王金和老師從產業面介紹家禽（<a class="pdf-link" href="pdf/家禽生產.pdf#page=2">p.2</a>）：家禽種類、世界家禽產業、<strong>台灣白肉雞產業（GP → PS → broiler）</strong>、有色肉雞、蛋雞、水禽。重點是<strong>禽病學是群體醫療</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=4">p.4</a>），要懂農民的生產系統，才知道病在哪一層發生、會傳到哪裡。</dd>
+          <dt>為什麼重要</dt>
+          <dd>2022 年台灣家禽一年產值（肉＋蛋）<strong>1,036 億元，佔農業總產值 18.43%</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=9">p.9</a>）；台灣每年吃掉近 6 億隻肉雞（<a class="pdf-link" href="pdf/家禽生產.pdf#page=9">p.9</a>）。種雞場出問題（例如垂直傳染的病），會一路放大到所有下游肉雞場。</dd>
+          <dt>這章要抓的重點</dt>
+          <dd>
+            <ol>
+              <li><a href="#section-kinds">家禽 vs 鳥</a>：Poultry＝<strong>群體醫療</strong>（雞、火雞、鵪鶉、鴨、鵝）；Avian＝<strong>個體醫療</strong>（鴿、鴕鳥、鸚鵡）；農委會的家禽定義包括鴕鳥。</li>
+              <li><a href="#section-broiler">白肉雞育種金字塔</a>：Pedigree → GGP（曾祖代）→ <strong>GP 原種雞場（祖代）</strong>→ <strong>PS 種雞場（父母代）</strong>→ 肉雞場；<strong>A、B 公系（產肉性狀，PS 只用公雞）</strong>、<strong>C、D 母系（產蛋性狀，PS 只用母雞）</strong>。</li>
+              <li><a href="#section-broiler">遺傳率</a>：<strong>高遺傳率（0.4–0.6）</strong>：生長、飼料效率、產肉、存活率等，容易靠選種改良；<strong>低遺傳率</strong>：產蛋數、蛋大小、孵化率、受精率等。</li>
+              <li><a href="#section-breederfarm">種雞場分飼</a>：公母混養平飼但分開餵：<strong>公雞吃吊盤（母雞小勾不到）、母雞料槽加隔板（公雞頭大進不去）</strong>。</li>
+              <li><a href="#section-colored">有色肉雞</a>：<strong>沒有育種計畫</strong>，由肉土雞場勾回；紅羽 54%、黑羽 37%；種雞會抱蛋 → <strong>籠飼、人工授精</strong>；烏骨雞十全特徵。</li>
+              <li><a href="#section-layer">蛋雞</a>：種雞全部進口（海蘭 Hy-Line 約 60%）；<strong>種雞 → 蛋中雞（75 天）→ 蛋雞場</strong>；產蛋前每週增加光照；<strong>性連遺傳鑑別雌雄</strong>（速羽母、遲羽公）；強迫換羽。</li>
+              <li><a href="#section-hatchery">孵化</a>：單向流程（儲蛋室 → 孵化室 → 發生室 → 出雛室）；<strong>21 天、37.8 °C</strong>，濕度 1–7 天 60–65%、8–18 天 50–55%、19–21 天 65–70%。</li>
+              <li><a href="#section-waterfowl">水禽</a>：<strong>菜鴨是蛋用</strong>（年產 300 蛋以上）；<strong>土番鴨＝公番鴨 × 母菜鴨，不同屬、無生殖能力</strong>；鵝無嗉囊（假嗉囊）、盲腸大能後腸發酵。</li>
+            </ol>
+          </dd>
+          <dt>容易混淆</dt>
+          <dd><strong>GP、PS 的中文</strong>：GP＝原種雞（中國叫祖代），PS＝種雞（父母代）。<strong>C、D line 不是蛋雞</strong>：是白肉雞的母系，只是選產蛋性狀（<a class="pdf-link" href="pdf/家禽生產.pdf#page=66">p.66</a>）。<strong>褐殼蛋 ≠ 土雞蛋</strong>：褐殼蛋是褐色蛋雞生的，營養和白蛋一樣；土雞蛋是很淡的褐色（<a class="pdf-link" href="pdf/家禽生產.pdf#page=56">p.56</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=66">p.66</a>）。<strong>菜雞是肉用土雞，菜鴨卻是蛋用鴨</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=79">p.79</a>）。<strong>雞的性染色體</strong>：公雞 ZZ（同型）、母雞 ZW，和人相反（<a class="pdf-link" href="pdf/家禽生產.pdf#page=44">p.44</a>）。</dd>
+          <dt>考試可能怎麼問<br><span style="font-weight:400; font-size:.85em;">（推測）</span></dt>
+          <dd>白肉雞育種層級與 A／B／C／D 系的意義；高低遺傳率性狀舉例；種雞場如何公母分飼；性連遺傳鑑別雌雄（速羽／遲羽、羽色）的原理與操作；孵化天數與溫濕度；飼料轉換率定義與雞豬牛的數值；有色肉雞為什麼要人工授精；土番鴨為什麼不能繁殖；鵝的消化特點；講義最後的「問題思考」。</dd>
+        </dl>
+        <div class="lv-legend"><span><span class="lv lv-must">必考</span>要能寫出來</span><span><span class="lv lv-know">理解</span>懂原理，不必逐字背</span><span><span class="lv lv-skim">看過</span>知道有這件事就好</span></div>
+      </div>
+      <div class="alert alert-warn">
+        <div class="alert-label">補充說明</div>
+        <p>內容以老師講義為主體。標示「補充」的段落（含「讀書補充Note」）是講義以外的延伸；標示「推測」的是依講義強調處推測的出題方向，不是考古題。講義裡的產業數字有不同年份（2015、2017、2019、2022、2024），頁面照講義標年份，不自行更新。考試範圍以老師上課為準。圖片為老師講義截圖。</p>
+      </div>
+      <div class="flow">
+        <div class="flow-node">Pedigree／GGP<br>（國外育種公司）</div><div class="flow-arrow">→</div>
+        <div class="flow-node">GP 原種雞場<br>（祖代）</div><div class="flow-arrow">→</div>
+        <div class="flow-node">PS 種雞場<br>（父母代，&lt; 40 場）</div><div class="flow-arrow">→</div>
+        <div class="flow-node">孵化場</div><div class="flow-arrow">→</div>
+        <div class="flow-node">白肉雞場<br>（775–854 場）</div>
+      </div>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈家禽生產〉<a class="pdf-link" href="pdf/家禽生產.pdf#page=2">p.2</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=4">p.4</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=9">p.9</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=14">p.14–16</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=22">p.22</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=27">p.27</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=37">p.37–40</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=44">p.44–49</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=66">p.66</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=69">p.69</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=75">p.75</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=79">p.79</a>；「考試可能怎麼問」為個人推測。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- KINDS -->
+    <div class="section" id="section-kinds">
+      <div class="section-head"><div class="section-num">2</div><h2>家禽的種類與世界、台灣產業</h2></div>
+      <p class="section-desc">先分清楚「家禽」和「鳥」：一個是群體醫療，一個是個體醫療。</p>
+      <h3>家禽的種類<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>陸禽</strong>：雞（肉用、蛋用；肉用又分<strong>白肉雞</strong>與<strong>台灣土雞（有色肉雞）</strong>）、火雞、鵪鶉、鴕鳥（<a class="pdf-link" href="pdf/家禽生產.pdf#page=3">p.3</a>）。</li>
+        <li><strong>水禽</strong>：鴨（薑母鴨、烤鴨、鹹水鴨、鴨賞）、鵝（<a class="pdf-link" href="pdf/家禽生產.pdf#page=3">p.3</a>）。</li>
+        <li><strong>農委會對家禽的定義</strong>：雞、鴨、鵝、火雞及其他經中央主管機關指定的動物（<strong>包括鴕鳥</strong>）（<a class="pdf-link" href="pdf/家禽生產.pdf#page=3">p.3</a>）。</li>
+      </ul>
+      <h3>Poultry vs Avian<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>Poultry diseases（禽病學）</th><th>Avian diseases（鳥病學）</th></tr></thead>
+          <tbody>
+            <tr><td>對象</td><td>雞、火雞、鵪鶉、鴨、鵝、雉、鷓鴣…</td><td>鴿、鴕鳥、鸚鵡、貓頭鷹、金絲雀</td></tr>
+            <tr><td>醫療型態</td><td><strong>群體醫療</strong></td><td><strong>個體醫療</strong></td></tr>
+            <tr><td>學會</td><td>AAAP、WVPA、American Poultry Veterinarians</td><td>World Avian Veterinarians</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:.9em; color:var(--fg-muted);">講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=3">p.3</a> 把鴕鳥列在陸禽、<a class="pdf-link" href="pdf/家禽生產.pdf#page=4">p.4</a> 把鴕鳥列在 Avian diseases，兩處分類角度不同（法規定義 vs 醫療型態），照原文並列。</p>
+      <h3>世界家禽產業<span class="lv lv-skim">看過</span></h3>
+      <div class="grid-2">
+        <div class="figure"><img src="img/week15_家禽生產/pro_p005.jpg" alt="各國白肉雞產量（千公噸）：美國第一，其次巴西、中國、歐盟；台灣排第 23。美國主要產區 Georgia（13 億隻）、A" loading="lazy"><div class="figure-caption">各國白肉雞產量（千公噸）：美國第一，其次巴西、中國、歐盟；台灣排第 23。美國主要產區 Georgia（13 億隻）、Alabama、Arkansas、North Carolina、Texas、Mississippi。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=5">p.5</a></div></div>
+        <div class="figure"><img src="img/week15_家禽生產/pro_p006.jpg" alt="全球雞蛋主要生產國（百萬噸）：中國第一（24.3），其次美國、印度；台灣面積排名全球第 137 名。美國蛋雞主要在 Io" loading="lazy"><div class="figure-caption">全球雞蛋主要生產國（百萬噸）：<strong>中國第一（24.3）</strong>，其次美國、印度；台灣面積排名全球第 137 名。美國蛋雞主要在 Iowa、Ohio、Indiana。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=6">p.6</a></div></div>
+      </div>
+      <h3>台灣肉雞產業<span class="lv lv-know">理解</span></h3>
+      <ul>
+        <li>2017 年屠宰 3 億多隻：白肉雞 2.7 億、有色肉雞 8 千萬（講義另註 113 年）（<a class="pdf-link" href="pdf/家禽生產.pdf#page=9">p.9</a>）。</li>
+        <li>白肉雞飼養場 700 多場，主要在<strong>彰化、雲嘉南、屏東</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=9">p.9</a>）。</li>
+        <li>台灣每年吃掉近 6 億隻肉雞（2024）；2022 年家禽產值 1,036 億元，佔農業總產值 18.43%（<a class="pdf-link" href="pdf/家禽生產.pdf#page=9">p.9</a>）。</li>
+      </ul>
+      <div class="figure"><img src="img/week15_家禽生產/pro_p008.jpg" alt="火雞肉、雞肉與牛肉營養組成比較（許振忠、陳志峰與台大禽病研究室）：雞胸肉脂肪 1.3%、蛋白質 31.5%；牛排脂肪 1" loading="lazy"><div class="figure-caption">火雞肉、雞肉與牛肉營養組成比較（許振忠、陳志峰與台大禽病研究室）：<strong>雞胸肉脂肪 1.3%</strong>、蛋白質 31.5%；牛排脂肪 13%、漢堡肉 30%。這張表是 <a class="pdf-link" href="pdf/家禽生產.pdf#page=80">p.80</a>「雞胸肉脂肪含量多少」的答案。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=8">p.8</a></div></div>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈家禽生產〉<a class="pdf-link" href="pdf/家禽生產.pdf#page=3">p.3–9</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- BROILER -->
+    <div class="section" id="section-broiler">
+      <div class="section-head"><div class="section-num">3</div><h2>白肉雞的育種金字塔與遺傳選拔</h2></div>
+      <p class="section-desc">白肉雞是國外育種公司育出的「洋雞」：台灣只從 GP 這一層開始養，四個品系雜交出商用肉雞。</p>
+      <h3>白肉雞的特徵<span class="lv lv-know">理解</span></h3>
+      <ul>
+        <li>大量商業飼養、歐美育種公司育出的洋雞，<strong>羽色純白</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=13">p.13</a>）。</li>
+        <li>台灣白肉雞：<strong>單冠、白毛、黃腳、5 週 2.1 公斤</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=13">p.13</a>）。</li>
+      </ul>
+      <div class="figure"><img src="img/week15_家禽生產/pro_p013.jpg" alt="左：21 日齡白肉雞；右：白肉種雞（broiler breeder）；下：雛雞。" loading="lazy"><div class="figure-caption">左：21 日齡白肉雞；右：白肉種雞（broiler breeder）；下：雛雞。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=13">p.13</a></div></div>
+      <h3>育種層級<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>層級</th><th>中國用語</th><th>在哪裡</th></tr></thead>
+          <tbody>
+            <tr><td>Pedigree、<strong>GGP</strong>（Great Grandparent，曾祖代）</td><td>—</td><td>美國、歐洲育種公司</td></tr>
+            <tr><td><strong>GP</strong>（Grand Parent）<strong>原種雞場</strong></td><td>祖代</td><td>台灣：愛拔益加（Arbor Acres，賣給 Aviagen）、Ross、哈巴（Hubbard）</td></tr>
+            <tr><td><strong>PS</strong>（Parent Stock）<strong>種雞場</strong></td><td>父母代</td><td>台灣 &lt; 40 場</td></tr>
+            <tr><td><strong>Broiler</strong> 白肉雞場</td><td>商品代</td><td>775–854 場</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="figure"><img src="img/week15_家禽生產/pro_p014.jpg" alt="台灣白肉雞產業概況：Pedigree → GGP（美國、歐洲）→ GP（Arbor Acres、Aviagen、Hubb" loading="lazy"><div class="figure-caption">台灣白肉雞產業概況：Pedigree → GGP（美國、歐洲）→ GP（Arbor Acres、Aviagen、Hubbard、Ross）→ &lt; 40 個 PS 種雞場（公 M、母 F）→ 775–854 個白肉雞場。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=14">p.14</a></div></div>
+      <h3>A、B、C、D 四個品系<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>品系</th><th>選拔性狀</th><th>在 PS 用哪一性別</th></tr></thead>
+          <tbody>
+            <tr><td><strong>A、B：公系（Male line）</strong></td><td><strong>產肉性狀</strong>（meat production trait）</td><td><strong>只用公雞</strong></td></tr>
+            <tr><td><strong>C、D：母系（Female line）</strong></td><td><strong>產蛋性狀</strong>（egg production trait）</td><td><strong>只用母雞</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>GP 的 A × B 產生 PS 公雞，C × D 產生 PS 母雞，PS 公母交配產生白肉雞（<a class="pdf-link" href="pdf/家禽生產.pdf#page=15">p.15</a>）。講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=15">p.15</a> 在 A、B 那一行後面另寫「60% egg production」，沒有進一步說明。</p>
+      <div class="figure"><img src="img/week15_家禽生產/pro_p015.jpg" alt="Pedigree 圖：GP 的 A、B 交配出 PS 公雞，C、D 交配出 PS 母雞，兩者交配產出 Broiler。" loading="lazy"><div class="figure-caption">Pedigree 圖：GP 的 A、B 交配出 PS 公雞，C、D 交配出 PS 母雞，兩者交配產出 Broiler。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=15">p.15</a></div></div>
+      <div class="alert alert-info"><div class="alert-label">講義「同學問題」</div>
+        <p>「Broiler breeder GP 的 line C、D 是蛋雞？」<strong>不是</strong>：C、D 是白肉種雞的母系，只是選產蛋性狀，在 PS 只用母雞（<a class="pdf-link" href="pdf/家禽生產.pdf#page=66">p.66</a>）。</p>
+      </div>
+      <p style="font-size:.9em; color:var(--fg-muted);">補充（推測）：母系要選產蛋性狀，是因為 PS 母雞生越多蛋、能孵出的白肉雞越多；公系選產肉性狀，讓後代長得快。</p>
+      <h3>遺傳率 Heritability<span class="lv lv-must">必考</span></h3>
+      <p><strong>遺傳率（H）＝ genetic variance ／ observed variance</strong>，範圍 0 到 1（<a class="pdf-link" href="pdf/家禽生產.pdf#page=16">p.16</a>）。</p>
+      <ul>
+        <li><strong>高</strong>：變異全部來自基因 ＝ 100%（1）；例：<strong>體重 0.6</strong>。容易靠選種改良。</li>
+        <li><strong>低</strong>：不容易靠選種達成；例：<strong>產蛋率</strong>。</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>遺傳率</th><th>性狀（<a class="pdf-link" href="pdf/家禽生產.pdf#page=16">p.16</a>）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>高（0.4–0.6）</strong></td><td>生長速度（growth rate）、日齡體重（weight-for-age）、<strong>飼料效率</strong>、產肉量（胸肉）、屠體率與體型、<strong>存活率（livability，育成率）</strong>、骨骼完整性、羽毛覆蓋速度與顏色</td></tr>
+            <tr><td><strong>低</strong></td><td><strong>產蛋數</strong>、蛋大小、受精蛋孵化率、<strong>受精率</strong>、性慾（libido）、成熟體重與年齡</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="figure"><img src="img/week15_家禽生產/pro_p017.jpg" alt="不同禽種的產蛋曲線（Pattison 2008, Poultry Diseases 6th ed. p.15，圖 2.1" loading="lazy"><div class="figure-caption">不同禽種的產蛋曲線（Pattison 2008, Poultry Diseases 6th ed. <a class="pdf-link" href="pdf/家禽生產.pdf#page=15">p.15</a>，圖 2.1）：蛋雞（虛線）產蛋率最高且維持最久；肉種雞（黑線）高峰約 80% 後下降；火雞（紅線）最晚開產。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=17">p.17</a></div></div>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈家禽生產〉<a class="pdf-link" href="pdf/家禽生產.pdf#page=13">p.13–17</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=66">p.66</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- BREEDERFARM -->
+    <div class="section" id="section-breederfarm">
+      <div class="section-head"><div class="section-num">4</div><h2>種雞場的分飼與白肉雞場</h2></div>
+      <p class="section-desc">肉種雞公母混養平飼才能自然交配，但公母需要的飼料量不同，所以要「混養分飼」。</p>
+      <h3>公母混養分飼<span class="lv lv-must">必考</span></h3>
+      <p>在種雞場，<strong>GP 及 PS 皆平飼、公母混養但分飼</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=22">p.22</a>）：</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>給誰吃</th><th>料具</th><th>為什麼另一性別吃不到</th></tr></thead>
+          <tbody>
+            <tr><td><strong>公雞</strong></td><td><strong>吊盤</strong>（掛高的料盤）</td><td>母雞較小，<strong>勾不到</strong>料盤</td></tr>
+            <tr><td><strong>母雞</strong></td><td>料槽<strong>加蓋隔板或鐵架（griller）</strong></td><td>公雞<strong>頭大進不去</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>平飼的公母可以<strong>自然交配</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=23">p.23</a>）。</p>
+      <div class="figure"><img src="img/week15_家禽生產/pro_p022.jpg" alt="左：公雞吃的吊盤（紅色）；右：母雞料槽上的鐵架隔板，公雞頭大伸不進去。" loading="lazy"><div class="figure-caption">左：公雞吃的吊盤（紅色）；右：母雞料槽上的鐵架隔板，公雞頭大伸不進去。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=22">p.22</a></div></div>
+      <p style="font-size:.9em; color:var(--fg-muted);">補充（推測）：肉種雞的遺傳是「長得快」，不限飼會過胖、繁殖力下降；公母體型與需求不同，所以要分開控料。</p>
+      <h3>白肉雞場<span class="lv lv-know">理解</span></h3>
+      <div class="figure"><img src="img/week15_家禽生產/pro_p024.jpg" alt="白肉雞場：平飼在粗糠（稻殼）墊料上，有自動餵料線與飲水線；講義註記這一場墊料潮濕、案例編號 #2905 為 IBD。" loading="lazy"><div class="figure-caption">白肉雞場：平飼在粗糠（稻殼）墊料上，有自動餵料線與飲水線；講義註記這一場<strong>墊料潮濕</strong>、案例編號 #2905 為 IBD。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=24">p.24</a></div></div>
+      <p style="font-size:.9em; color:var(--fg-muted);">講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=10">p.10–12</a>、18–21 是原種雞場與種雞場外觀照片（GP farm #2901、雞舍、圍籬、進出管制），<a class="pdf-link" href="pdf/家禽生產.pdf#page=25">p.25</a> 是雞舍監視器畫面，沒有文字說明，未放圖。</p>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈家禽生產〉<a class="pdf-link" href="pdf/家禽生產.pdf#page=10">p.10–25</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- COLORED -->
+    <div class="section" id="section-colored">
+      <div class="section-head"><div class="section-num">5</div><h2>有色肉雞：仿土雞與土雞</h2></div>
+      <p class="section-desc">有色肉雞沒有正式育種，種雞會抱蛋，所以生產方式和白肉雞完全不同。</p>
+      <h3>仿土雞 vs 土雞<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>仿土雞</th><th>土雞</th></tr></thead>
+          <tbody>
+            <tr><td>來源</td><td>土雞 × 洋雞；<strong>沒有育種，由菜雞勾回</strong></td><td>古早雞、黑羽土雞、紅羽土雞</td></tr>
+            <tr><td>生長</td><td>體型較土雞大，<strong>飼養 10 週可達 2 公斤</strong></td><td>約需飼養<strong>三個多月</strong>，性成熟後才販售</td></tr>
+            <tr><td>外觀</td><td>多為紅羽、色澤比土雞深；腳脛多黃或綠；雞冠較小</td><td><strong>腳脛鉛色</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>所謂<strong>古早雞</strong>不是特有品種，而是以農業時代的<strong>放養方式</strong>命名（<a class="pdf-link" href="pdf/家禽生產.pdf#page=26">p.26</a>）。</p>
+      <h3>有色肉雞沒有育種計畫<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>由肉土雞場<strong>勾回（萬中取一）</strong>，選的多是<strong>高遺傳率</strong>性狀（生長、體型、產肉、存活率 livability），很少注意<strong>低遺傳率</strong>性狀（繁殖、產蛋、活動力 liveability）（<a class="pdf-link" href="pdf/家禽生產.pdf#page=27">p.27</a>）。</li>
+        <li>組成：<strong>紅羽土雞 54%</strong>、<strong>黑羽土雞 37%</strong>、烏骨雞 5%、閹雞 3%、鬥雞 2%（<a class="pdf-link" href="pdf/家禽生產.pdf#page=27">p.27</a>）。</li>
+        <li><strong>產蛋少，只適合肉用</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=27">p.27</a>）。</li>
+        <li><strong>種雞會抱蛋（抱窩，期間一般不產蛋）→ 採籠飼、需人工授精</strong>，每 5 天至一週授精一次（<a class="pdf-link" href="pdf/家禽生產.pdf#page=27">p.27</a>）。</li>
+        <li>2015 年在養 2,890 場、約 1.06 億隻，主要在彰化、雲嘉南高屏；產值 220 億元（<a class="pdf-link" href="pdf/家禽生產.pdf#page=27">p.27</a>）。</li>
+      </ul>
+      <div class="grid-2">
+        <div class="figure"><img src="img/week15_家禽生產/pro_p028.jpg" alt="台灣紅羽土雞（佔 54%），體型較黑羽大；減少的部分由古早雞補充。" loading="lazy"><div class="figure-caption">台灣紅羽土雞（佔 54%），體型較黑羽大；減少的部分由古早雞補充。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=28">p.28</a></div></div>
+        <div class="figure"><img src="img/week15_家禽生產/pro_p030.jpg" alt="黑羽土雞（佔 37%），皮薄脂少、肉質較佳。" loading="lazy"><div class="figure-caption">黑羽土雞（佔 37%），皮薄脂少、肉質較佳。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=30">p.30</a></div></div>
+      </div>
+      <h3>特色土雞<span class="lv lv-know">理解</span></h3>
+      <ul>
+        <li><strong>皇金雞</strong>：紅羽公 × 黑羽母；公雞銀色頸羽、母雞紅棕色頸羽、其餘多黑羽；體重約 3.0–3.3 公斤；飼養量第三（<a class="pdf-link" href="pdf/家禽生產.pdf#page=31">p.31</a>）。</li>
+        <li><strong>珍珠雞</strong>：法國引進的<strong>裸頸雞</strong>；<strong>烏骨雞</strong>：1980 年代後自中國引進；<strong>竹北仿雞</strong>：法國土雞、蘆花雞、洛島紅、白肉雞雜交，竹苗地區；<strong>鬥雞</strong>：花東土雞、峨嵋土雞；蘆花雞（<a class="pdf-link" href="pdf/家禽生產.pdf#page=31">p.31</a>）。</li>
+      </ul>
+      <div class="grid-2">
+        <div class="figure"><img src="img/week15_家禽生產/pro_p032.jpg" alt="皇金雞、珍珠雞（裸頸雞）、鬥雞公雞、蘆花雞。" loading="lazy"><div class="figure-caption">皇金雞、珍珠雞（裸頸雞）、鬥雞公雞、蘆花雞。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=32">p.32</a></div></div>
+        <div class="figure"><img src="img/week15_家禽生產/pro_p034.jpg" alt="烏骨雞（十全雞）的十個特徵：烏肉、烏皮、烏骨、冠毛（Cr）、玫瑰冠（Rp）、綠耳、鬍鬚（Mb）、絲羽（h）、五爪（Po）" loading="lazy"><div class="figure-caption"><strong>烏骨雞（十全雞）的十個特徵</strong>：烏肉、烏皮、烏骨、冠毛（Cr）、玫瑰冠（Rp）、綠耳、鬍鬚（Mb）、絲羽（h）、五爪（Po）、脛毛（Pti）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=34">p.34</a></div></div>
+      </div>
+      <h3>鵪鶉<span class="lv lv-skim">看過</span></h3>
+      <p>雞形目雉科鶉屬 <em>Coturnix coturnix</em>；不用牧場登記、不補償、沒有產銷履歷；在養 256 萬隻（2017），產值 6 億，比火雞（8 萬 3 千隻）、鴕鳥（912 隻）大，外銷美國、澳洲（<a class="pdf-link" href="pdf/家禽生產.pdf#page=35">p.35</a>）。</p>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈家禽生產〉<a class="pdf-link" href="pdf/家禽生產.pdf#page=26">p.26–35</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- LAYER -->
+    <div class="section" id="section-layer">
+      <div class="section-head"><div class="section-num">6</div><h2>蛋雞品種、產業流程與光照</h2></div>
+      <p class="section-desc">台灣蛋種雞全部進口；從種雞、中雞到蛋雞是三種不同的場。</p>
+      <h3>蛋雞品種<span class="lv lv-know">理解</span></h3>
+      <ul>
+        <li>Lohmann Group：Lohmann（龍門）、Hy-Line（海蘭）；Hendrix Group：Hisex（海碩士）、Dekalb（麗加福）、Bovans、ISA（伊沙）、Babcock（巴布谷）（<a class="pdf-link" href="pdf/家禽生產.pdf#page=36">p.36</a>）。</li>
+        <li><strong>台灣以海蘭（Hy-Line）最多，約 60%</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=36">p.36</a>）。</li>
+        <li>2020 年世界只剩 3 家：Hy-Line、Lohmann、Hendrix-ISA（Dekalb、Nick）（<a class="pdf-link" href="pdf/家禽生產.pdf#page=38">p.38</a>）。</li>
+        <li>洛島紅雜交出的蛋雞生<strong>褐帶橘紅</strong>色蛋；<strong>單冠來航雞約 18 週齡開始產蛋</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=38">p.38</a>）。</li>
+      </ul>
+      <h3>產業流程<span class="lv lv-must">必考</span></h3>
+      <div class="flow">
+        <div class="flow-node">國外</div><div class="flow-arrow">→</div>
+        <div class="flow-node">蛋種雞場<br>（進口 PS，一年約 17 萬隻）</div><div class="flow-arrow">→</div>
+        <div class="flow-node">蛋中雞場<br>（養到 <strong>75 天</strong>）</div><div class="flow-arrow">→</div>
+        <div class="flow-node">蛋雞場<br>（產蛋期約 2 年；70–80 週）</div>
+      </div>
+      <div class="figure"><img src="img/week15_家禽生產/pro_p037.jpg" alt="蛋雞產業流程：PS 場的雛雞 → 育成場（蛋中雞 75 天）→ 蛋雞場 → 雞蛋（70–80 週）；大溪菁山農場 Hy-" loading="lazy"><div class="figure-caption">蛋雞產業流程：PS 場的雛雞 → 育成場（蛋中雞 75 天）→ 蛋雞場 → 雞蛋（70–80 週）；大溪菁山農場 Hy-Line gold 褐色蛋。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=37">p.37</a></div></div>
+      <ul>
+        <li>全台蛋雞場<strong>至少 85% 採開放式且距離密集</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=40">p.40</a>）。</li>
+        <li><strong>接近性成熟開始產蛋前，必須每週增加光照時間</strong>，刺激卵巢發育排卵，提高產蛋率（<a class="pdf-link" href="pdf/家禽生產.pdf#page=40">p.40</a>）。</li>
+        <li>產業數字（<a class="pdf-link" href="pdf/家禽生產.pdf#page=39">p.39</a>）：2022/11 在養 3,323 萬隻、每日 11.7 萬箱、產蛋率約 70.7%；2023 年蛋中雞育成 95%，但 19 週上架時 75%。</li>
+      </ul>
+      <div class="figure"><img src="img/week15_家禽生產/pro_p041.jpg" alt="延長產蛋期：360 顆蛋／80 週 vs 500 顆蛋／100 週（Hendrix Genetics, 2020）。" loading="lazy"><div class="figure-caption">延長產蛋期：360 顆蛋／80 週 vs 500 顆蛋／100 週（Hendrix Genetics, 2020）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=41">p.41</a></div></div>
+      <p style="font-size:.9em; color:var(--fg-muted);">補充（推測）：85% 開放式且密集，代表禽流感、新城病這類經空氣或野鳥傳播的病，一場發生容易波及鄰場；這也是後面生物安全章節的背景。</p>
+      <h3>強迫換羽 Forced molting<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>在<strong>產蛋開始低落時</strong>實施，換羽<strong>兩個月後</strong>可再造產蛋高峰；也會在<strong>蛋價低迷時</strong>實施，期望 2 個月後蛋價回升（<a class="pdf-link" href="pdf/家禽生產.pdf#page=54">p.54</a>）。</li>
+        <li>方法：讓雞隻遭受生理緊迫、羽毛脫落；<strong>停料、停水及減少光照</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=54">p.54</a>）。</li>
+      </ul>
+      <div class="figure"><img src="img/week15_家禽生產/pro_p054.jpg" alt="強迫換羽：籠飼蛋雞羽毛大量脫落。英文定義：長時間移除飼料和（或）飲水，讓產蛋重新恢復。" loading="lazy"><div class="figure-caption">強迫換羽：籠飼蛋雞羽毛大量脫落。英文定義：長時間移除飼料和（或）飲水，讓產蛋重新恢復。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=54">p.54</a></div></div>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈家禽生產〉<a class="pdf-link" href="pdf/家禽生產.pdf#page=36">p.36–41</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=54">p.54</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- SEXING -->
+    <div class="section" id="section-sexing">
+      <div class="section-head"><div class="section-num">7</div><h2>性連遺傳：用羽速和羽色鑑別雛雞雌雄</h2></div>
+      <p class="section-desc">雞的性染色體和人相反：公雞 ZZ、母雞 ZW。母雞只有一條 Z，所以 Z 上的基因在母雞一定表現，可以用來在出雛時分公母。</p>
+      <h3>雞的性染色體<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>雞 39 對染色體；性染色體：<strong>公雞 ZZ（同型，homozygous）</strong>、<strong>母雞 ZW</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=44">p.44</a>）。</li>
+        <li>和人相反：人男性 XY 是異型合子（heterozygous）、女性 XX 是同型合子（homozygous）；XY 的 X 上隱性基因也會表現，稱<strong>半合子（hemizygous）</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=44">p.44</a>）。</li>
+        <li>性連基因 <strong>K</strong>：<strong>遲羽（slow feathering）是顯性</strong>，<strong>速羽（rapid feathering，k<sup>+</sup>）是隱性</strong>；<strong>銀白色對金褐色是顯性</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=44">p.44–45</a>）。</li>
+      </ul>
+      <h3>鑑別方法<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>方法</th><th>親代配法</th><th>子代公雞</th><th>子代母雞</th></tr></thead>
+          <tbody>
+            <tr><td><strong>羽速</strong></td><td><strong>速羽公雞 × 遲羽母雞</strong></td><td><strong>遲羽</strong></td><td><strong>速羽</strong></td></tr>
+            <tr><td><strong>羽色</strong></td><td><strong>紅（金褐）羽公雞 × 白（銀）羽母雞</strong></td><td><strong>白色</strong></td><td><strong>紅色</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="alert alert-success"><div class="alert-label">重點：為什麼會這樣</div>
+        <p>母雞（ZW）把唯一的 Z 傳給<strong>兒子</strong>、把 W 傳給女兒；公雞（ZZ）把 Z 傳給所有子代。所以：<strong>母親的顯性性狀（遲羽、白羽）只會出現在兒子身上</strong>；女兒只拿到父親的 Z，表現父親的隱性性狀（速羽、紅羽）。（推導依 <a class="pdf-link" href="pdf/家禽生產.pdf#page=44">p.44–46</a> 的顯隱性寫出）</p>
+      </div>
+      <h3>怎麼看羽速<span class="lv lv-must">必考</span></h3>
+      <p>拉開小雞翅膀，可看到兩排羽毛：前排<strong>主翼羽（primaries）</strong>、後排<strong>覆主翼羽（primary coverts）</strong>（覆蓋在主翼羽上）（<a class="pdf-link" href="pdf/家禽生產.pdf#page=46">p.46</a>）。</p>
+      <ul>
+        <li><strong>主翼羽的毛管比覆主翼羽長 → 速羽 → 母雞</strong>。</li>
+        <li><strong>兩排翼羽平齊、不分長短 → 遲羽 → 公雞</strong>。</li>
+      </ul>
+      <div class="grid-2">
+        <div class="figure"><img src="img/week15_家禽生產/pro_p045.jpg" alt="以銀白色為例的性連遺傳：WZsilver 白母雞 × ZZ 金褐公雞 → 子代母雞（WZ）金褐、公雞（ZZsilver）" loading="lazy"><div class="figure-caption">以銀白色為例的性連遺傳：WZ<sup>silver</sup> 白母雞 × ZZ 金褐公雞 → 子代母雞（WZ）金褐、公雞（ZZ<sup>silver</sup>）銀白。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=45">p.45</a></div></div>
+        <div class="figure"><img src="img/week15_家禽生產/pro_p048.jpg" alt="雛雞翅膀：主翼羽（primaries）與覆主翼羽（primary coverts）；講義標示此例為 Male。" loading="lazy"><div class="figure-caption">雛雞翅膀：主翼羽（primaries）與覆主翼羽（primary coverts）；講義標示此例為 Male。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=48">p.48</a></div></div>
+      </div>
+      <p style="font-size:.9em; color:var(--fg-muted);">講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=42">p.42</a> 菁山雞場「母的為金褐色速羽」、<a class="pdf-link" href="pdf/家禽生產.pdf#page=47">p.47</a> 以色列 TARGAN 的 WingScan™ 全自動雛雞性別鑑定系統（準確率 &gt; 95%）。</p>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈家禽生產〉<a class="pdf-link" href="pdf/家禽生產.pdf#page=42">p.42–48</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- HATCHERY -->
+    <div class="section" id="section-hatchery">
+      <div class="section-head"><div class="section-num">8</div><h2>孵化場、飼養方式與雞蛋溯源</h2></div>
+      <p class="section-desc">孵化場是單向流程，溫濕度分三段；蛋殼上的編碼第 7 碼就是飼養方式。</p>
+      <h3>孵化場單向流程<span class="lv lv-must">必考</span></h3>
+      <div class="flow">
+        <div class="flow-node">儲蛋室</div><div class="flow-arrow">→</div>
+        <div class="flow-node">孵化室</div><div class="flow-arrow">→</div>
+        <div class="flow-node">發生室</div><div class="flow-arrow">→</div>
+        <div class="flow-node">出雛室</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>階段</th><th>天數</th><th>溫度</th><th>濕度</th></tr></thead>
+          <tbody>
+            <tr><td>孵化</td><td>1–7 天</td><td rowspan="3"><strong>37.8 °C</strong></td><td><strong>60–65%</strong></td></tr>
+            <tr><td>孵化</td><td>8–18 天</td><td><strong>50–55%</strong></td></tr>
+            <tr><td>發生</td><td>19–21 天</td><td><strong>65–70%</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>雞蛋<strong>孵化 21 天孵出小雞</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=49">p.49</a>）。</p>
+      <div class="figure"><img src="img/week15_家禽生產/pro_p049.jpg" alt="蛋種雞場（layer PS farm）的孵化場單向流程：儲蛋室 → 孵化室 → 發生室 → 出雛室；溫濕度如上表。" loading="lazy"><div class="figure-caption">蛋種雞場（layer PS farm）的孵化場單向流程：儲蛋室 → 孵化室 → 發生室 → 出雛室；溫濕度如上表。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=49">p.49</a></div></div>
+      <p style="font-size:.9em; color:var(--fg-muted);">補充（推測）：單向流程是為了生物安全，避免出雛室的絨毛、蛋殼碎屑回流汙染儲蛋室與孵化室（第 13 份講義麴菌病也提到孵化設施要清潔消毒）。</p>
+      <h3>飼養方式與動福蛋<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>方式</th><th>說明（<a class="pdf-link" href="pdf/家禽生產.pdf#page=60">p.60</a>）</th><th>台灣比例</th></tr></thead>
+          <tbody>
+            <tr><td><strong>放牧</strong>（free range）</td><td>雞隻可在露天空間自由活動、沙浴、曬太陽，相對最友善</td><td>0.6%</td></tr>
+            <tr><td><strong>平飼</strong>（barn）</td><td>室內平面飼養，不能到戶外</td><td>4%</td></tr>
+            <tr><td><strong>豐富籠</strong>（enriched cage）</td><td>籠內空間大，有橫桿、地墊</td><td>4.5%</td></tr>
+            <tr><td>傳統格子籠（cage）</td><td>3、4 隻母雞關在 A4 大小的格子籠</td><td>講義未列比例</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>放牧有<strong>寄生蟲及病原</strong>的風險，平飼佔空間大，因此發展<strong>多層平飼</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=61">p.61</a>）。</p>
+      <div class="grid-2">
+        <div class="figure"><img src="img/week15_家禽生產/pro_p051.jpg" alt="從傳統籠飼轉換到多層平飼（aviary units）的示意圖（ResearchGate）。" loading="lazy"><div class="figure-caption">從傳統籠飼轉換到多層平飼（aviary units）的示意圖（ResearchGate）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=51">p.51</a></div></div>
+        <div class="figure"><img src="img/week15_家禽生產/pro_p060.jpg" alt="動福蛋：放牧、平飼、豐富籠的雞舍照片與比例。" loading="lazy"><div class="figure-caption">動福蛋：放牧、平飼、豐富籠的雞舍照片與比例。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=60">p.60</a></div></div>
+      </div>
+      <h3>雞蛋溯源編碼<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>洗選蛋殼噴兩行編碼（<a class="pdf-link" href="pdf/家禽生產.pdf#page=63">p.63</a>）：第一行＝<strong>原料蛋來源畜牧場編號</strong>（例 V57）＋<strong>洗選廠編號</strong>（例 118）；第二行＝<strong>包裝日期</strong>（例 250923）＋<strong>生產方式</strong>。</li>
+        <li><strong>第 7 碼是生產方式代號</strong>：<strong>O</strong> 有機（organic）、<strong>F</strong> 放牧（free range）、<strong>B</strong> 平飼（barn）、<strong>E</strong> 豐富籠飼（enriched cage）、<strong>C</strong> 格子籠飼（cage）（<a class="pdf-link" href="pdf/家禽生產.pdf#page=62">p.62–63</a>）。</li>
+        <li>英文名稱：cage-free 泛指非籠飼（含平飼、放牧）；<strong>barn egg production 特指室內平飼</strong>；free-range 是放牧（<a class="pdf-link" href="pdf/家禽生產.pdf#page=62">p.62</a>）。</li>
+      </ul>
+      <div class="figure"><img src="img/week15_家禽生產/pro_p063.jpg" alt="蛋殼溯源編碼實例：第一行 V57118（畜牧場 V57、洗選廠 118），第二行 250923C（2025/09/23 " loading="lazy"><div class="figure-caption">蛋殼溯源編碼實例：第一行 V57118（畜牧場 V57、洗選廠 118），第二行 250923C（2025/09/23 包裝、C 格子籠飼）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=63">p.63</a></div></div>
+      <p style="font-size:.9em; color:var(--fg-muted);">講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=62">p.62</a> 的文字中夾有一段 AI 對話紀錄的原文；本頁只取其中的名詞對照（cage-free、barn、free-range）。</p>
+      <h3>褐殼蛋與土雞蛋<span class="lv lv-know">理解</span></h3>
+      <ul>
+        <li>傳統市場標「土雞蛋」的褐殼蛋，<strong>其實是有色來航雞生的褐殼蛋</strong>，營養與白蛋相同，不應該賣比較貴（<a class="pdf-link" href="pdf/家禽生產.pdf#page=56">p.56</a>）。</li>
+        <li>土雞產蛋率差、不敷生產成本，大多還沒養到生蛋就宰了；<strong>土雞蛋是很淡的褐色</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=57">p.57–59</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=66">p.66</a>）。</li>
+      </ul>
+      <div class="figure"><img src="img/week15_家禽生產/pro_p057.jpg" alt="土雞產蛋與繁殖性能（生第一枚蛋至 60 週齡）：紅羽土雞 77 顆、產蛋率 36%；黑羽土雞 126 顆、51.3%；畜" loading="lazy"><div class="figure-caption">土雞產蛋與繁殖性能（生第一枚蛋至 60 週齡）：紅羽土雞 77 顆、產蛋率 36%；黑羽土雞 126 顆、51.3%；畜試土雞 165 顆、61.6%；對比蛋雞產蛋率可達 95%。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=57">p.57</a></div></div>
+      <h3>假消息：白肉雞打荷爾蒙？<span class="lv lv-know">理解</span></h3>
+      <div class="figure"><img src="img/week15_家禽生產/pro_p064.jpg" alt="網路假消息：「每天給每隻雞注入三劑合成類固醇、抗生素和生長激素，持續 30 天」。講義把它列為假消息。" loading="lazy"><div class="figure-caption">網路假消息：「每天給每隻雞注入三劑合成類固醇、抗生素和生長激素，持續 30 天」。講義把它列為假消息。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=64">p.64</a></div></div>
+      <p>白肉雞 35 天達 2.1 kg 不是打生長激素，飼料換肉率已從 2:1 進步到 <strong>1.5:1</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=80">p.80</a>）；長得快來自<strong>高遺傳率性狀的選種</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=16">p.16</a>）。</p>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈家禽生產〉<a class="pdf-link" href="pdf/家禽生產.pdf#page=49">p.49–64</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=66">p.66</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=80">p.80</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- WATERFOWL -->
+    <div class="section" id="section-waterfowl">
+      <div class="section-head"><div class="section-num">9</div><h2>台灣的水禽產業：鴨與鵝</h2></div>
+      <p class="section-desc">鴨的品種名稱與用途很容易混；土番鴨是不同屬雜交、不能繁殖；鵝是唯一真正會吃草的家禽。</p>
+      <h3>鴨的分類與品種<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>雁形目（Anseriformes）鴨科（Anatidae），包括鴨、雁、天鵝；鴨科有<strong>鴨屬 <em>Anas</em></strong> 與<strong>棲鴨屬 <em>Cairina</em></strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=69">p.69</a>）。</li>
+        <li>野生種為<strong>綠頭鴨（mallard，<em>Anas platyrhynchos</em>）</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=69">p.69</a>）。</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>品種</th><th>學名</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td><strong>北京鴨</strong>（Pekin duck）</td><td><em>Anas platyrhynchos domesticus</em></td><td>肉用；脆皮烤鴨</td></tr>
+            <tr><td><strong>紅面鴨</strong>（正番鴨，Muscovy duck）</td><td><em>Cairina moschata</em></td><td>肉用；<strong>薑母鴨主要食材</strong></td></tr>
+            <tr><td><strong>土番鴨</strong>（mule duck）</td><td>公番鴨 × 母菜鴨或改鴨</td><td>肉用；市場最常見的鴨肉（烤鴨三吃、冬粉鴨、鹹水鴨…）；<strong>不同屬交配 → 無生殖能力</strong></td></tr>
+            <tr><td><strong>菜鴨</strong>（tsaiya duck）</td><td>—</td><td><strong>蛋用</strong>；產蛋第一名，<strong>年產 300 蛋以上</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>肉鴨在養 544 萬隻（雲林、屏東多），蛋鴨 206 萬隻（<a class="pdf-link" href="pdf/家禽生產.pdf#page=69">p.69</a>）。講義寫「三品種土番鴨誤用」（<a class="pdf-link" href="pdf/家禽生產.pdf#page=69">p.69</a>）。</p>
+      <div class="grid-2">
+        <div class="figure"><img src="img/week15_家禽生產/pro_p071.jpg" alt="北京鴨（白）、土番鴨（mule duck，黑白）、紅面鴨（黑，臉部紅色肉瘤）、土番鴨群（白）。" loading="lazy"><div class="figure-caption">北京鴨（白）、土番鴨（mule duck，黑白）、紅面鴨（黑，臉部紅色肉瘤）、土番鴨群（白）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=71">p.71</a></div></div>
+        <div class="figure"><img src="img/week15_家禽生產/pro_p074.jpg" alt="法國用土番鴨（mulard／moulard）填鴨生產肥肝（foie gras）；土番鴨生產的肥肝佔法國產量 97%。" loading="lazy"><div class="figure-caption">法國用土番鴨（mulard／moulard）填鴨生產肥肝（foie gras）；土番鴨生產的肥肝佔法國產量 97%。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=74">p.74</a></div></div>
+      </div>
+      <div class="alert alert-info"><div class="alert-label">講義「問題思考」</div>
+        <p>農民說「菜雞」是肉用土雞，但<strong>菜鴨是蛋用鴨種</strong>，不能類推（<a class="pdf-link" href="pdf/家禽生產.pdf#page=79">p.79</a>）。皮蛋是加鹼熟成、胺基酸分解產生氨和硫化氫，<strong>不是泡馬尿</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=70">p.70</a>）。</p>
+      </div>
+      <h3>鵝<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>草食水禽，<strong>由野雁馴化</strong>：雁形目鴨科雁屬（鵝屬）<em>Anser</em>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=75">p.75</a>）。</li>
+        <li><strong>97% 為白羅曼鵝（white Roman）</strong>，歐洲家鵝（<em>Anser anser</em> 系）；另有華鵝（中國鵝，<em>Anser cygnoides</em>）（<a class="pdf-link" href="pdf/家禽生產.pdf#page=75">p.75</a>）。</li>
+        <li>在養 195 萬隻，<strong>雲林最多</strong>；肉鵝 <strong>85 日齡</strong>出售，出售前要肥育（<a class="pdf-link" href="pdf/家禽生產.pdf#page=75">p.75</a>）。2015 年 H5N8（2.3.4.4）（<a class="pdf-link" href="pdf/家禽生產.pdf#page=75">p.75</a>）。</li>
+        <li>繁殖季節<strong>每年 9 月到隔年 5 月</strong>；種公母比例 <strong>1:4</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=75">p.75</a>）。</li>
+        <li><strong>鵝無牙齒，也沒有嗉囊</strong>，進食時食道膨大成<strong>假嗉囊</strong>暫存食物；<strong>盲腸發達</strong>，進行草料「<strong>後腸發酵</strong>」產生揮發性脂肪酸，所以是家禽中最會吃草的（<a class="pdf-link" href="pdf/家禽生產.pdf#page=75">p.75–76</a>）。</li>
+      </ul>
+      <div class="figure"><img src="img/week15_家禽生產/pro_p077.jpg" alt="華鵝（中國鵝，褐色、喙基部有肉瘤）與白羅曼鵝。" loading="lazy"><div class="figure-caption">華鵝（中國鵝，褐色、喙基部有肉瘤）與白羅曼鵝。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽生產.pdf#page=77">p.77</a></div></div>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈家禽生產〉<a class="pdf-link" href="pdf/家禽生產.pdf#page=69">p.69–79</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- THINK -->
+    <div class="section" id="section-think">
+      <div class="section-head"><div class="section-num">10</div><h2>講義的「問題思考」與參考答案</h2></div>
+      <p class="section-desc">老師在講義最後放了兩頁問題（<a class="pdf-link" href="pdf/家禽生產.pdf#page=79">p.79–80</a>），下面的答案是整理者從講義其他頁找出來的；講義沒寫答案的標「推測」。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>問題（<a class="pdf-link" href="pdf/家禽生產.pdf#page=79">p.79–80</a>）</th><th>參考答案</th><th>依據</th></tr></thead>
+          <tbody>
+            <tr><td>台灣產蛋為世界第 25 位，世界產蛋最多的國家？（巴西／美國／中國／俄羅斯）</td><td><strong>中國</strong></td><td><a class="pdf-link" href="pdf/家禽生產.pdf#page=6">p.6</a> 圖：中國 24.3 百萬噸第一</td></tr>
+            <tr><td>菜鴨是肉用還是蛋用？</td><td><strong>蛋用</strong>（菜雞才是肉用土雞）</td><td><a class="pdf-link" href="pdf/家禽生產.pdf#page=69">p.69</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=79">p.79</a></td></tr>
+            <tr><td>白肉雞為何叫童子雞？</td><td>推測：5 週左右、性成熟前就上市的年輕雞</td><td>講義沒有寫答案（推測）</td></tr>
+            <tr><td>白肉雞 35 天 2.1 kg 是打生長激素的結果？</td><td><strong>不是</strong>：靠高遺傳率性狀的選種，飼料換肉率 2:1 → 1.5:1</td><td><a class="pdf-link" href="pdf/家禽生產.pdf#page=16">p.16</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=64">p.64</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=80">p.80</a></td></tr>
+            <tr><td>飼料轉換率（FCR）定義與數值</td><td><strong>FCR ＝ 攝食飼料重 ／ 動物體增重</strong>；雞 1.5、豬 3.5、牛 7</td><td><a class="pdf-link" href="pdf/家禽生產.pdf#page=80">p.80</a></td></tr>
+            <tr><td>雞胸肉脂肪含量？（1.3%／3%／13%／30%）</td><td><strong>1.3%</strong></td><td><a class="pdf-link" href="pdf/家禽生產.pdf#page=8">p.8</a> 表</td></tr>
+            <tr><td>Broiler breeder 分 A、B、C、D lines 是什麼意思？</td><td>A、B 公系（產肉、PS 只用公），C、D 母系（產蛋、PS 只用母）</td><td><a class="pdf-link" href="pdf/家禽生產.pdf#page=15">p.15</a></td></tr>
+            <tr><td>白肉種雞公母混養平飼，如何分飼？</td><td>公雞吃吊盤（母雞勾不到）；母雞料槽加隔板或鐵架（公雞頭大進不去）</td><td><a class="pdf-link" href="pdf/家禽生產.pdf#page=22">p.22</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:.9em; color:var(--fg-muted);">補充：FCR 越低越有效率；雞 1.5 代表吃 1.5 公斤飼料長 1 公斤肉。</p>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈家禽生產〉<a class="pdf-link" href="pdf/家禽生產.pdf#page=6">p.6</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=8">p.8</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=15">p.15–16</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=22">p.22</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=64">p.64</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=69">p.69</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=79">p.79–80</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- FOCUS -->
+    <div class="section" id="section-focus">
+      <div class="section-head"><div class="section-num">11</div><h2>考試方向（推測）</h2></div>
+      <div class="alert alert-warn"><div class="alert-label">注意</div>
+        <p>以下是依講義強調的內容<strong>推測</strong>的出題方向，不是王金和老師的考古題，考試範圍以老師上課為準。講義最後的「問題思考」最可能直接出現。</p></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>可能考法</th><th>答題重點</th></tr></thead>
+          <tbody>
+            <tr><td>Poultry vs Avian</td><td>群體醫療 vs 個體醫療；物種舉例</td></tr>
+            <tr><td>白肉雞育種層級</td><td>GGP → GP（原種／祖代）→ PS（種雞／父母代）→ 肉雞場</td></tr>
+            <tr><td>A、B、C、D lines</td><td>A、B 公系產肉、PS 只用公；C、D 母系產蛋、PS 只用母</td></tr>
+            <tr><td>遺傳率定義與高低性狀</td><td>genetic／observed variance；高：生長、飼料效率、存活率；低：產蛋數、孵化率、受精率</td></tr>
+            <tr><td>種雞場公母分飼</td><td>公吃吊盤、母料槽加隔板</td></tr>
+            <tr><td>有色肉雞的生產特點</td><td>無育種計畫、由肉雞勾回；會抱蛋 → 籠飼、人工授精</td></tr>
+            <tr><td>蛋雞產業流程與光照</td><td>種雞 → 蛋中雞 75 天 → 蛋雞場；產蛋前每週增加光照</td></tr>
+            <tr><td>性連遺傳鑑別雌雄</td><td>公 ZZ、母 ZW；速羽公 × 遲羽母 → 遲羽為公、速羽為母；主翼羽比覆主翼羽長＝速羽母雞</td></tr>
+            <tr><td>孵化天數與溫濕度</td><td>21 天、37.8 °C；60–65% → 50–55% → 65–70%</td></tr>
+            <tr><td>強迫換羽的目的與方法</td><td>再造產蛋高峰；停料、停水、減少光照；兩個月後</td></tr>
+            <tr><td>雞蛋溯源編碼</td><td>第 7 碼 O／F／B／E／C</td></tr>
+            <tr><td>土番鴨、菜鴨、鵝</td><td>土番鴨不同屬無生殖能力；菜鴨蛋用；鵝無嗉囊、假嗉囊、盲腸後腸發酵</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="note-footer">本節為個人推測，不是考古題。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="section" id="section-quiz">
+      <div class="section-head"><div class="section-num">12</div><h2>練習題 Practice Quiz</h2></div>
+      <p class="section-desc">13 題：選擇 8、是非 2、簡答 1、情境 2。答案預設隱藏，點開才看。</p>
+      <div class="quiz-item">
+        <div class="quiz-q">1. 白肉雞的 GP 在中國稱為什麼？</div>
+        <ul class="quiz-options"><li>(A) 曾祖代</li><li>(B) 祖代</li><li>(C) 父母代</li><li>(D) 商品代</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/家禽生產.pdf#page=9">p.9</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=14">p.14</a>「原種雞場（中國叫祖代雞）」。(A) 曾祖代是 GGP（Great Grandparent）。(C) 父母代是 PS 種雞場。(D) 商品代是白肉雞場的肉雞（補充用語）。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">2. 白肉種雞的 C、D line 的特性是？</div>
+        <ul class="quiz-options"><li>(A) 公系，選產肉性狀，PS 只用公雞</li><li>(B) 母系，選產蛋性狀，PS 只用母雞</li><li>(C) 就是蛋雞品系</li><li>(D) 公母都用在 PS</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/家禽生產.pdf#page=15">p.15</a>。(A) 是 A、B line。(C) 錯：<a class="pdf-link" href="pdf/家禽生產.pdf#page=66">p.66</a>「同學問題」明確說不是蛋雞。(D) 錯：每個品系在 PS 只用一種性別。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">3. 下列哪一個性狀的遺傳率最低、最難靠選種改良？</div>
+        <ul class="quiz-options"><li>(A) 生長速度</li><li>(B) 飼料效率</li><li>(C) 產蛋數</li><li>(D) 胸肉產量</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(C) 對：<a class="pdf-link" href="pdf/家禽生產.pdf#page=16">p.16</a> 低遺傳率性狀包括產蛋數、蛋大小、孵化率、受精率等。(A)(B)(D) 都在高遺傳率（0.4–0.6）清單。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">4. 白肉種雞場公母混養平飼，母雞的飼料怎麼防止公雞吃到？</div>
+        <ul class="quiz-options"><li>(A) 把母雞的料盤吊高</li><li>(B) 母雞料槽加蓋隔板或鐵架，公雞頭大進不去</li><li>(C) 公母分舍飼養</li><li>(D) 公雞戴嘴套</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/家禽生產.pdf#page=22">p.22</a>。(A) 錯：吊高的料盤是給<strong>公雞</strong>吃的，母雞小勾不到。(C) 錯：講義是混養（才能自然交配，<a class="pdf-link" href="pdf/家禽生產.pdf#page=23">p.23</a>），只是分飼。(D) 講義沒有這個做法。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">5. 有色肉雞（土雞）的種雞為什麼採籠飼、人工授精？</div>
+        <ul class="quiz-options"><li>(A) 公雞沒有交配能力</li><li>(B) 種雞會抱蛋（抱窩期間不產蛋）</li><li>(C) 法規規定</li><li>(D) 為了做性連遺傳鑑別</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/家禽生產.pdf#page=27">p.27</a>「有色雞的種雞因會抱蛋，採籠飼，需人工授精，每五天至一週授精一次」。(A)(C)(D) 講義都沒有這樣寫。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">6. 用羽速鑑別雌雄時，親代應該怎麼配？子代哪一種是公雞？</div>
+        <ul class="quiz-options"><li>(A) 遲羽公 × 速羽母；遲羽為公</li><li>(B) 速羽公 × 遲羽母；遲羽為公</li><li>(C) 速羽公 × 遲羽母；速羽為公</li><li>(D) 遲羽公 × 遲羽母；速羽為公</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/家禽生產.pdf#page=46">p.46</a>「速羽性的公雞與遲羽性的母雞交配，子代凡是遲羽的都是公雞，速羽的都是母雞」。原理：遲羽（K）顯性在 Z 上，母雞的 Z 只傳給兒子。(A) 配法反了，子代公母都可能遲羽，無法分。(C) 結果反了。(D) 雙親都遲羽無法區分。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">7. 雞蛋孵化 19–21 天（發生期）的濕度應控制在？</div>
+        <ul class="quiz-options"><li>(A) 50–55%</li><li>(B) 60–65%</li><li>(C) 65–70%</li><li>(D) 90–95%</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(C) 對：<a class="pdf-link" href="pdf/家禽生產.pdf#page=49">p.49</a>。(A) 是 8–18 天。(B) 是 1–7 天。(D) 是黃麴毒素好發的濕度（第 14 份講義），與孵化無關。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">8. 關於鵝，下列何者錯誤？</div>
+        <ul class="quiz-options"><li>(A) 由野雁馴化</li><li>(B) 有發達的嗉囊儲存草料</li><li>(C) 盲腸發達，可進行後腸發酵</li><li>(D) 台灣以白羅曼鵝為主</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 錯，所以選它：<a class="pdf-link" href="pdf/家禽生產.pdf#page=75">p.75–76</a>「鵝無牙齒，亦無嗉囊，膨大成假嗉囊暫時儲存食物」。(A)(C) <a class="pdf-link" href="pdf/家禽生產.pdf#page=75">p.75–76</a> 原文。(D) <a class="pdf-link" href="pdf/家禽生產.pdf#page=75">p.75</a>「97% 白羅曼鵝」。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">9. 是非題：土番鴨是公番鴨與母菜鴨雜交，不同屬交配，所以沒有生殖能力。</div>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：○（對）</div><p class="quiz-explain"><a class="pdf-link" href="pdf/家禽生產.pdf#page=69">p.69</a>：番鴨屬 <em>Cairina</em>、菜鴨屬 <em>Anas</em>，不同屬交配，故無生殖能力。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">10. 是非題：傳統市場的褐殼蛋就是土雞蛋，營養比白殼蛋高。</div>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：×（錯）</div><p class="quiz-explain"><a class="pdf-link" href="pdf/家禽生產.pdf#page=56">p.56</a>、<a class="pdf-link" href="pdf/家禽生產.pdf#page=66">p.66</a>：褐殼蛋是褐色蛋雞（有色來航雞）生的，營養與白蛋相同；土雞蛋是很淡的褐色。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">11. 簡答：說明雞蛋殼上溯源編碼的組成，並寫出第 7 碼各代號的意思。</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">兩行編碼（<a class="pdf-link" href="pdf/家禽生產.pdf#page=63">p.63</a>）：第一行＝原料蛋來源畜牧場編號＋洗選廠編號；第二行＝包裝日期＋生產方式代號。第 7 碼：<strong>O</strong> 有機、<strong>F</strong> 放牧、<strong>B</strong> 平飼（barn）、<strong>E</strong> 豐富籠飼、<strong>C</strong> 格子籠飼。例：V57118／250923C ＝ 畜牧場 V57、洗選廠 118、2025/09/23 包裝、格子籠飼。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">12. 情境：一家蛋雞場在 70 週齡時產蛋率明顯下降，剛好蛋價低迷。場主想讓這批雞「再生一輪」。<br>(1) 講義提到的做法叫什麼？(2) 怎麼做？(3) 多久後會出現新的產蛋高峰？(4) 從動物福利與疾病角度，你會提醒什麼？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">(1) <strong>強迫換羽（forced molting）</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=54">p.54</a>）。<br>(2) 讓雞隻遭受生理緊迫、羽毛脫落：<strong>停料、停水、減少光照</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=54">p.54</a>）。<br>(3) 換羽<strong>兩個月後</strong>可另造產蛋高峰（<a class="pdf-link" href="pdf/家禽生產.pdf#page=54">p.54</a>）。<br>(4) 推測（講義未寫）：停料停水是強烈緊迫，可能增加死亡與疾病（例如沙門氏菌排菌）；動物福利的爭議也要考量。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">13. 情境：你到一個白肉雞 PS 種雞場，看到雞舍裡掛著紅色吊盤，地上料槽上方有鐵架。場主問你：(1) 為什麼公母要混養？(2) 吊盤和鐵架各給誰吃？(3) 這些種雞是哪兩個品系交配出來的？(4) 若這場種雞發生垂直傳染病，影響範圍有多大？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">(1) 平飼公母可以<strong>自然交配</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=23">p.23</a>）。<br>(2) <strong>吊盤給公雞</strong>（母雞小勾不到），<strong>鐵架料槽給母雞</strong>（公雞頭大進不去）（<a class="pdf-link" href="pdf/家禽生產.pdf#page=22">p.22</a>）。<br>(3) PS 公雞來自 GP 的 <strong>A × B 公系</strong>，PS 母雞來自 <strong>C × D 母系</strong>（<a class="pdf-link" href="pdf/家禽生產.pdf#page=15">p.15</a>）。<br>(4) 推測：台灣 PS 種雞場 &lt; 40 場、下游白肉雞場 775–854 場（<a class="pdf-link" href="pdf/家禽生產.pdf#page=14">p.14</a>），一個種雞場的雛雞會分到很多肉雞場，垂直傳染病（例如黴漿菌、沙門氏菌，見後續講義）會被放大。</p></details>
+      </div>
+      <footer class="note-footer">練習題由整理者依講義出題，不是考古題。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  abstract: '大方向與重點摘要',
+  kinds: '家禽種類與產業概況',
+  broiler: '白肉雞育種與遺傳率',
+  breederfarm: '種雞場與肉雞場',
+  colored: '有色肉雞（土雞）',
+  layer: '蛋雞產業',
+  sexing: '性連遺傳鑑別雌雄',
+  hatchery: '孵化場與飼養方式',
+  waterfowl: '水禽產業：鴨與鵝',
+  think: '講義的問題思考',
+  focus: '考試方向（推測）',
+  quiz: '練習題',
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+</script>
+<div id="pdfPanel" aria-label="講義 PDF">
+  <div id="pdfDrag" title="拖曳調整寬度"></div>
+  <div class="pdfbar">
+    <strong id="pdfTitle">講義</strong>
+    <button type="button" id="pdfPrev" title="上一頁">‹</button>
+    <button type="button" id="pdfNext" title="下一頁">›</button>
+    <a id="pdfNewTab" href="#" target="_blank" rel="noopener" title="在新分頁開啟">↗</a>
+    <button type="button" id="pdfClose" title="關閉">✕</button>
+  </div>
+  <iframe id="pdfFrame" title="講義 PDF"></iframe>
+</div>
+<script>
+(function () {
+  var panel = document.getElementById('pdfPanel'), frame = document.getElementById('pdfFrame');
+  var cur = { file: '', page: 1 };
+  function show(file, page) {
+    cur.file = file; cur.page = page;
+    var url = file + '#page=' + page;
+    // 同一份 PDF 只改 #page 時 Safari 不會跳頁，先清空再載入
+    if (frame.dataset.file === file) { frame.src = 'about:blank'; setTimeout(function () { frame.src = url; }, 30); }
+    else { frame.src = url; frame.dataset.file = file; }
+    document.getElementById('pdfTitle').textContent = '講義 p.' + page;
+    document.getElementById('pdfNewTab').href = url;
+    document.body.classList.add('pdf-open');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.pdf-link, a.pdf-open-link');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    var m = a.getAttribute('href').match(/^(.*?)(?:#page=(\d+))?$/);
+    show(m[1], parseInt(m[2] || '1', 10));
+  });
+  document.getElementById('pdfClose').onclick = function () { document.body.classList.remove('pdf-open'); };
+  document.getElementById('pdfPrev').onclick = function () { if (cur.page > 1) show(cur.file, cur.page - 1); };
+  document.getElementById('pdfNext').onclick = function () { show(cur.file, cur.page + 1); };
+  var drag = document.getElementById('pdfDrag');
+  drag.addEventListener('mousedown', function (e) {
+    e.preventDefault(); document.body.classList.add('pdf-dragging');
+    function mv(ev) { var w = Math.min(Math.max(window.innerWidth - ev.clientX, 320), window.innerWidth - 360); document.documentElement.style.setProperty('--pdfw', w + 'px'); }
+    function up() { document.body.classList.remove('pdf-dragging'); removeEventListener('mousemove', mv); removeEventListener('mouseup', up);
+      try { localStorage.setItem('pdfw', getComputedStyle(document.documentElement).getPropertyValue('--pdfw')); } catch (_) {} }
+    addEventListener('mousemove', mv); addEventListener('mouseup', up);
+  });
+  try { var w = localStorage.getItem('pdfw'); if (w) document.documentElement.style.setProperty('--pdfw', w); } catch (_) {}
+})();
+</script>
+
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+
+</body>
+</html>

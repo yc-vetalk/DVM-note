@@ -22,6 +22,9 @@ import sys
 from datetime import datetime
 
 SITE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+# 本機限定資料夾：名單放在 local_only_dirs.txt（不進 git），這些資料夾不進公開索引
+_LO = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'local_only_dirs.txt')
+LOCAL_ONLY = {l.strip() for l in open(_LO, encoding='utf-8') if l.strip() and not l.startswith('#')} if os.path.exists(_LO) else set()
 OUT = os.path.join(SITE, 'search-fulltext.js')
 SKIP_FILES = {'考前重點.html', 'quiz.html', 'logbook.html'}   # Logbook 只在本機，不能進公開索引
 
@@ -101,7 +104,7 @@ def split_page(raw):
 def quiz_pages(curated_folder):
     pages, secs = [], []
     for root, dirs, files in os.walk(SITE):
-        if '/_' in root.replace(SITE, ''):
+        if '/_' in root.replace(SITE, '') or any(('/' + d) in root.replace(SITE, '') for d in LOCAL_ONLY):
             continue
         if os.path.basename(root) != 'data' or 'chapters.js' not in files:
             continue
@@ -142,7 +145,7 @@ def main():
         curated_folder.setdefault(folder, (e['subject'], e['semester']))
     pages, secs = [], []
     for root, dirs, files in os.walk(SITE):
-        dirs[:] = sorted(d for d in dirs if not d.startswith('_') and d != 'data')
+        dirs[:] = sorted(d for d in dirs if not d.startswith('_') and d != 'data' and d not in LOCAL_ONLY)   # 本機限定資料夾不進公開索引
         for f in sorted(files):
             if not f.endswith('.html') or f in SKIP_FILES or f.startswith('_'):
                 continue

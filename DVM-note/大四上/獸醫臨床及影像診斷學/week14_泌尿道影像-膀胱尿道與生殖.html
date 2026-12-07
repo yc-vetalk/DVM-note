@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>獸醫臨床及影像診斷學：泌尿道影像（二）膀胱、尿道與生殖系統 - yc._vetalk</title>
+<link rel="stylesheet" href="../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/ah.css?v=4">
+<style>
+.pdf-link{color:inherit;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}
+.pdf-link:hover{color:var(--accent)}
+.exam-card .figure img{max-width:460px}
+.exam-card .quiz-type{white-space:nowrap}
+:root{--pdfw:46vw}
+#pdfPanel{position:fixed;top:0;right:0;bottom:0;width:var(--pdfw);z-index:900;display:none;flex-direction:column;background:var(--bg,#fff);border-left:1px solid var(--line,#ddd);box-shadow:-6px 0 18px rgba(0,0,0,.08)}
+body.pdf-open #pdfPanel{display:flex}
+body.pdf-open{padding-right:var(--pdfw)}
+#pdfPanel .pdfbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line,#ddd);font-size:.85rem;background:var(--bg-soft,#f7f4ef)}
+#pdfPanel .pdfbar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdfPanel .pdfbar button,#pdfPanel .pdfbar a{font:inherit;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:var(--fg,#333);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none}
+#pdfPanel iframe{flex:1;width:100%;border:0;background:#525659}
+#pdfDrag{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2}
+#pdfDrag::after{content:"";position:absolute;left:4px;top:50%;width:2px;height:48px;margin-top:-24px;border-radius:2px;background:var(--line,#bbb)}
+body.pdf-dragging iframe{pointer-events:none}
+body.pdf-dragging{user-select:none;cursor:col-resize}
+@media (max-width:900px){:root{--pdfw:100vw}body.pdf-open{padding-right:0}}
+</style>
+
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../../index.html">
+    <h1>yc._vetalk</h1>
+    <div class="subtitle">DVM Course Notes · 大一～大四</div>
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../../" data-current="大四"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../../index.html">網頁筆記首頁</a><span class="sep">›</span><a href="index.html">獸醫臨床及影像診斷學</a><span class="sep">›</span><span class="current">泌尿道影像（二）膀胱、尿道與生殖</span>
+    </div>
+    <div class="page-head">
+      <h1 class="page-title">泌尿道影像（二）膀胱、尿道與生殖系統 Urinary Tract 2</h1>
+      <p class="page-subtitle">膀胱與尿道的 X 光（看不到、大小、疾病）、膀胱造影（氣體、陽性、雙重對比）、尿道造影、膀胱與尿道破裂、膀胱超音波（壁厚、偽像、壁增厚與內容物的鑑別、結石、腫瘤），以及母犬貓的卵巢、子宮、胎兒與子宮蓄膿，公犬的前列腺與睪丸影像</p>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">科目</div><div class="meta-value">獸醫臨床及影像診斷學（大四上・課堂）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">課程講義〈Urinary tract〉Ya-Jane Lee（期末講義，146 頁；本頁整理 p.75–146，腎臟與輸尿管在 p.1–74，整理在〈泌尿道影像（一）〉頁）＋文獻補充；圖多取自 BSAVA Manual、Textbook of Veterinary Diagnostic Radiology 等教科書</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-03</div></div>
+      <div class="meta-item"><div class="meta-label">講義 PDF</div><div class="meta-value"><a class="pdf-open-link" href="pdf/泌尿道Urinary.pdf#page=1">在右側開啟講義</a></div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">完整筆記</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 大方向與重點摘要</a>
+    <div class="section-label" style="margin-top:8px;">膀胱與尿道</div>
+    <a onclick="showSection('ubxray')" id="nav-ubxray"><span class="nav-icon">🫧</span> 膀胱 X 光</a>
+    <a onclick="showSection('cysto')" id="nav-cysto"><span class="nav-icon">🎈</span> 膀胱造影</a>
+    <a onclick="showSection('urethra')" id="nav-urethra"><span class="nav-icon">🚿</span> 尿道疾病與尿道造影</a>
+    <a onclick="showSection('ubusg')" id="nav-ubusg"><span class="nav-icon">🔊</span> 膀胱超音波</a>
+    <div class="section-label" style="margin-top:8px;">生殖系統</div>
+    <a onclick="showSection('female')" id="nav-female"><span class="nav-icon">♀️</span> 母性生殖</a>
+    <a onclick="showSection('male')" id="nav-male"><span class="nav-icon">♂️</span> 公性生殖</a>
+    <div class="section-label" style="margin-top:8px;">複習</div>
+    <a onclick="showSection('exam')" id="nav-exam"><span class="nav-icon">🎯</span> 考試方向</a>
+    <a onclick="showSection('quiz')" id="nav-quiz"><span class="nav-icon">📝</span> 練習題</a>
+    <a onclick="showSection('refs')" id="nav-refs"><span class="nav-icon">📚</span> 參考資料</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <!-- ABSTRACT -->
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>大方向與重點摘要</h2></div>
+      <div class="overview">
+        <div class="overview__title">泌尿道影像（二）的大方向</div>
+        <dl>
+          <dt>這章在講什麼</dt>
+          <dd>下泌尿道（<strong>膀胱、尿道</strong>）與<strong>生殖系統</strong>（卵巢、子宮、胎兒、前列腺、睪丸）的 X 光、造影與超音波。</dd>
+          <dt>為什麼重要</dt>
+          <dd>排尿困難、血尿、尿閉、外傷後的膀胱或尿道破裂、膀胱結石與腫瘤、子宮蓄膿、懷孕與難產、前列腺疾病，都是門診與急診天天遇到的問題，影像決定要不要手術。</dd>
+          <dt>這章要抓的重點</dt>
+          <dd>
+            <ol>
+              <li><a href="#section-ubxray">膀胱 X 光</a>：平片看得到膀胱、<strong>看不到尿道</strong>；看不到膀胱的原因（技術、漿膜細節差、膀胱小、疝氣或破裂移位）；變大（正常、非阻塞性尿滯留、出口阻塞）vs 變小（剛排尿、寡尿／無尿、<strong>下泌尿道破裂</strong>）（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=75">p.75–78</a>）。</li>
+              <li><a href="#section-cysto">膀胱造影</a>：氣體造影（<strong>CO₂ 較好</strong>）、陽性造影、<strong>雙重對比</strong>（看黏膜細節、小的充盈缺損）（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=79">p.79–81</a>）。</li>
+              <li><a href="#section-urethra">尿道</a>：疾病清單；尿道造影（順行、逆行〔公〕、陰道尿道造影〔母〕）與 8 個適應症；膀胱與尿道破裂（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=82">p.82–92</a>）。</li>
+              <li><a href="#section-ubusg">膀胱超音波</a>：<strong>7.5 MHz</strong>；壁厚<strong>充滿時 1–2 mm、排空時可達 5 mm</strong>；三層（漿膜高、肌層低、黏膜高）；假性沉積物與旁瓣偽像；壁增厚與內容物的鑑別（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=93">p.93–107</a>）。</li>
+              <li><a href="#section-female">母性生殖</a>：正常卵巢 X 光看不到；卵巢腫大；子宮變大（全面 vs 局部）；胎兒數量、相對骨盆大小、<strong>死胎徵象（Spalding's sign）</strong>；子宮蓄膿；子宮內容物與壁增厚的超音波鑑別（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=108">p.108–127</a>）。</li>
+              <li><a href="#section-male">公性生殖</a>：前列腺<strong>頭尾長不超過骨盆入口的 70%</strong>；<strong>已結紮犬前列腺礦化提示腫瘤</strong>；BPH、前列腺炎、腺癌、囊腫與膿瘍；睪丸病變與隱睪（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=128">p.128–145</a>）。</li>
+            </ol>
+          </dd>
+          <dt>容易混淆</dt>
+          <dd><strong>膀胱小</strong>：可能只是剛尿完，也可能是<strong>破裂</strong>（要看病史與腹水）。<strong>膀胱壁厚</strong>要在<strong>膨脹</strong>時量，排空時 5 mm 可能正常。膀胱內<strong>有聲影的高回音</strong>：結石、礦化腫塊，或旁邊結腸造成的假象。<strong>子宮變大</strong>：懷孕早期（胎兒骨骼礦化前）與子宮蓄膿在 X 光上分不出來，要超音波。<strong>前列腺礦化</strong>：未結紮犬可能是前列腺炎，<strong>已結紮犬要先想腫瘤</strong>。</dd>
+          <dt>考試可能怎麼問<br><span style="font-weight:400; font-size:.85em;">（推測；期末考古尚未取得）</span></dt>
+          <dd>膀胱看不到、變大、變小的原因；三種膀胱造影的差別與用途；尿道造影的適應症；膀胱壁正常厚度與三層回音；壁增厚的局部 vs 瀰漫鑑別；膀胱內容物有無聲影的鑑別；子宮變大的鑑別、死胎徵象；子宮內容物回音；前列腺 70% 規則與礦化意義；睪丸病變分類。詳見<a href="#section-exam">考試方向</a>。</dd>
+        </dl>
+        <div class="lv-legend"><span><span class="lv lv-must">必考</span>要能寫出來</span><span><span class="lv lv-know">理解</span>懂原理，不必逐字背</span><span><span class="lv lv-skim">看過</span>知道有這件事就好</span></div>
+      </div>
+      <div class="alert alert-warn">
+        <div class="alert-label">補充說明</div>
+        <p>內容以老師講義為主體，<strong>講義的圖片幾乎全部截圖放上</strong>。只有標題、沒有文字說明的影像，圖說中的判讀標「推測」；「讀書補充Note」黃框是老師上課可能補充或提問、講義沒寫但臨床重要的問題（標補充）；出處列在<a href="#section-refs">參考資料</a>。這次沒有上課錄音。考試範圍以老師上課為準。</p>
+      </div>
+      <footer class="note-footer">資料來源：課程講義〈Urinary tract〉Ya-Jane Lee，<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=75">p.75–146</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- UBXRAY -->
+    <div class="section" id="section-ubxray">
+      <div class="section-head"><div class="section-num">2</div><h2>膀胱與尿道的 X 光（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=75">p.75–78</a>）</h2></div>
+      <ul>
+        <li><strong>平片看得到膀胱，但看不到尿道</strong>（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=75">p.75</a>）。</li>
+        <li><strong>看不到膀胱</strong>（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=76">p.76</a>）：技術因素、<strong>漿膜細節差</strong>（腹水、消瘦、幼年）、膀胱小、<strong>移位</strong>（疝氣、破裂）。</li>
+        <li>膀胱疾病（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=77">p.77</a>）：膨脹、<strong>破裂與憩室</strong>、礦化／結石、腫塊、氣體、位置異常（疝氣、腫瘤、大型骨盆腫塊、子宮蓄膿推移）。</li>
+      </ul>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:50%;">膀胱變大（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=78">p.78</a>）</th><th>膀胱變小</th></tr></thead>
+        <tbody>
+          <tr><td>正常（憋尿）<br>非阻塞性尿滯留（例如神經性膀胱）<br><strong>出口阻塞</strong>（尿道結石、腫瘤、尿道栓塞）</td><td>剛排完尿<br>寡尿／無尿<br><strong>下泌尿道破裂</strong></td></tr>
+        </tbody>
+      </table></div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p075.jpg" alt="【是什麼】膀胱與尿道的正常外觀（側位 X 光與線圖）。【看什麼】膀胱在後腹部腹側、恥骨前方的卵圓形軟組織陰影；尿道看不到" loading="lazy"><div class="figure-caption">【是什麼】膀胱與尿道的正常外觀（側位 X 光與線圖）。【看什麼】膀胱在後腹部腹側、恥骨前方的卵圓形軟組織陰影；尿道看不到。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=75">p.75</a></div></div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p077.jpg" alt="【是什麼】膀胱疾病清單，右上為膀胱超音波（壁不規則增厚）。" loading="lazy"><div class="figure-caption">【是什麼】膀胱疾病清單，右上為膀胱超音波（壁不規則增厚）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=77">p.77</a></div></div>
+      </div>
+      <details class="alert alert-warn study-note" style="font-size:.9em;line-height:1.65;margin:1rem 0">
+        <summary style="cursor:pointer;font-weight:700;color:var(--amber-700)">讀書補充Note - 外傷後膀胱還看得到、也能排尿，可以排除膀胱破裂嗎？</summary>
+        <p><strong>不行。</strong></p>
+        <ol>
+          <li><strong>膀胱破裂後仍可能看到膀胱</strong>：小的破口、破在背側或頸部時，膀胱仍部分充盈，平片看起來接近正常。</li>
+          <li><strong>能排尿也不能排除</strong>：研究中不少膀胱破裂的動物仍能排出尿液。</li>
+          <li><strong>平片的線索</strong>：腹部漿膜細節變差（尿腹）、膀胱變小或看不到、骨盆骨折（尿道破裂常伴骨盆骨折）。</li>
+          <li><strong>確診</strong>：<strong>陽性對比膀胱造影</strong>或<strong>逆行尿道膀胱造影</strong>看對比劑外漏（講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=89">p.89–90</a>、<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=105">p.105</a>）；腹水分析：<strong>腹水肌酸酐／血清肌酸酐 &gt;2</strong>、<strong>腹水鉀／血清鉀 &gt;1.4</strong>（犬）提示尿腹。</li>
+          <li><strong>臨床危險</strong>：尿腹會造成<strong>高血鉀</strong>（心律不整）與氮血症，先穩定（引流腹水、處理高血鉀）再手術。</li>
+        </ol>
+        <p style="color:var(--fg-muted,#777)">（補充：Schmiedt et al. 2001 J Vet Emerg Crit Care 尿腹診斷；一般急診教科書。講義沒有寫，以老師上課為準。）</p>
+      </details>
+    </div>
+
+    <!-- CYSTO -->
+    <div class="section" id="section-cysto">
+      <div class="section-head"><div class="section-num">3</div><h2>膀胱造影 Cystography（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=79">p.79–81</a>）</h2></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:22%;">方法（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=79">p.79–80</a>）</th><th>做法與特點</th><th>適合看</th></tr></thead>
+        <tbody>
+          <tr><td><strong>氣體（陰性）造影</strong><br>pneumocystography</td><td>經導尿管打入氣體；<strong>CO₂ 較好</strong>（溶解度高，氣體栓塞風險較低）</td><td><strong>膀胱位置與形狀</strong>；大的腔內充盈缺損、壁內腫塊、明顯壁增厚</td></tr>
+          <tr><td><strong>陽性造影</strong><br>positive-contrast</td><td>經導尿管灌入稀釋的碘對比劑</td><td>膀胱位置、<strong>破裂（對比劑外漏）</strong>、憩室</td></tr>
+          <tr><td><strong>雙重對比</strong><br>double-contrast</td><td>先少量陽性對比劑、再打氣體膨脹：<strong>氣體撐開膀胱，陽性對比劑在中央形成小池</strong></td><td><strong>黏膜細節</strong>：對比劑附著在發炎與潰瘍處；偵測<strong>小的充盈缺損</strong>（小結石、血塊、息肉）</td></tr>
+        </tbody>
+      </table></div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p080.jpg" alt="【是什麼】氣體造影（左）與雙重對比（右）。【看什麼】左：膀胱被氣體撐大呈黑色、導尿管在內；右：黑色氣體中，陽性對比劑在中" loading="lazy"><div class="figure-caption">【是什麼】氣體造影（左）與雙重對比（右）。【看什麼】左：膀胱被氣體撐大呈黑色、導尿管在內；右：黑色氣體中，陽性對比劑在中央形成小池，膀胱壁輪廓清楚。【所以呢】雙重對比看黏膜；氣體造影看位置與大的病灶。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=80">p.80</a></div></div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p081.jpg" alt="【是什麼】各種造影下結構的相對不透射度（折線圖與三張影像）。【看什麼】氣體造影、平片、雙重對比三種條件下，膀胱內容物、參" loading="lazy"><div class="figure-caption">【是什麼】各種造影下結構的相對不透射度（折線圖與三張影像）。【看什麼】氣體造影、平片、雙重對比三種條件下，膀胱內容物、參考物與結石的相對亮度；下方為三種條件下的結石。【所以呢】結石在雙重對比下最容易被看出（被對比劑小池包圍）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=81">p.81</a></div></div>
+      </div>
+      <details class="alert alert-warn study-note" style="font-size:.9em;line-height:1.65;margin:1rem 0">
+        <summary style="cursor:pointer;font-weight:700;color:var(--amber-700)">讀書補充Note - 為什麼氣體造影要用 CO₂ 而不是空氣？</summary>
+        <ul>
+          <li>膀胱黏膜有出血或潰瘍時，打進去的氣體可能進入血管造成<strong>氣體栓塞</strong>（罕見但可致死，曾有犬貓死亡報告）。</li>
+          <li><strong>CO₂ 在血液中的溶解度比空氣（氮氣）高很多</strong>，即使進入血管也很快被吸收，風險較低；N₂O 也可用。</li>
+          <li>做法上：打氣時動物<strong>左側躺</strong>，萬一氣體進入血管會留在右心房，較不易進入肺動脈造成阻塞（教科書建議）；打到膀胱觸診有張力即可，避免過度膨脹破裂。</li>
+        </ul>
+        <p style="color:var(--fg-muted,#777)">（補充：一般影像學教科書。講義只寫 CO₂ is preferred，以老師上課為準。）</p>
+      </details>
+    </div>
+
+    <!-- URETHRA -->
+    <div class="section" id="section-urethra">
+      <div class="section-head"><div class="section-num">4</div><h2>尿道疾病、尿道造影與破裂（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=82">p.82–92</a>）</h2></div>
+      <ul>
+        <li>尿道疾病（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=82">p.82</a>）：<strong>結石</strong>、<strong>破裂</strong>、腫瘤、發炎、<strong>狹窄</strong>、發育異常（<strong>異位輸尿管</strong>、輸尿管囊腫、憩室）。</li>
+        <li>尿道造影（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=85">p.85</a>）：<strong>順行性</strong>（normograde，膀胱造影後排尿時拍）、<strong>逆行性尿道造影（公）</strong>、<strong>陰道尿道造影（母）</strong>；對比劑量大時膀胱也會顯影。</li>
+      </ul>
+      <h3>尿道造影的適應症（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=87">p.87</a>）<span class="lv lv-must">必考</span></h3>
+      <ol>
+        <li>尿失禁（找<strong>異位輸尿管</strong>、評估尿道長度）。</li>
+        <li>尿滯留。</li>
+        <li>排尿困難、排尿疼痛、裡急後重、血尿，或外陰／陰莖出血。</li>
+        <li>疑似<strong>前列腺疾病</strong>。</li>
+        <li>骨盆內與後腹部腫塊。</li>
+        <li>疑似前庭與陰道病變。</li>
+        <li>雙性（intersex）動物。</li>
+        <li><strong>骨盆外傷後</strong>。</li>
+      </ol>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p083.jpg" alt="【是什麼】尿道與膀胱結石（In Practice 2012）。【看什麼】左：白箭頭指出膀胱內結石，箭頭頭指出尿道內一串小" loading="lazy"><div class="figure-caption">【是什麼】尿道與膀胱結石（In Practice 2012）。【看什麼】左：白箭頭指出膀胱內結石，箭頭頭指出尿道內一串小結石；右：公犬陰莖骨後方尿道內的結石。【所以呢】公犬結石最常卡在<strong>陰莖骨（os penis）後方</strong>與坐骨弓處（補充）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=83">p.83</a></div></div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p084.jpg" alt="【是什麼】尿道阻塞（三張）。【看什麼】左、中：箭頭頭指出尿道內的不透射結石；右：逆行尿道造影，對比劑在阻塞處中斷。【所以" loading="lazy"><div class="figure-caption">【是什麼】尿道阻塞（三張）。【看什麼】左、中：箭頭頭指出尿道內的不透射結石；右：逆行尿道造影，對比劑在阻塞處中斷。【所以呢】平片要把<strong>整條尿道（含會陰區）拍進去</strong>，後肢往前拉，避免結石被股骨重疊。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=84">p.84</a></div></div>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p086.jpg" alt="【是什麼】膀胱造影：A 陽性對比、B 雙重對比。【看什麼】A 膀胱充滿白色對比劑，箭頭指出壁上的充盈缺損；B 氣體撐開膀" loading="lazy"><div class="figure-caption">【是什麼】膀胱造影：A 陽性對比、B 雙重對比。【看什麼】A 膀胱充滿白色對比劑，箭頭指出壁上的充盈缺損；B 氣體撐開膀胱，箭頭指出膀胱壁不規則增厚。【所以呢】同一個病變，雙重對比更能看出壁的細節。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=86">p.86</a></div></div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p088.jpg" alt="【是什麼】正常公犬的逆行尿道造影。【看什麼】對比劑從陰莖尿道（C）經坐骨弓、膜部尿道（B）、前列腺部尿道（A）進入膀胱。" loading="lazy"><div class="figure-caption">【是什麼】正常公犬的逆行尿道造影。【看什麼】對比劑從陰莖尿道（C）經坐骨弓、膜部尿道（B）、前列腺部尿道（A）進入膀胱。【所以呢】正常尿道管徑平滑，前列腺部稍寬。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=88">p.88</a></div></div>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p089.jpg" alt="【是什麼】膀胱背側壁撕裂（dorsal bladder wall tear）。【看什麼】白箭頭指出對比劑從膀胱背側漏出到" loading="lazy"><div class="figure-caption">【是什麼】膀胱背側壁撕裂（dorsal bladder wall tear）。【看什麼】白箭頭指出對比劑從膀胱背側漏出到周圍組織。【所以呢】破口在背側時，平片與觸診都可能正常，要靠造影。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=89">p.89</a></div></div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p090.jpg" alt="【是什麼】尿道破裂（ruptured urethra）。【看什麼】逆行尿道造影，對比劑在骨盆區從尿道外漏到周圍軟組織。【" loading="lazy"><div class="figure-caption">【是什麼】尿道破裂（ruptured urethra）。【看什麼】逆行尿道造影，對比劑在骨盆區從尿道外漏到周圍軟組織。【所以呢】骨盆骨折的公犬要評估尿道完整性。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=90">p.90</a></div></div>
+      </div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p091.jpg" alt="【是什麼】逆行陰道尿道造影（母犬），疑似異位輸尿管。【看什麼】A：白箭頭處輸尿管走向異常；B：對比劑充滿陰道與尿道、逆流" loading="lazy"><div class="figure-caption">【是什麼】逆行陰道尿道造影（母犬），疑似異位輸尿管。【看什麼】A：白箭頭處輸尿管走向異常；B：對比劑充滿陰道與尿道、逆流到膀胱。【所以呢】異位輸尿管開口在尿道或陰道，造成幼犬持續性尿失禁；現在多用 CT 尿路造影或膀胱鏡確認（補充）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=91">p.91</a></div></div>
+      <ul>
+        <li>骨盆尿道的超音波（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=92">p.92</a>）：除非有<strong>高頻的直腸或陰道探頭</strong>，否則超音波看骨盆尿道很有限。</li>
+      </ul>
+    </div>
+
+    <!-- UBUSG -->
+    <div class="section" id="section-ubusg">
+      <div class="section-head"><div class="section-num">5</div><h2>膀胱超音波（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=93">p.93–107</a>）</h2></div>
+      <ul>
+        <li>用<strong>高頻（7.5 MHz）</strong>探頭（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=93">p.93</a>）。</li>
+        <li>正常壁厚：<strong>完全膨脹時 1–2 mm</strong>，<strong>排空時可達 5 mm</strong>（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=94">p.94</a>）。</li>
+        <li>三層：<strong>高回音漿膜、低回音肌層、高回音黏膜</strong>（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=94">p.94</a>）。</li>
+        <li>偽像（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=95">p.95</a>、<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=106">p.106</a>）：<strong>假性沉積物（pseudosludge）</strong>與<strong>旁瓣偽像（side-lobe artefact）</strong>；膀胱邊緣的<strong>折射偽像（refraction artifact）</strong>。</li>
+      </ul>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p093.jpg" alt="【是什麼】膀胱超音波切面（A 縱切、B 橫切）與掃描方向示意。" loading="lazy"><div class="figure-caption">【是什麼】膀胱超音波切面（A 縱切、B 橫切）與掃描方向示意。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=93">p.93</a></div></div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p094.jpg" alt="【是什麼】正常膀胱壁厚度。【看什麼】A 4 mm（膀胱較空）、B 3 mm、C 2 mm（膀胱充滿）。【所以呢】膀胱越滿" loading="lazy"><div class="figure-caption">【是什麼】正常膀胱壁厚度。【看什麼】A 4 mm（膀胱較空）、B 3 mm、C 2 mm（膀胱充滿）。【所以呢】膀胱越滿壁越薄；壁厚一定要在膨脹時評估。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=94">p.94</a></div></div>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p095.jpg" alt="【是什麼】假性沉積物與旁瓣偽像。【看什麼】A 白箭頭：膀胱下方（遠場）看似有沉積物的模糊回音；B：改變探頭角度或增益後消" loading="lazy"><div class="figure-caption">【是什麼】假性沉積物與旁瓣偽像。【看什麼】A 白箭頭：膀胱下方（遠場）看似有沉積物的模糊回音；B：改變探頭角度或增益後消失。【所以呢】真的沉積物會隨重力移動到最低處、改變姿勢會流動；偽像會跟著探頭位置改變。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=95">p.95</a></div></div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p106.jpg" alt="【是什麼】折射偽像（refraction artifact）。【看什麼】白箭頭：膀胱彎曲邊緣後方的一條黑色陰影。【所以呢" loading="lazy"><div class="figure-caption">【是什麼】折射偽像（refraction artifact）。【看什麼】白箭頭：膀胱彎曲邊緣後方的一條黑色陰影。【所以呢】聲波在曲面邊緣折射造成「邊緣聲影」，不要誤認為結石的聲影。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=106">p.106</a></div></div>
+      </div>
+      <h3>膀胱壁增厚（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=96">p.96</a>）<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:40%;">局部增厚</th><th>瀰漫增厚</th></tr></thead>
+        <tbody>
+          <tr><td><strong>腫瘤</strong>、息肉、肉芽腫、偽像</td><td><strong>黏膜平滑</strong>：正常、慢性膀胱炎、瀰漫性間質腫瘤<br><strong>黏膜不規則</strong>：慢性膀胱炎、腫瘤<br><strong>結節狀</strong>：潰瘍性膀胱炎合併血塊、息肉／腫瘤</td></tr>
+        </tbody>
+      </table></div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p097.jpg" alt="【是什麼】膀胱炎（cystitis）。【看什麼】膀胱壁瀰漫性增厚、黏膜面不規則，特別是頭腹側。【所以呢】慢性膀胱炎典型在" loading="lazy"><div class="figure-caption">【是什麼】膀胱炎（cystitis）。【看什麼】膀胱壁瀰漫性增厚、黏膜面不規則，特別是頭腹側。【所以呢】慢性膀胱炎典型在膀胱頭腹側（cranioventral）壁增厚（補充）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=97">p.97</a></div></div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p098.jpg" alt="【是什麼】膀胱腫瘤。【看什麼】左：白箭頭指出從膀胱壁突入管腔的不規則腫塊；右：膀胱頸附近的腫塊與示意圖。" loading="lazy"><div class="figure-caption">【是什麼】膀胱腫瘤。【看什麼】左：白箭頭指出從膀胱壁突入管腔的不規則腫塊；右：膀胱頸附近的腫塊與示意圖。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=98">p.98</a></div></div>
+      </div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p099.jpg" alt="【是什麼】息肉樣膀胱炎（polypoid cystitis）。【看什麼】A 箭頭指出膀胱壁上的息肉狀突起；B 頭腹側壁增" loading="lazy"><div class="figure-caption">【是什麼】息肉樣膀胱炎（polypoid cystitis）。【看什麼】A 箭頭指出膀胱壁上的息肉狀突起；B 頭腹側壁增厚與多個突起；C 彩色都卜勒。【所以呢】息肉樣膀胱炎多在頭腹側，和多在膀胱三角區的移行上皮癌位置不同（補充）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=99">p.99</a></div></div>
+      <details class="alert alert-warn study-note" style="font-size:.9em;line-height:1.65;margin:1rem 0">
+        <summary style="cursor:pointer;font-weight:700;color:var(--amber-700)">讀書補充Note - 膀胱腫塊是腫瘤、息肉還是血塊？怎麼分？</summary>
+        <div class="table-wrap"><table>
+          <thead><tr><th style="width:18%;"></th><th>移行上皮癌（TCC／UC）</th><th>息肉樣膀胱炎</th><th>血塊</th></tr></thead>
+          <tbody>
+            <tr><td>位置</td><td><strong>膀胱三角區、膀胱頸</strong>，可延伸到尿道與前列腺</td><td><strong>頭腹側壁</strong></td><td>不固定，常在低處</td></tr>
+            <tr><td>壁</td><td>寬基底、侵入壁層、層次消失</td><td>壁層保留</td><td>不附著壁（或鬆附著）</td></tr>
+            <tr><td>移動</td><td>不動</td><td>不動</td><td><strong>改變姿勢會移動</strong></td></tr>
+            <tr><td>都卜勒</td><td><strong>有血流</strong></td><td>可有血流</td><td><strong>無血流</strong></td></tr>
+            <tr><td>族群</td><td>老犬、<strong>蘇格蘭㹴、西高地白㹴、喜樂蒂</strong>、母犬較多</td><td>慢性膀胱炎、反覆感染</td><td>外傷、凝血異常、膀胱炎</td></tr>
+          </tbody>
+        </table></div>
+        <ul>
+          <li>TCC 的確診：<strong>不建議經皮細針抽吸</strong>（有沿針道播種的風險），可用導尿管創傷性抽吸或膀胱鏡切片；BRAF 突變檢測（尿液）可輔助。</li>
+          <li>同時檢查<strong>腰下（sublumbar）淋巴結</strong>與腰椎、骨盆是否轉移。</li>
+        </ul>
+        <p style="color:var(--fg-muted,#777)">（補充：一般腫瘤學與影像學教科書。講義沒有寫，以老師上課為準。）</p>
+      </details>
+      <h3>膀胱內容物（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=100">p.100</a>）<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:34%;">影像</th><th>可能</th></tr></thead>
+        <tbody>
+          <tr><td>無回音尿液中<strong>零散的小回音</strong></td><td>偽像、<strong>沉積物</strong>、氣泡</td></tr>
+          <tr><td>低／高回音腫塊，<strong>無聲影</strong></td><td><strong>血塊</strong>、息肉／腫瘤、偽像</td></tr>
+          <tr><td>低／高回音腫塊，<strong>有聲影</strong></td><td>偽像（<strong>結腸</strong>）、<strong>結石</strong>、鈣化的腫塊</td></tr>
+        </tbody>
+      </table></div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p101.jpg" alt="【是什麼】膀胱腔內變化。【看什麼】A：無回音尿液中散布的小亮點（沉積物）；B：膀胱下方成團的低回音內容物。【所以呢】搖動" loading="lazy"><div class="figure-caption">【是什麼】膀胱腔內變化。【看什麼】A：無回音尿液中散布的小亮點（沉積物）；B：膀胱下方成團的低回音內容物。【所以呢】搖動膀胱或改變姿勢，沉積物會漂起、再沉下。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=101">p.101</a></div></div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p102.jpg" alt="【是什麼】膀胱頸腫瘤。【看什麼】A：膀胱頸處不規則的軟組織腫塊；B：彩色都卜勒框中腫塊與尿道（U）的關係。【所以呢】膀胱" loading="lazy"><div class="figure-caption">【是什麼】膀胱頸腫瘤。【看什麼】A：膀胱頸處不規則的軟組織腫塊；B：彩色都卜勒框中腫塊與尿道（U）的關係。【所以呢】膀胱頸與三角區的腫塊要想移行上皮癌，並評估尿道是否受侵犯。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=102">p.102</a></div></div>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p103.jpg" alt="【是什麼】膀胱結石與沉積物。【看什麼】A：箭頭指出膀胱底部一層高回音沉積物；B：箭頭指出高回音結石，後方聲影（*）。" loading="lazy"><div class="figure-caption">【是什麼】膀胱結石與沉積物。【看什麼】A：箭頭指出膀胱底部一層高回音沉積物；B：箭頭指出高回音結石，後方聲影（*）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=103">p.103</a></div></div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p104.jpg" alt="【是什麼】膀胱結石。【看什麼】左：一顆大結石（S）呈亮弧形、後方完全聲影；右：多顆小結石（箭頭）與聲影（*）。【所以呢】" loading="lazy"><div class="figure-caption">【是什麼】膀胱結石。【看什麼】左：一顆大結石（S）呈亮弧形、後方完全聲影；右：多顆小結石（箭頭）與聲影（*）。【所以呢】有聲影、位於低處、會隨姿勢滾動＝結石。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=104">p.104</a></div></div>
+      </div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p105.jpg" alt="【是什麼】膀胱破裂（A 超音波、B 陽性對比造影）。【看什麼】A：膀胱壁不連續（箭頭），周圍有液體（*）；B：對比劑從膀" loading="lazy"><div class="figure-caption">【是什麼】膀胱破裂（A 超音波、B 陽性對比造影）。【看什麼】A：膀胱壁不連續（箭頭），周圍有液體（*）；B：對比劑從膀胱漏出散布到腹腔。【所以呢】造影確認破裂與破口位置。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=105">p.105</a></div></div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p107.jpg" alt="【是什麼】正常尿道超音波。【看什麼】A 縱切：膀胱頸延續為細的尿道（箭頭）；B 橫切：尿道的圓形切面（箭頭），旁為結腸（" loading="lazy"><div class="figure-caption">【是什麼】正常尿道超音波。【看什麼】A 縱切：膀胱頸延續為細的尿道（箭頭）；B 橫切：尿道的圓形切面（箭頭），旁為結腸（C）。【所以呢】經腹只能看到近端尿道，骨盆內尿道被骨頭擋住（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=92">p.92</a>）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=107">p.107</a></div></div>
+      <details class="alert alert-warn study-note" style="font-size:.9em;line-height:1.65;margin:1rem 0">
+        <summary style="cursor:pointer;font-weight:700;color:var(--amber-700)">讀書補充Note - 公貓尿道阻塞時，影像要看什麼？</summary>
+        <ol>
+          <li><strong>膀胱大小</strong>：阻塞時膀胱膨大、張力高；解除阻塞後可用超音波追蹤殘尿。</li>
+          <li><strong>膀胱內容物</strong>：沉積物、結晶、血塊（貓多為尿道栓塞物 urethral plug，X 光常看不到）。</li>
+          <li><strong>膀胱壁</strong>：增厚、水腫（特發性膀胱炎）。</li>
+          <li><strong>膀胱周圍積液</strong>：嚴重膨脹或壓力過大時可能出現少量腹水，要注意<strong>破裂</strong>（特別是導尿或擠壓膀胱之後）。</li>
+          <li><strong>腎盂</strong>：長時間阻塞可能雙側腎盂擴張。</li>
+          <li><strong>X 光</strong>：拍到整條尿道（後肢往前拉），找不透射結石（草酸鈣、struvite）。</li>
+        </ol>
+        <p style="color:var(--fg-muted,#777)">（補充：一般急診與影像學教科書。講義沒有寫，以老師上課為準。）</p>
+      </details>
+    </div>
+
+    <!-- FEMALE -->
+    <div class="section" id="section-female">
+      <div class="section-head"><div class="section-num">6</div><h2>母犬貓：卵巢、子宮、懷孕與子宮蓄膿（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=108">p.108–127</a>）</h2></div>
+      <h3>卵巢（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=108">p.108–112</a>）<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>正常卵巢 X 光看不到</strong>（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=108">p.108</a>）；超音波在腎臟尾側附近找（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=109">p.109</a>：休情期小而均勻；發情前期末到發情期初有濾泡）。</li>
+        <li>卵巢腫大（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=110">p.110</a>）：X 光——卵巢腫瘤、卵巢囊腫、卵巢囊膿瘍，也可能被其他腹部腫塊模仿。</li>
+      </ul>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:36%;">卵巢超音波（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=110">p.110</a>）</th><th>可能</th></tr></thead>
+        <tbody>
+          <tr><td><strong>低回音內容物、壁厚而不規則</strong></td><td>有囊性成分的腫瘤、出血性囊腫、膿瘍</td></tr>
+          <tr><td><strong>無回音內容物、壁薄</strong></td><td>良性囊腫（非功能性或功能性）</td></tr>
+          <tr><td>實質腫塊</td><td>腫瘤</td></tr>
+        </tbody>
+      </table></div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p108.jpg" alt="【是什麼】母性生殖道解剖與超音波。【看什麼】卵巢、子宮角、子宮體、子宮頸、陰道；右為卵巢（左腎旁，箭頭頭）、子宮（UB＝" loading="lazy"><div class="figure-caption">【是什麼】母性生殖道解剖與超音波。【看什麼】卵巢、子宮角、子宮體、子宮頸、陰道；右為卵巢（左腎旁，箭頭頭）、子宮（UB＝膀胱旁）的超音波。【所以呢】卵巢在腎臟尾側，子宮體在膀胱與結腸之間。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=108">p.108</a></div></div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p109.jpg" alt="【是什麼】正常卵巢：左為休情期、右為發情前期末到發情期初。【看什麼】左腎（LK）尾側的小卵巢；右圖卵巢內有多個無回音濾泡" loading="lazy"><div class="figure-caption">【是什麼】正常卵巢：左為休情期、右為發情前期末到發情期初。【看什麼】左腎（LK）尾側的小卵巢；右圖卵巢內有多個無回音濾泡。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=109">p.109</a></div></div>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p111.jpg" alt="【是什麼】卵巢超音波：左為懷孕期（箭頭頭：黃體）、右為卵巢囊腫（無回音、壁薄）。" loading="lazy"><div class="figure-caption">【是什麼】卵巢超音波：左為懷孕期（箭頭頭：黃體）、右為卵巢囊腫（無回音、壁薄）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=111">p.111</a></div></div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p112.jpg" alt="【是什麼】卵巢腺癌（ovarian adenocarcinoma）。【看什麼】左腎（L KID）尾側一個不均質的實質腫塊" loading="lazy"><div class="figure-caption">【是什麼】卵巢腺癌（ovarian adenocarcinoma）。【看什麼】左腎（L KID）尾側一個不均質的實質腫塊（OVARY，箭頭）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=112">p.112</a></div></div>
+      </div>
+      <h3>子宮（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=113">p.113–114</a>）<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:50%;">全面性子宮變大（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=114">p.114</a>）</th><th>局部子宮變大</th></tr></thead>
+        <tbody>
+          <tr><td>誤把充滿液體的小腸當成子宮<br>正常懷孕，<strong>胎兒骨骼礦化之前</strong><br>正常產後子宮<br><strong>子宮蓄膿</strong>、子宮積血、子宮積水／積黏液<br>子宮扭轉</td><td>胎數少<br>懷孕中期<br>只在一側子宮角的子宮蓄膿<br><strong>殘端蓄膿（stump pyometra）</strong>／肉芽腫<br>子宮腫瘤</td></tr>
+        </tbody>
+      </table></div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p113.jpg" alt="【是什麼】正常子宮超音波。【看什麼】子宮（Uterus）位於膀胱（UB）背側、結腸（Colon）腹側的小圓形或管狀構造。" loading="lazy"><div class="figure-caption">【是什麼】正常子宮超音波。【看什麼】子宮（Uterus）位於膀胱（UB）背側、結腸（Colon）腹側的小圓形或管狀構造。【所以呢】正常未懷孕的子宮很小，要在膀胱與結腸之間找。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=113">p.113</a></div></div>
+      <h3>胎兒（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=115">p.115–119</a>）<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>X 光評估：<strong>胎兒數目</strong>、<strong>胎兒大小相對於骨盆直徑</strong>（評估難產風險）（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=115">p.115</a>）。</li>
+        <li>胎兒骨骼礦化時間表（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=116">p.116</a>）：犬子宮最早在產前 33–41 天可見；脊椎與頭骨約產前 20–22 天；犬牙齒產前 3–8 天。</li>
+        <li><strong>死胎徵象</strong>（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=117">p.117</a>）：胎兒或子宮內<strong>氣體</strong>、胎兒<strong>姿勢異常</strong>（例如過度伸展）、胎兒<strong>解體</strong>、頭骨重疊——<strong>Spalding's sign</strong>、胎兒骨骼<strong>去礦化</strong>、<strong>木乃伊化</strong>——緻密壓縮的胎兒。</li>
+      </ul>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p115.jpg" alt="【是什麼】胎兒（側位 X 光）。【看什麼】腹腔內多個礦化的胎兒骨骼。【所以呢】數頭骨與脊椎算胎數，比較胎頭與母犬骨盆入口" loading="lazy"><div class="figure-caption">【是什麼】胎兒（側位 X 光）。【看什麼】腹腔內多個礦化的胎兒骨骼。【所以呢】數頭骨與脊椎算胎數，比較胎頭與母犬骨盆入口大小。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=115">p.115</a></div></div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p116.jpg" alt="【是什麼】犬貓胎兒結構礦化的時間（距分娩前天數）。【看什麼】犬：子宮 33–41、脊椎 20–22、頭骨 20–22、肋" loading="lazy"><div class="figure-caption">【是什麼】犬貓胎兒結構礦化的時間（距分娩前天數）。【看什麼】犬：子宮 33–41、脊椎 20–22、頭骨 20–22、肋骨 20–22、股骨與肱骨 15–18、骨盆 9–13、牙齒 3–8；貓：脊椎 22–27、頭骨 21–27。【所以呢】看到哪些骨頭礦化可以推估離生產還有幾天。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=116">p.116</a></div></div>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p118.jpg" alt="【是什麼】死胎。【看什麼】左上：胎兒骨骼排列紊亂；左下：胎兒周圍氣體（箭頭）；右：Spalding&#x27;s sign——胎兒" loading="lazy"><div class="figure-caption">【是什麼】死胎。【看什麼】左上：胎兒骨骼排列紊亂；左下：胎兒周圍氣體（箭頭）；右：Spalding's sign——胎兒頭骨重疊（箭頭）。【所以呢】頭骨重疊代表胎兒死亡後腦組織液化塌陷。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=118">p.118</a></div></div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p119.jpg" alt="【是什麼】懷孕超音波。【看什麼】A、B：早期懷孕的胚胎囊（GS）；C、D：較晚期的胎兒（頭 HEAD、心臟 HEART、" loading="lazy"><div class="figure-caption">【是什麼】懷孕超音波。【看什麼】A、B：早期懷孕的胚胎囊（GS）；C、D：較晚期的胎兒（頭 HEAD、心臟 HEART、肝 LIVER、胃 ST、膀胱 BLADDER、胎盤 PL）。【所以呢】超音波可看胎兒心跳、評估存活。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=119">p.119</a></div></div>
+      </div>
+      <details class="alert alert-warn study-note" style="font-size:.9em;line-height:1.65;margin:1rem 0">
+        <summary style="cursor:pointer;font-weight:700;color:var(--amber-700)">讀書補充Note - 懷孕診斷：什麼時候用超音波、什麼時候用 X 光？</summary>
+        <div class="table-wrap"><table>
+          <thead><tr><th style="width:20%;"></th><th>超音波</th><th>X 光</th></tr></thead>
+          <tbody>
+            <tr><td>最早</td><td>LH 高峰後約 <strong>19–21 天</strong>看到胚胎囊；<strong>約 23–26 天</strong>看到心跳</td><td>胎兒骨骼礦化後，約排卵後 <strong>42–45 天</strong>（約懷孕第 6 週以後）</td></tr>
+            <tr><td>強項</td><td><strong>早期確認懷孕、胎兒存活（心跳）、胎兒窘迫（心跳 &lt;180 次／分）</strong></td><td><strong>算胎數</strong>（懷孕後期 &gt;55 天最準）、胎頭與骨盆大小比較、死胎</td></tr>
+            <tr><td>弱點</td><td>胎數容易算錯</td><td>早期看不到、無法看存活</td></tr>
+          </tbody>
+        </table></div>
+        <ul>
+          <li>臨床：配種後約 4 週超音波確認懷孕，產前約 1 週拍 X 光算胎數，生產時才知道還剩幾隻。</li>
+          <li>X 光的輻射劑量在懷孕後期對胎兒影響很小。</li>
+        </ul>
+        <p style="color:var(--fg-muted,#777)">（補充：MSD Veterinary Manual: Pregnancy determination；Cornell 2008 胎齡評估回顧。講義沒有寫，以老師上課為準。）</p>
+      </details>
+      <h3>子宮蓄膿與子宮內容物（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=120">p.120–127</a>）<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:34%;">子宮內容物（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=122">p.122</a>）</th><th>可能</th></tr></thead>
+        <tbody>
+          <tr><td><strong>無回音</strong>（液體）</td><td><strong>早期懷孕</strong>、子宮蓄膿、子宮積血、子宮積水或積黏液</td></tr>
+          <tr><td><strong>低回音</strong>（液體中有不等量的漩渦狀回音）</td><td>子宮蓄膿、子宮積血、子宮積黏液</td></tr>
+          <tr><td><strong>混合回音</strong></td><td>正常懷孕、死胎、子宮蓄膿、產後子宮</td></tr>
+        </tbody>
+      </table></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:50%;">子宮壁瀰漫增厚（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=123">p.123</a>）</th><th>子宮壁局部增厚</th></tr></thead>
+        <tbody>
+          <tr><td>早期懷孕、產後、<strong>子宮內膜炎／囊性子宮內膜增生</strong></td><td>子宮腫瘤、子宮肉芽腫、膿瘍</td></tr>
+        </tbody>
+      </table></div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p120.jpg" alt="【是什麼】子宮蓄膿（A 側位、B VD）。【看什麼】中腹部到後腹部的管狀、彎曲軟組織陰影，把小腸往前與背側推。【所以呢】" loading="lazy"><div class="figure-caption">【是什麼】子宮蓄膿（A 側位、B VD）。【看什麼】中腹部到後腹部的管狀、彎曲軟組織陰影，把小腸往前與背側推。【所以呢】未結紮母犬、發情後數週、多喝多尿、陰道分泌物（開放型）→ 想子宮蓄膿。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=120">p.120</a></div></div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p121.jpg" alt="【是什麼】子宮蓄膿（A 側位、B VD）。【看什麼】B 箭頭指出兩側腹部的管狀子宮角。" loading="lazy"><div class="figure-caption">【是什麼】子宮蓄膿（A 側位、B VD）。【看什麼】B 箭頭指出兩側腹部的管狀子宮角。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=121">p.121</a></div></div>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p124.jpg" alt="【是什麼】子宮內膜炎與子宮蓄膿（A–D）。【看什麼】子宮內有低回音液體，D 標示子宮（Uterus）、膀胱（UB）、子宮" loading="lazy"><div class="figure-caption">【是什麼】子宮內膜炎與子宮蓄膿（A–D）。【看什麼】子宮內有低回音液體，D 標示子宮（Uterus）、膀胱（UB）、子宮頸（Cervix）、結腸（Colon）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=124">p.124</a></div></div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p125.jpg" alt="【是什麼】子宮蓄膿超音波。【看什麼】擴張的子宮腔充滿低回音液體，壁可見（左箭頭）。【所以呢】管狀、彎曲、含液體且不規則壁" loading="lazy"><div class="figure-caption">【是什麼】子宮蓄膿超音波。【看什麼】擴張的子宮腔充滿低回音液體，壁可見（左箭頭）。【所以呢】管狀、彎曲、含液體且不規則壁＝子宮蓄膿的典型。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=125">p.125</a></div></div>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p126.jpg" alt="【是什麼】子宮內膜增生（endometrial hyperplasia）。【看什麼】子宮壁增厚，內有多個小的無回音囊（囊" loading="lazy"><div class="figure-caption">【是什麼】子宮內膜增生（endometrial hyperplasia）。【看什麼】子宮壁增厚，內有多個小的無回音囊（囊性子宮內膜增生）。【所以呢】囊性子宮內膜增生常是子宮蓄膿的前驅。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=126">p.126</a></div></div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p127.jpg" alt="【是什麼】子宮平滑肌瘤（uterine leiomyoma）。【看什麼】大型、不均質的實質腫塊。" loading="lazy"><div class="figure-caption">【是什麼】子宮平滑肌瘤（uterine leiomyoma）。【看什麼】大型、不均質的實質腫塊。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=127">p.127</a></div></div>
+      </div>
+      <details class="alert alert-warn study-note" style="font-size:.9em;line-height:1.65;margin:1rem 0">
+        <summary style="cursor:pointer;font-weight:700;color:var(--amber-700)">讀書補充Note - 子宮蓄膿和早期懷孕怎麼分？開放型、閉鎖型有什麼不同？</summary>
+        <p><strong>1. 和早期懷孕的分辨</strong></p>
+        <ul>
+          <li>X 光：<strong>胎兒骨骼礦化前</strong>（約 42 天前）兩者都是「管狀變大的子宮」，<strong>分不出來</strong>（講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=114">p.114</a> 把兩者並列）。</li>
+          <li>超音波：懷孕是<strong>規則間隔的胚胎囊</strong>、內有胚胎與心跳；子宮蓄膿是<strong>連續擴張</strong>、內容物為無回音到低回音液體、沒有胚胎結構，壁可能不規則或有囊腫。</li>
+          <li>配合病史：發情後 4–8 週、精神食慾差、多喝多尿、發燒、白血球升高 → 子宮蓄膿。</li>
+        </ul>
+        <p><strong>2. 開放型 vs 閉鎖型</strong></p>
+        <ol>
+          <li><strong>開放型</strong>：子宮頸開、有陰道膿性分泌物，子宮通常較小。</li>
+          <li><strong>閉鎖型</strong>：子宮頸關、沒有分泌物，子宮<strong>極度膨大</strong>、較容易敗血與破裂，是急症，要儘快手術。</li>
+          <li>影像上若見<strong>腹水、腹膜細節變差、子宮周圍游離氣體</strong>，要擔心子宮破裂與腹膜炎。</li>
+        </ol>
+        <p style="color:var(--fg-muted,#777)">（補充：一般生殖學與影像學教科書。講義沒有寫，以老師上課為準。）</p>
+      </details>
+    </div>
+
+    <!-- MALE -->
+    <div class="section" id="section-male">
+      <div class="section-head"><div class="section-num">7</div><h2>公犬貓：前列腺與睪丸（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=128">p.128–145</a>）</h2></div>
+      <h3>前列腺（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=128">p.128–138</a>）<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>測量：<strong>前列腺的頭尾長度不應超過骨盆入口長度的 70%</strong>（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=130">p.130</a>）。</li>
+        <li>前列腺變大時把<strong>結腸往背側推</strong>（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=130">p.130</a>）。</li>
+        <li>前列腺異常（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=131">p.131</a>）：<strong>前列腺膿瘍</strong>、<strong>前列腺腫瘤</strong>、<strong>礦化</strong>、<strong>前列腺炎</strong>、<strong>囊腫</strong>。</li>
+        <li><strong>已結紮犬的前列腺鈣化／礦化，提示腫瘤</strong>（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=133">p.133</a>）。</li>
+      </ul>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p128.jpg" alt="【是什麼】公犬生殖與泌尿解剖（A 側面、B 腹側）。【看什麼】前列腺包住膀胱頸後方的尿道，位於結腸腹側、恥骨前緣附近；陰" loading="lazy"><div class="figure-caption">【是什麼】公犬生殖與泌尿解剖（A 側面、B 腹側）。【看什麼】前列腺包住膀胱頸後方的尿道，位於結腸腹側、恥骨前緣附近；陰莖、陰莖骨、球海綿體。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=128">p.128</a></div></div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p129.jpg" alt="【是什麼】What is it?（講義考題，VD）。【看什麼】黑箭頭圍出骨盆入口前方、脊椎左側的一團軟組織陰影。【所以呢" loading="lazy"><div class="figure-caption">【是什麼】What is it?（講義考題，VD）。【看什麼】黑箭頭圍出骨盆入口前方、脊椎左側的一團軟組織陰影。【所以呢】講義未附答案；此頁是公性生殖的開頭，推測為變大的前列腺，但也要和腰下淋巴結、膀胱區分。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=129">p.129</a></div></div>
+      </div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p130.jpg" alt="【是什麼】前列腺大小的測量與前列腺腫大。【看什麼】左下：側位與 VD 上前列腺的位置；右：前列腺（P）變大，把結腸往背側" loading="lazy"><div class="figure-caption">【是什麼】前列腺大小的測量與前列腺腫大。【看什麼】左下：側位與 VD 上前列腺的位置；右：前列腺（P）變大，把結腸往背側推（dorsal displacement of the colon），膀胱（B）被推往前。【所以呢】前列腺頭尾長 &gt;70% 骨盆入口＝變大。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=130">p.130</a></div></div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p132.jpg" alt="【是什麼】前列腺異常（Textbook of Veterinary Diagnostic Radiology）。【看什麼" loading="lazy"><div class="figure-caption">【是什麼】前列腺異常（Textbook of Veterinary Diagnostic Radiology）。【看什麼】左：前列腺變大、箭頭指出其輪廓；右：逆行造影，C＝前列腺囊腫、P＝前列腺、B＝膀胱。【所以呢】造影可顯示前列腺內與尿道相通的空腔。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=132">p.132</a></div></div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p133.jpg" alt="【是什麼】前列腺礦化。【看什麼】A、B 箭頭指出前列腺區內的不規則礦化點。【所以呢】講義紅字：已結紮犬的前列腺鈣化提示腫" loading="lazy"><div class="figure-caption">【是什麼】前列腺礦化。【看什麼】A、B 箭頭指出前列腺區內的不規則礦化點。【所以呢】講義紅字：已結紮犬的前列腺鈣化提示腫瘤。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=133">p.133</a></div></div>
+      </div>
+      <div class="alert alert-info"><div class="alert-label">補充：為什麼「已結紮」的前列腺礦化特別危險</div>
+        <p>前列腺依賴睪固酮：結紮後前列腺會<strong>萎縮變小</strong>，BPH、前列腺炎與囊腫都少見；如果結紮犬的前列腺<strong>不小反大、還有礦化</strong>，最可能是<strong>前列腺癌</strong>（不依賴雄性素）。一項 55 隻犬的回溯研究中，結紮犬前列腺礦化預測腫瘤的<strong>陽性預測值 100%、敏感度 84%</strong>。未結紮犬的礦化則可能來自慢性前列腺炎。也要同時看<strong>腰下淋巴結、腰椎與骨盆</strong>有無轉移（骨膜新生骨）。（Bradbury et al.；MSD Veterinary Manual；MSPCA）</p>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p134.jpg" alt="【是什麼】正常犬前列腺超音波（橫切與縱切）。【看什麼】前列腺呈對稱的雙葉、回音均勻、中間有尿道（白箭頭）。" loading="lazy"><div class="figure-caption">【是什麼】正常犬前列腺超音波（橫切與縱切）。【看什麼】前列腺呈對稱的雙葉、回音均勻、中間有尿道（白箭頭）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=134">p.134</a></div></div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p135.jpg" alt="【是什麼】良性前列腺增生（benign prostatic hyperplasia, BPH）。【看什麼】A–D：前列腺" loading="lazy"><div class="figure-caption">【是什麼】良性前列腺增生（benign prostatic hyperplasia, BPH）。【看什麼】A–D：前列腺對稱變大、回音均勻或略增，可有小囊腫；旁為結腸。【所以呢】BPH 是未結紮老犬最常見的前列腺問題，對稱、均勻是特徵（補充）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=135">p.135</a></div></div>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p136.jpg" alt="【是什麼】前列腺炎（prostatitis）。【看什麼】左：前列腺回音不均、箭頭指出不規則區；右：不規則的低回音區。" loading="lazy"><div class="figure-caption">【是什麼】前列腺炎（prostatitis）。【看什麼】左：前列腺回音不均、箭頭指出不規則區；右：不規則的低回音區。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=136">p.136</a></div></div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p137.jpg" alt="【是什麼】前列腺腺癌（prostatic adenocarcinoma）。【看什麼】前列腺不對稱、回音不均，內有礦化的高" loading="lazy"><div class="figure-caption">【是什麼】前列腺腺癌（prostatic adenocarcinoma）。【看什麼】前列腺不對稱、回音不均，內有礦化的高回音點與聲影；右圖箭頭頭標示被侵犯的邊界。【所以呢】不對稱＋礦化＋邊界不清，特別是結紮犬，要想腺癌。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=137">p.137</a></div></div>
+      </div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p138.jpg" alt="【是什麼】前列腺囊腫／膿瘍。【看什麼】前列腺實質內多個不規則的低回音到無回音腔。【所以呢】囊腫與膿瘍超音波難以區分，需細" loading="lazy"><div class="figure-caption">【是什麼】前列腺囊腫／膿瘍。【看什麼】前列腺實質內多個不規則的低回音到無回音腔。【所以呢】囊腫與膿瘍超音波難以區分，需細針抽吸與培養（補充）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=138">p.138</a></div></div>
+      <details class="alert alert-warn study-note" style="font-size:.9em;line-height:1.65;margin:1rem 0">
+        <summary style="cursor:pointer;font-weight:700;color:var(--amber-700)">讀書補充Note - 前列腺疾病怎麼從影像與病史分？</summary>
+        <div class="table-wrap"><table>
+          <thead><tr><th style="width:16%;"></th><th>BPH</th><th>前列腺炎／膿瘍</th><th>囊腫（含旁囊腫）</th><th>前列腺癌</th></tr></thead>
+          <tbody>
+            <tr><td>族群</td><td>未結紮中老年</td><td>未結紮</td><td>未結紮</td><td><strong>結紮與未結紮都有</strong></td></tr>
+            <tr><td>大小與形狀</td><td>對稱變大</td><td>不對稱、可能變大</td><td>旁囊腫可非常大、在前列腺外</td><td>不對稱、輪廓不規則</td></tr>
+            <tr><td>回音</td><td>均勻、可有小囊</td><td>不均、低回音區或腔</td><td>無回音、壁薄</td><td>不均、<strong>礦化</strong></td></tr>
+            <tr><td>臨床</td><td>常無症狀、血尿、裡急後重</td><td><strong>發燒、疼痛</strong>、精神差</td><td>腹部腫塊、壓迫</td><td>排尿困難、後肢跛行（骨轉移）、消瘦</td></tr>
+          </tbody>
+        </table></div>
+        <p>老師的講義重點：<strong>70% 規則</strong>（大小）＋<strong>已結紮犬礦化＝腫瘤</strong>。</p>
+        <p style="color:var(--fg-muted,#777)">（補充：MSD Veterinary Manual: Prostatic diseases in small animals；MSPCA 下泌尿道放射學。講義沒有寫，以老師上課為準。）</p>
+      </details>
+      <h3>睪丸（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=139">p.139–145</a>）<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:34%;">睪丸超音波異常（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=141">p.141</a>）</th><th>可能</th></tr></thead>
+        <tbody>
+          <tr><td><strong>局部實質病變</strong></td><td>腫瘤、膿瘍、梗塞</td></tr>
+          <tr><td><strong>瀰漫性</strong></td><td>睪丸炎、<strong>扭轉</strong>、萎縮</td></tr>
+          <tr><td><strong>沒有睪丸</strong></td><td><strong>隱睪（cryptorchidism）</strong></td></tr>
+        </tbody>
+      </table></div>
+      <p>睪丸旁異常（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=145">p.145</a>）：<strong>副睪變大</strong>——副睪炎、扭轉；<strong>陰囊內容物異常</strong>——陰囊疝氣、出血。</p>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p139.jpg" alt="【是什麼】睪丸的正常超音波解剖。【看什麼】示意：睪丸、副睪（頭、體、尾）、縱隔（mediastinum testis，中" loading="lazy"><div class="figure-caption">【是什麼】睪丸的正常超音波解剖。【看什麼】示意：睪丸、副睪（頭、體、尾）、縱隔（mediastinum testis，中央的高回音線）、陰囊中隔；右下為縱切影像（白膜 tunica albuginea）。【所以呢】正常睪丸回音均勻、中等，中央一條高回音的縱隔線。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=139">p.139</a></div></div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p140.jpg" alt="【是什麼】正常貓的睪丸（橫切與縱切）。【看什麼】兩顆小而均勻的卵圓形睪丸。" loading="lazy"><div class="figure-caption">【是什麼】正常貓的睪丸（橫切與縱切）。【看什麼】兩顆小而均勻的卵圓形睪丸。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=140">p.140</a></div></div>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p142.jpg" alt="【是什麼】睪丸精原細胞瘤（seminoma）。【看什麼】睪丸內一個低回音、邊界清楚的腫塊。" loading="lazy"><div class="figure-caption">【是什麼】睪丸精原細胞瘤（seminoma）。【看什麼】睪丸內一個低回音、邊界清楚的腫塊。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=142">p.142</a></div></div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p143.jpg" alt="【是什麼】腹腔隱睪（abdominal cryptorchidism）。【看什麼】腹腔內一個小的卵圓形均質構造（量尺 +" loading="lazy"><div class="figure-caption">【是什麼】腹腔隱睪（abdominal cryptorchidism）。【看什麼】腹腔內一個小的卵圓形均質構造（量尺 + 與 ×），位於膀胱附近。【所以呢】隱睪通常在腎臟尾側到腹股溝環之間；比正常睪丸小、回音較低（補充）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=143">p.143</a></div></div>
+      </div>
+      <div class="figure"><img src="img/week14_泌尿道影像-膀胱尿道與生殖/ub_p144.jpg" alt="【是什麼】Sertoli 細胞瘤（X 光）。【看什麼】後腹部一個大型軟組織腫塊，箭頭指出其邊界，把腸道往前推。【所以呢】" loading="lazy"><div class="figure-caption">【是什麼】Sertoli 細胞瘤（X 光）。【看什麼】後腹部一個大型軟組織腫塊，箭頭指出其邊界，把腸道往前推。【所以呢】腹腔隱睪較容易發生腫瘤，Sertoli 細胞瘤可分泌雌激素，造成雌性化與<strong>骨髓抑制</strong>（補充）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=144">p.144</a></div></div>
+      <details class="alert alert-warn study-note" style="font-size:.9em;line-height:1.65;margin:1rem 0">
+        <summary style="cursor:pointer;font-weight:700;color:var(--amber-700)">讀書補充Note - 隱睪犬為什麼要建議摘除？三種睪丸腫瘤有什麼不同？</summary>
+        <p><strong>1. 隱睪</strong></p>
+        <ul>
+          <li>腹腔內溫度較高，隱睪<strong>腫瘤風險比正常睪丸高很多</strong>（常被引用約 10 倍以上），也可能<strong>扭轉</strong>（急性腹痛）。</li>
+          <li>有遺傳性，不建議繁殖。</li>
+          <li>超音波沿腎臟尾側、膀胱旁、腹股溝管找。</li>
+        </ul>
+        <p><strong>2. 三種常見睪丸腫瘤</strong></p>
+        <ol>
+          <li><strong>Sertoli 細胞瘤</strong>：<strong>隱睪最常見</strong>；可分泌雌激素 → 雌性化（乳腺發育、對稱性脫毛、吸引公犬）、對側睪丸萎縮、<strong>骨髓抑制（再生不良性貧血、血小板減少）</strong>。</li>
+          <li><strong>精原細胞瘤（seminoma）</strong>：也常見於隱睪；多為低回音結節。</li>
+          <li><strong>間質細胞瘤（Leydig）</strong>：多在陰囊內、通常小、常是偶然發現。</li>
+        </ol>
+        <p style="color:var(--fg-muted,#777)">（補充：一般生殖學與腫瘤學教科書。講義沒有寫，以老師上課為準。）</p>
+      </details>
+    </div>
+
+    <!-- EXAM -->
+    <div class="section" id="section-exam">
+      <div class="section-head"><div class="section-num">8</div><h2>考試方向（推測，期末考古尚未取得）</h2></div>
+      <div class="alert alert-warn"><div class="alert-label">注意</div>
+        <p>以下是依講義強調（紅字、表格）<strong>推測</strong>的出題方向，不是考古題，考試範圍以老師上課為準。</p></div>
+      <ul>
+        <li>膀胱平片看得到、尿道看不到；看不到膀胱的原因；膀胱變大 vs 變小的原因（破裂！）。</li>
+        <li>三種膀胱造影的做法與用途；CO₂ 較好；雙重對比看黏膜與小充盈缺損。</li>
+        <li>尿道疾病清單；三種尿道造影；8 個適應症；膀胱與尿道破裂的造影表現。</li>
+        <li>膀胱超音波：7.5 MHz；壁厚 1–2 mm（滿）、5 mm（空）；三層回音；假性沉積物與旁瓣偽像、折射偽像。</li>
+        <li>壁增厚局部 vs 瀰漫（平滑、不規則、結節）；內容物有無聲影的鑑別。</li>
+        <li>卵巢：X 光看不到；腫大的 X 光與超音波鑑別。</li>
+        <li>子宮：全面 vs 局部變大；胎兒數目與骨盆；礦化時間表；死胎徵象（Spalding's sign、氣體、木乃伊化）；子宮內容物三種回音；壁增厚瀰漫 vs 局部。</li>
+        <li>前列腺：70% 規則、結腸背側位移、五種異常、結紮犬礦化＝腫瘤。</li>
+        <li>睪丸：局部、瀰漫、沒有（隱睪）；睪丸旁異常。</li>
+      </ul>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="section" id="section-quiz">
+      <div class="section-head"><div class="section-num">9</div><h2>練習題 Practice Quiz</h2></div>
+      <p class="section-desc">14 題，答案預設隱藏；先自己寫再點開核對。</p>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q1. 外傷後的犬 X 光看不到膀胱，下列何者「不」在講義列出的原因中？</div>
+        <ul class="quiz-options"><li>(A) 漿膜細節差</li><li>(B) 膀胱破裂或疝氣移位</li><li>(C) 膀胱小</li><li>(D) 膀胱結石</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A)(B)(C) 都列在 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=76">p.76</a>（另有技術因素）。(D) 對（是答案）：結石不會讓膀胱看不到，反而在 X 光上可見不透射點（草酸鈣、struvite）。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q2. 哪一種膀胱造影最適合評估黏膜細節與小的充盈缺損？</div>
+        <ul class="quiz-options"><li>(A) 氣體造影</li><li>(B) 陽性造影</li><li>(C) 雙重對比造影</li><li>(D) 排泄性尿路造影</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A) 錯：適合看位置、形狀與大的病灶（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=80">p.80</a>）。(B) 錯：適合看破裂外漏，太白會蓋住小病灶。(C) 對：mucosal detail、small filling defects（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=80">p.80</a>）。(D) 錯：靜脈注射，膀胱內濃度不夠且不能控制膨脹。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q3. 膀胱氣體造影建議使用哪種氣體？</div>
+        <ul class="quiz-options"><li>(A) 室內空氣</li><li>(B) 氧氣</li><li>(C) CO₂</li><li>(D) 氮氣</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A)(B)(D) 錯：溶解度低，進入血管時氣體栓塞風險較高（補充）。(C) 對：CO₂ is preferred（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=79">p.79</a>）。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q4. 膀胱完全膨脹時，正常膀胱壁厚度約為？</div>
+        <ul class="quiz-options"><li>(A) 1–2 mm</li><li>(B) 5–7 mm</li><li>(C) 1 cm</li><li>(D) 0.1 mm</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 對（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=94">p.94</a>）。(B) 錯：排空時可達 5 mm，膨脹時 5–7 mm 是增厚。(C) 錯：明顯增厚。(D) 錯：太薄。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q5. 膀胱超音波三層的回音何者正確？</div>
+        <ul class="quiz-options"><li>(A) 漿膜低、肌層高、黏膜低</li><li>(B) 漿膜高、肌層低、黏膜高</li><li>(C) 三層都高</li><li>(D) 三層都低</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：顛倒。(B) 對（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=94">p.94</a>）。(C)(D) 錯：肌層是低回音、夾在兩層高回音之間。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q6. 膀胱內一個低回音腫塊、後方沒有聲影，最不可能是？</div>
+        <ul class="quiz-options"><li>(A) 血塊</li><li>(B) 息肉</li><li>(C) 腫瘤</li><li>(D) 結石</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A)(B)(C) 都屬於 non-shadowing（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=100">p.100</a>）。(D) 對（是答案）：結石會有聲影。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q7. 下列何者屬於「局部」膀胱壁增厚？</div>
+        <ul class="quiz-options"><li>(A) 慢性膀胱炎（黏膜平滑）</li><li>(B) 正常未膨脹的膀胱</li><li>(C) 腫瘤、息肉、肉芽腫</li><li>(D) 瀰漫性間質腫瘤</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A)(B)(D) 錯：都屬瀰漫增厚（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=96">p.96</a>）。(C) 對：focal——neoplasm、polyp、granuloma、artefact。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q8. 下列何者「不是」死胎的 X 光徵象？</div>
+        <ul class="quiz-options"><li>(A) 胎兒或子宮內氣體</li><li>(B) 頭骨重疊（Spalding's sign）</li><li>(C) 胎兒骨骼去礦化</li><li>(D) 胎兒骨骼排列整齊、脊椎呈正常彎曲</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A)(B)(C) 都列在 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=117">p.117</a>（另有姿勢異常、解體、木乃伊化）。(D) 對（是答案）：這是正常活胎的表現。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q9. 未結紮母犬 X 光見管狀子宮變大、沒有胎兒骨骼，下列何者「無法」單靠 X 光排除？</div>
+        <ul class="quiz-options"><li>(A) 子宮蓄膿</li><li>(B) 胎兒骨骼礦化前的正常懷孕</li><li>(C) 子宮積黏液</li><li>(D) 以上皆無法排除</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A)(B)(C) 都列在 generalized uterine enlargement（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=114">p.114</a>），X 光上都是管狀變大，需要超音波區分。(D) 對。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q10. 前列腺在側位 X 光上的頭尾長度，正常不應超過？</div>
+        <ul class="quiz-options"><li>(A) 骨盆入口的 50%</li><li>(B) 骨盆入口的 70%</li><li>(C) L2 長度的 2 倍</li><li>(D) 膀胱直徑</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯。(B) 對（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=130">p.130</a>）；補充：這是粗略指引，不是嚴格切點。(C) 錯：L2 是腎臟的標準。(D) 錯：講義未用。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q11. 一隻已結紮 11 歲公犬，前列腺變大且有礦化，最應懷疑？</div>
+        <ul class="quiz-options"><li>(A) 良性前列腺增生</li><li>(B) 前列腺腫瘤</li><li>(C) 正常老化</li><li>(D) 隱睪</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：BPH 依賴睪固酮，結紮後少見。(B) 對：calcification/mineralization in neutered dogs indicates neoplasia（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=133">p.133</a>）。(C) 錯：結紮犬前列腺應萎縮。(D) 錯：與題目無關。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q12. 睪丸「瀰漫性」超音波異常的原因，何者正確？</div>
+        <ul class="quiz-options"><li>(A) 腫瘤、膿瘍、梗塞</li><li>(B) 睪丸炎、扭轉、萎縮</li><li>(C) 隱睪</li><li>(D) 陰囊疝氣</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：局部病變。(B) 對（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=141">p.141</a>）。(C) 錯：是「沒有睪丸」。(D) 錯：是睪丸旁的陰囊內容物異常（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=145">p.145</a>）。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-short">簡答題</span>
+        <div class="quiz-q">Q13. 列出 4 個尿道造影的適應症。</div>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">參考答案</div><p class="quiz-explain">尿失禁（異位輸尿管、尿道長度）、尿滯留、排尿困難／疼痛／裡急後重／血尿或外陰陰莖出血、疑似前列腺疾病、骨盆內與後腹部腫塊、疑似前庭與陰道病變、雙性動物、骨盆外傷後（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=87">p.87</a>，任 4 個）。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-short">臨床情境</span>
+        <div class="quiz-q">Q14. 一隻被車撞的公犬，骨盆骨折，X 光膀胱很小、腹部漿膜細節變差。你的懷疑與下一步？</div>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">參考答案</div><p class="quiz-explain">懷疑<strong>下泌尿道破裂</strong>（膀胱或尿道，講義 <a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=78">p.78</a> 膀胱變小的原因之一）與尿腹。下一步：<strong>逆行尿道膀胱造影</strong>看對比劑外漏的位置（<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=89">p.89–90</a>）；腹腔穿刺比較腹水與血清的肌酸酐、鉀（補充）；先處理高血鉀與穩定，再手術修補。</p></details>
+      </div>
+    </div>
+
+    <!-- REFS -->
+    <div class="section" id="section-refs">
+      <div class="section-head"><div class="section-num">10</div><h2>參考資料（補充內容出處）</h2></div>
+      <ul>
+        <li>課程講義〈Urinary tract〉Ya-Jane Lee，<a class="pdf-link" href="pdf/泌尿道Urinary.pdf#page=75">p.75–146</a>。</li>
+        <li>Tsai S. Radiographic evaluation of the lower urinary tract. MSPCA-Angell. <a href="https://www.mspca.org/angell_services/radiographic-evaluation-of-the-lower-urinary-tract" target="_blank" rel="noopener">連結</a></li>
+        <li>MSD Veterinary Manual: Prostatic diseases in small animals. <a href="https://www.msdvetmanual.com/reproductive-system/prostatic-diseases/prostatic-diseases-in-small-animals" target="_blank" rel="noopener">連結</a></li>
+        <li>What does prostatic mineralization on canine radiographs mean?（結紮犬礦化 PPV 100%、敏感度 84% 研究摘要）<a href="https://veterinary-view-box.beehiiv.com/p/prostatic-mineralization-canine-radiographs-mean" target="_blank" rel="noopener">連結</a></li>
+        <li>MSD Veterinary Manual: Pregnancy determination in dogs and cats. <a href="https://www.msdvetmanual.com/management-and-nutrition/management-of-reproduction-dogs-and-cats/pregnancy-determination-in-dogs-and-cats" target="_blank" rel="noopener">連結</a></li>
+        <li>Estimation of gestational age and assessment of canine fetal maturation using radiology and ultrasonography: a review (2008). <a href="https://confluence.cornell.edu/download/attachments/234029209/2008.Estimation%20of%20gestational%20age%20and%20assessment%20of%20canine%20fetal%20maturation%20using%20radiology%20and%20ultrasonography%20-%20a%20review.pdf?api=v2" target="_blank" rel="noopener">PDF</a></li>
+        <li>Schmiedt C, Tobias KM, Otto CM. Evaluation of abdominal fluid:peripheral blood creatinine and potassium ratios for diagnosis of uroperitoneum in dogs. <em>J Vet Emerg Crit Care</em> 2001.</li>
+      </ul>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  abstract: '大方向與重點摘要',
+  ubxray: '膀胱 X 光',
+  cysto: '膀胱造影',
+  urethra: '尿道疾病與尿道造影',
+  ubusg: '膀胱超音波',
+  female: '母性生殖',
+  male: '公性生殖',
+  exam: '考試方向',
+  quiz: '練習題',
+  refs: '參考資料',
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+</script>
+<div id="pdfPanel" aria-label="講義 PDF">
+  <div id="pdfDrag" title="拖曳調整寬度"></div>
+  <div class="pdfbar">
+    <strong id="pdfTitle">講義</strong>
+    <button type="button" id="pdfPrev" title="上一頁">‹</button>
+    <button type="button" id="pdfNext" title="下一頁">›</button>
+    <a id="pdfNewTab" href="#" target="_blank" rel="noopener" title="在新分頁開啟">↗</a>
+    <button type="button" id="pdfClose" title="關閉">✕</button>
+  </div>
+  <iframe id="pdfFrame" title="講義 PDF"></iframe>
+</div>
+<script>
+(function () {
+  var panel = document.getElementById('pdfPanel'), frame = document.getElementById('pdfFrame');
+  var cur = { file: '', page: 1 };
+  function show(file, page) {
+    cur.file = file; cur.page = page;
+    var url = file + '#page=' + page;
+    // 同一份 PDF 只改 #page 時 Safari 不會跳頁，先清空再載入
+    if (frame.dataset.file === file) { frame.src = 'about:blank'; setTimeout(function () { frame.src = url; }, 30); }
+    else { frame.src = url; frame.dataset.file = file; }
+    document.getElementById('pdfTitle').textContent = '講義 p.' + page;
+    document.getElementById('pdfNewTab').href = url;
+    document.body.classList.add('pdf-open');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.pdf-link, a.pdf-open-link');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    var m = a.getAttribute('href').match(/^(.*?)(?:#page=(\d+))?$/);
+    show(m[1], parseInt(m[2] || '1', 10));
+  });
+  document.getElementById('pdfClose').onclick = function () { document.body.classList.remove('pdf-open'); };
+  document.getElementById('pdfPrev').onclick = function () { if (cur.page > 1) show(cur.file, cur.page - 1); };
+  document.getElementById('pdfNext').onclick = function () { show(cur.file, cur.page + 1); };
+  var drag = document.getElementById('pdfDrag');
+  drag.addEventListener('mousedown', function (e) {
+    e.preventDefault(); document.body.classList.add('pdf-dragging');
+    function mv(ev) { var w = Math.min(Math.max(window.innerWidth - ev.clientX, 320), window.innerWidth - 360); document.documentElement.style.setProperty('--pdfw', w + 'px'); }
+    function up() { document.body.classList.remove('pdf-dragging'); removeEventListener('mousemove', mv); removeEventListener('mouseup', up);
+      try { localStorage.setItem('pdfw', getComputedStyle(document.documentElement).getPropertyValue('--pdfw')); } catch (_) {} }
+    addEventListener('mousemove', mv); addEventListener('mouseup', up);
+  });
+  try { var w = localStorage.getItem('pdfw'); if (w) document.documentElement.style.setProperty('--pdfw', w); } catch (_) {}
+})();
+</script>
+
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+
+</body>
+</html>

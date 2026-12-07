@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>急診床邊超音波 POCUS - 上群動物醫院</title>
+<link rel="stylesheet" href="../assets/nav.css?v=3">
+<link rel="stylesheet" href="../assets/ah.css?v=6">
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="上群動物醫院" class="brand-logo">
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../" data-current="研討會"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../index.html">上群動物醫院 首頁</a>
+      <span class="sep">›</span>
+      <a href="../FASAVA2026/index.html#1102">FASAVA 2026</a>
+      <span class="sep">›</span>
+      <span class="current">急診床邊超音波 POCUS</span>
+    </div>
+
+    <div class="page-head">
+      <h1 class="page-title">急診床邊超音波 POCUS：用是非題穩定病患</h1>
+      <p class="page-subtitle">POCUS 不是完整超音波，而是回答幾個「有或沒有」的問題：有沒有胸水、氣胸、濕肺、心包積液、左心房擴大、腹水、膽囊壁水腫、後腔靜脈塌陷。用三個急診病例走一遍：呼吸窘迫的貓、倒下的拉不拉多、被車輾過的巴哥（FASAVA 2026 Corrin Boyd 第 3 節）。</p>
+    </div>
+    <div class="pagehead__actions">
+      <a class="btn fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=1" data-label="第3講 p.1">📄 第3講投影片（81 頁）</a>
+      <a class="btn fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_proceedings.pdf#page=1" data-label="第3講文字講義 p.1">📝 文字講義（3 頁）</a>
+    </div>
+    <div class="fas-sources" data-sessions="1102|A|3"></div>
+
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">場次</div><div class="meta-value">FASAVA 2026 台北｜11/2（一）14:00–15:30｜A 廳 急診（Emergency）第 3 節（英語）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">Boyd 投影片（81 頁）＋文字講義（3 頁）</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-03</div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value"><strong>錄音失敗</strong>（只有開頭約 6 分鐘有聲音），內容依投影片與文字講義整理；姊妹頁：<a href="出血性休克與輸液治療.html">出血性休克與輸液治療</a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 重點摘要</a>
+    <a onclick="showSection('talks')" id="nav-talks"><span class="nav-icon">🎤</span> 講者與課程架構</a>
+    <div class="section-label">概念與技術</div>
+    <a onclick="showSection('concept')" id="nav-concept"><span class="nav-icon">❓</span> POCUS 是是非題</a>
+    <a onclick="showSection('thorax')" id="nav-thorax"><span class="nav-icon">🫁</span> 胸腔 POCUS：方法與六個問題</a>
+    <a onclick="showSection('abdomen')" id="nav-abdomen"><span class="nav-icon">🫃</span> 腹腔 POCUS：AFAST 與器官問題</a>
+    <div class="section-label">三個病例</div>
+    <a onclick="showSection('barney')" id="nav-barney"><span class="nav-icon">🐈</span> 病例 1：呼吸窘迫的貓</a>
+    <a onclick="showSection('labrador')" id="nav-labrador"><span class="nav-icon">🐕</span> 病例 2：在院子倒下的拉不拉多</a>
+    <a onclick="showSection('peppa')" id="nav-peppa"><span class="nav-icon">🚗</span> 病例 3：被車輾過的巴哥</a>
+    <div class="section-label">複習</div>
+    <a onclick="showSection('further')" id="nav-further"><span class="nav-icon">🔭</span> 延伸學習與查找方向</a>
+    <a onclick="showSection('glossary')" id="nav-glossary"><span class="nav-icon">🔤</span> 縮寫與名詞對照</a>
+    <a onclick="showSection('quiz')" id="nav-quiz"><span class="nav-icon">📝</span> 練習題</a>
+    <a onclick="showSection('references')" id="nav-references"><span class="nav-icon">📚</span> 參考資料</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <!-- ABSTRACT -->
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>重點摘要 <span style="font-weight:400;font-size:.62em;opacity:.75;">Key points</span></h2></div>
+
+      <h3 style="margin:4px 0 10px;">臨床速覽：看完這堂，急診要改什麼</h3>
+      <div class="glance">
+        <div class="card"><h4>現在的方向</h4><ul style="margin:6px 0 0;padding-left:1.1em;line-height:1.75;font-size:.92em;">
+          <li><strong>POCUS 是身體檢查的延伸</strong>：治療中的醫師在床邊、10 分鐘內回答幾個有或沒有的問題，只找明顯異常。</li>
+          <li><strong>不取代完整影像</strong>：穩定後再做完整超音波、心臟超音波、三個角度的 X 光或 CT；POCUS 也適合追蹤已知病灶。</li>
+          <li><strong>病患怎麼舒服就怎麼掃</strong>：趴、站、側躺都可以，很少剃毛，用酒精當介質。</li>
+        </ul></div>
+        <div class="card"><h4>急診怎麼做</h4><ol style="margin:6px 0 0;padding-left:1.2em;line-height:1.75;font-size:.92em;">
+          <li>呼吸窘迫：先問有沒有胸水、氣胸、濕肺、心包積液、左心房擴大；胸水 &gt; 10 mm 就做診斷兼治療性穿刺（心臟後方、胸腔腹側 1/3）。</li>
+          <li>左心房：右側胸骨旁短軸「賓士標誌」切面，LA:Ao 正常約 1:1，<strong>&gt; 1.6:1 為擴大</strong> → 支持給利尿劑。</li>
+          <li>休克或倒下：AFAST 看腹水並引導穿刺；從橫膈肝臟切面往上看心包；看膽囊壁水腫（&gt; 2 mm）。</li>
+          <li>心包積液合併填塞 → 先排除凝血異常，再做超音波引導心包穿刺。</li>
+          <li>外傷：體腔液要抽出來分析，和血液比較肌酸酐與鉀，別只想到出血。</li>
+        </ol></div>
+        <div class="card"><h4>值得記的數字與工具</h4><ul style="margin:6px 0 0;padding-left:1.1em;line-height:1.75;font-size:.92em;">
+          <li><strong>tFAST</strong>：兩側胸管位置（CTS）＋心包位置（PCS）四點；<strong>VetBLUE</strong>：每側四點看肺。</li>
+          <li><strong>A 線</strong>＝正常充氣肺的回音；<strong>B 線</strong>增加＝濕肺（心衰竭、肺炎、出血等）。</li>
+          <li><strong>膽囊壁水腫</strong>：過敏性休克、心包積液、右心疾病，也見於膽囊炎、輸血、鎮靜麻醉。</li>
+          <li>學習資源：Calgary Veterinary POCUS Academy（線上）、Lisciandro 與 Boysen 的 POCUS 教科書。</li>
+        </ul></div>
+      </div>
+
+      <h3 style="margin:18px 0 10px;">五個重點</h3>
+      <div class="alert alert-info">
+        <div class="alert-label">重點</div>
+        <ul style="margin:8px 0 0 0;padding-left:1.2em;line-height:1.85;">
+          <li><strong>先想好要問什麼：</strong>依病患表現挑出相關的是非題，再選掃描位置。回答「有沒有腫塊」和「描述腫塊、找起源器官」是兩回事，後者要靠穩定後的完整影像。</li>
+          <li><strong>呼吸窘迫的貓先少碰：</strong>病例 1 的貓呼吸 60 次、心跳 220、低體溫，處理要低緊迫；POCUS 在牠趴著時就能看到胸水與左心房擴大，支持心衰竭，馬上給氧、butorphanol、furosemide。</li>
+          <li><strong>心包積液會讓人突然倒下：</strong>病例 2 的拉不拉多心音模糊、脈搏弱、腹部有液體波；橫膈肝臟切面利用肝臟與膽囊當聲窗就能看到心包積液。犬的心包積液多半是腫瘤（血管肉瘤或心基部腫瘤）。</li>
+          <li><strong>外傷的腹水不一定是血：</strong>病例 3 的巴哥腹水分數 4/4，腹水肌酸酐 1763 vs 血液 317 µmol/L、鉀 16.7 vs 6.8 mmol/L → 尿腹；手術發現膀胱完全撕脫，接回尿道後隔天就能走。</li>
+          <li><strong>胸腔掃描也要注意：</strong>滑動徵象存在＝那個位置沒有氣胸；B 線代表濕肺（外傷時可能是肺挫傷）；心室看起來「空空的」提示前負荷不足。</li>
+        </ul>
+      </div>
+      <div class="alert alert-warn">
+        <div class="alert-label">資料來源說明</div>
+        <p>這一堂<strong>錄音失敗</strong>：檔案 1 小時 17 分，只有開頭約 4 分鐘、以及零星幾十秒有聲音，其餘全是靜音。所以本頁幾乎全部依投影片與文字講義整理，講者在病例中怎麼一步步推理，我只能從投影片上的文字與影像推，這些地方我會寫「投影片顯示」。尿腹的判讀標準是我的補充，不是講者說的。</p>
+      </div>
+    </div>
+
+    <!-- TALKS -->
+    <div class="section" id="section-talks">
+      <div class="section-head"><div class="section-num">2</div><h2>講者與課程架構 <span style="font-weight:400;font-size:.62em;opacity:.75;">Speaker and outline</span></h2></div>
+      <p>Corrin Boyd，BVMS、PhD、DACVECC，澳洲 Murdoch University 急診重症資深講師。講者在開頭說明這堂偏實作、以病例為主，比較少研究與理論；她曾擔任 Calgary POCUS 訓練學院的助理講師（利益揭露），推薦該學院的線上課程與 Søren Boysen 醫師的實作課。影像來自 Murdoch 大學動物醫院的影像科與急診重症科，部分來自教科書。<a class="tx-link" href="../../研討會講義/FASAVA2026/逐字稿/1102_A_3_Boyd_%E9%80%90%E5%AD%97%E7%A8%BF%E9%96%B1%E8%AE%80%E7%89%88.html#t=0" title="開啟逐字稿閱讀版">錄音 0:00</a></p>
+      <p>學習目標：說明胸腔 POCUS 如何判斷肋膜腔疾病（積液、氣胸）與濕肺；心臟 POCUS 如何判斷心包積液、左心房擴大與收縮功能不良；腹腔 POCUS 如何判斷腹腔積液並檢查膽囊、脾臟、肝臟。<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=2" data-label="第3講 p.2">第3講 p.2</a></p>
+    </div>
+
+    <!-- CONCEPT -->
+    <div class="section" id="section-concept">
+      <div class="section-head"><div class="section-num">3</div><h2>POCUS 是是非題 <span style="font-weight:400;font-size:.62em;opacity:.75;">POCUS vs complete ultrasound</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=5" data-label="第3講 p.5">第3講 p.5–8</a>、<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_proceedings.pdf#page=1" data-label="第3講文字講義 p.1">第3講文字講義 p.1</a></p>
+      <p>文字講義的定義（引 Boysen）：POCUS 是<strong>由主治醫師在病患旁取得、判讀並立即整合進臨床</strong>的超音波，目標是回答一個或一系列聚焦的問題，而不是由專科醫師評估一個器官的所有構造。從 FAST（創傷聚焦超音波）演變而來。</p>
+      <figure class="figure">
+        <img src="img/boyd_pocus/L3_p05.jpg" alt="完整超音波 vs POCUS（一）" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>完整超音波 vs POCUS（一）</strong>　完整檢查：每個器官仔細掃、正常也要記錄、描述所有明顯與細微異常、給診斷或鑑別。POCUS：用特定掃描技術回答特定的是非題，只抓明顯異常。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第3講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=5" data-label="第3講 p.5">講義第 5 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>完整超音波</th><th>POCUS</th></tr></thead>
+          <tbody>
+            <tr><td>訓練</td><td>大量訓練與經驗，最好是放射專科醫師</td><td>針對個別項目訓練，較快學會；通常是治療的醫師</td></tr>
+            <tr><td>時間</td><td>30–60 分鐘</td><td>&lt; 10 分鐘</td></tr>
+            <tr><td>準備</td><td>剃毛、鎮靜、固定姿勢</td><td>± 剃毛與鎮靜，病患最舒服的姿勢</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="figure">
+        <img src="img/boyd_pocus/L3_p07.jpg" alt="POCUS 與其他影像互補" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>POCUS 與其他影像互補</strong>　POCUS → 其他影像：例如 POCUS 發現腹水與可能的腫塊 → 穩定、抽液 → 穩定後做完整腹部超音波或 CT。反過來，完整影像找到的問題可以用 POCUS 追蹤：例如 X 光已詳細記錄的肺炎，用 POCUS 看有沒有進展，變化大再重拍 X 光。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第3講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=7" data-label="第3講 p.7">講義第 7 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <p><strong>探頭與設定</strong>：大部分用凸面（curvilinear）探頭，前腹要從肋骨下方往上看；中後腹某些構造（如腸道）可以換線性探頭看細節。依深度調頻率，重要設定是深度、增益、頻率。<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=8" data-label="第3講 p.8">第3講 p.8</a></p>
+    </div>
+
+    <!-- THORAX -->
+    <div class="section" id="section-thorax">
+      <div class="section-head"><div class="section-num">4</div><h2>胸腔 POCUS：方法與六個問題 <span style="font-weight:400;font-size:.62em;opacity:.75;">Thoracic POCUS</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=14" data-label="第3講 p.14">第3講 p.14–27</a>、<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=33" data-label="第3講 p.33">第3講 p.33–36</a>、<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_proceedings.pdf#page=2" data-label="第3講文字講義 p.2">第3講文字講義 p.2</a></p>
+      <p>胸腔 POCUS 是身體檢查的延伸，微創、對病患緊迫小，可以快速診斷致命狀況（有人認為能救命），但通常不取代正式心臟超音波、三個角度的胸腔 X 光或 CT。</p>
+      <h3>三種方法</h3>
+      <ul style="margin:0 0 8px 0;padding-left:1.2em;line-height:1.85;">
+        <li><strong>tFAST</strong>（胸腔創傷聚焦超音波）：最早的方法，延伸成 tFAST³（外傷 Trauma、分流 Triage、追蹤 Tracking）。</li>
+        <li><strong>VetBLUE</strong>（獸醫床邊肺部超音波）：擴大到看肺。</li>
+        <li><strong>滑動掃描／延伸掃描</strong>：例如 Vezzosi 的方法，每個肋間都從背側往腹側掃，比 VetBLUE 更完整（Rigot 等，JVECC 2024）。</li>
+      </ul>
+      <p>依病例調整方法。病患用最舒服的姿勢（趴、站、側躺——側躺要換邊，注意貼地側的肺塌陷）；目標 5 分鐘內、很少剃毛、酒精 ± 凝膠、凸面探頭、腹部設定。</p>
+      <figure class="figure">
+        <img src="img/boyd_pocus/L3_p19.jpg" alt="tFAST 四點" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>tFAST 四點</strong>　兩側胸管位置（chest tube site, CTS，肺只做橫切）與兩側心包位置（pericardial site, PCS，橫切與縱切）。找氣胸（特別是 CTS，游離氣體往背側跑）、胸水、心包積液（PCS）。（Lisciandro 等，JVECC 2008）</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第3講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=19" data-label="第3講 p.19">講義第 19 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <figure class="figure">
+        <img src="img/boyd_pocus/L3_p20.jpg" alt="VetBLUE 八點" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>VetBLUE 八點</strong>　每側四點：後葉、肺門周圍、中葉、前葉。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第3講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=20" data-label="第3講 p.20">講義第 20 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <h3>六個第一線問題</h3>
+      <figure class="figure">
+        <img src="img/boyd_pocus/L3_p22.jpg" alt="胸腔 POCUS 的是非題" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>胸腔 POCUS 的是非題</strong>　① 有沒有胸水？② 有沒有氣胸？③ 有沒有濕肺？④ 肺表面有沒有其他病變（結節、實質化）？⑤ 有沒有心包積液？⑥ 有沒有左心房擴大？</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第3講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=22" data-label="第3講 p.22">講義第 22 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>問題</th><th>看什麼</th><th>第二線問題與下一步</th></tr></thead>
+          <tbody>
+            <tr><td>胸水</td><td>壁層與臟層肋膜之間的液體（無回音區）</td><td>多少、回音性、位置；&gt; 10 mm 做診斷與治療性穿刺，超音波引導在心臟與橫膈之間、胸腔腹側 1/3</td></tr>
+            <tr><td>氣胸</td><td>滑動徵象消失</td><td>嚴重度、「肺點」在哪裡；追蹤復發、判斷哪側較嚴重</td></tr>
+            <tr><td>濕肺</td><td>B 線增加（氣液界面造成的偽影）</td><td>在哪些區域、局部或全面——幫助排列鑑別（左心衰竭、肺炎、出血等）</td></tr>
+            <tr><td>其他肺表面病變</td><td>嚴重：實質化（肝樣化、組織徵象）；中度：碎片徵象（shred sign）；慢性：結節（腫瘤、肉芽腫）</td><td>穩定後完整影像</td></tr>
+            <tr><td>心包積液</td><td>心臟周圍液體</td><td>有沒有心包填塞、看得到腫塊嗎；超音波引導心包穿刺</td></tr>
+            <tr><td>左心房擴大</td><td>右側胸骨旁短軸「賓士標誌」切面 LA:Ao</td><td>正常約 1:1、<strong>&gt; 1.6:1 擴大</strong>；配合臨床與肺超音波，支持給利尿劑</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="figure">
+        <img src="img/boyd_pocus/L3_p26.jpg" alt="正常肋膜與肺" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>正常肋膜與肺</strong>　用肋骨的聲影定位、找出肋膜線；A 線是反覆回音偽影，代表正常充氣的肺；肋膜線深處的構造看不到。「Gator sign」：兩個肋骨聲影與中間的肋膜線像鱷魚的眼睛。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第3講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=26" data-label="第3講 p.26">講義第 26 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <figure class="figure">
+        <img src="img/boyd_pocus/L3_p27.jpg" alt="胸水" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>胸水</strong>　壁層與臟層肋膜之間的無回音區（Burnotte 等，Frontiers 2023）。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第3講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=27" data-label="第3講 p.27">講義第 27 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <figure class="figure">
+        <img src="img/boyd_pocus/L3_p35.jpg" alt="左心房擴大的判斷" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>左心房擴大的判斷</strong>　右側胸骨旁短軸心基部切面，左心房與主動脈直徑比 &gt; 1.6:1 為擴大。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第3講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=35" data-label="第3講 p.35">講義第 35 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <p>文字講義：完整心臟超音波與精確測量需要多年訓練，但研究顯示一般執業醫師可以被訓練來回答「左心房有沒有擴大」這個是非題，幫助判斷呼吸窘迫是不是心衰竭、下一步要不要給利尿劑。<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_proceedings.pdf#page=2" data-label="第3講文字講義 p.2">第3講文字講義 p.2</a></p>
+    </div>
+
+    <!-- ABDOMEN -->
+    <div class="section" id="section-abdomen">
+      <div class="section-head"><div class="section-num">5</div><h2>腹腔 POCUS：AFAST 與器官問題 <span style="font-weight:400;font-size:.62em;opacity:.75;">Abdominal POCUS</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=46" data-label="第3講 p.46">第3講 p.46–56</a>、<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_proceedings.pdf#page=1" data-label="第3講文字講義 p.1">第3講文字講義 p.1–2</a></p>
+      <figure class="figure">
+        <img src="img/boyd_pocus/L3_p46.jpg" alt="AFAST 四（或五）點" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>AFAST 四（或五）點</strong>　側躺、趴或站都可以；四點：橫膈肝臟（DH）、脾腎（SR）、膀胱結腸（CC）、肝腎（HR），第五點是肚臍；縱切與橫切兩個平面。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第3講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=46" data-label="第3講 p.46">講義第 46 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>問題（文字講義）</th><th>為什麼要問</th></tr></thead>
+          <tbody>
+            <tr><td>有沒有腹腔積液？</td><td>很多不穩定的急診病患有腹水（漏出液、滲出液、出血）；可以快速提示原因，並引導腹腔穿刺確認液體種類</td></tr>
+            <tr><td>有沒有膽囊壁水腫？</td><td>見於過敏性休克、心包積液、右心疾病（投影片另列膽囊炎、輸血、鎮靜麻醉）；看到要問有沒有過敏原暴露，並做胸腔 POCUS 看心臟與心包</td></tr>
+            <tr><td>後腔靜脈飽滿或塌陷、會不會隨呼吸塌陷？</td><td>急診很難判斷血管內容量，身體檢查會受疼痛與緊迫干擾；後腔靜脈提供非侵入的證據，判斷下一步是補液還是其他措施</td></tr>
+            <tr><td>有沒有明顯腫塊？</td><td>血腹時特別有用；「有沒有」不等於描述腫塊或找起源器官，POCUS 也不是篩檢轉移的工具</td></tr>
+            <tr><td>有沒有在產尿？</td><td>急性腎傷害或輸尿管阻塞會少尿或無尿；不方便立刻放導尿管時，用膀胱大小變化非侵入地判斷</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="figure">
+        <img src="img/boyd_pocus/L3_p49.jpg" alt="膽囊壁異常的原因" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>膽囊壁異常的原因</strong>　過敏性休克、心包積液、右心疾病、膽囊炎、輸血、鎮靜或麻醉；問題是「有沒有膽囊壁水腫」。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第3講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=49" data-label="第3講 p.49">講義第 49 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <figure class="figure">
+        <img src="img/boyd_pocus/L3_p51.jpg" alt="輕度膽囊壁水腫" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>輕度膽囊壁水腫</strong>　膽囊壁 &gt; 2 mm、出現雙層（暈環）。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第3講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=51" data-label="第3講 p.51">講義第 51 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <figure class="figure">
+        <img src="img/boyd_pocus/L3_p52.jpg" alt="嚴重膽囊壁水腫" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>嚴重膽囊壁水腫</strong>　膽囊壁明顯增厚分層。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第3講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=52" data-label="第3講 p.52">講義第 52 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <figure class="figure">
+        <img src="img/boyd_pocus/L3_p54.jpg" alt="後腔靜脈" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>後腔靜脈</strong>　在 DH 位置看後腔靜脈通過橫膈的寬度與隨呼吸的塌陷，評估容量狀態（第 2 節出血性休克也提到）。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第3講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=54" data-label="第3講 p.54">講義第 54 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <figure class="figure">
+        <img src="img/boyd_pocus/L3_p56.jpg" alt="從 DH 位置看心包積液" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>從 DH 位置看心包積液</strong>　肝臟與膽囊當聲窗，避開肺部空氣的干擾，往上透過橫膈看到心臟周圍的液體（引自 Lisciandro）。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第3講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=56" data-label="第3講 p.56">講義第 56 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+    </div>
+
+    <!-- BARNEY -->
+    <div class="section" id="section-barney">
+      <div class="section-head"><div class="section-num">6</div><h2>病例 1：呼吸窘迫的貓 <span style="font-weight:400;font-size:.62em;opacity:.75;">Case 1: Barney</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=10" data-label="第3講 p.10">第3講 p.10–40</a></p>
+      <div class="card"><h4>Barney，8 歲已結紮公家貓（DSH），完全室內</h4><p style="margin:6px 0 0;">2 天漸進性呼吸次數增加、呼吸用力、沉鬱、躲起來，之前健康。身體檢查：精神沉鬱、黏膜淡粉、<strong>心跳 220</strong>、沒有心雜音或奔馬音、股動脈脈搏難摸但後肢有運動功能且溫暖、<strong>呼吸 60 次、用力增加</strong>、腹側肺音可能減弱（聽診困難）、肛溫 36.6°C。</p></div>
+      <p>投影片的評估：<strong>呼吸窘迫是第一優先</strong>，處理要低緊迫；鑑別心因性 vs 非心因性呼吸困難；懷疑胸水。講者在錄音僅存的片段說：要盡量減少處理，以免讓已經低血氧的貓失代償。<a class="tx-link" href="../../研討會講義/FASAVA2026/逐字稿/1102_A_3_Boyd_%E9%80%90%E5%AD%97%E7%A8%BF%E9%96%B1%E8%AE%80%E7%89%88.html#t=1184" title="開啟逐字稿閱讀版">錄音 19:44</a></p>
+      <p>這隻貓最相關的是非題：<strong>有沒有胸水、有沒有濕肺、有沒有左心房擴大</strong>。</p>
+      <figure class="figure">
+        <img src="img/boyd_pocus/L3_p30.jpg" alt="回想胸水的 X 光樣子" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>回想胸水的 X 光樣子</strong>　心臟輪廓與橫膈邊界消失、肺葉邊緣「扇貝狀」、肺從胸壁退開、葉間裂線。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第3講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=30" data-label="第3講 p.30">講義第 30 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <figure class="figure">
+        <img src="img/boyd_pocus/L3_p32.jpg" alt="有胸水，接下來？" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>有胸水，接下來？</strong>　假設 &gt; 10 mm：做診斷性穿刺（液體分析找原因）與治療性穿刺（緩解呼吸窘迫）；超音波引導可提高安全與抽出量，通常在心臟與橫膈之間、胸腔腹側 1/3。照片中抽出的是乳糜。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第3講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=32" data-label="第3講 p.32">講義第 32 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <figure class="figure">
+        <img src="img/boyd_pocus/L3_p36.jpg" alt="左心房擴大：有" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>左心房擴大：有</strong>　LA:Ao 比值明顯 &gt; 1.6。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第3講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=36" data-label="第3講 p.36">講義第 36 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <p>投影片接著的建議：配合臨床症狀與肺超音波判讀，也可看心室游離壁厚度；有左心衰竭證據就持續給氧、furosemide；穩定且時間與費用允許時做完整心臟超音波。投影片引用了 2020 ACVIM 貓心肌病分類分期共識與 JFMS 2021 貓心肌病的概念文章。</p>
+      <figure class="figure">
+        <img src="img/boyd_pocus/L3_p39.jpg" alt="Barney 的後續治療" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>Barney 的後續治療</strong>　氧氣；butorphanol 0.2 mg/kg IM/IV 抗焦慮（需要時）；furosemide（0.5）1–2 mg/kg IV 需要時重複，直到呼吸 &lt; 40 次（貓劑量比犬低），之後降為每 8–12 小時，回家每 12 小時，依在家睡眠呼吸 &lt; 30 次調整；clopidogrel 37.5 mg PO 負荷劑量，之後 18.75 mg PO q24h 終身（可考慮做成膠囊）。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第3講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=39" data-label="第3講 p.39">講義第 39 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+    </div>
+
+    <!-- LABRADOR -->
+    <div class="section" id="section-labrador">
+      <div class="section-head"><div class="section-num">7</div><h2>病例 2：在院子倒下的拉不拉多 <span style="font-weight:400;font-size:.62em;opacity:.75;">Case 2: collapsed dog</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=41" data-label="第3講 p.41">第3講 p.41–59</a></p>
+      <div class="card"><h4>8 歲已結紮公拉不拉多，被發現倒在院子裡</h4><p style="margin:6px 0 0;">病史：異位性皮膚病，其他健康。初步評估：精神沉鬱、心跳 180–200、<strong>心音很難聽到</strong>、股動脈脈搏弱、黏膜很淡、CRT 3 秒、四肢冰冷、呼吸 48 次淺快、<strong>腹部膨大、有輕微液體波</strong>。</p></div>
+      <p>投影片評估：<strong>中到重度血管收縮性休克</strong>。初步治療：面罩給氧、放靜脈留置針、LRS 10 mL/kg 在 5–10 分鐘內給。初步診斷：靜脈血氣、PCV/TS、POCUS、CBC／生化。然後問：依鑑別診斷，要用 POCUS 回答哪些問題？</p>
+      <p>這隻狗的線索（心音模糊＋休克＋腹水）讓「有沒有心包積液」成為關鍵問題。不一定要把探頭放到心臟上：從 AFAST 的 DH 位置往上透過橫膈就能看到（見第 5 節截圖）。</p>
+      <figure class="figure">
+        <img src="img/boyd_pocus/L3_p59.jpg" alt="有心包積液，接下來？" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>有心包積液，接下來？</strong>　心包積液合併心包填塞可以解釋牠的心血管不穩定：先排除凝血異常（有就治療）；做治療性心包穿刺，用超音波找最佳窗口；之後可能需要更多影像與檢查找原因——犬多半是腫瘤（血管肉瘤或心基部腫瘤）。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第3講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=59" data-label="第3講 p.59">講義第 59 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <p>投影片第 57 頁：評估心包填塞（心包積液造成心臟充盈與心輸出量受損，是一種阻塞性休克），依據身體檢查的灌流受損與超音波發現。</p>
+    </div>
+
+    <!-- PEPPA -->
+    <div class="section" id="section-peppa">
+      <div class="section-head"><div class="section-num">8</div><h2>病例 3：被車輾過的巴哥 <span style="font-weight:400;font-size:.62em;opacity:.75;">Case 3: Peppa, blunt trauma</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=60" data-label="第3講 p.60">第3講 p.60–79</a></p>
+      <div class="card"><h4>Peppa，3 歲已結紮母巴哥混種，在車道上被車輾過</h4><p style="margin:6px 0 0;">13.3 kg、體溫 37.4°C、心跳 168、脈搏細弱、黏膜淡粉、CRT 2 秒、呼吸 44 次、用力增加。初步治療：面罩給氧、靜脈留置針、LRS 10 mL/kg 推注、止痛 methadone 0.2 mg/kg IV。初步診斷：靜脈血氣、PCV/TS、CBC／生化、POCUS。</p></div>
+      <figure class="figure">
+        <img src="img/boyd_pocus/L3_p64.jpg" alt="AFAST：腹水分數 4/4" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>AFAST：腹水分數 4/4</strong>　肝腎（HR）與脾腎（SR）切面都看到游離液體；四個位置都有，腹水分數 4/4。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第3講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=64" data-label="第3講 p.64">講義第 64 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <p>胸腔 POCUS 問：有沒有氣胸、有沒有濕肺。</p>
+      <figure class="figure">
+        <img src="img/boyd_pocus/L3_p66.jpg" alt="滑動徵象存在" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>滑動徵象存在</strong>　肋膜線隨呼吸滑動，代表這個位置沒有氣胸。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第3講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=66" data-label="第3講 p.66">講義第 66 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <figure class="figure">
+        <img src="img/boyd_pocus/L3_p67.jpg" alt="滑動徵象存在，但有 B 線" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>滑動徵象存在，但有 B 線</strong>　有濕肺；外傷病患要想到肺挫傷（投影片沒寫原因，這是我的推論）。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第3講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=67" data-label="第3講 p.67">講義第 67 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <figure class="figure">
+        <img src="img/boyd_pocus/L3_p68.jpg" alt="心臟「沒裝滿」" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>心臟「沒裝滿」</strong>　心室腔小、看起來空，提示前負荷不足（低血容）。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第3講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=68" data-label="第3講 p.68">講義第 68 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <h3>血液與腹水分析</h3>
+      <figure class="figure">
+        <img src="img/boyd_pocus/L3_p71.jpg" alt="血液 vs 腹水" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>血液 vs 腹水</strong>　血液：PCV 50%、K 6.8、pH 7.083、HCO₃⁻ 10.4、BE −17.5、肌酸酐 317 µmol/L。腹水：PCV 10%、K 16.7、肌酸酐 1763 µmol/L。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第3講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=71" data-label="第3講 p.71">講義第 71 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <p>判讀：腹水的 PCV 只有 10%，<strong>不是出血</strong>；腹水的肌酸酐約為血液的 5.6 倍、鉀約 2.5 倍 → <strong>尿腹（uroabdomen）</strong>。血液有高血鉀、嚴重代謝性酸中毒、氮血症。X 光與手術發現<strong>膀胱完全撕脫</strong>，膀胱接回尿道，隔天就能起來走動。</p>
+      <div class="alert alert-info"><div class="alert-label">我的補充：尿腹的判斷標準</div><p>常用標準（犬）：腹水與周邊血液的肌酸酐比 &gt; 2:1、鉀比 &gt; 1.4:1 支持尿腹（Schmiedt 等 2001，JVECC；這不是講者投影片的內容，數字請以原文為準）。高血鉀會造成心律不整，穩定期間要處理高血鉀並引流腹水，手術前先把電解質與酸鹼矯正到可接受。</p></div>
+      <figure class="figure">
+        <img src="img/boyd_pocus/L3_p72.jpg" alt="X 光" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>X 光</strong>　側面腹部 X 光（腹部細節變差）。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第3講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L3_POCUS_slides.pdf#page=72" data-label="第3講 p.72">講義第 72 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+    </div>
+
+    <!-- FURTHER -->
+    <div class="section" id="section-further">
+      <div class="section-head"><div class="section-num">9</div><h2>延伸學習與查找方向 <span style="font-weight:400;font-size:.62em;opacity:.75;">Further study</span></h2></div>
+      <p>POCUS 是動手的技術，講者說聽課只能起步。以下是學習路徑與值得讀的資料。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>主題</th><th>為什麼值得</th><th>從哪裡找</th></tr></thead>
+          <tbody>
+            <tr><td>系統化線上課程</td><td>講者推薦（有利益揭露）</td><td>Calgary Veterinary POCUS Academy：<a href="https://www.calgaryvpocusacademy.com" target="_blank" rel="noopener">calgaryvpocusacademy.com</a></td></tr>
+            <tr><td>教科書</td><td>文字講義推薦</td><td>Lisciandro GR（編）《Point-of-Care Ultrasound Techniques for the Small Animal Practitioner》（Wiley 2021）；Boysen S、Gommeren K、Chalhoub S（編）《The Essentials of Veterinary Point of Care Ultrasound: Pleural Space and Lung》（Edra 2022）</td></tr>
+            <tr><td>tFAST、VetBLUE 原始方法</td><td>知道每個點的位置與定義</td><td>Lisciandro 等 2008（JVECC，tFAST）；VetBLUE 相關文章</td></tr>
+            <tr><td>滑動掃描</td><td>比 VetBLUE 更完整</td><td>Rigot 等 2024（JVECC）</td></tr>
+            <tr><td>LA:Ao 與一般醫師的判讀能力</td><td>文字講義說一般醫師可以學會判斷左心房擴大</td><td>搜尋 focused cardiac ultrasound general practitioners left atrial enlargement dogs cats</td></tr>
+            <tr><td>貓心肌病</td><td>病例 1 投影片引用</td><td>2020 ACVIM 貓心肌病分類、診斷與治療共識（JVIM 2020;34:1062–1077）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="alert alert-warn"><div class="alert-label">可以回院內做的事</div><p>① 每隻急診病患在初步評估時順手做 AFAST＋tFAST，先累積「正常」的樣子；② 把六個胸腔問題與五個腹腔問題做成急診區的小卡；③ 健康動物或穩定住院病患身上練習右側胸骨旁短軸量 LA:Ao；④ 體腔液一律留樣做 PCV、肌酸酐、鉀，和血液比較。</p></div>
+    </div>
+
+    <!-- GLOSSARY -->
+    <div class="section" id="section-glossary">
+      <div class="section-head"><div class="section-num">10</div><h2>縮寫與名詞對照 <span style="font-weight:400;font-size:.62em;opacity:.75;">Glossary</span></h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>縮寫／名詞</th><th>英文全名</th><th>中文</th></tr></thead>
+          <tbody>
+            <tr><td>POCUS</td><td>Point-of-care ultrasound</td><td>床邊超音波</td></tr>
+            <tr><td>FAST</td><td>Focused assessment with sonography for trauma</td><td>創傷聚焦超音波</td></tr>
+            <tr><td>AFAST／tFAST</td><td>Abdominal／Thoracic FAST</td><td>腹腔／胸腔 FAST</td></tr>
+            <tr><td>VetBLUE</td><td>Veterinary bedside lung ultrasound exam</td><td>獸醫床邊肺部超音波</td></tr>
+            <tr><td>CTS／PCS</td><td>Chest tube site／Pericardial site</td><td>胸管位置／心包位置</td></tr>
+            <tr><td>DH／SR／CC／HR</td><td>Diaphragmatico-hepatic／Spleno-renal／Cysto-colic／Hepato-renal</td><td>橫膈肝臟／脾腎／膀胱結腸／肝腎切面</td></tr>
+            <tr><td>A 線／B 線</td><td>A lines／B lines</td><td>水平反覆回音（正常充氣肺）／垂直雷射狀偽影（濕肺）</td></tr>
+            <tr><td>Glide sign</td><td>—</td><td>滑動徵象（肋膜線隨呼吸滑動）</td></tr>
+            <tr><td>Lung point</td><td>—</td><td>肺點（氣胸與正常肺的交界）</td></tr>
+            <tr><td>Shred sign</td><td>—</td><td>碎片徵象（部分實質化的肺表面）</td></tr>
+            <tr><td>LA:Ao</td><td>Left atrium to aorta ratio</td><td>左心房與主動脈比</td></tr>
+            <tr><td>LCHF</td><td>Left-sided congestive heart failure</td><td>左側鬱血性心衰竭</td></tr>
+            <tr><td>PCE</td><td>Pericardial effusion</td><td>心包積液</td></tr>
+            <tr><td>CVC</td><td>Caudal vena cava</td><td>後腔靜脈</td></tr>
+            <tr><td>VBG</td><td>Venous blood gas</td><td>靜脈血氣</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="section" id="section-quiz">
+      <div class="section-head"><div class="section-num">11</div><h2>練習題 <span style="font-weight:400;font-size:.62em;opacity:.75;">Practice questions</span></h2></div>
+      <p class="section-desc">臨床情境題，先自己作答再展開答案。</p>
+
+      <div class="quiz-item">
+        <span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q1. 一隻 10 歲室內貓張口呼吸、呼吸 70 次，你想拍 X 光確認是不是心衰竭。為什麼講者會建議先做 POCUS？要回答哪些問題？</div>
+        <details class="quiz-reveal"><summary></summary>
+          <p class="quiz-explain">呼吸窘迫的貓處理要低緊迫，拍 X 光的保定可能讓牠失代償；POCUS 可以在牠趴著、5 分鐘內完成。問：有沒有胸水（&gt; 10 mm 就超音波引導穿刺，同時診斷與治療）、有沒有氣胸、有沒有濕肺（B 線分布）、有沒有心包積液、有沒有左心房擴大（LA:Ao &gt; 1.6:1）。胸水＋左心房擴大支持心衰竭，給氧、butorphanol 0.2 mg/kg、furosemide 1–2 mg/kg IV 重複到呼吸 &lt; 40 次；穩定後再做 X 光與完整心臟超音波。</p>
+        </details>
+      </div>
+
+      <div class="quiz-item">
+        <span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q2. 一隻 9 歲黃金獵犬突然倒下，心音模糊、脈搏弱、黏膜蒼白、腹部有液體波。你手上只有凸面探頭，牠趴著不想動。怎麼最快確認心包積液？確認後怎麼做？</div>
+        <details class="quiz-reveal"><summary></summary>
+          <p class="quiz-explain">從 AFAST 的橫膈肝臟（DH）位置，把探頭往頭側透過橫膈，利用肝臟與膽囊當聲窗，避開肺的空氣，就能看到心包積液；也可以在心包位置（PCS）看。同時看膽囊壁水腫（心包積液可造成）。確認後評估心包填塞（灌流差＋超音波發現），先排除凝血異常，再做超音波引導的治療性心包穿刺；之後找原因，犬多半是腫瘤（血管肉瘤或心基部腫瘤）。腹水也要穿刺分析。</p>
+        </details>
+      </div>
+
+      <div class="quiz-item">
+        <span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q3. 一隻犬被蜜蜂叮後 30 分鐘倒下、休克，皮膚沒有蕁麻疹。POCUS 可以提供什麼線索？</div>
+        <details class="quiz-reveal"><summary></summary>
+          <p class="quiz-explain">看膽囊壁水腫：犬的過敏性休克常見膽囊壁水腫（&gt; 2 mm、雙層暈環），能支持診斷，提示要追問過敏原暴露。犬的過敏性休克可以沒有皮膚症狀（第 1 節 Fosset 等的研究也提到）。看到膽囊壁水腫也要做胸腔 POCUS 排除心包積液與右心疾病。</p>
+        </details>
+      </div>
+
+      <div class="quiz-item">
+        <span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q4. 一隻被車撞的犬 AFAST 四個點都有液體，同事說「血腹，準備輸血」。你要先做什麼？如果腹水 PCV 8%、肌酸酐是血液的 5 倍、鉀是 2.5 倍呢？</div>
+        <details class="quiz-reveal"><summary></summary>
+          <p class="quiz-explain">先在 POCUS 引導下穿刺，確認液體種類（文字講義與第 2 節都說治療出血性休克前應先穿刺確認是血）。腹水 PCV 只有 8%、肌酸酐與鉀都明顯高於血液 → 尿腹（常用標準：肌酸酐比 &gt; 2:1、鉀比 &gt; 1.4:1，這是我的補充）。下一步：處理高血鉀與酸中毒、引流腹水、止痛、尋找泌尿道破裂位置（顯影或手術）；Peppa 是膀胱完全撕脫，手術接回尿道。</p>
+        </details>
+      </div>
+
+      <div class="quiz-item">
+        <span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q5. 一隻外傷犬呼吸用力，tFAST 在兩側胸管位置都看到肋膜線滑動，但右側有好幾條 B 線。你的判讀？</div>
+        <details class="quiz-reveal"><summary></summary>
+          <p class="quiz-explain">滑動徵象存在代表該位置沒有氣胸（氣胸時游離氣體往背側跑，CTS 最容易看到）。B 線增加代表濕肺（肺泡間質症候群）；外傷病患要想到肺挫傷，其他鑑別如出血、吸入性肺炎、心衰竭。記錄 B 線的位置，可用 POCUS 追蹤變化，穩定後做三個角度的胸腔 X 光。</p>
+        </details>
+      </div>
+
+      <div class="quiz-item">
+        <span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q6. POCUS 在一隻血腹犬的脾臟看到一顆腫塊。飼主問「是不是癌症、有沒有轉移？」你怎麼回答？</div>
+        <details class="quiz-reveal"><summary></summary>
+          <p class="quiz-explain">POCUS 只回答「有沒有明顯腫塊」，不能描述腫塊特性、不一定能確定起源器官，也不是篩檢轉移的工具。先穩定病患並處理出血（第 2 節），穩定後再做完整腹部超音波、胸腔 X 光或 CT 評估轉移與手術計畫。要讓飼主知道目前的資訊有限。</p>
+        </details>
+      </div>
+    </div>
+
+    <!-- REFERENCES -->
+    <div class="section" id="section-references">
+      <div class="section-head"><div class="section-num">12</div><h2>參考資料 <span style="font-weight:400;font-size:.62em;opacity:.75;">References</span></h2></div>
+      <h3>課程資料</h3>
+      <ul style="padding-left:1.2em;line-height:1.85;">
+        <li>Boyd C. Point of care ultrasound in emergency practice. FASAVA 2026, Taipei, 2 Nov 2026（投影片 81 頁、文字講義 3 頁；錄音大部分失敗）。</li>
+      </ul>
+      <h3>講者推薦</h3>
+      <ul style="padding-left:1.2em;line-height:1.85;">
+        <li>Boysen S, Gommeren K, Chalhoub S, eds. (2022). <em>The Essentials of Veterinary Point of Care Ultrasound: Pleural Space and Lung</em>. Edra.</li>
+        <li>Lisciandro GR, ed. (2021). <em>Point-of-Care Ultrasound Techniques for the Small Animal Practitioner</em>. Wiley.</li>
+        <li>Calgary Veterinary POCUS Academy. <a href="https://www.calgaryvpocusacademy.com" target="_blank" rel="noopener">https://www.calgaryvpocusacademy.com</a></li>
+      </ul>
+      <h3>投影片引用（書目依投影片，我未逐篇查證）</h3>
+      <ul style="padding-left:1.2em;line-height:1.85;">
+        <li>Lisciandro GR, et al. (2008). tFAST. <em>Journal of Veterinary Emergency and Critical Care</em>.</li>
+        <li>Rigot M, et al. (2024). <em>Journal of Veterinary Emergency and Critical Care</em>（肺部超音波滑動掃描方法）.</li>
+        <li>Burnotte P, et al. (2023). <em>Frontiers in Veterinary Science</em>（胸水超音波影像）.</li>
+        <li>Luis Fuentes V, et al. (2020). ACVIM consensus statement guidelines for the classification, diagnosis, and management of cardiomyopathies in cats. <em>JVIM, 34</em>, 1062–1077.</li>
+      </ul>
+      <h3>我的補充</h3>
+      <ul style="padding-left:1.2em;line-height:1.85;">
+        <li>Schmiedt C, Tobias KM, Otto CM. (2001). Evaluation of abdominal fluid:peripheral blood creatinine and potassium ratios for diagnosis of uroperitoneum in dogs. <em>Journal of Veterinary Emergency and Critical Care, 11</em>(4), 275–280.（書目憑記憶，未查證）</li>
+      </ul>
+    </div>
+
+    <footer class="note-footer">
+      本頁整理自 FASAVA 2026 台北 Corrin Boyd 醫師的投影片與文字講義（錄音大部分失敗），投影片經講者同意轉載（依使用者回報）；僅供院內教學複習使用，不作為正式診斷或用藥依據。
+    </footer>
+
+  </main>
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+  document.querySelectorAll('nav.toc a.toc-sub').forEach(x => x.classList.toggle('open', x.dataset.sec === id));
+}
+function goSub(hid) {
+  const el = document.getElementById(hid);
+  if (el) el.scrollIntoView({ block: 'start' });
+  document.querySelectorAll('nav.toc a.toc-sub').forEach(x => x.classList.toggle('active', x.id === 'nav-' + hid));
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+  const hio = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) document.querySelectorAll('nav.toc a.toc-sub').forEach(x => x.classList.toggle('active', x.id === 'nav-' + e.target.id)); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  document.querySelectorAll('.section h3[id^="h3-"]').forEach(h => hio.observe(h));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  abstract: '重點摘要',
+  talks: '講者與課程架構',
+  concept: 'POCUS 是是非題',
+  thorax: '胸腔 POCUS：方法與六個問題',
+  abdomen: '腹腔 POCUS：AFAST 與器官問題',
+  barney: '病例 1：呼吸窘迫的貓',
+  labrador: '病例 2：在院子倒下的拉不拉多',
+  peppa: '病例 3：被車輾過的巴哥',
+  further: '延伸學習與查找方向',
+  glossary: '縮寫與名詞對照',
+  quiz: '練習題',
+  references: '參考資料'
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js?v=4"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+<script src="../FASAVA2026/fasava-files.js?v=3"></script>
+<script src="../assets/fasava-sources.js?v=3"></script>
+<script src="../assets/pdf-panel.js?v=3"></script>
+
+</body>
+</html>

@@ -1,5 +1,5 @@
 /* 自動產生，勿手改：python3 DVM-note/_scripts/build_fasava_files.py
-   key＝日期|廳|節（0＝放在廳資料夾、沒分節）；值＝[種類 pdf/audio/text, 顯示名稱, 相對於 2026 Fasava 的路徑] */
+   key＝日期|廳|節（0＝放在廳資料夾、沒分節）；值＝[種類 pdf/audio/text/read（逐字稿閱讀版，build_fasava_transcripts.py 產生）, 顯示名稱, 相對於 2026 Fasava 的路徑（閱讀版是 ../逐字稿/…）] */
 const FASAVA_FILES = {
  "1031|A|1": [
   [
@@ -51,6 +51,11 @@ const FASAVA_FILES = {
    "pdf",
    "Lecture 3 Radiographic imaging for vomiting dogs and cats",
    "1031（六）/C廳/第3節 1400-1530 放射影像學 Hock Gan Heng/Lecture 3 Radiographic imaging for vomiting dogs and cats.pdf"
+  ],
+  [
+   "read",
+   "10月31日 下午2_01_逐字稿閱讀版",
+   "../逐字稿/1031_C_3_Heng_逐字稿閱讀版.html"
   ]
  ],
  "1031|C|4": [
@@ -68,6 +73,11 @@ const FASAVA_FILES = {
    "pdf",
    "Lecture 4 Imaging approach for the coughing dogs and cats 2",
    "1031（六）/C廳/第4節 1600-1730 放射影像學 Hock Gan Heng/Lecture 4 Imaging approach for the coughing dogs and cats 2.pdf"
+  ],
+  [
+   "read",
+   "10月31日 下午4_04_逐字稿閱讀版",
+   "../逐字稿/1031_C_4_Heng_逐字稿閱讀版.html"
   ]
  ],
  "1031|C|1": [
@@ -85,6 +95,11 @@ const FASAVA_FILES = {
    "pdf",
    "Lecture 1 Thoracic radiology 101 copy",
    "1031（六）/C廳/第1節 0900-1000 放射影像學 Hock Gan Heng/Lecture 1 Thoracic radiology 101 copy.pdf"
+  ],
+  [
+   "read",
+   "10月31日 上午9_03_逐字稿閱讀版",
+   "../逐字稿/1031_C_1_Heng_逐字稿閱讀版.html"
   ]
  ],
  "1031|C|2": [
@@ -102,6 +117,11 @@ const FASAVA_FILES = {
    "pdf",
    "Lecture 2 Abdominal Radiology 101 copy",
    "1031（六）/C廳/第2節 1015-1115 放射影像學 Hock Gan Heng/Lecture 2 Abdominal Radiology 101 copy.pdf"
+  ],
+  [
+   "read",
+   "10月31日 上午10_22_逐字稿閱讀版",
+   "../逐字稿/1031_C_2_Heng_逐字稿閱讀版.html"
   ]
  ],
  "1031|D|2": [
@@ -271,6 +291,11 @@ const FASAVA_FILES = {
    "pdf",
    "Part 2  Clinical Excellence in Kidney Disease Strategic Diagnostic and Clinical Management Approaches for Feline Polycystic Kidney Disease",
    "1101（日）/C廳/第4節 1600-1730 腎臟學 Saori Kobayashi-Yamashita/Part 2  Clinical Excellence in Kidney Disease Strategic Diagnostic and Clinical Management Approaches for Feline Polycystic Kidney Disease.pdf"
+  ],
+  [
+   "read",
+   "11月1日 下午4_01_逐字稿閱讀版",
+   "../逐字稿/1101_C_4_KobayashiYamashita_逐字稿閱讀版.html"
   ]
  ],
  "1101|C|3": [
@@ -288,6 +313,11 @@ const FASAVA_FILES = {
    "pdf",
    "Part 1 _ Clinical Excellence in Renal Disease Integrating nutrition in kidney disease management",
    "1101（日）/C廳/第3節 1400-1530 腎臟學 Michal Jank/Part 1 _ Clinical Excellence in Renal Disease Integrating nutrition in kidney disease management.pdf"
+  ],
+  [
+   "read",
+   "11月1日 下午2_01_逐字稿閱讀版",
+   "../逐字稿/1101_C_3_Jank_逐字稿閱讀版.html"
   ]
  ],
  "1101|C|2": [
@@ -312,6 +342,11 @@ const FASAVA_FILES = {
    "pdf",
    "Therapeutics in chronic pain management_shared",
    "1101（日）/D廳/第2節 1100-1230 疼痛管理 Paulo Steagall/Therapeutics in chronic pain management_shared.pdf"
+  ],
+  [
+   "read",
+   "11月1日 上午11_00_逐字稿閱讀版",
+   "../逐字稿/1101_D_2_Steagall_逐字稿閱讀版.html"
   ]
  ],
  "1101|D|3": [
@@ -341,6 +376,11 @@ const FASAVA_FILES = {
    "pdf",
    "Monoclonal antibodies anti-NGF_a new era for the management of OA_shared",
    "1101（日）/D廳/第1節 0900-1030 疼痛管理 Paulo Steagall/Monoclonal antibodies anti-NGF_a new era for the management of OA_shared.pdf"
+  ],
+  [
+   "read",
+   "11月1日 上午9_01_逐字稿閱讀版",
+   "../逐字稿/1101_D_1_Steagall_逐字稿閱讀版.html"
   ]
  ],
  "1101|D|4": [
@@ -479,6 +519,11 @@ const FASAVA_FILES = {
    "pdf",
    "PROCEEDINGS Trauma and hemorrhagic shock",
    "1102（一）/A廳/第2節 1100-1230 急診 Corrin Boyd/PROCEEDINGS Trauma and hemorrhagic shock.pdf"
+  ],
+  [
+   "read",
+   "11月2日 上午11_00_逐字稿閱讀版",
+   "../逐字稿/1102_A_2_Boyd_逐字稿閱讀版.html"
   ]
  ],
  "1102|A|1": [
@@ -501,6 +546,11 @@ const FASAVA_FILES = {
    "pdf",
    "PROCEEDINGS Evidence based medicine",
    "1102（一）/A廳/第1節 0900-1030 急診 Corrin Boyd/PROCEEDINGS Evidence based medicine.pdf"
+  ],
+  [
+   "read",
+   "11月2日 上午9_03_逐字稿閱讀版",
+   "../逐字稿/1102_A_1_Boyd_逐字稿閱讀版.html"
   ]
  ],
  "1102|A|4": [
@@ -545,6 +595,11 @@ const FASAVA_FILES = {
    "pdf",
    "PROCEEDINGS Point of care ultrasound",
    "1102（一）/A廳/第3節 1400-1530 急診 Corrin Boyd/PROCEEDINGS Point of care ultrasound.pdf"
+  ],
+  [
+   "read",
+   "11月2日 下午2_00_逐字稿閱讀版",
+   "../逐字稿/1102_A_3_Boyd_逐字稿閱讀版.html"
   ]
  ],
  "1102|B|3": [
@@ -689,6 +744,46 @@ const FASAVA_FILES = {
    "pdf",
    "Handout_Joan Chung-Hui Lin_FASAVA2026",
    "1102（一）/G廳/第3節 1400-1530 呼吸醫學 Chung-Hui (Joan) Lin/Handout_Joan Chung-Hui Lin_FASAVA2026.pdf"
+  ],
+  [
+   "pdf",
+   "Lin_Respiratory_Care_投影片",
+   "1102（一）/G廳/第3節 1400-1530 呼吸醫學 Chung-Hui (Joan) Lin/Lin_Respiratory_Care_投影片.pdf"
+  ],
+  [
+   "text",
+   "Lin_手寫筆記_辨識文字",
+   "1102（一）/G廳/第3節 1400-1530 呼吸醫學 Chung-Hui (Joan) Lin/Lin_手寫筆記_辨識文字.txt"
+  ],
+  [
+   "audio",
+   "林中惠_第3節_錄音1",
+   "1102（一）/G廳/第3節 1400-1530 呼吸醫學 Chung-Hui (Joan) Lin/林中惠_第3節_錄音1.m4a"
+  ],
+  [
+   "text",
+   "林中惠_第3節_錄音1_逐字稿",
+   "1102（一）/G廳/第3節 1400-1530 呼吸醫學 Chung-Hui (Joan) Lin/林中惠_第3節_錄音1_逐字稿.txt"
+  ],
+  [
+   "audio",
+   "林中惠_第3節_錄音2",
+   "1102（一）/G廳/第3節 1400-1530 呼吸醫學 Chung-Hui (Joan) Lin/林中惠_第3節_錄音2.m4a"
+  ],
+  [
+   "text",
+   "林中惠_第3節_錄音2_逐字稿",
+   "1102（一）/G廳/第3節 1400-1530 呼吸醫學 Chung-Hui (Joan) Lin/林中惠_第3節_錄音2_逐字稿.txt"
+  ],
+  [
+   "read",
+   "林中惠_第3節_錄音1_逐字稿閱讀版",
+   "../逐字稿/1102_G_3a_Lin_逐字稿閱讀版.html"
+  ],
+  [
+   "read",
+   "林中惠_第3節_錄音2_逐字稿閱讀版",
+   "../逐字稿/1102_G_3b_Lin_逐字稿閱讀版.html"
   ]
  ],
  "1102|G|1": [
@@ -715,6 +810,41 @@ const FASAVA_FILES = {
    "pdf",
    "Handout_Joan Chung-Hui Lin_FASAVA2026",
    "1102（一）/G廳/第4節 1600-1730 呼吸醫學 Chung-Hui (Joan) Lin/Handout_Joan Chung-Hui Lin_FASAVA2026.pdf"
+  ],
+  [
+   "pdf",
+   "Lin_Respiratory_Care_投影片",
+   "1102（一）/G廳/第4節 1600-1730 呼吸醫學 Chung-Hui (Joan) Lin/Lin_Respiratory_Care_投影片.pdf"
+  ],
+  [
+   "audio",
+   "林中惠_第4節_錄音1",
+   "1102（一）/G廳/第4節 1600-1730 呼吸醫學 Chung-Hui (Joan) Lin/林中惠_第4節_錄音1.m4a"
+  ],
+  [
+   "text",
+   "林中惠_第4節_錄音1_逐字稿",
+   "1102（一）/G廳/第4節 1600-1730 呼吸醫學 Chung-Hui (Joan) Lin/林中惠_第4節_錄音1_逐字稿.txt"
+  ],
+  [
+   "audio",
+   "林中惠_第4節_錄音2",
+   "1102（一）/G廳/第4節 1600-1730 呼吸醫學 Chung-Hui (Joan) Lin/林中惠_第4節_錄音2.m4a"
+  ],
+  [
+   "text",
+   "林中惠_第4節_錄音2_逐字稿",
+   "1102（一）/G廳/第4節 1600-1730 呼吸醫學 Chung-Hui (Joan) Lin/林中惠_第4節_錄音2_逐字稿.txt"
+  ],
+  [
+   "read",
+   "林中惠_第4節_錄音1_逐字稿閱讀版",
+   "../逐字稿/1102_G_4a_Lin_逐字稿閱讀版.html"
+  ],
+  [
+   "read",
+   "林中惠_第4節_錄音2_逐字稿閱讀版",
+   "../逐字稿/1102_G_4b_Lin_逐字稿閱讀版.html"
   ]
  ],
  "1102|H|0": [

@@ -3,14 +3,14 @@
   // 講義、錄音、逐字稿都在 repo 外的 2026 Fasava/，經由 symlink 研討會講義/FASAVA2026/場次 連過去
   const FILE_BASE = '../../研討會講義/FASAVA2026/場次/';
   const SITE_BASE = '../';
-  // PDF 不進 git，只有本機（直接開檔或本機伺服器）才放連結
+  // 各節資料夾的檔案不進 git，只有本機（直接開檔或本機伺服器）才放連結；逐字稿閱讀版（read）有上傳，公開網站也列
   const IS_LOCAL = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname);
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const material = name => FASAVA_MATERIALS[name] || { notes: [] };
   const fileUrl = path => FILE_BASE + path.split('/').map(encodeURIComponent).join('/');
   const ALL_FILES = typeof FASAVA_FILES === 'undefined' ? {} : FASAVA_FILES;
-  const KIND_LABEL = { pdf: '講義', audio: '錄音', text: '逐字稿' };
+  const KIND_LABEL = { pdf: '講義', audio: '錄音', text: '逐字稿', read: '逐字稿閱讀版' };
 
   /* 把課表攤平：每一節（日期＋廳＋第幾節）一筆 */
   const sessions = [];
@@ -30,13 +30,32 @@
   // 直接放在廳資料夾、沒分到節的檔案（例如 11/2 H 廳），歸給那天那個廳的講者
   const looseFiles = s => ALL_FILES[s.day.id + '|' + s.room + '|0'] || [];
   const hasSession = s => s.files.length + looseFiles(s).length + material(s.name).notes.length > 0;
+  // 這一節有對應的筆記頁（fasava-data.js 的 sessions）→ 課表格子直接連過去
+  const noteFor = s => material(s.name).notes.find(n => (n.sessions || []).includes(s.key));
+  // 一份筆記涵蓋好幾節時：最早那一節寫「主題（合併第 4 節筆記）」，後面的節只寫「（見第 1 節筆記）」
+  const slotName = (k, s) => {
+    const [d, r, n] = k.split('|'), [sd, sr] = s.key.split('|');
+    return (d === sd && r === sr ? '' : d.slice(0, 2).replace(/^0/, '') + '/' + d.slice(2).replace(/^0/, '') + ' ' + r + ' 廳') + '第 ' + n + ' 節';
+  };
+  const topicLine = (note, s) => {
+    const keys = (note.sessions || []).slice().sort();
+    if (keys.length > 1 && keys[0] !== s.key) return '（見' + slotName(keys[0], s) + '筆記）';
+    const others = keys.filter(k => k !== s.key).map(k => slotName(k, s));
+    return (note.short || note.title.replace(/（第[^）]*節）$/, '')) + (others.length ? '（合併' + others.join('、') + '筆記）' : '');
+  };
+  const noteUrl = n => encodeURI(SITE_BASE + n.url);
+  // 只有短摘要、先跳過的節（fasava-data.js 的 FASAVA_PENDING）：標「摘要・待整理」
+  const pendingBadge = s => {
+    const why = (typeof FASAVA_PENDING !== 'undefined' && FASAVA_PENDING[s.key]) || '';
+    return why ? '<span class="fas-badge fas-badge--pending" title="' + esc(why) + '">摘要・待整理</span>' : '';
+  };
 
   function badges(notes, files) {
     const out = [];
     if (notes) out.push('<span class="fas-badge fas-badge--note">筆記 ' + notes + '</span>');
     if (count(files, 'pdf')) out.push('<span class="fas-badge fas-badge--pdf">講義 ' + count(files, 'pdf') + '</span>');
     if (count(files, 'audio')) out.push('<span class="fas-badge">錄音</span>');
-    if (count(files, 'text')) out.push('<span class="fas-badge">逐字稿</span>');
+    if (count(files, 'text') || count(files, 'read')) out.push('<span class="fas-badge">逐字稿</span>');
     return out.join('');
   }
 
@@ -58,11 +77,15 @@
       }
       return '<div class="fas-row"><div class="fas-time">' + esc(row.time) + '</div>' + row.cells.map((c, i) => {
         const s = sessions.find(x => x.day === day && x.time === row.time && x.room === FASAVA_ROOMS[i]);
-        const sp = FASAVA_SPECIALTIES[c[0]], ok = hasSession(s);
+        const sp = FASAVA_SPECIALTIES[c[0]], ok = hasSession(s), note = noteFor(s);
         const inner = '<span class="fas-room">' + FASAVA_ROOMS[i] + ' 廳</span>' +
           '<span class="fas-spec">' + esc(sp[0]) + '</span><span class="fas-specen">' + esc(sp[1]) + '</span>' +
+          // 有筆記的格子直接寫出這節的主題，不用點進去才知道內容
+          (note ? '<span class="fas-topicline">' + esc(topicLine(note, s)) + '</span>' : '') +
           '<span class="fas-name">' + esc(c[1]) + '</span><span class="fas-lang">' + esc(c[2]) + '</span>' +
-          (ok ? '<span class="fas-badges">' + badges(material(c[1]).notes.length, s.files.concat(looseFiles(s))) + '</span>' : '');
+          (note ? '<span class="fas-badges"><span class="fas-badge fas-badge--note">筆記 →</span>' + badges(0, s.files.concat(looseFiles(s))) + '</span>'
+            : ok ? '<span class="fas-badges">' + badges(material(c[1]).notes.length, s.files.concat(looseFiles(s))) + pendingBadge(s) + '</span>' : '');
+        if (note) return '<a class="fas-cell has-material has-note" href="' + noteUrl(note) + '" title="' + esc(note.title) + '">' + inner + '</a>';
         return ok
           ? '<button type="button" class="fas-cell has-material" data-key="' + esc(s.key) + '">' + inner + '</button>'
           : '<div class="fas-cell">' + inner + '</div>';
@@ -104,13 +127,25 @@
     return out;
   }
 
-  function fileList(files) {
-    if (!IS_LOCAL) {
-      const n = Object.keys(KIND_LABEL).map(k => count(files, k) ? KIND_LABEL[k] + ' ' + count(files, k) : '').filter(Boolean).join('、');
-      return '<p class="fas-empty">' + n + '，只存放在本機，這個網址打不開。</p>';
+  function fileList(files, pub) {
+    if (!IS_LOCAL && !pub) {
+      const rest = files.filter(f => f[0] !== 'read');
+      const n = Object.keys(KIND_LABEL).map(k => count(rest, k) ? KIND_LABEL[k] + ' ' + count(rest, k) : '').filter(Boolean).join('、');
+      files = files.filter(f => f[0] === 'read');
+      return (files.length ? fileList(files, true) : '') + (n ? '<p class="fas-empty">' + n + '，只存放在本機，這個網址打不開。</p>' : '');
     }
-    return '<ul class="fas-list">' + files.map(f => '<li><a href="' + fileUrl(f[2]) + '" target="_blank" rel="noopener">' + esc(f[1]) + '</a>' +
+    // 閱讀版逐字稿排最前面，同一頁開；其他檔案開新分頁
+    files = files.slice().sort((a, b) => (b[0] === 'read') - (a[0] === 'read'));
+    return '<ul class="fas-list">' + files.map(f => '<li><a href="' + fileUrl(f[2]) + '"' + (f[0] === 'read' ? '' : ' target="_blank" rel="noopener"') + '>' + esc(f[1]) + '</a>' +
       (f[0] !== 'pdf' && !f[1].includes(KIND_LABEL[f[0]]) ? '<span class="fas-kind">' + KIND_LABEL[f[0]] + '</span>' : '') + '</li>').join('') + '</ul>';
+  }
+
+  // 筆記是主角：大按鈕卡片；講義／錄音／逐字稿是附錄，收在可展開的區塊
+  function noteCards(notes) {
+    return '<ul class="fas-notecards">' + notes.map(n => '<li><a class="fas-notecard" href="' + noteUrl(n) + '">' +
+      '<span class="fas-notecard__title">' + esc(n.title) + '</span>' +
+      (n.status ? '<span class="fas-status">' + esc(n.status) + '</span>' : '') +
+      '<span class="fas-notecard__go">閱讀筆記 →</span></a></li>').join('') + '</ul>';
   }
 
   // focus：從課表格子點進來時，那一節排最前面並標示
@@ -123,16 +158,20 @@
     if (m.talks && m.talks.length) {
       html += '<h4>官網講題</h4><ul class="fas-list">' + m.talks.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>';
     }
-    if (m.notes.length) {
-      html += '<h4>筆記</h4><ul class="fas-list">' + m.notes.map(n => '<li><a href="' + encodeURI(SITE_BASE + n.url) + '">' + esc(n.title) + '</a>' +
-        (n.status ? '<span class="fas-status">' + esc(n.status) + '</span>' : '') + '</li>').join('') + '</ul>';
-    }
+    if (m.notes.length) html += noteCards(m.notes);
+    else html += '<p class="fas-nonote">這位講者還沒有筆記，下面是原始資料。</p>';
+    let files = '';
     times.forEach(t => {
-      html += '<h4' + (t.key === focus ? ' class="is-focus"' : '') + '>' + esc(t.day.label + ' ' + t.time + '　' + t.room + ' 廳 第' + t.slot + '節') + '</h4>' +
+      files += '<h4' + (t.key === focus ? ' class="is-focus"' : '') + '>' + esc(t.day.label + ' ' + t.time + '　' + t.room + ' 廳 第' + t.slot + '節') + '</h4>' +
         (t.files.length ? fileList(t.files) : '<p class="fas-empty">這一節的資料夾還沒有檔案。</p>');
     });
     const loose = speakerLoose(name);
-    if (loose.length) html += '<h4>放在廳資料夾、還沒分到節</h4>' + fileList(loose);
+    if (loose.length) files += '<h4>放在廳資料夾、還沒分到節</h4>' + fileList(loose);
+    const n = times.reduce((k, t) => k + t.files.length, 0) + loose.length;
+    // 有筆記時附錄預設收起；沒有筆記時原始資料就是全部內容，直接展開
+    html += m.notes.length
+      ? '<details class="fas-appendix"><summary>附錄：講義、錄音、逐字稿（' + n + ' 份）</summary>' + files + '</details>'
+      : files;
     return html + '</section>';
   }
 

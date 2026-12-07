@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>逐字稿：急診床邊超音波（錄音大部分失敗） - yc._vetalk</title>
+<style>
+:root{--bg:#fff;--bg-soft:#f8f5f2;--fg:#1a1816;--fg-muted:#55504b;--fg-faint:#756e68;--line:#e6e3df;--accent:#6b5645;--accent-deep:#3e322b;--accent-mid:#8f7562;--accent-tint:#ede6df;--now:#f5f5cf;--zh:#f8f5f2;--zh-line:#b9a595;--guess:#92610c;--host-bg:#e8eef4;--host-fg:#3f5468;--q-bg:#fbeae4;--q-fg:#9a3d22}
+/* 配色同上群AH（ah.css）：預設淺色，網站右上角切到深色（localStorage theme）時跟著變 */
+[data-theme="dark"]{--bg:#1e1e1e;--bg-soft:#262626;--fg:#e5e5e5;--fg-muted:#a8a8a8;--fg-faint:#8a8a8a;--line:#383838;--accent:#aeaeb2;--accent-deep:#f2f2f2;--accent-mid:#8e8e93;--accent-tint:#3a3a3c;--now:#4a4215;--zh:#262626;--zh-line:#636366;--guess:#e0a63c;--host-bg:#3a3a3c;--host-fg:#d1d1d6;--q-bg:#2e1a13;--q-fg:#ef8a6e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 "Inter","Noto Sans TC","PingFang TC","Microsoft JhengHei",-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.top{padding:20px 16px 12px;border-bottom:1px solid var(--line);background:var(--bg-soft)}
+.top .crumb{font-size:13px;color:var(--fg-faint)}
+.top h1{margin:6px 0 2px;font-size:1.5rem;line-height:1.3;color:var(--accent-deep)}
+.top .en{margin:0;font-size:14px;color:var(--fg-muted)}
+.top .meta{margin:8px 0 0;font-size:13px;color:var(--fg-faint)}
+.top .go{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:999px;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:700;font-size:14px}
+.top{position:relative}
+.theme-btn{position:absolute;top:16px;right:16px;width:36px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-size:16px}
+.player{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.player audio{flex:1 1 320px;min-width:0;height:36px}
+.noaudio{flex:1 1 320px;font-size:13px;color:var(--fg-muted)}
+.player.off audio,.player.off label{display:none}
+.player label,.player select{font-size:13px;color:var(--fg-muted)}
+.player select{font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:2px 4px}
+.wrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;max-width:1180px;margin:0 auto;padding:16px}
+nav.toc{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:13.5px}
+nav.toc a{display:block;padding:5px 8px;border-left:2px solid var(--line);color:var(--fg-muted);text-decoration:none;line-height:1.4}
+nav.toc a.on{border-left-color:var(--accent);color:var(--accent-deep);font-weight:700;background:var(--accent-tint)}
+.toc-t{display:block;font-size:11px;color:var(--fg-faint);font-variant-numeric:tabular-nums}
+main{min-width:0;max-width:760px}
+.legend{margin:0 0 18px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;color:var(--fg-muted)}
+.legend summary{cursor:pointer;font-weight:700;color:var(--fg)}
+.legend table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+.legend td,.legend th{border-bottom:1px solid var(--line);padding:3px 6px;text-align:left;vertical-align:top}
+.tx-ch{scroll-margin-top:60px;margin:0 0 36px}
+.tx-head{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.tx-num{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:6px;background:var(--accent-tint);color:var(--accent-deep);font-weight:700;font-size:14px}
+.tx-head h2{margin:0;font-size:1.2rem;color:var(--accent-deep)}
+.tx-meta{margin:8px 0;font-size:13px;color:var(--fg-faint)}
+.tx-zh{margin:0 0 14px;padding:10px 14px;border-left:3px solid var(--zh-line);background:var(--zh);font-size:14.5px;line-height:1.7}
+.tx-zh b{display:block;font-size:12px;color:var(--fg-faint);letter-spacing:.05em}
+.tx-p{margin:0 0 14px;scroll-margin-top:70px}
+.tx-t{font:12px/1.4 ui-monospace,Menlo,monospace;color:var(--fg-faint);background:none;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-right:6px;cursor:pointer;vertical-align:1px}
+.tx-t:hover{color:var(--accent-deep);border-color:var(--accent)}
+.tx-meta .tx-t{margin:0}
+.tx-sp{display:inline-block;margin-right:6px;padding:0 7px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.7;vertical-align:1px}
+.tx-sp--spk{background:var(--accent-tint);color:var(--accent-deep)}
+.tx-sp--host{background:var(--host-bg);color:var(--host-fg)}
+.tx-sp--q{background:var(--q-bg);color:var(--q-fg)}
+.seg{cursor:pointer;border-radius:3px}
+.seg:hover{background:var(--accent-tint)}
+.seg.now{background:var(--now)}
+u.fix{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+u.fix.guess{text-decoration-style:dotted;text-decoration-color:var(--guess)}
+footer{max-width:1180px;margin:0 auto;padding:16px;font-size:12.5px;color:var(--fg-faint);border-top:1px solid var(--line)}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}nav.toc{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:4px}nav.toc a{border:1px solid var(--line);border-radius:6px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="crumb"><a href="../../../上群AH/FASAVA2026/index.html#1102">FASAVA 2026 課表</a> › 逐字稿閱讀版</div>
+  <h1>急診床邊超音波（錄音大部分失敗）</h1>
+  <p class="en">Point of care ultrasound｜Corrin Boyd</p>
+  <p class="meta">11/2（一）14:00–15:30｜A 廳 急診 第 3 節（只有約 5 分鐘有聲音）｜錄音約 0:19:55｜mlx-whisper 自動轉錄，專有名詞已依講義校正（2 處）。錄音只放在本機，公開網站只有文字。</p>
+  <a class="go" href="../../../%E4%B8%8A%E7%BE%A4AH/%E7%A0%94%E8%A8%8E%E6%9C%83/%E6%80%A5%E8%A8%BA%E5%BA%8A%E9%82%8A%E8%B6%85%E9%9F%B3%E6%B3%A2POCUS-%E4%B8%89%E5%80%8B%E7%97%85%E4%BE%8B.html">← 回到筆記頁</a>
+  <button type="button" class="theme-btn" id="themeBtn" title="切換深色/淺色模式">🌙</button>
+</header>
+<div class="player">
+  <audio id="au" controls preload="metadata" src="../場次/1102%EF%BC%88%E4%B8%80%EF%BC%89/A%E5%BB%B3/%E7%AC%AC3%E7%AF%80%201400-1530%20%E6%80%A5%E8%A8%BA%20Corrin%20Boyd/11%E6%9C%882%E6%97%A5%20%E4%B8%8B%E5%8D%882_00.m4a"></audio>
+  <span id="noaudio" class="noaudio" hidden>錄音只放在本機，這裡只能讀文字；要邊聽邊看，請在自己的電腦用「開啟筆記網站.command」開啟。</span>
+  <label>速度 <select id="rate"><option>0.8</option><option selected>1</option><option>1.25</option><option>1.5</option><option>1.75</option><option>2</option></select></label>
+  <label><input type="checkbox" id="follow" checked> 跟著播放捲動</label>
+</div>
+<div class="wrap">
+  <nav class="toc" aria-label="章節"><a href="#ch-1" data-ch="ch-1"><span class="toc-t">0:00:00</span>開場與學習資源</a><a href="#ch-2" data-ch="ch-2"><span class="toc-t">0:04:45</span>完整超音波 vs POCUS</a><a href="#ch-3" data-ch="ch-3"><span class="toc-t">0:10:11</span>掃描技巧</a><a href="#ch-4" data-ch="ch-4"><span class="toc-t">0:19:36</span>病例 1：低緊迫處理</a></nav>
+  <main>
+    <details class="legend">
+      <summary>怎麼讀這份逐字稿</summary>
+      <p>點時間或任一句話，錄音就從那裡開始播；播放時正在講的那句會反白。每一章開頭的綠框是中文提要，「講義 p.N」會在右側開啟投影片，「筆記這一節」回到整理好的筆記。</p>
+      <p><u class="fix">實線底線</u>是依講義或常用寫法校正過的辨識錯誤，<u class="fix guess">點狀底線</u>是推測（講義查不到），游標移上去可以看辨識原文。其餘文字保留自動轉錄原樣，口語重複、文法不通的地方沒有改寫。</p>
+      <table><thead><tr><th>辨識原文（規則）</th><th>改成</th><th>次數</th></tr></thead><tbody><tr><td>Cern Boyson</td><td>Søren Boysen</td><td>1</td></tr><tr><td>Pocus</td><td>POCUS</td><td>1</td></tr></tbody></table>
+    </details>
+<section class="tx-ch" id="ch-1"><div class="tx-head"><span class="tx-num">1</span><h2>開場與學習資源</h2></div><p class="tx-meta"><button type="button" class="tx-t" data-t="0">▶ 0:00:00</button>｜<a class="pdf-link" href="../Boyd_L3_POCUS_slides.pdf#page=1" data-label="講義 p.1" target="_blank" rel="noopener">講義 p.1–4</a>｜<a href="../../../%E4%B8%8A%E7%BE%A4AH/%E7%A0%94%E8%A8%8E%E6%9C%83/%E6%80%A5%E8%A8%BA%E5%BA%8A%E9%82%8A%E8%B6%85%E9%9F%B3%E6%B3%A2POCUS-%E4%B8%89%E5%80%8B%E7%97%85%E4%BE%8B.html#section-talks">筆記這一節 ↗</a></p><div class="tx-zh"><b>中文提要</b>這堂以病例為主；講者推薦 Calgary POCUS 學院（利益揭露）。錄音之後大多是靜音。</div>
+<p class="tx-p" id="t0"><button type="button" class="tx-t" data-t="0">0:00:00</button><span class="seg" data-t="0">After lunch everybody, I hope that everybody had a very nice lunch time. I enjoyed the food very much myself. It&#x27;s been very lovely being here. And for those of you who were in here for the talk, I caught the very end of it and that was a very interesting lunchtime learning session as well.</span> <span class="seg" data-t="21">So hopefully now I will be able to keep you awake and energised following cutting your lunch</span> <span class="seg" data-t="29">with a couple of further topics that are really very interesting to me</span> <span class="seg" data-t="35">and things that I think about in my everyday life as an emergency and critical care practitioner.</span></p>
+<p class="tx-p" id="t41"><button type="button" class="tx-t" data-t="41">0:00:41</button><span class="seg" data-t="41">This next one is going to be a very practical clinical-based session,</span> <span class="seg" data-t="47">so a bit less of the sort of research and theoretical basis</span> <span class="seg" data-t="53">of what we&#x27;ve been talking about in some of the other sessions</span> <span class="seg" data-t="56">and a bit more of something that&#x27;s just very practical</span> <span class="seg" data-t="58">and clinical and case-based,</span> <span class="seg" data-t="61">talking about how we might use point-of-care ultrasound</span> <span class="seg" data-t="64">in emergency medicine to help us treat our patients better.</span> <span class="seg" data-t="70">Of course, those of you who were in this stream this morning</span> <span class="seg" data-t="73">and attended the hemorrhagic shock report</span> <span class="seg" data-t="76">I would have already heard it mentioned that point of care ultrasound is something that I like to use in stabilisation of shock as a very useful diagnostic tool.</span></p>
+<p class="tx-p" id="t89"><button type="button" class="tx-t" data-t="89">0:01:29</button><span class="seg" data-t="89">And we will see here how it can also be useful in some other clinical scenarios to help us make informed clinical decisions at the bedside whilst trying to stabilise our emergency patients.</span> <span class="seg" data-t="103">I will mention again, many of you may have been here seeing a lot of familiar faces from</span> <span class="seg" data-t="110">this morning, but for anyone who&#x27;s not seen it yet, there is a QR code at the beginning</span> <span class="seg" data-t="116">and end of all of my sets of slides that will provide a link to download the slides of all</span> <span class="seg" data-t="124">of my talks from today.</span></p>
+<p class="tx-p" id="t127"><button type="button" class="tx-t" data-t="127">0:02:07</button><span class="seg" data-t="127">So please feel free to scan that and download those if that&#x27;s helpful for you.</span> <span class="seg" data-t="132">So in this session essentially we&#x27;re going to look at three types of point of care ultrasound</span> <span class="seg" data-t="142">exams that you can do in practice if you have an ultrasound machine and you do a little bit</span> <span class="seg" data-t="146">of practice learning these skills to help look for some specific things in the stabilization</span> <span class="seg" data-t="153">of an emergency patient. So one of the concepts we&#x27;re going to talk about is how point of care</span> <span class="seg" data-t="160">ultrasound differs a bit from a full ultrasound examination in that it is useful for answering</span> <span class="seg" data-t="167">binary or yes-no questions. So we are going to look at some of the binary questions that we can</span> <span class="seg" data-t="174">answer by using thoracic, cardiac and abdominal point of care ultrasound to answer some important</span> <span class="seg" data-t="182">questions that are going to help us to diagnose and assess and treat and stabilize our emergency</span> <span class="seg" data-t="191">patients. Now ultrasound is a very practical thing so just from a talk you can&#x27;t get all of</span></p>
+<p class="tx-p" id="t200"><button type="button" class="tx-t" data-t="200">0:03:20</button><span class="seg" data-t="200">the experience and learning that you need to be able to perform ultrasound but you can start</span> <span class="seg" data-t="209">And there are some other places that you can learn from as well.</span> <span class="seg" data-t="215">So I do have a disclosure that I have worked with the Calgary <u class="fix" title="辨識原文：Pocus">POCUS</u> Training Academy</span> <span class="seg" data-t="222">and been employed by them in some of their sessions before.</span> <span class="seg" data-t="226">So that&#x27;s just a disclosure here.</span> <span class="seg" data-t="229">But they provide online training.</span> <span class="seg" data-t="233">And Dr. <u class="fix" title="辨識原文：Cern Boyson">Søren Boysen</u>, who you see there in the image,</span> <span class="seg" data-t="236">also often travels around to many places in the world and provide practical in-person</span> <span class="seg" data-t="242">point-of-care ultrasound training, which is what I have worked with him on as an assistant</span> <span class="seg" data-t="249">instructor, and honestly I wouldn&#x27;t have done it if I didn&#x27;t think that he&#x27;s an amazing</span></p>
+</section>
+<section class="tx-ch" id="ch-2"><div class="tx-head"><span class="tx-num">2</span><h2>完整超音波 vs POCUS</h2></div><p class="tx-meta"><button type="button" class="tx-t" data-t="285">▶ 0:04:45</button>｜<a class="pdf-link" href="../Boyd_L3_POCUS_slides.pdf#page=5" data-label="講義 p.5" target="_blank" rel="noopener">講義 p.5–6</a>｜<a href="../../../%E4%B8%8A%E7%BE%A4AH/%E7%A0%94%E8%A8%8E%E6%9C%83/%E6%80%A5%E8%A8%BA%E5%BA%8A%E9%82%8A%E8%B6%85%E9%9F%B3%E6%B3%A2POCUS-%E4%B8%89%E5%80%8B%E7%97%85%E4%BE%8B.html#section-concept">筆記這一節 ↗</a></p><div class="tx-zh"><b>中文提要</b>只剩幾十秒的片段。</div>
+<p class="tx-p" id="t289"><button type="button" class="tx-t" data-t="289">0:04:49</button><span class="seg" data-t="289">So, these images in these sessions, some of them are from our practice and some of them</span> <span class="seg" data-t="297">I have also used textbook images to highlight some things, so just acknowledging that there.</span> <span class="seg" data-t="305">So before we move on to our cases, I did just want to put up a bit of a compare and contrast</span></p>
+</section>
+<section class="tx-ch" id="ch-3"><div class="tx-head"><span class="tx-num">3</span><h2>掃描技巧</h2></div><p class="tx-meta"><button type="button" class="tx-t" data-t="611">▶ 0:10:11</button>｜<a class="pdf-link" href="../Boyd_L3_POCUS_slides.pdf#page=17" data-label="講義 p.17" target="_blank" rel="noopener">講義 p.17–18</a>｜<a href="../../../%E4%B8%8A%E7%BE%A4AH/%E7%A0%94%E8%A8%8E%E6%9C%83/%E6%80%A5%E8%A8%BA%E5%BA%8A%E9%82%8A%E8%B6%85%E9%9F%B3%E6%B3%A2POCUS-%E4%B8%89%E5%80%8B%E7%97%85%E4%BE%8B.html#section-thorax">筆記這一節 ↗</a></p><div class="tx-zh"><b>中文提要</b>撥開毛、用酒精當介質。</div>
+<p class="tx-p" id="t611"><button type="button" class="tx-t" data-t="611">0:10:11</button><span class="seg" data-t="611">...to log the fur coats is because we are usually only using very specific points</span> <span class="seg" data-t="616">on the body to apply the probe,</span> <span class="seg" data-t="619">we can usually part the fur</span> <span class="seg" data-t="620">and apply alcohol as a contact medium,</span> <span class="seg" data-t="624">and it will generally be appropriate.</span> <span class="seg" data-t="628">And because it&#x27;s quick,</span> <span class="seg" data-t="630">and we&#x27;re not positioning the patient</span> <span class="seg" data-t="632">in any specific procedure,</span></p>
+</section>
+<section class="tx-ch" id="ch-4"><div class="tx-head"><span class="tx-num">4</span><h2>病例 1：低緊迫處理</h2></div><p class="tx-meta"><button type="button" class="tx-t" data-t="1176">▶ 0:19:36</button>｜<a class="pdf-link" href="../Boyd_L3_POCUS_slides.pdf#page=10" data-label="講義 p.10" target="_blank" rel="noopener">講義 p.10–13</a>｜<a href="../../../%E4%B8%8A%E7%BE%A4AH/%E7%A0%94%E8%A8%8E%E6%9C%83/%E6%80%A5%E8%A8%BA%E5%BA%8A%E9%82%8A%E8%B6%85%E9%9F%B3%E6%B3%A2POCUS-%E4%B8%89%E5%80%8B%E7%97%85%E4%BE%8B.html#section-barney">筆記這一節 ↗</a></p><div class="tx-zh"><b>中文提要</b>盡量減少處理，以免讓低血氧的貓失代償。</div>
+<p class="tx-p" id="t1184"><button type="button" class="tx-t" data-t="1184">0:19:44</button><span class="seg" data-t="1184">hypoxemic and push him over the edge to where he destabilizes.</span> <span class="seg" data-t="1190">So we need to try and make sure we do all of our initial management of this cat in a</span> <span class="seg" data-t="1195">very low stress way that minimizes the amount of handling to only...</span></p>
+</section>
+  </main>
+</div>
+<footer>逐字稿為講者演講內容的自動轉錄，僅供個人複習；未經講者同意請勿公開或轉傳。本頁不作為正式診斷依據。</footer>
+<script>
+(function () {
+  var au = document.getElementById('au'), follow = document.getElementById('follow');
+  var segs = [].slice.call(document.querySelectorAll('.seg')), times = segs.map(function (s) { return +s.dataset.t; });
+  var cur = -1, html = document.documentElement, tb = document.getElementById('themeBtn');
+  function themeIcon() { tb.textContent = html.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙'; }
+  themeIcon();
+  tb.onclick = function () {
+    var t = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', t); themeIcon();
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  };
+  // 公開網站沒有錄音：載入失敗就收起播放器，改顯示說明
+  function noAudio() { document.querySelector('.player').classList.add('off'); document.getElementById('noaudio').hidden = false; }
+  au.addEventListener('error', noAudio);
+  if (au.error) noAudio();
+  function seek(t, play) { if (au.error) return; au.currentTime = t; if (play) au.play(); }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.tx-t');
+    if (b) { seek(+b.dataset.t, true); return; }
+    var s = e.target.closest('.seg');
+    if (s && !String(window.getSelection())) seek(+s.dataset.t, true);
+  });
+  document.getElementById('rate').onchange = function () { au.playbackRate = +this.value; };
+  au.addEventListener('timeupdate', function () {
+    var t = au.currentTime, lo = 0, hi = times.length - 1, i = -1;
+    while (lo <= hi) { var m = (lo + hi) >> 1; if (times[m] <= t) { i = m; lo = m + 1; } else hi = m - 1; }
+    if (i === cur) return;
+    if (cur >= 0) segs[cur].classList.remove('now');
+    cur = i;
+    if (i >= 0) {
+      segs[i].classList.add('now');
+      if (follow.checked && !au.paused) segs[i].scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+  });
+  // #t=秒數：從筆記頁「錄音 0:12」連過來時，捲到那一段並把播放位置設好
+  function fromHash() {
+    var m = location.hash.match(/^#t=(\d+)/); if (!m) return;
+    var t = +m[1], k = 0;
+    for (var j = 0; j < times.length; j++) { if (times[j] <= t) k = j; else break; }
+    if (segs[k]) { segs[k].scrollIntoView({ block: 'center' }); segs[k].classList.add('now'); cur = k; }
+    var set = function () { au.currentTime = t; };
+    if (au.readyState >= 1) set(); else au.addEventListener('loadedmetadata', set, { once: true });
+  }
+  fromHash(); window.addEventListener('hashchange', fromHash);
+  // 目錄捲動高亮
+  var links = {}; [].forEach.call(document.querySelectorAll('nav.toc a'), function (a) { links[a.dataset.ch] = a; });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) {
+      Object.keys(links).forEach(function (k) { links[k].classList.toggle('on', k === e.target.id); });
+    } });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  [].forEach.call(document.querySelectorAll('.tx-ch'), function (c) { io.observe(c); });
+})();
+</script>
+<script src="../../../上群AH/assets/pdf-panel.js"></script>
+</body>
+</html>

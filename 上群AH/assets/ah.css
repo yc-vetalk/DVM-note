@@ -41,10 +41,11 @@
   --accent: var(--brand-700); --accent-deep: var(--brand-900); --accent-mid: var(--brand-500); --accent-tint: var(--brand-100);
 }
 [data-theme="dark"] {
-  --bg: #15130f; --bg-soft: #1e1a16; --bg-faint: #1a1714;
-  --fg: #ede9e4; --fg-muted: #bfb8b0; --fg-faint: #928a82; --fg-dim: #6c655e;
-  --line: #2e2924; --line-soft: #4a3f36;
-  --accent: #cba789; --accent-deep: #e2cdb8; --accent-mid: #a8886e; --accent-tint: #2c241e;
+  /* 深色版參考 macOS 深色模式＋石墨強調色（2026-12-03 使用者選的 M2）：中性灰，不帶棕橘 */
+  --bg: #1e1e1e; --bg-soft: #262626; --bg-faint: #222222;
+  --fg: #e5e5e5; --fg-muted: #a8a8a8; --fg-faint: #8a8a8a; --fg-dim: #6a6a6a;
+  --line: #383838; --line-soft: #4a4a4a;
+  --accent: #aeaeb2; --accent-deep: #f2f2f2; --accent-mid: #8e8e93; --accent-tint: #3a3a3c;
   --gold: #dad800; --gold-100: #2b2a10;
   --green-700: #6fc493; --green-100: #12291d; --amber-700: #e0a63c; --amber-100: #2c2110;
   --rust-700: #ef8a6e; --rust-100: #2e1a13; --slate-700: #93aac2; --slate-100: #1a222b;
@@ -207,6 +208,13 @@ body.ah .theme-btn:hover { border-color: var(--accent); }
 .grid-2 .card, .grid-3 .card, .grid-4 .card { margin: 0; }
 @media (max-width: 720px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
 
+/* 臨床速覽：每類一列橫排，左邊標題、右邊內容 */
+.glance { display: flex; flex-direction: column; gap: var(--sp-3); margin: 0 0 var(--sp-4); }
+.glance .card { margin: 0; padding: var(--sp-4) var(--sp-5); display: grid; grid-template-columns: 7.5em 1fr; gap: var(--sp-4); align-items: baseline; }
+.glance .card h4 { margin: 0; color: var(--accent-deep); }
+.glance .card > ul, .glance .card > ol { margin: 0 !important; }
+@media (max-width: 720px) { .glance .card { grid-template-columns: 1fr; gap: var(--sp-2); } }
+
 /* 提示框：左邊那條線帶意思 */
 .callout, .alert {
   margin: var(--sp-5) 0; padding: var(--sp-4) var(--sp-5); border: 1px solid var(--line); border-left: 4px solid var(--accent);
@@ -303,7 +311,7 @@ body.ah footer.note-footer { background: none; border: 0; }
   --red: var(--rust-700); --red-bg: var(--rust-100);
   --purple: var(--slate-700); --purple-bg: var(--slate-100);
 }
-[data-theme="dark"] { --bg4: #26211c; --border2: #4a423b; }
+[data-theme="dark"] { --bg4: #2c2c2e; --border2: #4a4a4a; }
 .figure svg { color: var(--fg-muted); padding: var(--sp-4); }
 
 /* ======================================= 首頁大圖卡（hero doors，只給頂層 index.html 用）==== */

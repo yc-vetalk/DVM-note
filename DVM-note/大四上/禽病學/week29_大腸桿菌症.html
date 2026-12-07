@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>禽病學：大腸桿菌症 - yc._vetalk</title>
+<link rel="stylesheet" href="../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/ah.css?v=5">
+<style>
+.pdf-link{color:inherit;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}
+.pdf-link:hover{color:var(--accent)}
+.exam-card .figure img{max-width:460px}
+.exam-card .quiz-type{white-space:nowrap}
+:root{--pdfw:46vw}
+#pdfPanel{position:fixed;top:0;right:0;bottom:0;width:var(--pdfw);z-index:900;display:none;flex-direction:column;background:var(--bg,#fff);border-left:1px solid var(--line,#ddd);box-shadow:-6px 0 18px rgba(0,0,0,.08)}
+body.pdf-open #pdfPanel{display:flex}
+body.pdf-open{padding-right:var(--pdfw)}
+#pdfPanel .pdfbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line,#ddd);font-size:.85rem;background:var(--bg-soft,#f7f4ef)}
+#pdfPanel .pdfbar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdfPanel .pdfbar button,#pdfPanel .pdfbar a{font:inherit;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:var(--fg,#333);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none}
+#pdfPanel iframe{flex:1;width:100%;border:0;background:#525659}
+#pdfDrag{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2}
+#pdfDrag::after{content:"";position:absolute;left:4px;top:50%;width:2px;height:48px;margin-top:-24px;border-radius:2px;background:var(--line,#bbb)}
+body.pdf-dragging iframe{pointer-events:none}
+body.pdf-dragging{user-select:none;cursor:col-resize}
+@media (max-width:900px){:root{--pdfw:100vw}body.pdf-open{padding-right:0}}
+</style>
+
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../../index.html">
+    <h1>yc._vetalk</h1>
+    <div class="subtitle">DVM Course Notes · 大一～大四</div>
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../../" data-current="大四"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../../index.html">網頁筆記首頁</a><span class="sep">›</span><a href="index.html">禽病學</a><span class="sep">›</span><span class="current">大腸桿菌症</span>
+    </div>
+    <div class="page-head">
+      <h1 class="page-title">大腸桿菌症 Colibacillosis（APEC）</h1>
+      <p class="page-subtitle">禽病原性大腸桿菌（APEC）可原發也可繼發；宿主易感因素比細菌毒力更重要；種蛋糞便汙染是場間傳播最重要來源；局部型（臍炎、蜂窩性組織炎、腫頭症候群、輸卵管炎腹膜炎）與全身型（呼吸道源敗血症＝氣囊病、心包炎、肝包膜炎、Hjarre's 肉芽腫）；抗藥性廣泛，重點在管理、種蛋消毒、無黴漿菌</p>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">科目</div><div class="meta-value">禽病學（大四上・課堂）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">《禽病學》課程講義〈Colibacillosis 大腸桿菌症〉（吳乃慧 DVM, PhD）</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-07</div></div>
+      <div class="meta-item"><div class="meta-label">講義 PDF</div><div class="meta-value"><a class="pdf-open-link" href="pdf/大腸桿菌症.pdf#page=1">在右側開啟講義</a></div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">完整筆記（期末考導向）</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 大方向與重點摘要</a>
+    <div class="section-label" style="margin-top:8px;">病原與流行</div>
+    <a onclick="showSection('etiology')" id="nav-etiology"><span class="nav-icon">🦠</span> 病原與血清型</a>
+    <a onclick="showSection('host')" id="nav-host"><span class="nav-icon">🐣</span> 宿主與傳播</a>
+    <div class="section-label" style="margin-top:8px;">病型</div>
+    <a onclick="showSection('local')" id="nav-local"><span class="nav-icon">🩹</span> 局部型</a>
+    <a onclick="showSection('systemic')" id="nav-systemic"><span class="nav-icon">🫀</span> 全身型</a>
+    <div class="section-label" style="margin-top:8px;">診斷與防治</div>
+    <a onclick="showSection('dx')" id="nav-dx"><span class="nav-icon">🧪</span> 診斷與分離程序</a>
+    <a onclick="showSection('control')" id="nav-control"><span class="nav-icon">🛡️</span> 預防、疫苗與治療</a>
+    <div class="section-label" style="margin-top:8px;">複習</div>
+    <a onclick="showSection('focus')" id="nav-focus"><span class="nav-icon">🎯</span> 考試方向（推測）</a>
+    <a onclick="showSection('quiz')" id="nav-quiz"><span class="nav-icon">✏️</span> 練習題</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <!-- ABSTRACT -->
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>大方向與重點摘要</h2></div>
+      <div class="overview">
+        <div class="overview__title">大腸桿菌症的大方向</div>
+        <dl>
+          <dt>這是什麼病</dt>
+          <dd>由<strong>禽病原性大腸桿菌（avian pathogenic <em>Escherichia coli</em>, APEC）</strong>造成的各種局部或全身感染：<strong>大腸桿菌敗血症、氣囊病、腹膜炎、腫頭症候群、輸卵管炎</strong>等（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=2">p.2</a>）。</dd>
+          <dt>為什麼重要</dt>
+          <dd>家禽最常見的細菌病之一，常在<strong>宿主免疫力下降</strong>時二次感染，但 <strong>APEC 也可是原發病原</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=2">p.2–3</a>）。白肉雞與火雞最常發病，<strong>越幼小越嚴重（含胚胎）</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=11">p.11</a>）。<strong>抗藥性廣泛，不建議用抗生素</strong>，要靠管理（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=34">p.34</a>）。</dd>
+          <dt>這章要抓的重點</dt>
+          <dd>
+            <ol>
+              <li><a href="#section-etiology">病原</a>：<strong>革蘭氏陰性、非抗酸、均質染色</strong>、無芽孢桿菌，多數<strong>有周鞭毛、會動</strong>；<strong>MacConkey 淡粉紅、EMB 暗綠色金屬光澤</strong>；Kauffmann 分型 O、K、H、F，常見 <strong>O1、O2、O35、O78</strong>；APEC 對人風險低，但要注意 STEC（O157:H7，sorbitol MacConkey 不發酵）。</li>
+              <li><a href="#section-host">宿主與傳播</a>：<strong>宿主易感性比細菌毒力更決定發病</strong>；屏障破壞、免疫抑制、過量暴露、緊迫；糞便大量散布；腸道可達 10<sup>6</sup>/g，正常雞 10–15% 可能是病原血清型；<strong>經蛋傳播常見</strong>（蛋殼汙染穿透）；灰塵 10<sup>5</sup>–10<sup>6</sup>/g。</li>
+              <li><a href="#section-local">局部型</a>：<strong>臍炎／卵黃囊感染</strong>（種蛋糞便汙染最重要）、<strong>蜂窩性組織炎</strong>、<strong>腫頭症候群</strong>（<em>E. coli</em>＋aMPV）、下痢、<strong>成禽輸卵管炎／腹膜炎</strong>（乾酪樣團塊）。</li>
+              <li><a href="#section-systemic">全身型</a>：<strong>大腸桿菌敗血症</strong>（心包炎＋心肌炎、纖維素性滲出）；<strong>呼吸道源敗血症最常見＝氣囊病、CRD</strong>，<strong>黴漿菌感染後 12–16 天對 <em>E. coli</em> 易感性增加</strong>；腸源、出血性敗血症、腦膜炎、全眼球炎、骨關節炎；<strong>Hjarre's disease（大腸桿菌肉芽腫）</strong>。</li>
+              <li><a href="#section-dx">診斷</a>：病變處分離純菌，<strong>避免糞便汙染</strong>、死後腸道菌快速擴散 → 可採<strong>骨髓</strong>；EMB 金屬光澤、MacConkey 粉紅、Tergitol-7 黃；H<sub>2</sub>S 陰性、urease 陰性、indole 陽性。</li>
+              <li><a href="#section-control">防治</a>：<strong>不建議抗生素</strong>；勤收蛋、勤換墊料、丟棄破裂或汙染蛋、<strong>蛋產下 2 小時內燻蒸消毒</strong>；飲水加氯、密閉乳頭飲水；<strong>無黴漿菌雞群</strong>、減少呼吸道病毒、通風減氨、減緊迫；疫苗：不活化（O2:K1、O78:K80，同血清群保護、種雞給移行抗體）、活菌苗 BT-7（&gt; 14 日齡）。</li>
+            </ol>
+          </dd>
+          <dt>容易混淆</dt>
+          <dd><strong>纖維素性心包炎、肝包膜炎、氣囊炎</strong>：在雞首先想大腸桿菌（常合併 MG），在鴨要想雷氏桿菌（第 27 份講義）。<strong>Hjarre's disease</strong> 是大腸桿菌肉芽腫，不是結核（國考考過兩次）。<strong>腫頭症候群</strong>的頭腫是 <em>E. coli</em> 等細菌在 aMPV 破壞纖毛後造成的（第 19 份講義）。<strong>EMB 金屬光澤</strong>是大腸桿菌、<strong>MacConkey 無色</strong>是沙門氏菌。</dd>
+          <dt>考試可能怎麼問<br><span style="font-weight:400; font-size:.85em;">（推測）</span></dt>
+          <dd>APEC 原發或繼發；病原特性與培養（EMB、MacConkey）；常見血清型；宿主因素；傳播（經蛋、種蛋汙染）；各種局部與全身型的名稱與病變；CRD 與黴漿菌的關係（12–16 天）；Hjarre's disease；採樣注意（骨髓）；為什麼不建議抗生素；種蛋管理；疫苗。</dd>
+        </dl>
+        <div class="lv-legend"><span><span class="lv lv-must">必考</span>要能寫出來</span><span><span class="lv lv-know">理解</span>懂原理，不必逐字背</span><span><span class="lv lv-skim">看過</span>知道有這件事就好</span></div>
+      </div>
+      <div class="alert alert-warn">
+        <div class="alert-label">補充說明</div>
+        <p>內容以老師講義為主體。標示「補充」的段落（含「讀書補充Note」）是講義以外的延伸；標示「推測」的是依講義強調處推測的出題方向，不是考古題；「國考」標示的題目來自考選部歷屆試題（本站國考專區）。考試範圍以老師上課為準。圖片為老師講義截圖。</p>
+      </div>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈Colibacillosis〉<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=2">p.2–39</a>；「考試可能怎麼問」為個人推測。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- ETIOLOGY -->
+    <div class="section" id="section-etiology">
+      <div class="section-head"><div class="section-num">2</div><h2>病原、培養與血清型 Etiology</h2></div>
+      <p class="section-desc">大腸桿菌到處都有，所以「分離到」不代表「是病因」；要從病變處分到純菌。</p>
+      <h3>APEC 的角色<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>症狀多樣；除非用「coliform」描述，單獨症狀不會推斷為 <em>E. coli</em> 感染（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=2">p.2</a>）。</li>
+        <li>常因<strong>宿主免疫力下降</strong>二次感染；<strong>APEC 也可是原發病原</strong>；局部或全身感染（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=2">p.2</a>）。</li>
+        <li>以前認為只是繼發（病毒感染、緊迫、氨氣過高之後），<strong>現在認為 APEC 也可原發</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=3">p.3</a>）。</li>
+        <li><strong>診斷靠分離 <em>E. coli</em> 純培養</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=2">p.2</a>）。</li>
+        <li>多數 APEC <strong>只對鳥類致病，對人與其他動物風險低</strong>；但要注意<strong>產志賀毒素大腸桿菌（STEC）</strong>，包括人類重要的腸出血性 <strong>O157:H7</strong>，曾從鳥類與禽產品分離（人：腹瀉）（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=3">p.3</a>）。</li>
+        <li>1894 年 Lignieres 首次報告（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=3">p.3</a>）。</li>
+      </ul>
+      <h3>病原特性<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>革蘭氏陰性、非抗酸</strong>、<strong>均質染色</strong>、不產芽孢的桿菌，約 2–3 × 0.6 µm（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=4">p.4</a>）。</li>
+        <li>好氧或厭氧；<strong>多數有周鞭毛、會運動</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=4">p.4</a>）。</li>
+        <li>37 °C 24 小時：<strong>MacConkey 淡粉紅色</strong>（乳糖發酵）；<strong>EMB 暗墨綠色、具金屬光澤</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=5">p.5</a>）。</li>
+        <li><strong>Sorbitol MacConkey</strong> 可區分 <strong>O157:H7</strong>（不發酵 sorbitol → 無色至淡黃；一般 <em>E. coli</em> → 粉紅）（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=7">p.7</a>）。</li>
+        <li><strong>APEC 的毒素比哺乳類與人的致病性 <em>E. coli</em> 少很多</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=7">p.7</a>）。</li>
+      </ul>
+      <div class="grid-2">
+        <div class="figure"><img src="img/week29_大腸桿菌症/col_p004.jpg" alt="E. coli 的電顯與周鞭毛示意。" loading="lazy"><div class="figure-caption"><em>E. coli</em> 的電顯與周鞭毛示意。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=4">p.4</a></div></div>
+        <div class="figure"><img src="img/week29_大腸桿菌症/col_p005.jpg" alt="E. coli 在血液瓊脂、MacConkey（粉紅）與 EMB（綠色金屬光澤）上的菌落。" loading="lazy"><div class="figure-caption"><em>E. coli</em> 在血液瓊脂、MacConkey（粉紅）與 EMB（綠色金屬光澤）上的菌落。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=5">p.5</a></div></div>
+      </div>
+      <div class="figure"><img src="img/week29_大腸桿菌症/col_p006.jpg" alt="E. coli、E. fergusonii、E. albertii 的生化鑑別表（Table 18.1）：E. coli" loading="lazy"><div class="figure-caption"><em>E. coli</em>、<em>E. fergusonii</em>、<em>E. albertii</em> 的生化鑑別表（Table 18.1）：<em>E. coli</em> 在 MacConkey 粉紅、Tergitol-7 黃、EMB 暗色金屬光澤；indole 陽性。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=6">p.6</a></div></div>
+      <h3>血清型<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>依 <strong>Kauffmann</strong> 系統：約 <strong>180 個 O、60 個 H、17 個 F、80 個 K</strong> 抗原（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=9">p.9</a>）。</li>
+        <li>O（菌體）、K（莢膜）、H（鞭毛）、F（線毛）；多數分型只測 <strong>O 與 H</strong>（例 O157:H7）（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=9">p.9–10</a>）。</li>
+        <li><strong>粗糙菌株（rough strains）會自動凝集，無法血清分型</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=9">p.9</a>）；現在可用 PCR 分血清群（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=9">p.9</a>）。</li>
+        <li>各地區有差異；<strong>常見血清型 O1、O2、O35、O78</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=10">p.10</a>）。</li>
+      </ul>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈Colibacillosis〉<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=2">p.2–10</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- HOST -->
+    <div class="section" id="section-host">
+      <div class="section-head"><div class="section-num">3</div><h2>宿主、易感因素與傳播</h2></div>
+      <p class="section-desc">正常雞對大腸桿菌其實很有抵抗力；出問題的是宿主那一端。</p>
+      <h3>宿主<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>大多數鳥類有感受性</strong>；臨床病例最常見於<strong>雞、火雞、鴨</strong>；<strong>白肉雞和火雞</strong>最常發病（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=11">p.11</a>）。</li>
+        <li><strong>易感性與嚴重度在幼禽（包括發育中的胚胎）最大</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=11">p.11</a>）。</li>
+        <li><strong>宿主的易感與抵抗因素，比細菌毒力更決定是否發病</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=12">p.12</a>）。</li>
+        <li>正常禽在自然暴露下有明顯抵抗力；感染常發生在：<strong>皮膚黏膜屏障破壞、免疫受損或抑制、過量暴露、緊迫</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=12">p.12</a>）。</li>
+      </ul>
+      <h3>傳播<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><em>E. coli</em> 存在大多數動物腸道，<strong>糞便大量散布</strong>；直接或間接接觸糞便（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=13">p.13</a>）。</li>
+        <li>家禽腸道濃度可達 <strong>10<sup>6</sup>/g</strong>，<strong>幼禽更高</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=13">p.13</a>）。</li>
+        <li>正常雞腸道 <strong>10–15%</strong> 的大腸桿菌可能屬病原性血清型；<strong>同一隻雞心包與腸道的菌株不一定同血清型</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=14">p.14</a>）。</li>
+        <li><strong>病原性 <em>E. coli</em> 經蛋傳播很常見</strong>，可造成雛雞高死亡；雛雞腸道的病原株比蛋中多，表示<strong>孵化後快速散播</strong>；<strong>由蛋表面經蛋殼與殼膜感染</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=14">p.14</a>）。</li>
+        <li>墊料與糞便中有大量大腸菌；<strong>灰塵 10<sup>5</sup>–10<sup>6</sup>/g</strong>，乾燥環境可存活很久；<strong>灰塵弄濕 7 天內可減少 84–97%</strong>；飼料常被汙染 → <strong>加熱打粒（hot pelleting）</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=15">p.15</a>）。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">國考</div><p>107-1 #25 會藉卵傳染的是<strong>雛白痢與大腸桿菌症</strong>；103-1 #21「不會藉蛋傳播」的是 <em>Av. paragallinarum</em>（<em>E. coli</em> 會）。</p></div>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈Colibacillosis〉<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=11">p.11–15</a>；國考題見本站國考專區。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- LOCAL -->
+    <div class="section" id="section-local">
+      <div class="section-head"><div class="section-num">4</div><h2>臨床症狀與局部型 Localized Forms</h2></div>
+      <p class="section-desc">大腸桿菌症的名字通常就是「打到哪裡」：肚臍、皮下、頭、輸卵管。</p>
+      <h3>臨床症狀<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>症狀不特異</strong>，隨年齡、侵犯器官與併發疾病而異（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=16">p.16</a>）。</li>
+        <li><strong>急性敗血症死亡的幼禽病變很少</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=16">p.16</a>）。</li>
+        <li>病型多以<strong>受侵犯組織或病程命名</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=17">p.17</a>）。</li>
+      </ul>
+      <div class="grid-2">
+        <div class="figure"><img src="img/week29_大腸桿菌症/col_p016.jpg" alt="急性敗血症雛雞：精神沉鬱、站姿不穩。" loading="lazy"><div class="figure-caption">急性敗血症雛雞：精神沉鬱、站姿不穩。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=16">p.16</a></div></div>
+        <div class="figure"><img src="img/week29_大腸桿菌症/col_p018.jpg" alt="大腸桿菌症的病型分類（Table 18.6）：局部感染（臍炎／卵黃囊感染、蜂窩性組織炎、腫頭症候群、下痢、輸卵管炎／腹膜" loading="lazy"><div class="figure-caption">大腸桿菌症的病型分類（Table 18.6）：局部感染（臍炎／卵黃囊感染、蜂窩性組織炎、腫頭症候群、下痢、輸卵管炎／腹膜炎、睪丸炎等）與全身感染（敗血症：呼吸道源、腸源、出血性；後遺症：腦膜炎、全眼球炎、骨髓炎、關節炎、腱鞘炎、慢性心包炎等；大腸桿菌肉芽腫）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=18">p.18</a></div></div>
+      </div>
+      <h3>局部型<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>病型</th><th>重點（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=19">p.19–21</a>）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>大腸桿菌臍炎／卵黃囊感染</strong>（coliform omphalitis／yolk sac infection）</td><td>肚臍發炎，通常卵黃囊也受侵犯；<strong>種蛋糞便汙染是最重要的感染來源</strong>；肚臍腫脹、水腫、發紅、可能小膿瘍；腹部膨大、血管充血；<strong>卵黃未吸收而增加</strong></td></tr>
+            <tr><td><strong>大腸桿菌蜂窩性組織炎</strong>（coliform cellulitis）</td><td>正常皮膚下的皮下組織發炎；<strong>在哺乳類罕見、雞較常見</strong></td></tr>
+            <tr><td><strong>腫頭症候群</strong>（SHS）</td><td><strong>急性到亞急性蜂窩性組織炎</strong>；首例在南非肉雞：<strong><em>E. coli</em> ＋ aMPV</strong></td></tr>
+            <tr><td>下痢</td><td>（講義只列名稱）</td></tr>
+            <tr><td><strong>輸卵管炎／腹膜炎（成禽）</strong></td><td>蛋雞及種母雞<strong>產蛋下降、散發性死亡</strong>；由<strong>泄殖腔上行</strong>到輸卵管，或<strong>氣囊炎擴散</strong>到輸卵管；<strong>人工授精</strong>；年輕禽常是全身感染的一部分；<strong>輸卵管乾酪樣滲出團塊</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid-2">
+        <div class="figure"><img src="img/week29_大腸桿菌症/col_p025.jpg" alt="腸管與卵黃囊殘留：卵黃囊未吸收（推測為卵黃囊感染，講義此頁無文字說明）。" loading="lazy"><div class="figure-caption">腸管與卵黃囊殘留：卵黃囊未吸收（推測為卵黃囊感染，講義此頁無文字說明）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=25">p.25</a></div></div>
+        <div class="figure"><img src="img/week29_大腸桿菌症/col_p026.jpg" alt="卵黃囊延遲吸收是大腸桿菌感染與腹膜炎的前提，最常見的血清型為 O1:K1、O2:K1、O78:K80（圖說）；(B) 雛" loading="lazy"><div class="figure-caption">卵黃囊延遲吸收是大腸桿菌感染與腹膜炎的前提，最常見的血清型為 O1:K1、O2:K1、O78:K80（圖說）；(B) 雛雞腹部膨大、卵黃囊感染。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=26">p.26</a></div></div>
+      </div>
+      <div class="grid-2">
+        <div class="figure"><img src="img/week29_大腸桿菌症/col_p027.jpg" alt="輸卵管炎與腹膜炎：輸卵管內層狀乾酪樣團塊；右為腹腔內大量卵黃樣與乾酪樣物。講義此頁無文字說明。" loading="lazy"><div class="figure-caption">輸卵管炎與腹膜炎：輸卵管內層狀乾酪樣團塊；右為腹腔內大量卵黃樣與乾酪樣物。講義此頁無文字說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=27">p.27</a></div></div>
+        <div class="figure"><img src="img/week29_大腸桿菌症/col_p028.jpg" alt="上：皮下蜂窩性組織炎（皮膚下黃色斑塊）；下：腫頭症候群（頭部、眼周腫脹）。講義此頁無文字說明。" loading="lazy"><div class="figure-caption">上：皮下蜂窩性組織炎（皮膚下黃色斑塊）；下：腫頭症候群（頭部、眼周腫脹）。講義此頁無文字說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=28">p.28</a></div></div>
+      </div>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈Colibacillosis〉<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=16">p.16–28</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- SYSTEMIC -->
+    <div class="section" id="section-systemic">
+      <div class="section-head"><div class="section-num">5</div><h2>全身型 Systemic Forms</h2></div>
+      <p class="section-desc">最常見的是「呼吸道源敗血症」，也就是氣囊病；它和黴漿菌是一對搭檔。</p>
+      <h3>大腸桿菌敗血症<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>血中有 <em>E. coli</em> 即為大腸桿菌敗血症（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=22">p.22</a>）。</li>
+        <li><strong>心包炎，通常伴心肌炎</strong>；心包混濁；心外膜水腫樣、覆蓋淡色滲出液；<strong>心包充滿纖維素性滲出物</strong>；通常會死亡（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=22">p.22</a>）。</li>
+      </ul>
+      <h3>呼吸道源敗血症<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>雞與火雞都有，<strong>是最常見的敗血症類型</strong>，通稱<strong>氣囊病（air sac disease）、慢性呼吸器病（CRD）或多因性呼吸道病</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=23">p.23</a>）。</li>
+        <li><strong>黴漿菌感染後約 12–16 天對 <em>E. coli</em> 的易感性增加，且至少持續 30 天</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=23">p.23</a>）。</li>
+        <li>病變在<strong>氣管、肺、氣囊、心包、腹腔</strong>，為<strong>亞急性多發性漿膜炎</strong>期的典型表現（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=23">p.23</a>）。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">國考</div><p>「最常與家禽黴漿菌複合感染而造成心包炎、肝包炎與氣囊炎」答<strong>大腸桿菌</strong>（111-2 #24）。</p></div>
+      <h3>其他全身型<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>腸源性敗血症</strong>、<strong>出血性敗血症</strong>、<strong>腦膜炎</strong>、<strong>全眼球炎（panophthalmitis）</strong>、<strong>骨關節炎與滑膜炎</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=24">p.24</a>）。</li>
+        <li><strong>大腸桿菌肉芽腫（coligranuloma，Hjarre's disease）</strong>：雞、火雞；<strong>肝、盲腸、十二指腸與腸繫膜多發性肉芽腫</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=24">p.24</a>）。</li>
+      </ul>
+      <div class="grid-2">
+        <div class="figure"><img src="img/week29_大腸桿菌症/col_p029.jpg" alt="纖維素性心包炎與肝包膜炎：心臟與肝臟表面覆蓋白色纖維素滲出物。講義此頁無文字說明。" loading="lazy"><div class="figure-caption">纖維素性心包炎與肝包膜炎：心臟與肝臟表面覆蓋白色纖維素滲出物。講義此頁無文字說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=29">p.29</a></div></div>
+        <div class="figure"><img src="img/week29_大腸桿菌症/col_p030.jpg" alt="心包炎、肝包膜炎（上）；下為心包內纖維素性滲出物。講義此頁無文字說明。" loading="lazy"><div class="figure-caption">心包炎、肝包膜炎（上）；下為心包內纖維素性滲出物。講義此頁無文字說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=30">p.30</a></div></div>
+      </div>
+      <div class="grid-2">
+        <div class="figure"><img src="img/week29_大腸桿菌症/col_p031.jpg" alt="(E) 關節或組織內乾酪樣滲出物；(G) 眼睛混濁腫脹（推測為全眼球炎）。講義此頁無文字說明。" loading="lazy"><div class="figure-caption">(E) 關節或組織內乾酪樣滲出物；(G) 眼睛混濁腫脹（推測為全眼球炎）。講義此頁無文字說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=31">p.31</a></div></div>
+        <div class="figure"><img src="img/week29_大腸桿菌症/col_p032.jpg" alt="100 倍鏡檢，大腦實質可見一膿瘍灶（H&amp;amp;E），對應腦膜炎。" loading="lazy"><div class="figure-caption">100 倍鏡檢，大腦實質可見一膿瘍灶（H&amp;E），對應腦膜炎。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=32">p.32</a></div></div>
+      </div>
+      <div class="alert alert-info"><div class="alert-label">國考</div><p>Hjarre's disease（家禽全身性肉芽腫）的病原是 <strong><em>E. coli</em></strong>（100-2 #31、107-2 #22）；112-2 #35「不會由大腸桿菌引起」的是 <strong>arizonosis</strong>（<em>S.</em> Arizonae），全眼球炎、臍炎、大腸桿菌肉芽腫都是大腸桿菌；106-1 #22 肝表面多發壞死包括大腸桿菌症。</p></div>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈Colibacillosis〉<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=22">p.22–32</a>；國考題見本站國考專區。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- DX -->
+    <div class="section" id="section-dx">
+      <div class="section-head"><div class="section-num">6</div><h2>診斷與家禽大腸桿菌分離程序</h2></div>
+      <p class="section-desc">死後腸道的大腸桿菌會很快擴散到全身，所以採樣要快、要避開糞便，骨髓是好選擇。</p>
+      <h3>診斷<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>從病變處分離並鑑定</strong>為 <em>E. coli</em>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=33">p.33</a>）。</li>
+        <li><strong>採樣要避免糞便汙染</strong>；<strong>禽死亡後 <em>E. coli</em> 會快速從腸道擴散</strong> → 可採<strong>骨髓</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=33">p.33</a>）。</li>
+        <li>選擇性培養基：<strong>EMB：金屬光澤</strong>；<strong>MacConkey：粉紅</strong>；<strong>Tergitol-7：黃色</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=33">p.33</a>）。</li>
+      </ul>
+      <h3>分離程序<span class="lv lv-know">理解</span></h3>
+      <ol>
+        <li>病灶拭子放入 2 mL 1× MEM，冰桶帶回（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=38">p.38</a>）。</li>
+        <li>初代：塗<strong>血液瓊脂與 MacConkey</strong>，37 °C 24 小時；MacConkey 上紅色、無色或淡粉紅菌落（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=38">p.38</a>）。</li>
+        <li>可疑菌落繼代 <strong>EMB</strong>：直徑 2–4 mm、頂部凸、<strong>中央暗紫色具金屬光澤</strong>；再接 TSA 供生化（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=38">p.38</a>）。</li>
+        <li>生化（TSIA、SIM、Urease）：<strong>H<sub>2</sub>S 陰性</strong>、<strong>urease 陰性</strong>、<strong>indole 通常陽性</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=39">p.39</a>）。</li>
+      </ol>
+      <p style="font-size:.9em; color:var(--fg-muted);">講義 <a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=39">p.39</a> 寫尿素酶試驗「置於 75 ℃ 培養箱」，依上下文應為 35–37 °C（推測為筆誤），照原文列出。</p>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈Colibacillosis〉<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=33">p.33</a>、<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=37">p.37–39</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- CONTROL -->
+    <div class="section" id="section-control">
+      <div class="section-head"><div class="section-num">7</div><h2>預防、疫苗與治療</h2></div>
+      <p class="section-desc">抗藥性太普遍，抗生素不是答案；種蛋衛生、通風、無黴漿菌才是。</p>
+      <h3>原則<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>因為抗藥性廣泛，不建議使用抗生素</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=34">p.34</a>）。</li>
+        <li>預防靠<strong>良好管理以減少暴露</strong>；生物安全（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=34">p.34</a>）。</li>
+      </ul>
+      <h3>種蛋與飲水<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>APEC 在雞群間傳播最重要的來源是種蛋的糞便汙染</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=34">p.34</a>）：
+          <ul>
+            <li><strong>勤收蛋、勤換墊料</strong>。</li>
+            <li><strong>丟棄破裂或明顯有糞便汙染的蛋</strong>。</li>
+            <li><strong>蛋產下 2 小時內燻蒸或消毒</strong>。</li>
+          </ul>
+        </li>
+        <li><strong>飲水加氯</strong>、使用<strong>密閉的乳頭供水系統</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=34">p.34</a>）。</li>
+      </ul>
+      <h3>減少誘因<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>無黴漿菌（<em>Mycoplasma</em>-free）雞群</strong>、減少呼吸道病毒暴露（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=35">p.35</a>）。</li>
+        <li><strong>通風良好 → 減少氨氣</strong>；<strong>減少緊迫</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=35">p.35</a>）。</li>
+      </ul>
+      <h3>疫苗<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>不活化疫苗</strong>：多種血清型，包括 <strong>O2:K1、O78:K80</strong>，<strong>對同源血清群有保護</strong>；<strong>種雞施打提供移行抗體給幼雛</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=35">p.35</a>）。</li>
+        <li><strong>活菌苗：BT-7 株</strong>，用於<strong>大於 14 日齡</strong>的雞有效（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=35">p.35</a>）。</li>
+      </ul>
+      <h3>治療<span class="lv lv-know">理解</span></h3>
+      <ul>
+        <li>禽源 <em>E. coli</em> 常對一種以上藥物抗藥，<strong>尤其是長期廣泛使用的藥（例如 tetracyclines）</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=36">p.36</a>）。</li>
+        <li>要做<strong>藥物敏感性試驗</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=36">p.36</a>）。講義未列藥物劑量與給藥途徑。</li>
+      </ul>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈Colibacillosis〉<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=34">p.34–36</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- FOCUS -->
+    <div class="section" id="section-focus">
+      <div class="section-head"><div class="section-num">8</div><h2>考試方向（推測）</h2></div>
+      <div class="alert alert-warn"><div class="alert-label">注意</div>
+        <p>以下是依講義強調的內容<strong>推測</strong>的出題方向，不是吳乃慧老師的考古題，考試範圍以老師上課為準。</p></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>可能考法</th><th>答題重點</th></tr></thead>
+          <tbody>
+            <tr><td>APEC 原發或繼發</td><td>常繼發，也可原發；診斷靠病變處純培養</td></tr>
+            <tr><td>病原與培養</td><td>革蘭氏陰性、周鞭毛；MacConkey 粉紅、EMB 金屬光澤、Tergitol-7 黃</td></tr>
+            <tr><td>常見血清型</td><td>O1、O2、O35、O78；O157:H7 用 sorbitol MacConkey</td></tr>
+            <tr><td>宿主因素</td><td>宿主易感性比毒力重要；屏障破壞、免疫抑制、過量暴露、緊迫；幼禽與胚胎最敏感</td></tr>
+            <tr><td>傳播</td><td>糞便、灰塵；經蛋（蛋殼汙染穿透）；種蛋汙染是場間最重要來源</td></tr>
+            <tr><td>局部型</td><td>臍炎／卵黃囊、蜂窩性組織炎、腫頭症候群、輸卵管炎／腹膜炎</td></tr>
+            <tr><td>全身型</td><td>敗血症（心包炎）、呼吸道源（氣囊病、CRD）、腸源、腦膜炎、全眼球炎、骨關節炎、Hjarre's</td></tr>
+            <tr><td>與黴漿菌的關係</td><td>黴漿菌感染後 12–16 天易感性增加，持續 ≥ 30 天</td></tr>
+            <tr><td>採樣</td><td>避免糞便汙染；死後菌快速擴散 → 骨髓</td></tr>
+            <tr><td>防治</td><td>不建議抗生素；勤收蛋、2 小時內燻蒸；飲水加氯；無黴漿菌、通風</td></tr>
+            <tr><td>疫苗</td><td>不活化 O2:K1、O78:K80（同血清群、種雞給移行抗體）；活菌 BT-7（&gt; 14 日齡）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="note-footer">本節為個人推測，不是考古題。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="section" id="section-quiz">
+      <div class="section-head"><div class="section-num">9</div><h2>練習題 Practice Quiz</h2></div>
+      <p class="section-desc">13 題：選擇 8、是非 2、簡答 1、臨床情境 2。答案預設隱藏，點開才看。</p>
+      <div class="quiz-item">
+        <div class="quiz-q">1. 大腸桿菌在 EMB 培養基上的典型菌落是？</div>
+        <ul class="quiz-options"><li>(A) 無色</li><li>(B) 暗墨綠色、具金屬光澤</li><li>(C) 紅色帶黑心</li><li>(D) β 溶血</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=5">p.5</a>、<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=33">p.33</a>。(A) 無色是非乳糖發酵菌（如沙門氏菌）在 MacConkey 的樣子。(C) 是沙門氏菌在 XLD（第 24 份講義）。(D) 是 <em>S. aureus</em> 在血液瓊脂。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">2. 講義認為決定大腸桿菌症是否發生，最重要的是？</div>
+        <ul class="quiz-options"><li>(A) 細菌的毒力因子</li><li>(B) 宿主的易感與抵抗因素</li><li>(C) 飼料蛋白質含量</li><li>(D) 光照時間</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=12">p.12</a>「host susceptibility and resistance factors are probably a greater determinant」。(A) 比宿主因素次要。(C)(D) 講義未提。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">3. APEC 在雞群間傳播最重要的來源是？</div>
+        <ul class="quiz-options"><li>(A) 蚊蟲</li><li>(B) 種蛋的糞便汙染</li><li>(C) 野鳥</li><li>(D) 人員</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=34">p.34</a>；臍炎的最重要來源也是蛋的糞便汙染（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=19">p.19</a>）。(A)(C)(D) 講義未列為最重要來源。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">4. 雞最常見的大腸桿菌敗血症類型是？</div>
+        <ul class="quiz-options"><li>(A) 腸源性敗血症</li><li>(B) 呼吸道源敗血症（氣囊病、CRD）</li><li>(C) 出血性敗血症</li><li>(D) 新生雛敗血症</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=23">p.23</a>「the most common type of colisepticemia」。(A)(C)(D) 是其他類型（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=24">p.24</a>）。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">5. 黴漿菌感染後，雞對 <em>E. coli</em> 的易感性在何時增加？</div>
+        <ul class="quiz-options"><li>(A) 1–2 天</li><li>(B) 12–16 天，至少持續 30 天</li><li>(C) 60 天後</li><li>(D) 不會增加</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=23">p.23</a>。(A)(C)(D) 不符講義。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">6. Hjarre's disease（大腸桿菌肉芽腫）的病變部位是？</div>
+        <ul class="quiz-options"><li>(A) 肺與氣囊</li><li>(B) 肝、盲腸、十二指腸與腸繫膜多發性肉芽腫</li><li>(C) 皮膚</li><li>(D) 眼睛</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=24">p.24</a>。(A) 是麴菌病的肉芽腫。(C) 是蜂窩性組織炎。(D) 是全眼球炎。國考 100-2、107-2 都考 Hjarre's 病原是 <em>E. coli</em>。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">7. 剖檢採樣分離大腸桿菌時，講義建議注意什麼？</div>
+        <ul class="quiz-options"><li>(A) 盡量採腸內容物</li><li>(B) 避免糞便汙染，死後菌會快速擴散，可採骨髓</li><li>(C) 死後 48 小時再採</li><li>(D) 只採血清</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=33">p.33</a>。(A) 腸道本來就有大量 <em>E. coli</em>，無法代表病因。(C) 太晚，腸菌已擴散。(D) 診斷靠分離純菌（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=2">p.2</a>）。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">8. 下列何者「不是」講義列出的大腸桿菌控制措施？</div>
+        <ul class="quiz-options"><li>(A) 蛋產下 2 小時內燻蒸或消毒</li><li>(B) 飲水加氯、密閉乳頭飲水</li><li>(C) 全群長期添加 tetracycline 預防</li><li>(D) 維持無黴漿菌雞群、通風減氨</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(C) 不是：講義明說<strong>不建議抗生素</strong>，而 tetracyclines 正是長期使用導致抗藥的例子（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=34">p.34</a>、<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=36">p.36</a>）。(A)(B) <a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=34">p.34</a>；(D) <a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=35">p.35</a>。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">9. 是非題：多數 APEC 只對鳥類致病，對人類風險低，但禽產品可能帶有 O157:H7 等 STEC。</div>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：○（對）</div><p class="quiz-explain"><a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=3">p.3</a>。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">10. 是非題：大腸桿菌活菌苗 BT-7 株適用於 1 日齡雛雞。</div>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：×（錯）</div><p class="quiz-explain"><a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=35">p.35</a>：BT-7 用於<strong>大於 14 日齡</strong>的雞有效。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">11. 簡答：列出大腸桿菌症的局部型與全身型各三種，並說明輸卵管炎的感染途徑。</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">局部型：臍炎／卵黃囊感染、蜂窩性組織炎、腫頭症候群、下痢、輸卵管炎／腹膜炎（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=19">p.19–21</a>）。全身型：大腸桿菌敗血症（心包炎）、呼吸道源敗血症（氣囊病）、腸源性敗血症、出血性敗血症、腦膜炎、全眼球炎、骨關節炎、Hjarre's disease（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=22">p.22–24</a>）。輸卵管炎：由<strong>泄殖腔上行</strong>、<strong>氣囊炎擴散</strong>到輸卵管、<strong>人工授精</strong>；輸卵管內乾酪樣團塊（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=21">p.21</a>）。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">12. 臨床情境：一群 4 週齡白肉雞，兩週前有 MG 陽性紀錄，最近通風不好、氨味重。死亡增加，剖檢氣囊混濁增厚、心包與肝臟表面覆蓋白色纖維素。<br>(1) 最可能的診斷？(2) 為什麼會在這時候發生？(3) 怎麼確診？(4) 怎麼處置？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">(1) <strong>呼吸道源大腸桿菌敗血症（氣囊病、CRD）</strong>，<em>E. coli</em>＋<em>M. gallisepticum</em>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=23">p.23</a>；國考 111-2 #24）。<br>(2) <strong>黴漿菌感染後 12–16 天對 <em>E. coli</em> 易感性增加</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=23">p.23</a>）；氨氣與通風不良是緊迫與屏障破壞（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=12">p.12</a>、<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=35">p.35</a>）。<br>(3) 從病變（心包、氣囊）或骨髓分離純菌，避免糞便汙染；EMB 金屬光澤、indole 陽性（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=33">p.33</a>、<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=39">p.39</a>）。<br>(4) 不建議抗生素；若要用藥須依藥敏（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=34">p.34</a>、<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=36">p.36</a>）；改善通風減氨、減緊迫、建立無黴漿菌雞群（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=35">p.35</a>）。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">13. 臨床情境：孵化場 1–3 日齡雛雞死亡偏高，腹部膨大、肚臍潮濕紅腫，卵黃囊未吸收、內容物惡臭，分離到在 EMB 呈金屬光澤的菌。<br>(1) 診斷？(2) 最重要的感染來源？(3) 種蛋管理怎麼改？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">(1) <strong>大腸桿菌臍炎／卵黃囊感染</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=19">p.19</a>）。<br>(2) <strong>種蛋的糞便汙染</strong>，細菌由蛋表面穿過蛋殼與殼膜（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=14">p.14</a>、<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=19">p.19</a>）。<br>(3) 勤收蛋、勤換墊料、丟棄破裂或糞汙蛋、<strong>蛋產下 2 小時內燻蒸或消毒</strong>（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=34">p.34</a>）；種雞打不活化疫苗提供移行抗體（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=35">p.35</a>）。補充：葡萄球菌也會造成臍炎（第 23 份講義），以培養區分。</p></details>
+      </div>
+      <footer class="note-footer">練習題由整理者依講義出題，不是考古題。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  abstract: '大方向與重點摘要',
+  etiology: '病原與血清型',
+  host: '宿主與傳播',
+  local: '局部型',
+  systemic: '全身型',
+  dx: '診斷與分離程序',
+  control: '預防、疫苗與治療',
+  focus: '考試方向（推測）',
+  quiz: '練習題',
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+</script>
+<div id="pdfPanel" aria-label="講義 PDF">
+  <div id="pdfDrag" title="拖曳調整寬度"></div>
+  <div class="pdfbar">
+    <strong id="pdfTitle">講義</strong>
+    <button type="button" id="pdfPrev" title="上一頁">‹</button>
+    <button type="button" id="pdfNext" title="下一頁">›</button>
+    <a id="pdfNewTab" href="#" target="_blank" rel="noopener" title="在新分頁開啟">↗</a>
+    <button type="button" id="pdfClose" title="關閉">✕</button>
+  </div>
+  <iframe id="pdfFrame" title="講義 PDF"></iframe>
+</div>
+<script>
+(function () {
+  var panel = document.getElementById('pdfPanel'), frame = document.getElementById('pdfFrame');
+  var cur = { file: '', page: 1 };
+  function show(file, page) {
+    cur.file = file; cur.page = page;
+    var url = file + '#page=' + page;
+    // 同一份 PDF 只改 #page 時 Safari 不會跳頁，先清空再載入
+    if (frame.dataset.file === file) { frame.src = 'about:blank'; setTimeout(function () { frame.src = url; }, 30); }
+    else { frame.src = url; frame.dataset.file = file; }
+    document.getElementById('pdfTitle').textContent = '講義 p.' + page;
+    document.getElementById('pdfNewTab').href = url;
+    document.body.classList.add('pdf-open');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.pdf-link, a.pdf-open-link');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    var m = a.getAttribute('href').match(/^(.*?)(?:#page=(\d+))?$/);
+    show(m[1], parseInt(m[2] || '1', 10));
+  });
+  document.getElementById('pdfClose').onclick = function () { document.body.classList.remove('pdf-open'); };
+  document.getElementById('pdfPrev').onclick = function () { if (cur.page > 1) show(cur.file, cur.page - 1); };
+  document.getElementById('pdfNext').onclick = function () { show(cur.file, cur.page + 1); };
+  var drag = document.getElementById('pdfDrag');
+  drag.addEventListener('mousedown', function (e) {
+    e.preventDefault(); document.body.classList.add('pdf-dragging');
+    function mv(ev) { var w = Math.min(Math.max(window.innerWidth - ev.clientX, 320), window.innerWidth - 360); document.documentElement.style.setProperty('--pdfw', w + 'px'); }
+    function up() { document.body.classList.remove('pdf-dragging'); removeEventListener('mousemove', mv); removeEventListener('mouseup', up);
+      try { localStorage.setItem('pdfw', getComputedStyle(document.documentElement).getPropertyValue('--pdfw')); } catch (_) {} }
+    addEventListener('mousemove', mv); addEventListener('mouseup', up);
+  });
+  try { var w = localStorage.getItem('pdfw'); if (w) document.documentElement.style.setProperty('--pdfw', w); } catch (_) {}
+})();
+</script>
+
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+
+</body>
+</html>

@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>出血性休克與輸液治療 - 上群動物醫院</title>
+<link rel="stylesheet" href="../assets/nav.css?v=3">
+<link rel="stylesheet" href="../assets/ah.css?v=6">
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="上群動物醫院" class="brand-logo">
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../" data-current="研討會"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../index.html">上群動物醫院 首頁</a>
+      <span class="sep">›</span>
+      <a href="../FASAVA2026/index.html#1102">FASAVA 2026</a>
+      <span class="sep">›</span>
+      <span class="current">出血性休克與輸液治療</span>
+    </div>
+
+    <div class="page-head">
+      <h1 class="page-title">出血性休克與輸液治療</h1>
+      <p class="page-subtitle">出血性休克怎麼評估（出血來源、灌流嚴重度、致命三角），輕度與控制住的出血怎麼一步步補液與輸血，嚴重不受控的出血怎麼做大量輸血（自體回輸、冷藏血漿、冷藏全血、鈣、TXA）；再把各種輸液當「藥」來用：等張、高張、低張晶體液、膠體液與添加物（FASAVA 2026 Corrin Boyd 第 2、4 節）。</p>
+    </div>
+    <div class="pagehead__actions">
+      <a class="btn fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_slides.pdf#page=1" data-label="第2講 p.1">📄 第2講：創傷與出血性休克（65 頁）</a>
+      <a class="btn fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_slides.pdf#page=1" data-label="第4講 p.1">📄 第4講：輸液種類與適應症（69 頁）</a>
+      <a class="btn fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_proceedings.pdf#page=1" data-label="第2講文字講義 p.1">📝 第2講文字講義</a>
+      <a class="btn fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_proceedings.pdf#page=1" data-label="第4講文字講義 p.1">📝 第4講文字講義</a>
+    </div>
+    <div class="fas-sources" data-sessions="1102|A|2 1102|A|4"></div>
+
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">場次</div><div class="meta-value">FASAVA 2026 台北｜11/2（一）A 廳 急診（Emergency）第 2 節 11:00–12:30、第 4 節 16:00–17:30（英語）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">Boyd 投影片兩份（65、69 頁）＋文字講義兩份＋第 2 節現場錄音逐字稿（約 1 小時 28 分）</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-03</div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">課後完整版；<strong>第 4 節錄音失敗</strong>（只有開頭約 1 分鐘有聲音），輸液部分只依投影片與文字講義整理</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 重點摘要</a>
+    <a onclick="showSection('talks')" id="nav-talks"><span class="nav-icon">🎤</span> 講者與課程架構</a>
+    <div class="section-label">第 2 節：出血性休克</div>
+    <a onclick="showSection('survey')" id="nav-survey"><span class="nav-icon">🚑</span> 初步評估與「生命之樹」</a>
+    <a onclick="showSection('assess')" id="nav-assess"><span class="nav-icon">🔍</span> 三個評估目標</a>
+    <a onclick="showSection('triad')" id="nav-triad"><span class="nav-icon">☠️</span> 致命三角與全身影響</a>
+    <a onclick="showSection('mild')" id="nav-mild"><span class="nav-icon">💧</span> 輕度或已控制的出血</a>
+    <a onclick="showSection('severe')" id="nav-severe"><span class="nav-icon">🩸</span> 嚴重不受控出血：大量輸血</a>
+    <a onclick="showSection('adjunct')" id="nav-adjunct"><span class="nav-icon">💉</span> 鈣、TXA 與確定止血</a>
+    <div class="section-label">第 4 節：輸液種類與適應症</div>
+    <a onclick="showSection('fluidbasic')" id="nav-fluidbasic"><span class="nav-icon">🧪</span> 輸液是藥：四個適應症</a>
+    <a onclick="showSection('isotonic')" id="nav-isotonic"><span class="nav-icon">⚖️</span> 等張晶體液</a>
+    <a onclick="showSection('tonicity')" id="nav-tonicity"><span class="nav-icon">🧂</span> 高張與低張晶體液</a>
+    <a onclick="showSection('colloid')" id="nav-colloid"><span class="nav-icon">🫧</span> 膠體液</a>
+    <a onclick="showSection('additive')" id="nav-additive"><span class="nav-icon">➕</span> 添加物：葡萄糖與鉀</a>
+    <div class="section-label">複習</div>
+    <a onclick="showSection('further')" id="nav-further"><span class="nav-icon">🔭</span> 延伸學習與查找方向</a>
+    <a onclick="showSection('glossary')" id="nav-glossary"><span class="nav-icon">🔤</span> 縮寫與名詞對照</a>
+    <a onclick="showSection('quiz')" id="nav-quiz"><span class="nav-icon">📝</span> 練習題</a>
+    <a onclick="showSection('references')" id="nav-references"><span class="nav-icon">📚</span> 參考資料</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <!-- ABSTRACT -->
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>重點摘要 <span style="font-weight:400;font-size:.62em;opacity:.75;">Key points</span></h2></div>
+
+      <h3 style="margin:4px 0 10px;">臨床速覽：看完這兩堂，急診要改什麼</h3>
+      <div class="glance">
+        <div class="card"><h4>現在的方向</h4><ul style="margin:6px 0 0;padding-left:1.1em;line-height:1.75;font-size:.92em;">
+          <li><strong>初步評估是 X-ABCD</strong>：大量失血（eXsanguinating hemorrhage）排在呼吸道前面。</li>
+          <li><strong>血壓正常不代表組織有氧</strong>：血管收縮可以撐住血壓，但心輸出量與血紅素不夠，氧氣運送照樣不足。</li>
+          <li><strong>剛來的時候 PCV 常常正常</strong>：流失的是全血；總蛋白下降（&lt; 5.5 g/dL）反而比較早提示大量失血。</li>
+          <li><strong>輸液是藥</strong>：每一種都有適應症、禁忌、劑量和監測；平衡等張晶體液（LRS）是大部分情況的第一選擇。</li>
+          <li><strong>人工膠體液會傷凝血</strong>：出血性休克不要用，這是講者最堅定的一點。</li>
+        </ul></div>
+        <div class="card"><h4>急診怎麼做</h4><ol style="margin:6px 0 0;padding-left:1.2em;line-height:1.75;font-size:.92em;">
+          <li>評估三件事：出血在哪裡、為什麼（外傷、凝血異常、病變組織）；休克多嚴重；全身影響（致命三角、器官傷害），先抽治療前的血。</li>
+          <li>輕度或已控制：PCV &gt; 30% 給 10–40 mL/kg、&lt; 30% 給 10–20 mL/kg 平衡等張晶體液，還在休克就盡快輸紅血球。</li>
+          <li>給完晶體液沒反應、或一開始就很嚴重 → 直接走大量輸血：紅血球、血漿（± 血小板）約 1:1(:1)，或全血、腔內血自體回輸。</li>
+          <li>大量輸血時主動補鈣（目標維持正常離子鈣）；考慮 TXA 20 mg/kg IV，先給 maropitant 1 mg/kg IV 止吐。</li>
+          <li>鉀一律加在點滴裡，<strong>不超過 0.5 mEq/kg/h、絕不推注</strong>；50% 葡萄糖推注前至少稀釋 1:1。</li>
+        </ol></div>
+        <div class="card"><h4>新觀念與值得記的數字</h4><ul style="margin:6px 0 0;padding-left:1.1em;line-height:1.75;font-size:.92em;">
+          <li><strong>冷藏液態血漿</strong>：從未冷凍可放 32 天、冷凍血漿解凍後冷藏 28 天仍有足夠凝血能力（講者團隊研究）。</li>
+          <li><strong>冷藏全血</strong>：約 28 天內仍保有不錯的整體凝血能力（黏彈性檢測），講者醫院現在冰箱常備全血。</li>
+          <li><strong>修正的 Starling 原理</strong>：內皮醣萼決定膠體壓的作用；人醫研究晶體液：膠體液只需約 1.0–1.5 倍。</li>
+          <li><strong>大量輸液與液體過量有關</strong>：大量晶體液會增加醣萼脫落與發炎（講者團隊的犬出血性休克模型）。</li>
+        </ul></div>
+      </div>
+
+      <h3 style="margin:18px 0 10px;">五個重點</h3>
+      <div class="alert alert-info">
+        <div class="alert-label">重點</div>
+        <ul style="margin:8px 0 0 0;padding-left:1.2em;line-height:1.85;">
+          <li><strong>出血性休克一開始主要是前負荷不足：</strong>剛失去全血時血紅素還正常，問題是血量不夠；如果只用清的輸液補，血紅素會快速被稀釋，變成第二個問題。所以「補液會揭露貧血」，要預期輸紅血球。</li>
+          <li><strong>灌流六項指標比血壓好用：</strong>精神狀態、四肢溫度、黏膜顏色、微血管回填、心跳、脈搏品質；犬嚴重時才心跳變慢，<strong>貓中度以上就常常心搏過緩</strong>。最重要的是看治療後的反應。</li>
+          <li><strong>致命三角：低體溫、凝血異常、酸中毒</strong>會互相惡化、讓出血停不下來；小型犬保溫特別難。傳統 PT/aPTT 抓不到血塊強度不足與過度纖溶，黏彈性檢測（TEG、VCM）可以。</li>
+          <li><strong>沒有大血庫也能做大量輸血：</strong>腹腔或胸腔的血可以無菌抽出、過濾後直接回輸（已去纖維蛋白，不需要抗凝劑，但沒有凝血因子）；冰箱常備一袋冷藏血漿或冷藏全血。快速輸血造成檸檬酸鹽螯合鈣，要主動補鈣。</li>
+          <li><strong>選輸液看目的：</strong>0.9% 生理食鹽水只有代謝性鹼中毒（如腸胃阻塞嘔吐）才有優勢；高張食鹽水 3–5 mL/kg 快速擴容或處理腦水腫，之後一定要接等張液；低張液（D5W）補自由水、治高血鈉，<strong>不能用來治低血糖</strong>；人工膠體液只在確定低血容、晶體液反應短暫且膠體壓低時才考慮。</li>
+        </ul>
+      </div>
+      <div class="alert alert-warn">
+        <div class="alert-label">資料來源說明</div>
+        <p>第 2 節有完整錄音（點「錄音 H:MM」可開逐字稿閱讀版跳到那一段），講者口述、投影片沒有的內容標「講者口述」。<strong>第 4 節錄音失敗</strong>，整份檔案除了開頭約 1 分鐘外都是靜音，輸液部分只能依投影片與文字講義整理；兩個病例（Wilson、Princess）的判讀是投影片上寫的結論，講者口頭怎麼推理我沒有資料。投影片截圖的圖說是我依講義與錄音寫的。</p>
+      </div>
+    </div>
+
+    <!-- TALKS -->
+    <div class="section" id="section-talks">
+      <div class="section-head"><div class="section-num">2</div><h2>講者與課程架構 <span style="font-weight:400;font-size:.62em;opacity:.75;">Speaker and outline</span></h2></div>
+      <p>Corrin Boyd，BVMS、PhD、美國獸醫急診重症專科（DACVECC），澳洲 Murdoch University 急診重症資深講師。講者口述：博士論文前半是犬出血性休克模型，醫院有很大的血庫，所以她會特別講「沒有大血庫怎麼辦」。她一整天在 A 廳講四堂，投影片可掃 QR code 下載。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>場次</th><th>題目</th><th>本頁</th><th>錄音</th></tr></thead>
+          <tbody>
+            <tr><td>第 1 節 09:00–10:30</td><td>Evidence based medicine</td><td>另一頁：<a href="急診實證醫學-研究設計與近期論文.html">急診實證醫學</a></td><td>完整</td></tr>
+            <tr><td>第 2 節 11:00–12:30</td><td>Trauma and hemorrhagic shock</td><td>本頁第 3–8 節</td><td>完整，約 1 小時 28 分</td></tr>
+            <tr><td>第 3 節 14:00–15:30</td><td>Point of care ultrasound</td><td>另一頁：<a href="急診床邊超音波POCUS-三個病例.html">急診床邊超音波</a></td><td>只有開頭約 6 分鐘</td></tr>
+            <tr><td>第 4 節 16:00–17:30</td><td>Fluid therapy: types and indications</td><td>本頁第 9–13 節</td><td>失敗，只有開頭約 1 分鐘</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SURVEY -->
+    <div class="section" id="section-survey">
+      <div class="section-head"><div class="section-num">3</div><h2>初步評估與「生命之樹」 <span style="font-weight:400;font-size:.62em;opacity:.75;">Primary survey and oxygen delivery</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_slides.pdf#page=2" data-label="第2講 p.2">第2講 p.2–6</a>；<a class="tx-link" href="../../研討會講義/FASAVA2026/逐字稿/1102_A_2_Boyd_%E9%80%90%E5%AD%97%E7%A8%BF%E9%96%B1%E8%AE%80%E7%89%88.html#t=178" title="開啟逐字稿閱讀版">錄音 2:58</a>、<a class="tx-link" href="../../研討會講義/FASAVA2026/逐字稿/1102_A_2_Boyd_%E9%80%90%E5%AD%97%E7%A8%BF%E9%96%B1%E8%AE%80%E7%89%88.html#t=491" title="開啟逐字稿閱讀版">錄音 8:11</a></p>
+      <p>開場病例：一隻澳洲常見的 Kelpie 混種犬，可能是外傷。黏膜蒼白、CRT 4 秒、心跳 188、脈搏差、嚴重精神沉鬱、四肢冰冷、腹部膨大。POCUS 看到腹腔游離液體，腹腔穿刺確認是血 → 出血性休克。</p>
+      <figure class="figure">
+        <img src="img/boyd_shock/L2_p03.jpg" alt="初步評估：X-ABCD" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>初步評估：X-ABCD</strong>　X 大量失血、A 呼吸道、B 呼吸、C 循環、D 失能；搭配簡化的身體檢查（只看生命徵象）、床邊血液檢查與 POCUS。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第2講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_slides.pdf#page=3" data-label="第2講 p.3">講義第 3 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <p>講者口述：ABCD 的順序是依「多快會致命」排的；人醫創傷現在把<strong>大量失血（exsanguinating hemorrhage）放在最前面</strong>，內出血或外出血都算，這個原則適用所有急診病例。這時候不要摸淋巴結、做完整神經學檢查。</p>
+      <figure class="figure">
+        <img src="img/boyd_shock/L2_p05.jpg" alt="「生命之樹」：組織氧合的組成" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>「生命之樹」：組織氧合的組成</strong>　組織氧合需要動脈血壓與氧氣運送：血壓 ＝ 心輸出量 × 全身血管阻力；氧氣運送 ＝ 心輸出量 × 動脈血氧含量（主要是血紅素濃度 × 飽和度）。心輸出量 ＝ 心跳 × 心搏量（前負荷、後負荷、收縮力）。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第2講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_slides.pdf#page=5" data-label="第2講 p.5">講義第 5 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <div class="alert alert-info"><div class="alert-label">講者口述：為什麼不要太依賴血壓</div><p>出血後身體會強烈收縮血管、提高全身血管阻力來撐血壓，而且做得很好；但這<strong>撐不住心輸出量和血氧含量</strong>，所以血壓量起來正常，氧氣運送仍可能不足。剛來的出血性休克病患主要是前負荷（血量）不足；治療過程中如果只用清的輸液補，血紅素會被稀釋，發炎與治療本身也可能讓收縮力、心跳、血管張力出問題，所以治療要顧到整棵樹。</p></div>
+    </div>
+
+    <!-- ASSESS -->
+    <div class="section" id="section-assess">
+      <div class="section-head"><div class="section-num">4</div><h2>三個評估目標 <span style="font-weight:400;font-size:.62em;opacity:.75;">Source, severity, systemic effects</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_slides.pdf#page=6" data-label="第2講 p.6">第2講 p.6–15</a>；<a class="tx-link" href="../../研討會講義/FASAVA2026/逐字稿/1102_A_2_Boyd_%E9%80%90%E5%AD%97%E7%A8%BF%E9%96%B1%E8%AE%80%E7%89%88.html#t=1130" title="開啟逐字稿閱讀版">錄音 18:50</a>、<a class="tx-link" href="../../研討會講義/FASAVA2026/逐字稿/1102_A_2_Boyd_%E9%80%90%E5%AD%97%E7%A8%BF%E9%96%B1%E8%AE%80%E7%89%88.html#t=1339" title="開啟逐字稿閱讀版">錄音 22:19</a>、<a class="tx-link" href="../../研討會講義/FASAVA2026/逐字稿/1102_A_2_Boyd_%E9%80%90%E5%AD%97%E7%A8%BF%E9%96%B1%E8%AE%80%E7%89%88.html#t=1897" title="開啟逐字稿閱讀版">錄音 31:37</a>、<a class="tx-link" href="../../研討會講義/FASAVA2026/逐字稿/1102_A_2_Boyd_%E9%80%90%E5%AD%97%E7%A8%BF%E9%96%B1%E8%AE%80%E7%89%88.html#t=2336" title="開啟逐字稿閱讀版">錄音 38:56</a></p>
+      <p>兩種進入點：先看到休克（沒分化的病患，去找有沒有出血），或先看到出血（已知有風險，去評估有沒有休克）。確定是出血性休克後，要回答三件事：</p>
+      <figure class="figure">
+        <img src="img/boyd_shock/L2_p07.jpg" alt="三個評估目標" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>三個評估目標</strong>　找出血來源、評估灌流受損的嚴重度、找出休克的全身影響。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第2講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_slides.pdf#page=7" data-label="第2講 p.7">講義第 7 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <h3>1. 出血在哪裡、為什麼</h3>
+      <ul style="margin:0 0 8px 0;padding-left:1.2em;line-height:1.85;">
+        <li><strong>身體檢查線索</strong>：傷口（大血管）、鼻出血（講者見過內科做鼻腔切片後大出血）、骨折（股骨、肱骨、骨盆；骨盆最難從外觀看出）、淺快的限制型呼吸（胸腔出血）、黑便或血便、吐血、腹部膨大、<strong>Cullen 徵象</strong>（肚臍周圍瘀青，提示大量腹腔出血）。</li>
+        <li><strong>影像</strong>：POCUS 找體腔液體並引導穿刺；穩定後做更完整的影像。講者口述：有 CT 的話，<strong>顯影 CT 是最快、最完整找出血點的方法</strong>，可以看到活動性出血；沒有 CT 也能救，用較完整的超音波、X 光或剖腹探查。</li>
+        <li><strong>為什麼出血</strong>：外傷、凝血異常（先天或後天，也可能是另外兩類的併發）、病變組織（多半是腫瘤）。講者遇過沒有目擊、身上也沒傷痕的外傷，CT 才證實。病因不同，止血方法就不同。</li>
+      </ul>
+      <h3>2. 休克多嚴重</h3>
+      <figure class="figure">
+        <img src="img/boyd_shock/L2_p11.jpg" alt="灌流指標與休克嚴重度" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>灌流指標與休克嚴重度</strong>　輕度：輕度沉鬱、心跳上升、脈搏尚可、黏膜粉紅到稍白、CRT 2 秒、四肢正常；中度：沉鬱、心跳上升（貓可能下降）、脈搏差、黏膜淡粉、CRT 2–3 秒、四肢涼；重度：昏迷前或昏迷、心跳上升或下降、脈搏摸不到、黏膜白或灰、CRT &gt; 3 秒、四肢冷。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第2講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_slides.pdf#page=11" data-label="第2講 p.11">講義第 11 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <p>講者口述的細節：</p>
+      <ul style="margin:0 0 8px 0;padding-left:1.2em;line-height:1.85;">
+        <li><strong>貓</strong>通常不會心搏過速，或只在最輕微時有；中度以上常常心搏過緩。犬要到最嚴重、快死亡時才變慢。</li>
+        <li><strong>四肢溫度最常被忽略</strong>：她會摸整片耳廓，耳根接近核心溫度、耳尖是末梢，有溫度梯度就代表灌流差。核心已經低溫就不能用這招（低溫本身也是灌流差的指標）。</li>
+        <li><strong>血壓</strong>：急診很難量準；病患看起來就很糟時，花時間量基準血壓不如去做治療。比較適合之後監測。</li>
+        <li><strong>乳酸與鹼剩餘（base excess）</strong>：隨休克變嚴重而惡化，但不專一；鹼剩餘可能是更好的指標，兩者都更適合當監測工具。</li>
+        <li><strong>看治療反應</strong>：給一點擴容就明顯變好的，嚴重度比給了治療沒反應甚至變差的低很多；後者要加速走嚴重出血的路徑。</li>
+      </ul>
+      <figure class="figure">
+        <img src="img/boyd_shock/L2_p13.jpg" alt="人醫 ATLS 分級與為什麼不看 PCV/TS" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>人醫 ATLS 分級與為什麼不看 PCV/TS</strong>　人醫高級創傷救命術（ATLS）依精神、心跳、血壓、黏膜、CRT、乳酸把出血分四級（Tucker 等 2022 改編）。PCV/TS：剛失去全血時兩者都不變，之後液體從間質移入才稀釋；犬脾臟收縮讓 PCV 相對高於 TS；<strong>TS &lt; 5.5 g/dL 要懷疑大量失血</strong>。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第2講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_slides.pdf#page=13" data-label="第2講 p.13">講義第 13 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <p>講者口述：典型的嚴重出血性休克犬剛到時，PCV 在正常範圍偏低、總蛋白輕度下降。PCV 還沒低不代表治療中不會變低。POCUS 可以看後腔靜脈經過橫膈時的寬度與隨呼吸塌陷程度、心室舒張期的充盈，但較主觀，下午的 POCUS 課詳談。</p>
+    </div>
+
+    <!-- TRIAD -->
+    <div class="section" id="section-triad">
+      <div class="section-head"><div class="section-num">5</div><h2>致命三角與全身影響 <span style="font-weight:400;font-size:.62em;opacity:.75;">The lethal triad and organ injury</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_slides.pdf#page=16" data-label="第2講 p.16">第2講 p.16–24</a>；<a class="tx-link" href="../../研討會講義/FASAVA2026/逐字稿/1102_A_2_Boyd_%E9%80%90%E5%AD%97%E7%A8%BF%E9%96%B1%E8%AE%80%E7%89%88.html#t=2556" title="開啟逐字稿閱讀版">錄音 42:36</a>、<a class="tx-link" href="../../研討會講義/FASAVA2026/逐字稿/1102_A_2_Boyd_%E9%80%90%E5%AD%97%E7%A8%BF%E9%96%B1%E8%AE%80%E7%89%88.html#t=2713" title="開啟逐字稿閱讀版">錄音 45:13</a>、<a class="tx-link" href="../../研討會講義/FASAVA2026/逐字稿/1102_A_2_Boyd_%E9%80%90%E5%AD%97%E7%A8%BF%E9%96%B1%E8%AE%80%E7%89%88.html#t=3060" title="開啟逐字稿閱讀版">錄音 51:00</a>、<a class="tx-link" href="../../研討會講義/FASAVA2026/逐字稿/1102_A_2_Boyd_%E9%80%90%E5%AD%97%E7%A8%BF%E9%96%B1%E8%AE%80%E7%89%88.html#t=3144" title="開啟逐字稿閱讀版">錄音 52:24</a></p>
+      <figure class="figure">
+        <img src="img/boyd_shock/L2_p16.jpg" alt="致命三角" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>致命三角</strong>　低體溫、凝血異常、酸中毒形成惡性循環：心血管功能變差、出血持續。原本是人醫創傷的概念，非創傷的出血也適用。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第2講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_slides.pdf#page=16" data-label="第2講 p.16">講義第 16 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <ul style="margin:0 0 8px 0;padding-left:1.2em;line-height:1.85;">
+        <li><strong>低體溫</strong>：最好評估，記得量、主動保溫。講者口述：體型越小越難保溫，3 公斤的小狗單靠保溫墊不夠，可以加鋁箔毯、熱風保溫毯包起來。</li>
+        <li><strong>凝血</strong>：最難評估。有 PT、aPTT、血小板數就做，異常代表會有問題；但它們<strong>不敏感</strong>，抓不到血塊強度不足與過度纖溶。嚴重時會有消耗性凝血病，只補清液體會造成稀釋性凝血病。</li>
+        <li><strong>酸中毒</strong>：除了乳酸酸中毒，含高氯的輸液（0.9% NaCl）也會造成；外傷病患也可能因疼痛換氣過度有呼吸性鹼中毒。</li>
+      </ul>
+      <figure class="figure">
+        <img src="img/boyd_shock/L2_p19.jpg" alt="黏彈性檢測抓得到傳統檢查漏掉的" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>黏彈性檢測抓得到傳統檢查漏掉的</strong>　左：過度纖溶（血塊形成後又很快被分解）；右：嚴重血小板或纖維蛋白原不足（血塊很弱）。兩者 PT/aPTT 可能都正常。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第2講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_slides.pdf#page=19" data-label="第2講 p.19">講義第 19 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <p>講者口述：自發性血腹的犬，TEG 和對照組最大的差別在血塊強度（MA）和溶解，而溶解的程度差異很大。以前這類機器又大又貴只在大學，現在有小型卡匣式的床邊機器（如獸醫專用的 VCM Vet、TEG 6s），她的醫院上週剛買。</p>
+      <h3>器官傷害：先抽基準</h3>
+      <p>出血性休克後常見急性腎傷害、肝傷害。治療前先抽 CBC、生化、尿液，之後監測電解質、尿量、肺功能、腸胃功能。講者口述引一篇人醫文章「重症是醫源性疾病」：真正的重症病患在自然界本來會死，是醫療救回來才出現的，所以身體沒有演化出適應重症的機制，我們在急診做的每件事都會影響牠之後幾天在加護病房的樣子。</p>
+    </div>
+
+    <!-- MILD -->
+    <div class="section" id="section-mild">
+      <div class="section-head"><div class="section-num">6</div><h2>輕度或已控制的出血 <span style="font-weight:400;font-size:.62em;opacity:.75;">Mild or controlled hemorrhage</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_slides.pdf#page=25" data-label="第2講 p.25">第2講 p.25–34</a>、<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_proceedings.pdf#page=2" data-label="第2講文字講義 p.2">第2講文字講義 p.2</a>；<a class="tx-link" href="../../研討會講義/FASAVA2026/逐字稿/1102_A_2_Boyd_%E9%80%90%E5%AD%97%E7%A8%BF%E9%96%B1%E8%AE%80%E7%89%88.html#t=3359" title="開啟逐字稿閱讀版">錄音 55:59</a>、<a class="tx-link" href="../../研討會講義/FASAVA2026/逐字稿/1102_A_2_Boyd_%E9%80%90%E5%AD%97%E7%A8%BF%E9%96%B1%E8%AE%80%E7%89%88.html#t=3570" title="開啟逐字稿閱讀版">錄音 59:30</a>、<a class="tx-link" href="../../研討會講義/FASAVA2026/逐字稿/1102_A_2_Boyd_%E9%80%90%E5%AD%97%E7%A8%BF%E9%96%B1%E8%AE%80%E7%89%88.html#t=3763" title="開啟逐字稿閱讀版">錄音 1:02:43</a></p>
+      <p>評估完把病患大致分成兩類：<strong>輕度或已控制</strong>（出血已自己停或很慢，灌流稍差）與<strong>嚴重不受控</strong>（持續大量出血、休克嚴重）。兩者目標相同：止血、恢復心血管恆定（補血量、補血紅素、確保心臟與血管功能）、減少其他器官受影響；差別在做法。中間沒有明確分界，病患會隨治療反應跳到另一類。</p>
+      <figure class="figure">
+        <img src="img/boyd_shock/L2_p28.jpg" alt="輕度或已控制出血的流程" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>輕度或已控制出血的流程</strong>　PCV &gt; 30%：平衡等張晶體液 10–40 mL/kg 推注；PCV &lt; 30%：10–20 mL/kg。還在休克 → 再測 PCV、<strong>緊急輸紅血球（5–15 mL/kg/h）</strong>，輸超過 10 mL/kg 紅血球時給 10–20 mL/kg 血漿；不在休克 → 依貧血程度輸紅血球（3–5 mL/kg/h），有凝血異常才給 10–20 mL/kg 血漿。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第2講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_slides.pdf#page=28" data-label="第2講 p.28">講義第 28 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <p>原則是「先快速給清的輸液，需要時再給血品」。文字講義補充：休克仍在、已經補足血量（原本不貧血者約 20–40 mL/kg 等張晶體液、原本貧血者 10–20 mL/kg）就要較快輸紅血球或全血。<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_proceedings.pdf#page=2" data-label="第2講文字講義 p.2">第2講文字講義 p.2</a></p>
+      <h3>選哪種輸液</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>輸液</th><th>講者的評價</th></tr></thead>
+          <tbody>
+            <tr><td>LRS／Hartmann's</td><td>有緩衝劑限制酸中毒、含少量鈣（出血性休克治療中常見低血鈣）→ <strong>首選</strong></td></tr>
+            <tr><td>Plasma-Lyte 148／Normosol-R</td><td>有緩衝、無鈣；醋酸鹽可能擴張血管</td></tr>
+            <tr><td>0.9% 生理食鹽水</td><td>造成酸中毒，<strong>沒有優點</strong></td></tr>
+            <tr><td>高張晶體液</td><td>快速擴容，大型犬（等張液很難快速給足）與合併腦外傷時特別好用；試管內會讓血液低凝，但活體研究沒有證據比單純稀釋更糟</td></tr>
+            <tr><td>人工膠體液（HES、明膠）</td><td><strong>會損害凝血，出血性休克不要用</strong>（講者最堅定的一點）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="figure">
+        <img src="img/boyd_shock/L2_p36.jpg" alt="嚴重不受控出血要同時做的事" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>嚴重不受控出血要同時做的事</strong>　能止血就盡快確定止血；啟動大量輸血：紅血球推注、依固定比例或凝血檢測給血漿 ± 血小板；監測並治療低體溫、酸中毒、低血鈣；考慮輔助治療。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第2講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_slides.pdf#page=36" data-label="第2講 p.36">講義第 36 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+    </div>
+
+    <!-- SEVERE -->
+    <div class="section" id="section-severe">
+      <div class="section-head"><div class="section-num">7</div><h2>嚴重不受控出血：大量輸血 <span style="font-weight:400;font-size:.62em;opacity:.75;">Massive transfusion</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_slides.pdf#page=35" data-label="第2講 p.35">第2講 p.35–57</a>；<a class="tx-link" href="../../研討會講義/FASAVA2026/逐字稿/1102_A_2_Boyd_%E9%80%90%E5%AD%97%E7%A8%BF%E9%96%B1%E8%AE%80%E7%89%88.html#t=3871" title="開啟逐字稿閱讀版">錄音 1:04:31</a>、<a class="tx-link" href="../../研討會講義/FASAVA2026/逐字稿/1102_A_2_Boyd_%E9%80%90%E5%AD%97%E7%A8%BF%E9%96%B1%E8%AE%80%E7%89%88.html#t=4066" title="開啟逐字稿閱讀版">錄音 1:07:46</a>、<a class="tx-link" href="../../研討會講義/FASAVA2026/逐字稿/1102_A_2_Boyd_%E9%80%90%E5%AD%97%E7%A8%BF%E9%96%B1%E8%AE%80%E7%89%88.html#t=4162" title="開啟逐字稿閱讀版">錄音 1:09:22</a>、<a class="tx-link" href="../../研討會講義/FASAVA2026/逐字稿/1102_A_2_Boyd_%E9%80%90%E5%AD%97%E7%A8%BF%E9%96%B1%E8%AE%80%E7%89%88.html#t=4334" title="開啟逐字稿閱讀版">錄音 1:12:14</a>、<a class="tx-link" href="../../研討會講義/FASAVA2026/逐字稿/1102_A_2_Boyd_%E9%80%90%E5%AD%97%E7%A8%BF%E9%96%B1%E8%AE%80%E7%89%88.html#t=4518" title="開啟逐字稿閱讀版">錄音 1:15:18</a></p>
+      <p>何時認定：明顯持續嚴重出血、嚴重休克，或<strong>給了第一次晶體液推注後反應不足</strong>。實務上多半還是先給一點晶體液（等張或高張），它的反應就是切換到積極治療的觸發點。</p>
+      <p><strong>大量輸血不用管定義</strong>（每公斤多少毫升、多少時間那些是事後研究用的）。講者的概念是：不再「先用液體補量、再用血補血紅素」，而是<strong>直接推注血品，同時治療低血容、補血紅素與止血能力</strong>，盡量給接近牠失去的東西。</p>
+      <h3>比例：盡量像全血</h3>
+      <figure class="figure">
+        <img src="img/boyd_shock/L2_p40.jpg" alt="人醫證據：PROMMTT 與 PROPPR" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>人醫證據：PROMMTT 與 PROPPR</strong>　Holcomb 等 2013（905 位接受 ≥ 3 單位輸血者）：血漿：紅血球、血小板：紅血球比例較高，6 小時死亡率下降，24 小時沒差。2015 PROPPR（680 位嚴重創傷）：1:1:1 比 1:1:2 的失血致死較少（9.2% vs 14.6%）、較多人達到止血（86% vs 78%），24 小時與 30 天死亡率沒差。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第2講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_slides.pdf#page=40" data-label="第2講 p.40">講義第 40 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <p>最佳（有限）證據是紅血球：血漿：血小板 1:1:1，或止血後依黏彈性檢測調整。講者口述：獸醫常拿不到血小板，她的醫院有很多紅血球和血漿，至少可以做 1:1。新鮮全血最理想，但很少能馬上拿到足量。</p>
+      <h3>沒有大血庫？三個方法</h3>
+      <figure class="figure">
+        <img src="img/boyd_shock/L2_p43.jpg" alt="自體回輸的優缺點" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>自體回輸的優缺點</strong>　優點：沒有血型不合問題、輸血反應少、快、便宜、反正要把血抽掉、省資源。缺點：已去纖維蛋白，<strong>沒有凝血因子</strong>、血小板少且功能差、可能有腫瘤細胞或細菌、比從冰箱拿血慢。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第2講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_slides.pdf#page=43" data-label="第2講 p.43">講義第 43 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <ul style="margin:0 0 8px 0;padding-left:1.2em;line-height:1.85;">
+        <li><strong>自體回輸</strong>：皮膚消毒、標準腹腔或胸腔穿刺，用無菌注射筒或血袋收集；腔內的血已經去纖維蛋白，<strong>不需要加抗凝劑</strong>；回輸前經過標準輸血過濾器（可能有小血塊）。仍需要血漿提供凝血因子。腫瘤散播的疑慮講者說很理論、臨床上不太擔心；人醫研究即使有腸穿孔，自體回輸也可行。</li>
+        <li><strong>冷藏液態血漿</strong>：冷凍血漿用溫水浴解凍要約 35 分鐘（專用解凍機約 12–15 分鐘）。講者團隊研究：全血離心後直接冷藏、從未冷凍的血漿，凝血能力可維持到採血後 32 天；冷凍血漿解凍後冷藏可維持 28 天。如果醫院每月至少用一單位血漿，就可以冰箱常備一袋。166 隻犬的描述性資料：最常見原因是抗凝血型滅鼠藥中毒（22.3%）、外傷、自發性血腹（各 13.2%），存活 60.8%。</li>
+        <li><strong>冷藏全血</strong>：以前認為冷藏後血小板立刻失效、只剩稀釋的紅血球。講者團隊測到 42 天：針對特定刺激的血小板功能很快下降，但<strong>整體凝血能力（黏彈性檢測）約 28 天內維持得不錯</strong>，前 14 天最好。她的醫院現在改成冰箱常備全血（血漿供應不足）。</li>
+      </ul>
+      <figure class="figure">
+        <img src="img/boyd_shock/L2_p46.jpg" alt="冷藏液態血漿：從未冷凍 32 天" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>冷藏液態血漿：從未冷凍 32 天</strong>　各凝血因子與檢測隨天數的變化。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第2講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_slides.pdf#page=46" data-label="第2講 p.46">講義第 46 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <figure class="figure">
+        <img src="img/boyd_shock/L2_p51.jpg" alt="實作建議" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>實作建議</strong>　有效期限用 28 天；先評估你的血漿用量（每 28 天至少輸一單位嗎）；需要血漿的病患一律先用冷藏那袋；訂流程：用掉就解凍一袋補上，馬上寫新的有效期限。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第2講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_slides.pdf#page=51" data-label="第2講 p.51">講義第 51 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <figure class="figure">
+        <img src="img/boyd_shock/L2_p55.jpg" alt="冷藏全血 42 天的凝血能力" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>冷藏全血 42 天的凝血能力</strong>　冷藏犬全血的黏彈性檢測指標隨時間變化（講者團隊與 Edwards 團隊的研究）。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第2講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_slides.pdf#page=55" data-label="第2講 p.55">講義第 55 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <div class="alert alert-warn"><div class="alert-label">快速輸血的代價</div><p>推注血品時輸血反應的風險會大增，為了救命只能接受，但要知道怎麼處理；講者推薦 TRACS 指南（Journal of Veterinary Emergency and Critical Care 三篇系列）。問答：沒時間交叉配對時，有快速血型卡（約 2 分鐘）就做；犬至少用 DEA 1 陰性血，對沒輸過血的病患很安全。她的血庫：紅血球依 DEA 1 陰性、陽性分顏色貼紙，全血只收 DEA 1 陰性捐血犬。貓一定要驗 AB 血型，交叉配對可能來不及而暫緩（有風險）。<a class="tx-link" href="../../研討會講義/FASAVA2026/逐字稿/1102_A_2_Boyd_%E9%80%90%E5%AD%97%E7%A8%BF%E9%96%B1%E8%AE%80%E7%89%88.html#t=5151" title="開啟逐字稿閱讀版">錄音 1:25:51</a></p></div>
+    </div>
+
+    <!-- ADJUNCT -->
+    <div class="section" id="section-adjunct">
+      <div class="section-head"><div class="section-num">8</div><h2>鈣、TXA 與確定止血 <span style="font-weight:400;font-size:.62em;opacity:.75;">Calcium, tranexamic acid, definitive control</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_slides.pdf#page=57" data-label="第2講 p.57">第2講 p.57–64</a>；<a class="tx-link" href="../../研討會講義/FASAVA2026/逐字稿/1102_A_2_Boyd_%E9%80%90%E5%AD%97%E7%A8%BF%E9%96%B1%E8%AE%80%E7%89%88.html#t=4720" title="開啟逐字稿閱讀版">錄音 1:18:40</a>、<a class="tx-link" href="../../研討會講義/FASAVA2026/逐字稿/1102_A_2_Boyd_%E9%80%90%E5%AD%97%E7%A8%BF%E9%96%B1%E8%AE%80%E7%89%88.html#t=4824" title="開啟逐字稿閱讀版">錄音 1:20:24</a>、<a class="tx-link" href="../../研討會講義/FASAVA2026/逐字稿/1102_A_2_Boyd_%E9%80%90%E5%AD%97%E7%A8%BF%E9%96%B1%E8%AE%80%E7%89%88.html#t=4993" title="開啟逐字稿閱讀版">錄音 1:23:13</a></p>
+      <h3>鈣：大量輸血時主動補</h3>
+      <figure class="figure">
+        <img src="img/boyd_shock/L2_p59.jpg" alt="人醫指南：維持正常離子鈣" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>人醫指南：維持正常離子鈣</strong>　歐洲重大出血與創傷凝血病指南第六版：大量輸血時應監測並維持離子鈣在正常範圍。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第2講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_slides.pdf#page=59" data-label="第2講 p.59">講義第 59 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <p>講者口述：出血性休克治療中，心血管功能變差最主要的原因是<strong>低血鈣</strong>——不含鈣的輸液會稀釋，血品裡的檸檬酸鹽抗凝劑會螯合鈣。推注血品時很快就會低血鈣。這和平常「出現症狀才治療低血鈣」不同：這些病患不太會有典型神經肌肉症狀，只是灌流變差，所以要<strong>主動量、主動補</strong>，她通常用 IV 葡萄糖酸鈣。</p>
+      <h3>TXA（傳明酸）</h3>
+      <figure class="figure">
+        <img src="img/boyd_shock/L2_p60.jpg" alt="講者的做法" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>講者的做法</strong>　Maropitant 1 mg/kg IV，接著 TXA 20 mg/kg IV；TXA 也可以局部使用（口腔病灶、鼻出血）；血小板功能異常時可考慮 desmopressin。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第2講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_slides.pdf#page=60" data-label="第2講 p.60">講義第 60 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <ul style="margin:0 0 8px 0;padding-left:1.2em;line-height:1.85;">
+        <li>文字講義：20 mg/kg 比一般建議稍高，是她綜合犬藥物動力學資料的劑量。<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_proceedings.pdf#page=3" data-label="第2講文字講義 p.3">第2講文字講義 p.3</a></li>
+        <li>IV 推注 TXA 會引起嘔吐，所以先給止吐劑。</li>
+        <li>黏彈性檢測看到過度纖溶時強烈建議給；沒有檢測也可以經驗性使用。</li>
+        <li>獸醫證據：JAVMA 的隨機對照試驗顯示 TXA 能停止出血性休克犬的過度纖溶，講者採用該文的給藥流程。</li>
+        <li><strong>Desmopressin（問答）</strong>：讓內皮釋放含大量 von Willebrand 因子的小體，懷疑先天或後天 vWF 不足時合理；不是常規，因為不缺 vWF 時多半沒效。</li>
+      </ul>
+      <figure class="figure">
+        <img src="img/boyd_shock/L2_p61.jpg" alt="TXA 隨機對照試驗" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>TXA 隨機對照試驗</strong>　Mays 等（JAVMA）：TXA 組在 T8、T12 的血塊溶解百分比明顯低於生理食鹽水組。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第2講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L2_Trauma_slides.pdf#page=61" data-label="第2講 p.61">講義第 61 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <h3>確定止血</h3>
+      <p>出血性休克病患可以麻醉：持續積極復甦，用多模式、心血管抑制最少的藥；文字講義說足量鴉片類加苯二氮平類，常常幾乎不需要其他誘導或維持藥。手術或介入止血，速度與安全最重要，也要看操作者經驗；複雜病灶可以先做「損傷控制手術」止血與控制汙染，穩定後再做確定手術。</p>
+      <div class="alert alert-info"><div class="alert-label">問答：小劑量輸液挑戰</div><p>5 mL/kg 在 1–3 分鐘內推注的「迷你輸液挑戰」，講者用在<strong>不確定需不需要補液</strong>的病患（加護病房、術後）；量越小越要推得快、越要同時盯多項生理指標。出血性休克通常很明確是失血造成的，不太需要。<a class="tx-link" href="../../研討會講義/FASAVA2026/逐字稿/1102_A_2_Boyd_%E9%80%90%E5%AD%97%E7%A8%BF%E9%96%B1%E8%AE%80%E7%89%88.html#t=5067" title="開啟逐字稿閱讀版">錄音 1:24:27</a></p></div>
+    </div>
+
+    <!-- FLUID BASIC -->
+    <div class="section" id="section-fluidbasic">
+      <div class="section-head"><div class="section-num">9</div><h2>輸液是藥：四個適應症 <span style="font-weight:400;font-size:.62em;opacity:.75;">Indications and classification</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_slides.pdf#page=2" data-label="第4講 p.2">第4講 p.2–11</a>、<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_proceedings.pdf#page=1" data-label="第4講文字講義 p.1">第4講文字講義 p.1</a></p>
+      <p>文字講義的開頭：靜脈輸液有等張、高張、低張晶體液、人工膠體與天然膠體，<strong>應該把它們當成藥</strong>，各有適應症、禁忌、劑量與需要的監測。平衡等張晶體液是主力，其他用在特定適應症。投影片也引用了 2024 AAHA 犬貓輸液治療指南。</p>
+      <figure class="figure">
+        <img src="img/boyd_shock/L4_p05.jpg" alt="靜脈輸液的四個適應症" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>靜脈輸液的四個適應症</strong>　① 治療低血容性休克；② 治療脫水（補間質液）；③ 提供維持需求；④ 補充持續的異常流失。同時可以矯正酸鹼與電解質異常。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第4講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_slides.pdf#page=5" data-label="第4講 p.5">講義第 5 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <figure class="figure">
+        <img src="img/boyd_shock/L4_p07.jpg" alt="輸液分類" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>輸液分類</strong>　晶體液（等張、高張、低張）、膠體液（人工、天然）、添加物（碳酸氫鈉、葡萄糖、鉀）。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第4講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_slides.pdf#page=7" data-label="第4講 p.7">講義第 7 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <figure class="figure">
+        <img src="img/boyd_shock/L4_p09.jpg" alt="體液分布" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>體液分布</strong>　體重 60% 是水：細胞內液 40%、細胞外液 20%（間質 15%、血漿 5%）。10 公斤的狗血漿只有約 500 mL。等張晶體液分布到整個細胞外液，一開始在血管內，30–60 分鐘內重新分布，<strong>約 1/4 留在血管內</strong>。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第4講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_slides.pdf#page=9" data-label="第4講 p.9">講義第 9 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+    </div>
+
+    <!-- ISOTONIC -->
+    <div class="section" id="section-isotonic">
+      <div class="section-head"><div class="section-num">10</div><h2>等張晶體液 <span style="font-weight:400;font-size:.62em;opacity:.75;">Isotonic crystalloids</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_slides.pdf#page=12" data-label="第4講 p.12">第4講 p.12–23</a>、<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_proceedings.pdf#page=1" data-label="第4講文字講義 p.1">第4講文字講義 p.1</a></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>輸液</th><th>組成特色</th><th>適用</th><th>注意</th></tr></thead>
+          <tbody>
+            <tr><td>LRS／Hartmann's</td><td>鈉、鉀、<strong>鈣</strong>；緩衝劑是乳酸；實際上稍微低張</td><td><strong>大多數適應症的首選</strong></td><td>—</td></tr>
+            <tr><td>Plasma-Lyte 148／Normosol-R</td><td>鈉、鉀、<strong>鎂</strong>；醋酸鹽（± 葡萄糖酸鹽）；真正等張</td><td>需要少量補鎂；無法代謝乳酸時；醋酸代謝較快；要避免任何自由水（如腦外傷）</td><td>比 Hartmann's 貴；醋酸可能擴張血管、促發炎</td></tr>
+            <tr><td>0.9% NaCl</td><td>不平衡、無緩衝、氯很高</td><td><strong>代謝性鹼中毒</strong>（低氯性，例如腸胃阻塞）；其他理由大多不成立</td><td>高氯性代謝性酸中毒，可能導致腎傷害</td></tr>
+            <tr><td>等張碳酸氫鈉（自己配）</td><td>濃碳酸氫鈉加注射用水，配成鈉與碳酸氫根各約 145 mmol/L</td><td>對平衡晶體液沒反應的<strong>嚴重高氯性代謝性酸中毒</strong>，取代維持輸液</td><td>算碳酸氫根缺失量，每給 25–50% 重測；每天新配；密切監測電解質與血氣</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>等張晶體液的主要風險：給太多造成液體過量與間質水腫、血液稀釋（蛋白、凝血因子、紅血球），在出血性休克等情況會有臨床影響。投影片引人醫的大型試驗（平衡晶體液 vs 生理食鹽水）與氯和腎傷害的關係（Rein 與 Coca 2019）。</p>
+      <h3>病例 Wilson：什麼時候 0.9% NaCl 是對的</h3>
+      <figure class="figure">
+        <img src="img/boyd_shock/L4_p20.jpg" alt="Wilson 的血氣" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>Wilson 的血氣</strong>　1 歲已結紮公 Labradoodle，嘔吐 24 小時、一週前吃襪子（已催吐成功）、昨天吐出穀物棒包裝後持續吐 10–20 次；脫水 10% 以上、中度血管收縮性休克、腹部緊繃、大量流涎。PCV 64%、TP 92 g/L、Na 136、K 2.9、Cl 95、pH 7.517、HCO₃⁻ 29.4、BE +6.3、乳酸 5.4。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第4講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_slides.pdf#page=20" data-label="第4講 p.20">講義第 20 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <figure class="figure">
+        <img src="img/boyd_shock/L4_p22.jpg" alt="X 光：小腸襪子異物" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>X 光：小腸襪子異物</strong>　小腸內有織物異物，另一段腸道充氣擴張，提示機械性腸阻塞。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第4講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_slides.pdf#page=22" data-label="第4講 p.22">講義第 22 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <figure class="figure">
+        <img src="img/boyd_shock/L4_p23.jpg" alt="Wilson 的治療" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>Wilson 的治療</strong>　0.9% NaCl 復甦休克並快速補水；積極補鉀：CRI 0.5 mmol/kg/h 直到 K &gt; 3.5 mmol/L（KCl 也幫忙補氯）；密切監測電解質；剖腹做腸切開取出襪子。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第4講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_slides.pdf#page=23" data-label="第4講 p.23">講義第 23 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <p>判讀：<strong>低氯性代謝性鹼中毒＋低血鉀</strong>（上消化道阻塞、大量嘔吐流失胃酸），這正是 0.9% NaCl 少數有優勢的情況。</p>
+    </div>
+
+    <!-- TONICITY -->
+    <div class="section" id="section-tonicity">
+      <div class="section-head"><div class="section-num">11</div><h2>高張與低張晶體液 <span style="font-weight:400;font-size:.62em;opacity:.75;">Hypertonic and hypotonic crystalloids</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_slides.pdf#page=24" data-label="第4講 p.24">第4講 p.24–32</a>、<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_proceedings.pdf#page=2" data-label="第4講文字講義 p.2">第4講文字講義 p.2–3</a></p>
+      <h3>高張晶體液</h3>
+      <figure class="figure">
+        <img src="img/boyd_shock/L4_p25.jpg" alt="高張食鹽水的劑量與適應症" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>高張食鹽水的劑量與適應症</strong>　7% 劑量：3–5 mL/kg，5 分鐘內給。適應症：快速擴容（特別是非常大的動物，之後一定要接另一種液體）、腦水腫（需要同時擴容時，如外傷）。<strong>不適用</strong>於脫水、維持、持續流失。風險：高血鈉、高血氯，可能干擾凝血（臨床意義不明）。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第4講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_slides.pdf#page=25" data-label="第4講 p.25">講義第 25 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <ul style="margin:0 0 8px 0;padding-left:1.2em;line-height:1.85;">
+        <li>濃度：3%、7–7.5% 可直接給；23.4% 必須稀釋。都是高氯液，和 0.9% NaCl 一樣會造成酸中毒。</li>
+        <li>機轉：間質 → 血管內，<strong>立即但短暫</strong>；細胞內 → 細胞外，<strong>較慢但較持久</strong>。</li>
+        <li>有緩衝的高張晶體液市售少；8.4% 碳酸氫鈉也是高張液，但快速給大劑量碳酸氫根風險很大。投影片提到可以自配（高張食鹽水＋碳酸氫鈉，前提是能增加換氣），人醫在研究醋酸或乳酸緩衝的高張液。</li>
+        <li><strong>腦外傷的外傷病患特別受益</strong>，因為通常同時有低血容與腦水腫。</li>
+        <li>保守給藥時風險很少；過量或重複給可能電解質異常、靜脈炎、溶血。</li>
+        <li><strong>Mannitol</strong>：也是治腦水腫的高滲藥，但它是滲透性利尿劑，<strong>不能有意義地擴容，之後反而會降低血量</strong>。</li>
+      </ul>
+      <h3>低張晶體液（「維持液」）</h3>
+      <figure class="figure">
+        <img src="img/boyd_shock/L4_p28.jpg" alt="低張晶體液" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>低張晶體液</strong>　電解質濃度低於細胞外液，含葡萄糖（純水不能 IV，會讓紅血球脹破；葡萄糖進細胞後留下自由水）。用在需要自由水時、長期維持（較接近正常飲食的鈉與水攝取）。例：D5W、0.45% NaCl＋2.5% 葡萄糖、Plasma-Lyte 56。風險：低血鈉。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第4講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_slides.pdf#page=28" data-label="第4講 p.28">講義第 28 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <div class="alert alert-danger"><div class="alert-label">不要用 D5W 治低血糖</div><p>5% 葡萄糖水（D5W）雖然含葡萄糖，<strong>不能用來治療或預防低血糖</strong>。它的用途是補自由水、治療高血鈉，也可用來避免低血鈉矯正太快（低血鈉必須非常慢地矯正，以免神經損傷）。給太多、太快會讓細胞外液滲透壓下降，水進入細胞，可能造成腦水腫。速率要依自由水缺失計算（見重症教科書）；輕症可以用 <strong>3.7 mL/kg/h</strong>。</p></div>
+      <h3>病例 Princess：慢性腎病貓的高血鈉</h3>
+      <figure class="figure">
+        <img src="img/boyd_shock/L4_p32.jpg" alt="Princess 第 2 天" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>Princess 第 2 天</strong>　12 歲已結紮母貓，已知 CKD（IRIS 2 期），急性嘔吐厭食、脫水 7%。第 1 天用 LRS＋KCl 20 mmol/L 在 18 小時內補 7% 脫水並給維持量。第 2 天整晚頻尿，Na 從 150 升到 165、Cl 120 → 133；尿比重 1.004。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第4講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_slides.pdf#page=32" data-label="第4講 p.32">講義第 32 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <p>判讀（投影片）：CKD 造成<strong>尿液流失自由水</strong>，需要補自由水：D5W 3.7 mL/kg/h 給 15 小時，同時繼續 LRS。</p>
+    </div>
+
+    <!-- COLLOID -->
+    <div class="section" id="section-colloid">
+      <div class="section-head"><div class="section-num">12</div><h2>膠體液 <span style="font-weight:400;font-size:.62em;opacity:.75;">Colloids</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_slides.pdf#page=33" data-label="第4講 p.33">第4講 p.33–64</a>、<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_proceedings.pdf#page=3" data-label="第4講文字講義 p.3">第4講文字講義 p.3–4</a></p>
+      <h3>修正的 Starling 原理</h3>
+      <figure class="figure">
+        <img src="img/boyd_shock/L4_p37.jpg" alt="內皮醣萼" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>內皮醣萼</strong>　新觀點：膠體滲透壓對液體外滲的作用受內皮醣萼（endothelial glycocalyx）調控；醣萼完整，膠體壓才有作用；所以應該優先用晶體液。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第4講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_slides.pdf#page=37" data-label="第4講 p.37">講義第 37 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <figure class="figure">
+        <img src="img/boyd_shock/L4_p40.jpg" alt="實際上膠體留在血管內的優勢不大" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>實際上膠體留在血管內的優勢不大</strong>　傳統認為晶體液要 3–4 倍量才等於膠體液；人醫臨床研究顯示晶體液：膠體液約只需 1.0–1.5 倍（Silverstein 等 2005 犬的血量變化研究也一起呈現）。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第4講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_slides.pdf#page=40" data-label="第4講 p.40">講義第 40 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <p>醣萼在疾病時會脫落，加上不良反應的證據，人工膠體在人醫與獸醫都很有爭議。講者團隊的犬出血性休克模型發現大量晶體液與醣萼成分（玻尿酸）脫落增加、發炎有關。</p>
+      <h3>人工膠體：HES 與明膠</h3>
+      <figure class="figure">
+        <img src="img/boyd_shock/L4_p41.jpg" alt="膠體種類" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>膠體種類</strong>　人工：羥乙基澱粉（HES，最常見，如 Voluven、Vetstarch）、明膠（部分國家增加使用，如 Gelofusine）、Dextran（只剩丹麥還常見）。天然：白蛋白（犬白蛋白取得不易、人白蛋白有過敏風險）、血漿。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第4講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_slides.pdf#page=41" data-label="第4講 p.41">講義第 41 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <ul style="margin:0 0 8px 0;padding-left:1.2em;line-height:1.85;">
+        <li><strong>凝血</strong>：所有人工膠體都會損害凝血；人醫有臨床證據增加出血與輸血需求 → <strong>活動性出血或出血風險高時避免</strong>。</li>
+        <li><strong>急性腎傷害</strong>：人醫重症已證實；犬貓仍有爭議（多篇回溯研究結果不一，有的無關、有的與「急性腎傷害或死亡」合併結果有關）。</li>
+        <li><strong>明膠</strong>：分子量比 HES 小、半衰期短、證據較少；講者團隊的模型中明膠造成明顯血小板功能異常，腎傷害的證據也稍多。</li>
+      </ul>
+      <figure class="figure">
+        <img src="img/boyd_shock/L4_p54.jpg" alt="HES 與犬貓急性腎傷害的獸醫研究" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>HES 與犬貓急性腎傷害的獸醫研究</strong>　幾篇回溯研究：有的與使用時間相關、有的無關、有的與急性腎傷害或死亡合併結果相關；講者團隊的前瞻隨機盲性臨床試驗（HES vs Hartmann's）也列在其中。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第4講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_slides.pdf#page=54" data-label="第4講 p.54">講義第 54 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <figure class="figure">
+        <img src="img/boyd_shock/L4_p57.jpg" alt="講者團隊的犬出血性休克模型" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>講者團隊的犬出血性休克模型</strong>　HES、明膠、新鮮全血各 20 mL/kg 與 Plasma-Lyte 148 80 mL/kg 比較：人工膠體加重低凝與血小板功能異常。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第4講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_slides.pdf#page=57" data-label="第4講 p.57">講義第 57 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <h3>天然膠體</h3>
+      <ul style="margin:0 0 8px 0;padding-left:1.2em;line-height:1.85;">
+        <li><strong>犬白蛋白</strong>：可能是犬「理想」的膠體，可能幫忙修復醣萼、輕微低凝（比人工膠體輕）、沒有證據造成腎傷害；但貴、取得有限、研究規模小。</li>
+        <li><strong>人白蛋白</strong>：給動物可能造成嚴重的第三型過敏反應（已有犬的病例報告，包括延遲型合併急性腎傷害）。</li>
+        <li><strong>血漿</strong>：促進凝血、適合出血性休克、沒有證據透過滲透機制造成腎傷害；缺點是促發炎、<strong>提升膠體壓效率很差</strong>、取得有限。有支持的適應症：治療凝血異常、合併出血或凝血風險的低血容；低白蛋白血症（？）。證據很少：傳染病（如小病毒）、胰臟炎。</li>
+      </ul>
+      <figure class="figure">
+        <img src="img/boyd_shock/L4_p48.jpg" alt="血漿的好處與風險" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>血漿的好處與風險</strong>　好處：促進凝血、出血性休克有益、無證據經滲透機制造成急性腎傷害、可能幫助修復醣萼；缺點：促發炎、提升膠體壓效率低、取得有限。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第4講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_slides.pdf#page=48" data-label="第4講 p.48">講義第 48 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <h3>講者的膠體使用建議</h3>
+      <figure class="figure">
+        <img src="img/boyd_shock/L4_p64.jpg" alt="如果要考慮膠體" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>如果要考慮膠體</strong>　活動性出血或高出血風險不要用人工膠體（血品含血漿可能最好）；高腎傷害風險要極度小心；要用人工膠體選 HES（明膠研究較少、造成明顯血小板功能異常、腎傷害證據稍多）；用最低有效劑量，每次 3–5 mL/kg 推注、依效果調整；<strong>膠體 CRI 可能弊大於利</strong>。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第4講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_slides.pdf#page=64" data-label="第4講 p.64">講義第 64 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <p>前一張投影片的條件：獸醫急診、麻醉、內科領域沒有共識；只用在低血容；平衡等張晶體液是第一線；只有在「確定真的是低血容、已試過合理量的晶體液（犬約 30 mL/kg）、對晶體液的反應很短暫、有理由相信膠體反應會較持久（低白蛋白）」時才考慮。文字講義的人工膠體劑量：單次 2–5 mL/kg，總量 10–20 mL/kg。<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_proceedings.pdf#page=3" data-label="第4講文字講義 p.3">第4講文字講義 p.3</a></p>
+    </div>
+
+    <!-- ADDITIVE -->
+    <div class="section" id="section-additive">
+      <div class="section-head"><div class="section-num">13</div><h2>添加物：葡萄糖與鉀 <span style="font-weight:400;font-size:.62em;opacity:.75;">Glucose and potassium</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_slides.pdf#page=66" data-label="第4講 p.66">第4講 p.66–68</a></p>
+      <figure class="figure">
+        <img src="img/boyd_shock/L4_p67.jpg" alt="50% 葡萄糖" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>50% 葡萄糖</strong>　治療低血糖：推注時至少與等張晶體液或注射用水 1:1 稀釋（除非走中心靜脈），給 0.25–1 g/kg 葡萄糖（1 g/kg ＝ 2 mL/kg 未稀釋的 50% ＝ 稀釋後至少 4 mL/kg）。加在點滴裡：2.5% ＝ 1 L 袋抽掉 50 mL 加 50 mL 的 50% 葡萄糖；5% ＝ 抽掉 100 mL 加 100 mL。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第4講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_slides.pdf#page=67" data-label="第4講 p.67">講義第 67 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <figure class="figure">
+        <img src="img/boyd_shock/L4_p68.jpg" alt="鉀" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>鉀</strong>　最常補充的電解質，治療或預防低血鉀，通常用 KCl（會增加血氯）；加進晶體液要<strong>充分混勻</strong>、注意速率（心律不整甚至心搏停止），<strong>不超過 0.5 mEq/kg/h</strong>，偶爾經中心靜脈 CRI，<strong>絕對不能推注</strong>。</figcaption>
+        <div class="figure-source">來源：Corrin Boyd，FASAVA 2026 第4講投影片 <a class="fig-link" href="../../研討會講義/FASAVA2026/Boyd_L4_Fluids_slides.pdf#page=68" data-label="第4講 p.68">講義第 68 頁</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+    </div>
+
+    <!-- FURTHER -->
+    <div class="section" id="section-further">
+      <div class="section-head"><div class="section-num">14</div><h2>延伸學習與查找方向 <span style="font-weight:400;font-size:.62em;opacity:.75;">Further study</span></h2></div>
+      <p>以下是我整理這兩堂時認為值得往下讀、或回醫院可以實作的方向。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>主題</th><th>為什麼值得</th><th>從哪裡找</th></tr></thead>
+          <tbody>
+            <tr><td>院內出血性休克流程</td><td>講者強調嚴重出血要「同時做所有事」，事先有流程才做得到</td><td>本頁第 6、7 節的流程圖可改成院內海報；Boyd 與 Smart〈Hemorrhagic shock〉（Small Animal Critical Care Medicine 第 3 版第 421–428 頁）</td></tr>
+            <tr><td>冷藏血漿或全血常備</td><td>沒有大血庫也能立即給凝血因子</td><td>先算院內每月血漿用量；搜尋講者團隊與 Edwards 團隊的冷藏血漿、冷藏全血研究</td></tr>
+            <tr><td>自體回輸</td><td>血腹、血胸病患最快的紅血球來源</td><td>Higgs 等 2015（JVECC，25 例）；準備無菌收集用品與輸血過濾器</td></tr>
+            <tr><td>輸血反應</td><td>快速輸血反應風險大增</td><td>TRACS 指南（JVECC 三篇系列）</td></tr>
+            <tr><td>創傷性凝血病</td><td>理解為什麼 PT/aPTT 不夠</td><td>Palmer 與 Martin 2014（JVECC，兩篇）；歐洲重大出血指南 2023（Rossaint 等）</td></tr>
+            <tr><td>輸液與凝血</td><td>講者團隊的綜述，涵蓋各種輸液對凝血的機轉與證據</td><td>Boyd、Brainard、Smart 2021（Frontiers in Veterinary Science，開放取用）</td></tr>
+            <tr><td>2024 AAHA 犬貓輸液治療指南</td><td>投影片引用；涵蓋輸液計算、液體過量</td><td>AAHA 官網（aaha.org/fluid-therapy）</td></tr>
+            <tr><td>修正的 Starling 原理與醣萼</td><td>理解為什麼膠體優勢比想像小</td><td>Woodcock 與 Woodcock 2012（BJA）</td></tr>
+            <tr><td>高血鈉自由水缺失計算</td><td>投影片說「複雜，見重症教科書」</td><td>Silverstein 與 Hopper《Small Animal Critical Care Medicine》電解質章節</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="alert alert-warn"><div class="alert-label">可以回院內做的事</div><p>① 確認急診區有快速血型卡、輸血過濾器、無菌收集自體回輸的用品；② 盤點每月血漿用量，評估能不能冰箱常備一袋冷藏血漿；③ 把 TXA 20 mg/kg（先 maropitant）與大量輸血時補鈣寫進流程；④ 檢查院內點滴 KCl 加藥的標示與最大速率提醒。</p></div>
+    </div>
+
+    <!-- GLOSSARY -->
+    <div class="section" id="section-glossary">
+      <div class="section-head"><div class="section-num">15</div><h2>縮寫與名詞對照 <span style="font-weight:400;font-size:.62em;opacity:.75;">Glossary</span></h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>縮寫／名詞</th><th>英文全名</th><th>中文</th></tr></thead>
+          <tbody>
+            <tr><td>X-ABCD</td><td>eXsanguinating hemorrhage, Airway, Breathing, Circulation, Disability</td><td>大量失血、呼吸道、呼吸、循環、失能</td></tr>
+            <tr><td>POCUS</td><td>Point-of-care ultrasound</td><td>床邊超音波</td></tr>
+            <tr><td>ATLS</td><td>Advanced Trauma Life Support</td><td>高級創傷救命術（人醫）</td></tr>
+            <tr><td>PCV／TS</td><td>Packed cell volume／Total solids</td><td>血比容／總固體（總蛋白）</td></tr>
+            <tr><td>BE</td><td>Base excess</td><td>鹼剩餘</td></tr>
+            <tr><td>PT／aPTT</td><td>Prothrombin time／Activated partial thromboplastin time</td><td>凝血酶原時間／活化部分凝血活酶時間</td></tr>
+            <tr><td>TEG／VCM</td><td>Thromboelastography／Viscoelastic coagulation monitor</td><td>血栓彈性圖／黏彈性凝血監測儀</td></tr>
+            <tr><td>MA</td><td>Maximum amplitude</td><td>最大振幅（血塊強度）</td></tr>
+            <tr><td>PRBC</td><td>Packed red blood cells</td><td>濃縮紅血球</td></tr>
+            <tr><td>FFP</td><td>Fresh frozen plasma</td><td>新鮮冷凍血漿</td></tr>
+            <tr><td>TXA</td><td>Tranexamic acid</td><td>傳明酸</td></tr>
+            <tr><td>DEA 1</td><td>Dog erythrocyte antigen 1</td><td>犬紅血球抗原 1</td></tr>
+            <tr><td>vWF</td><td>von Willebrand factor</td><td>von Willebrand 因子</td></tr>
+            <tr><td>LRS</td><td>Lactated Ringer's solution</td><td>乳酸林格氏液</td></tr>
+            <tr><td>D5W</td><td>5% dextrose in water</td><td>5% 葡萄糖水</td></tr>
+            <tr><td>HES</td><td>Hydroxyethyl starch</td><td>羥乙基澱粉</td></tr>
+            <tr><td>COP</td><td>Colloid osmotic pressure</td><td>膠體滲透壓</td></tr>
+            <tr><td>ECF／ICF</td><td>Extracellular／Intracellular fluid</td><td>細胞外液／細胞內液</td></tr>
+            <tr><td>AKI</td><td>Acute kidney injury</td><td>急性腎傷害</td></tr>
+            <tr><td>CKD</td><td>Chronic kidney disease</td><td>慢性腎病</td></tr>
+            <tr><td>CRI</td><td>Constant rate infusion</td><td>持續輸注</td></tr>
+            <tr><td>TBI</td><td>Traumatic brain injury</td><td>創傷性腦損傷</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="section" id="section-quiz">
+      <div class="section-head"><div class="section-num">16</div><h2>練習題 <span style="font-weight:400;font-size:.62em;opacity:.75;">Practice questions</span></h2></div>
+      <p class="section-desc">臨床情境題，先自己作答再展開答案。</p>
+
+      <div class="quiz-item">
+        <span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q1. 25 kg 犬被車撞，黏膜淡粉、CRT 3 秒、心跳 170、脈搏弱、四肢冰冷，POCUS 有腹腔液、穿刺是血。PCV 42%、TS 5.0 g/dL。同事說「PCV 正常，不嚴重」。你怎麼回應？第一步怎麼做？</div>
+        <details class="quiz-reveal"><summary></summary>
+          <p class="quiz-explain">剛失去全血時 PCV 常常還正常（犬還有脾臟收縮），TS &lt; 5.5 g/dL 反而提示大量失血；灌流指標顯示至少中度休克。PCV &gt; 30%，先給平衡等張晶體液（LRS）10–40 mL/kg 推注、評估反應；還在休克就再測 PCV、緊急輸紅血球 5–15 mL/kg/h，輸超過 10 mL/kg 紅血球時給 10–20 mL/kg 血漿。給完晶體液沒反應就切換到大量輸血。同時保溫、抽治療前的 CBC、生化、尿液，量離子鈣與凝血。</p>
+        </details>
+      </div>
+
+      <div class="quiz-item">
+        <span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q2. 一隻犬脾臟腫塊破裂、嚴重血腹、給了 20 mL/kg LRS 仍休克，醫院只有兩袋濃縮紅血球、冷凍庫有一袋 FFP。怎麼盡量做大量輸血？</div>
+        <details class="quiz-reveal"><summary></summary>
+          <p class="quiz-explain">晶體液反應不足 → 走嚴重不受控路徑，直接推注血品。紅血球推注；FFP 開始解凍（溫水浴約 35 分鐘）。腹腔血可以無菌穿刺收集，經輸血過濾器自體回輸，不需加抗凝劑（已去纖維蛋白），但沒有凝血因子，所以仍需要血漿。腫瘤細胞散播的疑慮講者認為很理論。同時：主動監測並補鈣（檸檬酸鹽螯合）、保溫、考慮 maropitant 1 mg/kg IV 後 TXA 20 mg/kg IV，並盡快安排手術止血（麻醉時用足量鴉片類＋苯二氮平類、心血管抑制最少的藥）。之後可評估院內是否冰箱常備冷藏血漿或全血。</p>
+        </details>
+      </div>
+
+      <div class="quiz-item">
+        <span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q3. 大量輸血中的狗，輸了 40 mL/kg 血品後心跳仍快、脈搏差，但沒有抽搐或震顫。你要檢查什麼？</div>
+        <details class="quiz-reveal"><summary></summary>
+          <p class="quiz-explain">離子鈣。快速輸注含檸檬酸鹽的血品會螯合鈣，加上不含鈣的輸液稀釋，低血鈣是復甦中心血管功能變差最主要的原因。這些病患通常沒有典型的神經肌肉症狀，只是灌流變差，所以要主動量、主動補（IV 葡萄糖酸鈣），人醫指南建議維持正常離子鈣。也要檢查體溫、酸鹼與是否仍在出血。</p>
+        </details>
+      </div>
+
+      <div class="quiz-item">
+        <span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q4. 一隻 40 kg 大型犬急性血腹、嚴重休克，靜脈留置針只能放一條 20G。怎麼最快擴容？之後要注意什麼？</div>
+        <details class="quiz-reveal"><summary></summary>
+          <p class="quiz-explain">高張食鹽水（7%）3–5 mL/kg 在 5 分鐘內給，小體積就能快速擴容，大型犬特別好用。效果短暫，<strong>一定要接著給等張晶體液或血品</strong>維持血量。它不適合脫水或維持。注意高血鈉、高血氯；講者認為試管內的低凝效應在活體沒有證據比稀釋更糟。若合併腦外傷，高張食鹽水同時能處理腦水腫。</p>
+        </details>
+      </div>
+
+      <div class="quiz-item">
+        <span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q5. 1 歲犬吐了一整天，懷疑腸道異物，血氣 pH 7.52、Cl 95、K 2.9、HCO₃⁻ 29。實習醫師要接 LRS。你會改成什麼？鉀怎麼補？</div>
+        <details class="quiz-reveal"><summary></summary>
+          <p class="quiz-explain">這是低氯性代謝性鹼中毒＋低血鉀（上消化道阻塞、流失胃酸），0.9% NaCl 在這裡有優勢（高氯、無緩衝）。用 0.9% NaCl 復甦休克並補水，加 KCl 積極補鉀（Wilson 的例子用 CRI 0.5 mmol/kg/h 直到 K &gt; 3.5），KCl 也幫忙補氯。鉀充分混勻、不超過 0.5 mEq/kg/h、絕不推注；密切重測電解質。穩定後剖腹取異物。</p>
+        </details>
+      </div>
+
+      <div class="quiz-item">
+        <span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q6. 一隻 CKD 貓住院輸 LRS 第 2 天，鈉從 150 升到 165、頻尿、尿比重 1.004，精神正常。要怎麼調？可以順便用 D5W 幫牠「補一點糖」嗎？</div>
+        <details class="quiz-reveal"><summary></summary>
+          <p class="quiz-explain">CKD 造成尿液流失自由水，引起高血鈉，要補自由水：Princess 的例子用 D5W 3.7 mL/kg/h 給 15 小時，同時繼續 LRS；嚴重時依自由水缺失計算速率，矯正不能太快。D5W 不是用來治療或預防低血糖的，給它的目的就是自由水；過量過快會造成腦水腫。</p>
+        </details>
+      </div>
+
+      <div class="quiz-item">
+        <span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q7. 一隻嚴重低白蛋白（Alb 1.4 g/dL）的蛋白流失性腸病犬，給了 30 mL/kg LRS 後血壓短暫上來又掉下去。同事想接 HES CRI。你的看法？</div>
+        <details class="quiz-reveal"><summary></summary>
+          <p class="quiz-explain">這正是講者說「可以考慮膠體」的情境：確定低血容、已給合理量晶體液（犬約 30 mL/kg）、反應短暫、低白蛋白讓膠體可能較持久。但先確認沒有活動性出血或高出血風險、評估腎臟風險。若用人工膠體：選 HES、最低有效劑量、每次 3–5 mL/kg 推注依效果調整（文字講義總量 10–20 mL/kg），<strong>不要 CRI</strong>（可能弊大於利）。有犬白蛋白是更理想的選擇；人白蛋白有第三型過敏風險；血漿提升膠體壓效率差。也可以考慮升壓藥而不是一直加液體。</p>
+        </details>
+      </div>
+
+      <div class="quiz-item">
+        <span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q8. 一隻 4 kg 犬低血糖 2.0 mmol/L、抽搐，只有周邊靜脈。50% 葡萄糖要怎麼給？之後怎麼維持？</div>
+        <details class="quiz-reveal"><summary></summary>
+          <p class="quiz-explain">推注 0.25–1 g/kg 葡萄糖，例如 0.5 g/kg ＝ 2 g ＝ 50% 葡萄糖 4 mL，周邊靜脈至少與等張晶體液或注射用水 1:1 稀釋（共 8 mL 以上）。之後在等張晶體液中加葡萄糖做成 2.5%（1 L 袋抽 50 mL、加 50 mL 的 50% 葡萄糖）或 5%（抽 100 mL、加 100 mL），持續監測血糖並找原因。不要用 D5W 治低血糖。</p>
+        </details>
+      </div>
+    </div>
+
+    <!-- REFERENCES -->
+    <div class="section" id="section-references">
+      <div class="section-head"><div class="section-num">17</div><h2>參考資料 <span style="font-weight:400;font-size:.62em;opacity:.75;">References</span></h2></div>
+      <h3>課程資料</h3>
+      <ul style="padding-left:1.2em;line-height:1.85;">
+        <li>Boyd C. Trauma and hemorrhagic shock. FASAVA 2026, Taipei, 2 Nov 2026（投影片 65 頁、文字講義 4 頁、錄音）。</li>
+        <li>Boyd C. Fluid therapy – types and indications. FASAVA 2026, Taipei, 2 Nov 2026（投影片 69 頁、文字講義 6 頁；錄音失敗）。</li>
+      </ul>
+      <h3>講者文字講義列出的文獻（節錄，書目依講義，我未逐篇查證）</h3>
+      <ul style="padding-left:1.2em;line-height:1.85;">
+        <li>Boyd CJ, Brainard BM, Smart L. (2021). Intravenous fluid administration and the coagulation system. <em>Frontiers in Veterinary Science, 8</em>, 662504.</li>
+        <li>Boyd CJ, Claus MA, Raisis AL, Hosgood G, Sharp CR, Smart L. (2018). Hypocoagulability and platelet dysfunction are exacerbated by synthetic colloids in a canine hemorrhagic shock model. <em>Frontiers in Veterinary Science, 5</em>, 279.</li>
+        <li>Boyd C, Smart L. (2022). Hemorrhagic shock. In: Silverstein D, Hopper K, eds. <em>Small Animal Critical Care Medicine</em> (3rd ed., pp. 421–428). Elsevier.</li>
+        <li>Higgs VA, Rudloff E, Kirby R, Linklater AK. (2015). Autologous blood transfusion in dogs with thoracic or abdominal hemorrhage: 25 cases (2007–2012). <em>JVECC, 25</em>(6), 731–738.</li>
+        <li>Iannucci C, Dirkmann D, Howard J, Adamik KN. (2021). A prospective randomized open-label trial on the comparative effects of 6% HES 130/0.4 versus polyionic isotonic crystalloids on coagulation parameters in dogs with spontaneous hemoperitoneum. <em>JVECC, 31</em>(1), 32–42.</li>
+        <li>Jutkowitz LA, Rozanski EA, Moreau JA, Rush JE. (2002). Massive transfusion in dogs: 15 cases (1997–2001). <em>JAVMA, 220</em>(11), 1664–1669.</li>
+        <li>Palmer L, Martin L. (2014). Traumatic coagulopathy – Part 1 and Part 2. <em>JVECC, 24</em>(1), 63–74; 75–92.</li>
+        <li>Rossaint R, et al. (2023). The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition. <em>Critical Care, 27</em>(1), 80.</li>
+        <li>Smart L, Boyd CJ, Claus MA, et al. (2018). Large-volume crystalloid fluid is associated with increased hyaluronan shedding and inflammation in a canine hemorrhagic shock model. <em>Inflammation</em>. doi:10.1007/s10753-018-0797-4</li>
+        <li>Silverstein DC, Aldrich J, Haskins SC, Drobatz KJ, Cowgill LD. (2005). Assessment of changes in blood volume in response to resuscitative fluid administration in dogs. <em>JVECC, 15</em>(3), 185–192.</li>
+        <li>Woodcock TE, Woodcock TM. (2012). Revised Starling equation and the glycocalyx model of transvascular fluid exchange. <em>British Journal of Anaesthesia</em>.</li>
+        <li>Mazzaferro EM, et al. (2020). Delayed type III hypersensitivity reaction with acute kidney injury in two dogs following administration of concentrated human albumin. <em>JVECC, 30</em>(5), 574–580.</li>
+      </ul>
+      <h3>投影片引用（書目依投影片截圖）</h3>
+      <ul style="padding-left:1.2em;line-height:1.85;">
+        <li>Holcomb JB, et al. (2013). PROMMTT study. <em>JAMA Surgery</em>；Holcomb JB, et al. (2015). PROPPR randomized clinical trial. <em>JAMA</em>.</li>
+        <li>Mays EL, Hansen B, Culbreth L, et al. Tranexamic acid stops hyperfibrinolysis in dogs with hemorrhagic shock: a randomized, controlled clinical trial. <em>JAVMA</em>.（年份卷期投影片截圖不清楚）</li>
+        <li>Tucker C, et al. (2022). <em>Frontiers in Veterinary Science</em>（犬的出血分級表，改編自 ATLS）。</li>
+        <li>Rein JL, Coca SG. (2019). "I don't get no respect": the role of chloride in acute kidney injury. <em>Am J Physiol Renal Physiol, 316</em>, F587–F605.</li>
+      </ul>
+    </div>
+
+    <footer class="note-footer">
+      本頁整理自 FASAVA 2026 台北 Corrin Boyd 醫師的投影片、文字講義與現場錄音，投影片經講者同意轉載（依使用者回報）；僅供院內教學複習使用，不作為正式診斷或用藥依據。
+    </footer>
+
+  </main>
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+  document.querySelectorAll('nav.toc a.toc-sub').forEach(x => x.classList.toggle('open', x.dataset.sec === id));
+}
+function goSub(hid) {
+  const el = document.getElementById(hid);
+  if (el) el.scrollIntoView({ block: 'start' });
+  document.querySelectorAll('nav.toc a.toc-sub').forEach(x => x.classList.toggle('active', x.id === 'nav-' + hid));
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+  const hio = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) document.querySelectorAll('nav.toc a.toc-sub').forEach(x => x.classList.toggle('active', x.id === 'nav-' + e.target.id)); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  document.querySelectorAll('.section h3[id^="h3-"]').forEach(h => hio.observe(h));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  abstract: '重點摘要',
+  talks: '講者與課程架構',
+  survey: '初步評估與「生命之樹」',
+  assess: '三個評估目標',
+  triad: '致命三角與全身影響',
+  mild: '輕度或已控制的出血',
+  severe: '嚴重不受控出血：大量輸血',
+  adjunct: '鈣、TXA 與確定止血',
+  fluidbasic: '輸液是藥：四個適應症',
+  isotonic: '等張晶體液',
+  tonicity: '高張與低張晶體液',
+  colloid: '膠體液',
+  additive: '添加物：葡萄糖與鉀',
+  further: '延伸學習與查找方向',
+  glossary: '縮寫與名詞對照',
+  quiz: '練習題',
+  references: '參考資料'
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js?v=4"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+<script src="../FASAVA2026/fasava-files.js?v=3"></script>
+<script src="../assets/fasava-sources.js?v=3"></script>
+<script src="../assets/pdf-panel.js?v=3"></script>
+
+</body>
+</html>

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>禽病學：家禽結核病 - yc._vetalk</title>
+<link rel="stylesheet" href="../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/ah.css?v=5">
+<style>
+.pdf-link{color:inherit;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}
+.pdf-link:hover{color:var(--accent)}
+.exam-card .figure img{max-width:460px}
+.exam-card .quiz-type{white-space:nowrap}
+:root{--pdfw:46vw}
+#pdfPanel{position:fixed;top:0;right:0;bottom:0;width:var(--pdfw);z-index:900;display:none;flex-direction:column;background:var(--bg,#fff);border-left:1px solid var(--line,#ddd);box-shadow:-6px 0 18px rgba(0,0,0,.08)}
+body.pdf-open #pdfPanel{display:flex}
+body.pdf-open{padding-right:var(--pdfw)}
+#pdfPanel .pdfbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line,#ddd);font-size:.85rem;background:var(--bg-soft,#f7f4ef)}
+#pdfPanel .pdfbar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdfPanel .pdfbar button,#pdfPanel .pdfbar a{font:inherit;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:var(--fg,#333);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none}
+#pdfPanel iframe{flex:1;width:100%;border:0;background:#525659}
+#pdfDrag{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2}
+#pdfDrag::after{content:"";position:absolute;left:4px;top:50%;width:2px;height:48px;margin-top:-24px;border-radius:2px;background:var(--line,#bbb)}
+body.pdf-dragging iframe{pointer-events:none}
+body.pdf-dragging{user-select:none;cursor:col-resize}
+@media (max-width:900px){:root{--pdfw:100vw}body.pdf-open{padding-right:0}}
+</style>
+
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../../index.html">
+    <h1>yc._vetalk</h1>
+    <div class="subtitle">DVM Course Notes · 大一～大四</div>
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../../" data-current="大四"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../../index.html">網頁筆記首頁</a><span class="sep">›</span><a href="index.html">禽病學</a><span class="sep">›</span><span class="current">家禽結核病</span>
+    </div>
+    <div class="page-head">
+      <h1 class="page-title">家禽結核病 Avian Tuberculosis</h1>
+      <p class="page-subtitle">Mycobacterium avium：抗酸性、生長慢、環境存活數年；人畜共通；慢性消瘦病，商用肉雞少見；經口感染、腸道進入，肝、脾、小腸、骨髓出現堅硬黃白色結節，組織為中心凝固性壞死的肉芽腫；診斷靠抗酸染色、培養、PCR；防治靠環境清潔與生物安全</p>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">科目</div><div class="meta-value">禽病學（大四上・課堂）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">《禽病學》課程講義〈AVIAN TUBERCULOSIS 家禽結核病〉（吳乃慧 DVM, PhD）</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-07</div></div>
+      <div class="meta-item"><div class="meta-label">講義 PDF</div><div class="meta-value"><a class="pdf-open-link" href="pdf/家禽結核病.pdf#page=1">在右側開啟講義</a></div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">完整筆記（期末考導向）</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 大方向與重點摘要</a>
+    <div class="section-label" style="margin-top:8px;">病原與流行</div>
+    <a onclick="showSection('etiology')" id="nav-etiology"><span class="nav-icon">🦠</span> 病原與歷史</a>
+    <a onclick="showSection('host')" id="nav-host"><span class="nav-icon">🐦</span> 宿主與傳播</a>
+    <div class="section-label" style="margin-top:8px;">臨床與病變</div>
+    <a onclick="showSection('lesion')" id="nav-lesion"><span class="nav-icon">🔬</span> 症狀與病變</a>
+    <div class="section-label" style="margin-top:8px;">診斷與防治</div>
+    <a onclick="showSection('dx')" id="nav-dx"><span class="nav-icon">🧪</span> 診斷與防治</a>
+    <div class="section-label" style="margin-top:8px;">複習</div>
+    <a onclick="showSection('focus')" id="nav-focus"><span class="nav-icon">🎯</span> 考試方向（推測）</a>
+    <a onclick="showSection('quiz')" id="nav-quiz"><span class="nav-icon">✏️</span> 練習題</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <!-- ABSTRACT -->
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>大方向與重點摘要</h2></div>
+      <div class="overview">
+        <div class="overview__title">家禽結核病的大方向</div>
+        <dl>
+          <dt>這是什麼病</dt>
+          <dd>由<strong>鳥型結核菌（<em>Mycobacterium avium</em>）</strong>引起的<strong>慢性</strong>消瘦病（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=2">p.2</a>）。</dd>
+          <dt>為什麼重要</dt>
+          <dd><strong>人畜共通</strong>：可感染人和其他哺乳類（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=2">p.2</a>）；細菌在<strong>土壤與環境中可存在數年，難以清除</strong>（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=3">p.3</a>）。因為病程慢，<strong>商用肉雞場少見</strong>（雞還沒發病就上市），多見於飼養期長的家禽、籠飼鳥與玩賞鳥（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=2">p.2</a>、<a class="pdf-link" href="pdf/家禽結核病.pdf#page=6">p.6</a>）。</dd>
+          <dt>這章要抓的重點</dt>
+          <dd>
+            <ol>
+              <li><a href="#section-etiology">病原</a>：革蘭氏陽性桿菌，但細胞壁富含脂質與<strong>分枝桿菌酸</strong>，<strong>革蘭氏染不上 → 用抗酸性染色</strong>（石炭酸複紅，酸性酒精也洗不掉）；好氧、無芽孢、無運動性；39–45 °C、5–10% CO<sub>2</sub>；含蛋培養基、<strong>生長慢 7 天到 3 週</strong>；對熱、酸鹼、一般消毒劑<strong>抵抗力強</strong>，5% 石炭酸或陽光直曬可殺滅。</li>
+              <li><a href="#section-host">宿主與傳播</a>：<strong>所有鳥類都有感受性</strong>，家禽與籠飼鳥比野鳥常見；部分哺乳類也會；<strong>排泄物汙染 → 經口感染</strong>；環境是主要散播源。</li>
+              <li><a href="#section-lesion">症狀與病變</a>：<strong>無特徵症狀</strong>，食慾不變但<strong>漸進消瘦、胸肌萎縮、胸骨突出</strong>；<strong>肝、脾、小腸、骨髓</strong>大小不一的<strong>堅硬黃白色結節</strong>；肝脾腫大破裂出血而死；組織為<strong>中心凝固性壞死的肉芽腫</strong>，巨噬細胞、巨細胞、淋巴球。</li>
+              <li><a href="#section-dx">診斷與防治</a>：肉眼病變、<strong>結節抹片抗酸染色</strong>、細菌分離、PCR；<strong>環境消毒清潔與生物安全</strong>（講義未列治療或疫苗）。</li>
+            </ol>
+          </dd>
+          <dt>容易混淆</dt>
+          <dd><strong>結節性病變的鑑別</strong>：結核是肝脾腸骨髓的<strong>堅硬</strong>結節、<strong>抗酸性</strong>；麴菌病是肺與氣囊的結節、可見菌絲（第 13 份講義）；Hjarre's disease（大腸桿菌肉芽腫）也造成全身性肉芽腫，國考答案是 <em>E. coli</em>（第 29 份講義）。<strong>病變在腸道與肝，不太在肺</strong>，因為是經口感染（推測）。</dd>
+          <dt>考試可能怎麼問<br><span style="font-weight:400; font-size:.85em;">（推測）</span></dt>
+          <dd>病原、染色方法與原理；培養條件與生長速度；環境抵抗力與殺滅方法；傳播途徑；臨床表現（漸進消瘦）；病變分布與結節特性；組織學（肉芽腫、巨細胞）；診斷；人畜共通。</dd>
+        </dl>
+        <div class="lv-legend"><span><span class="lv lv-must">必考</span>要能寫出來</span><span><span class="lv lv-know">理解</span>懂原理，不必逐字背</span><span><span class="lv lv-skim">看過</span>知道有這件事就好</span></div>
+      </div>
+      <div class="alert alert-warn">
+        <div class="alert-label">補充說明</div>
+        <p>內容以老師講義為主體。標示「補充」的段落（含「讀書補充Note」）是講義以外的延伸；標示「推測」的是依講義強調處推測的出題方向，不是考古題；「國考」標示的題目來自考選部歷屆試題（本站國考專區）。考試範圍以老師上課為準。圖片為老師講義截圖。</p>
+      </div>
+      <div class="flow">
+        <div class="flow-node">排泄物汙染<br>食物、飲水、器具</div><div class="flow-arrow">→</div>
+        <div class="flow-node"><strong>經口</strong>吃入</div><div class="flow-arrow">→</div>
+        <div class="flow-node">在<strong>腸道</strong>增殖 → 肝臟<br>→ 循環到全身</div><div class="flow-arrow">→</div>
+        <div class="flow-node">肝脾腸骨髓結節<br>肝脾腫大破裂出血 → 死亡</div>
+      </div>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈AVIAN TUBERCULOSIS〉<a class="pdf-link" href="pdf/家禽結核病.pdf#page=2">p.2–16</a>；「考試可能怎麼問」為個人推測。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- ETIOLOGY -->
+    <div class="section" id="section-etiology">
+      <div class="section-head"><div class="section-num">2</div><h2>病原與歷史 Etiology</h2></div>
+      <p class="section-desc">結核菌的細胞壁很「油」，所以革蘭氏染不上、消毒劑也不太怕，生長又非常慢。</p>
+      <h3>歷史<span class="lv lv-know">理解</span></h3>
+      <ul>
+        <li>1884 年第一例，發現<strong>鳥類結核菌與牛類結核菌不同</strong>（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=2">p.2</a>）。</li>
+        <li>1930 年美國第一例人感染鳥型結核菌（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=2">p.2</a>）。</li>
+        <li><strong>人感染多是人與人互相傳播或環境汙染，較少因直接接觸鳥類</strong>（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=2">p.2</a>）。</li>
+        <li><strong>1974 年台灣首例</strong>：家衛所實驗蛋鴨（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=3">p.3</a>）。</li>
+      </ul>
+      <h3>病原特性<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong><em>Mycobacterium avium</em></strong>；<strong>革蘭氏陽性桿菌</strong>（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=4">p.4</a>）。</li>
+        <li>細胞壁<strong>富含脂質和分枝桿菌酸</strong> → <strong>無法用革蘭氏染色法著色 → 用抗酸性染色</strong>（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=4">p.4</a>）。</li>
+        <li><strong>抗酸性染色</strong>：以<strong>石炭酸複紅</strong>染色，<strong>即使用酸性酒精也無法脫色</strong>（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=4">p.4</a>）。</li>
+        <li><strong>好氧、不形成芽孢、無運動性</strong>（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=4">p.4</a>）。</li>
+        <li>生長條件：<strong>39–45 °C</strong>、<strong>5–10% CO<sub>2</sub></strong>（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=4">p.4</a>）。</li>
+        <li>培養基<strong>含全蛋或蛋黃</strong>；<strong>生長緩慢，需 7 天到 3 週</strong>（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=5">p.5</a>）。</li>
+        <li><strong>對熱、酸鹼、一般消毒劑抵抗性強</strong>；<strong>5% 石炭酸或陽光直接曝曬可殺滅</strong>（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=5">p.5</a>）。</li>
+        <li>可在<strong>土壤及環境中存在數年</strong>，難以清除（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=3">p.3</a>）。</li>
+      </ul>
+      <div class="figure"><img src="img/week25_家禽結核病/tb_p004.jpg" alt="M. avium 的抗酸性染色：細長桿菌被染成紅色（抗酸性）。" loading="lazy"><div class="figure-caption"><em>M. avium</em> 的抗酸性染色：細長桿菌被染成紅色（抗酸性）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽結核病.pdf#page=4">p.4</a></div></div>
+      <p style="font-size:.9em; color:var(--fg-muted);">補充：39–45 °C 的生長溫度接近鳥的體溫（約 41 °C），比人型與牛型結核菌高。</p>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈AVIAN TUBERCULOSIS〉<a class="pdf-link" href="pdf/家禽結核病.pdf#page=2">p.2–5</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- HOST -->
+    <div class="section" id="section-host">
+      <div class="section-head"><div class="section-num">3</div><h2>宿主與傳播 Host &amp; Transmission</h2></div>
+      <p class="section-desc">所有鳥都會得；細菌從糞便出來、從嘴巴進去，環境一旦汙染就好幾年。</p>
+      <h3>宿主<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>所有鳥類都具感受性</strong>（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=6">p.6</a>）。</li>
+        <li><strong>家禽或籠飼鳥比野鳥更容易發現</strong>；玩賞鳥類（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=6">p.6</a>）。</li>
+        <li><strong>某些哺乳類動物具感受性</strong>（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=6">p.6</a>）。</li>
+      </ul>
+      <div class="figure"><img src="img/week25_家禽結核病/tb_p007.jpg" alt="M. avium 對哺乳類的致病性（Table 23.4）：貓、狗高度抵抗；兔、豬、貂容易感染；牛多為局部感染；綿羊中度" loading="lazy"><div class="figure-caption"><em>M. avium</em> 對哺乳類的致病性（Table 23.4）：貓、狗高度抵抗；兔、豬、貂容易感染；牛多為局部感染；綿羊中度感受性；倉鼠（睪丸內）、猴、駱馬有感受性；小鼠、大鼠、天竺鼠相對抵抗。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽結核病.pdf#page=7">p.7</a></div></div>
+      <div class="alert alert-info"><div class="alert-label">國考</div>
+        <p>112 年第二次第 21 題「鳥型結核菌何者錯誤」，官方答「<strong>珠雞與火雞感受性較雞高</strong>」；同題「所有鳥類皆對此菌具感受性」「豬、牛及兔有感染病例」「抗酸性染色陽性」都對（對應 <a class="pdf-link" href="pdf/家禽結核病.pdf#page=4">p.4</a>、<a class="pdf-link" href="pdf/家禽結核病.pdf#page=6">p.6–7</a>）。114 年第二次第 38 題：屬人畜共通的是<strong>家禽結核病</strong>。</p>
+      </div>
+      <h3>傳播<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>以<strong>排泄物</strong>散布細菌 → 汙染食物、飲水、器具（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=8">p.8</a>）。</li>
+        <li><strong>經口感染</strong>（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=8">p.8</a>）。</li>
+        <li>若病灶在呼吸道，可由<strong>呼吸道黏液</strong>散布（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=8">p.8</a>）。</li>
+        <li><strong>受汙染的環境是主要散播源之一</strong>；病菌可長期存在環境中（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=8">p.8</a>）。</li>
+      </ul>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈AVIAN TUBERCULOSIS〉<a class="pdf-link" href="pdf/家禽結核病.pdf#page=6">p.6–8</a>；國考題見本站國考專區。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- LESION -->
+    <div class="section" id="section-lesion">
+      <div class="section-head"><div class="section-num">4</div><h2>臨床症狀、肉眼與組織病變</h2></div>
+      <p class="section-desc">雞照樣吃，卻越來越瘦；剖開滿肚子的硬結節。</p>
+      <h3>臨床症狀<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>無特徵性症狀</strong>（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=9">p.9</a>）。</li>
+        <li>感染初期<strong>食慾不受影響</strong>，但出現<strong>漸進式消瘦</strong> → <strong>胸肌萎縮、胸骨突出</strong> → 消瘦而死（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=9">p.9</a>）。</li>
+        <li><strong>病程漫長</strong>：有的雞可存活數月，有的因<strong>肝脾出血</strong>而死（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=9">p.9</a>）。</li>
+        <li>產蛋下降（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=2">p.2</a>）。</li>
+      </ul>
+      <h3>肉眼病變<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>全身多處臟器<strong>大小不一、圓形或橢圓形的黃白色結節</strong>（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=10">p.10</a>）。</li>
+        <li>大部分在<strong>肝、脾、小腸、骨髓</strong>（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=10">p.10</a>）。</li>
+        <li>機轉：病菌<strong>被吃入後在腸道增殖</strong>，由消化道到肝臟 → 循環系統到全身臟器（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=10">p.10</a>）。</li>
+        <li>結節使<strong>肝脾腫大 → 破裂出血 → 死亡</strong>（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=10">p.10</a>）。</li>
+        <li><strong>結節堅硬</strong>（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=10">p.10</a>）。</li>
+      </ul>
+      <div class="grid-2">
+        <div class="figure"><img src="img/week25_家禽結核病/tb_p011.jpg" alt="(A) 腸管漿膜面大量黃白色結節；(B) 肝臟散布大小不一的黃白色結節。" loading="lazy"><div class="figure-caption">(A) 腸管漿膜面大量黃白色結節；(B) 肝臟散布大小不一的黃白色結節。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽結核病.pdf#page=11">p.11</a></div></div>
+        <div class="figure"><img src="img/week25_家禽結核病/tb_p012.jpg" alt="(C) 剖開的長骨：骨髓內黃白色結節；(D) 脾臟腫大、布滿白色結節。" loading="lazy"><div class="figure-caption">(C) 剖開的長骨：骨髓內黃白色結節；(D) 脾臟腫大、布滿白色結節。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽結核病.pdf#page=12">p.12</a></div></div>
+      </div>
+      <div class="figure"><img src="img/week25_家禽結核病/tb_p013.jpg" alt="上：肝臟表面散布白色結節；下：腹腔內臟器的結節。講義此頁無文字說明。" loading="lazy"><div class="figure-caption">上：肝臟表面散布白色結節；下：腹腔內臟器的結節。講義此頁無文字說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽結核病.pdf#page=13">p.13</a></div></div>
+      <h3>組織病變<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>中心凝固性壞死的肉芽腫</strong>病灶（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=14">p.14</a>）。</li>
+        <li>外層由<strong>纖維細胞和許多微血管</strong>組成；最外有<strong>結締組織包被</strong>（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=14">p.14</a>）。</li>
+        <li>大量<strong>巨噬細胞（→ 巨細胞 giant cells）</strong>、淋巴球浸潤（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=14">p.14</a>）。</li>
+      </ul>
+      <div class="figure"><img src="img/week25_家禽結核病/tb_p014.jpg" alt="結核肉芽腫：中心凝固性壞死（粉紅色均質區），周圍巨噬細胞、巨細胞與淋巴球，外層纖維包被。" loading="lazy"><div class="figure-caption">結核肉芽腫：中心凝固性壞死（粉紅色均質區），周圍巨噬細胞、巨細胞與淋巴球，外層纖維包被。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/家禽結核病.pdf#page=14">p.14</a></div></div>
+      <div class="alert alert-info"><div class="alert-label">國考</div>
+        <p>108 年第二次第 32 題：主要造成<strong>慢性</strong>病程的是<strong>家禽結核病</strong>。115 年第二次第 39 題「典型結核病灶機率最低的器官」（肝／肺／腸／骨髓），官方答案本站尚未取得；依講義 <a class="pdf-link" href="pdf/家禽結核病.pdf#page=10">p.10</a> 病灶「大部分在肝、脾、小腸、骨髓」，<strong>肺</strong>不在清單中（推測答肺）。100 年第二次第 31 題、107 年第二次第 22 題：造成家禽全身性肉芽腫的 Hjarre's disease 答 <strong><em>E. coli</em></strong>，不是 <em>M. avium</em>。</p>
+      </div>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈AVIAN TUBERCULOSIS〉<a class="pdf-link" href="pdf/家禽結核病.pdf#page=2">p.2</a>、<a class="pdf-link" href="pdf/家禽結核病.pdf#page=9">p.9–14</a>；國考題見本站國考專區。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- DX -->
+    <div class="section" id="section-dx">
+      <div class="section-head"><div class="section-num">5</div><h2>診斷、預防與控制</h2></div>
+      <p class="section-desc">看到堅硬結節，抹片做抗酸染色就是最快的線索。</p>
+      <h3>診斷<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>肉眼病變</strong>（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=15">p.15</a>）。</li>
+        <li><strong>結節塗抹片以抗酸染色</strong>（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=15">p.15</a>）。</li>
+        <li><strong>細菌分離、PCR</strong>（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=15">p.15</a>；培養需 7 天到 3 週，<a class="pdf-link" href="pdf/家禽結核病.pdf#page=5">p.5</a>）。</li>
+      </ul>
+      <h3>預防與控制<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>環境消毒清潔、生物安全</strong>（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=16">p.16</a>）。</li>
+        <li>講義沒有列治療藥物或疫苗。</li>
+      </ul>
+      <p style="font-size:.9em; color:var(--fg-muted);">補充：國考 104 年第一次第 75 題（野生鳥類分枝桿菌症）指出「藥物治療療程長且通常效果不佳」是對的，「施打疫苗為目前最佳控制方式」是錯的；可感染人類，尤其免疫抑制者。推測：環境中可存活數年，汙染的場可能需要淘汰病禽並清除環境。</p>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈AVIAN TUBERCULOSIS〉<a class="pdf-link" href="pdf/家禽結核病.pdf#page=5">p.5</a>、<a class="pdf-link" href="pdf/家禽結核病.pdf#page=15">p.15–16</a>；國考題見本站國考專區。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- FOCUS -->
+    <div class="section" id="section-focus">
+      <div class="section-head"><div class="section-num">6</div><h2>考試方向（推測）</h2></div>
+      <div class="alert alert-warn"><div class="alert-label">注意</div>
+        <p>以下是依講義強調的內容<strong>推測</strong>的出題方向，不是吳乃慧老師的考古題，考試範圍以老師上課為準。</p></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>可能考法</th><th>答題重點</th></tr></thead>
+          <tbody>
+            <tr><td>病原與染色</td><td><em>M. avium</em>；分枝桿菌酸 → 革蘭氏染不上 → 抗酸性（石炭酸複紅）</td></tr>
+            <tr><td>培養</td><td>含蛋培養基；7 天到 3 週；39–45 °C、5–10% CO<sub>2</sub></td></tr>
+            <tr><td>抵抗力與殺滅</td><td>耐熱、酸鹼、消毒劑；5% 石炭酸、陽光直曬；環境數年</td></tr>
+            <tr><td>為何商用肉雞少見</td><td>慢性病，肉雞飼養期短</td></tr>
+            <tr><td>傳播</td><td>排泄物 → 經口；環境為主要來源</td></tr>
+            <tr><td>症狀</td><td>無特徵；食慾正常但漸進消瘦、胸肌萎縮、胸骨突出</td></tr>
+            <tr><td>病變分布</td><td>肝、脾、小腸、骨髓；堅硬黃白色結節；肝脾破裂出血</td></tr>
+            <tr><td>組織學</td><td>中心凝固性壞死肉芽腫、巨細胞、纖維包被</td></tr>
+            <tr><td>診斷</td><td>結節抹片抗酸染色、培養、PCR</td></tr>
+            <tr><td>公共衛生</td><td>人畜共通；人多經環境或人傳人</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="note-footer">本節為個人推測，不是考古題。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="section" id="section-quiz">
+      <div class="section-head"><div class="section-num">7</div><h2>練習題 Practice Quiz</h2></div>
+      <p class="section-desc">12 題：選擇 7、是非 2、簡答 1、臨床情境 2。答案預設隱藏，點開才看。</p>
+      <div class="quiz-item">
+        <div class="quiz-q">1. 鳥型結核菌為什麼要用抗酸性染色？</div>
+        <ul class="quiz-options"><li>(A) 它是革蘭氏陰性菌</li><li>(B) 細胞壁富含脂質與分枝桿菌酸，革蘭氏染不上</li><li>(C) 它沒有細胞壁</li><li>(D) 它會形成芽孢</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/家禽結核病.pdf#page=4">p.4</a>。(A) 錯：講義寫 G(+)。(C) 沒有細胞壁的是黴漿菌（第 31 份講義）。(D) 錯：不形成芽孢（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=4">p.4</a>）。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">2. <em>M. avium</em> 的培養特性，何者正確？</div>
+        <ul class="quiz-options"><li>(A) 普通瓊脂 24 小時長出</li><li>(B) 含全蛋或蛋黃培養基，需 7 天到 3 週</li><li>(C) 需要 V 因子</li><li>(D) 厭氧培養</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/家禽結核病.pdf#page=5">p.5</a>。(A) 錯：生長緩慢。(C) V 因子是傳染性鼻炎的病原（第 28 份講義）。(D) 錯：耗氧（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=4">p.4</a>）。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">3. 下列何者可殺滅鳥型結核菌？</div>
+        <ul class="quiz-options"><li>(A) 一般消毒劑即可輕易殺滅</li><li>(B) 5% 石炭酸或陽光直接曝曬</li><li>(C) 酸性環境</li><li>(D) 加熱到 37 °C</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/家禽結核病.pdf#page=5">p.5</a>。(A)(C) 錯：對熱、酸鹼、一般消毒劑抵抗力強。(D) 錯：39–45 °C 正是它的生長溫度（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=4">p.4</a>）。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">4. 家禽結核病的主要感染途徑是？</div>
+        <ul class="quiz-options"><li>(A) 蚊蟲叮咬</li><li>(B) 經口，吃入被排泄物汙染的食物飲水</li><li>(C) 垂直傳播</li><li>(D) 傷口</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/家禽結核病.pdf#page=8">p.8</a>。(A) 是禽痘。(C) 講義沒提。(D) 是葡萄球菌的主要入侵方式。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">5. 家禽結核病的結節最常出現在？</div>
+        <ul class="quiz-options"><li>(A) 氣囊與肺</li><li>(B) 肝、脾、小腸、骨髓</li><li>(C) 嗉囊</li><li>(D) 皮膚</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/家禽結核病.pdf#page=10">p.10</a>，經口感染由腸道進入。(A) 是麴菌病（第 13 份講義）。(C) 是念珠菌病。(D) 是禽痘、葡萄球菌。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">6. 結核結節的組織學特徵為？</div>
+        <ul class="quiz-options"><li>(A) 中心凝固性壞死的肉芽腫，巨噬細胞、巨細胞、淋巴球，外層纖維包被</li><li>(B) 嗜酸性核內包涵體</li><li>(C) 上皮增生與質內包涵體</li><li>(D) 化膿、異嗜球、革蘭氏陽性球菌</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 對：<a class="pdf-link" href="pdf/家禽結核病.pdf#page=14">p.14</a>。(B) 是疱疹病毒（鴨瘟、ILT）。(C) 是禽痘。(D) 是葡萄球菌（第 23 份講義）。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">7. 為什麼商用肉雞場很少見家禽結核病？</div>
+        <ul class="quiz-options"><li>(A) 肉雞有天生免疫</li><li>(B) 結核是慢性病，肉雞飼養期短</li><li>(C) 肉雞場都打結核疫苗</li><li>(D) 結核只感染鴨</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/家禽結核病.pdf#page=2">p.2</a>「慢性疾病 → 商用肉雞場少見此病」。(A)(C) 講義沒有這樣寫，也沒有列疫苗。(D) 錯：所有鳥類都有感受性（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=6">p.6</a>）。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">8. 是非題：人感染鳥型結核菌，多是直接接觸鳥類造成。</div>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：×（錯）</div><p class="quiz-explain"><a class="pdf-link" href="pdf/家禽結核病.pdf#page=2">p.2</a>：人感染多是人類互相傳播或環境汙染，<strong>較少</strong>因直接接觸鳥類。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">9. 是非題：家禽結核病的雞在初期食慾正常，但會漸進式消瘦。</div>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：○（對）</div><p class="quiz-explain"><a class="pdf-link" href="pdf/家禽結核病.pdf#page=9">p.9</a>：胸肌萎縮、胸骨突出，最後消瘦而死。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">10. 簡答：說明抗酸性染色的原理與做法，以及為什麼結核菌被稱為「抗酸」。</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">結核菌細胞壁富含<strong>脂質與分枝桿菌酸</strong>，一般革蘭氏染色無法著色；抗酸性染色用<strong>石炭酸複紅</strong>（加熱，補充）使染料進入細胞壁，之後<strong>用酸性酒精也洗不掉</strong>，所以叫「抗酸」，菌體呈紅色（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=4">p.4</a>）。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">11. 臨床情境：一群放養 2 年的土雞，有幾隻食慾正常卻越來越瘦、胸骨突出，產蛋下降，偶爾突然死亡。剖檢肝脾腫大，布滿大小不一、堅硬的黃白色結節，骨髓也有結節。<br>(1) 最可能的診斷？(2) 最快的確認方法？(3) 為什麼突然死亡？(4) 這個場要注意什麼？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">(1) <strong>家禽結核病</strong>（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=9">p.9–10</a>）。<br>(2) <strong>結節塗抹片抗酸染色</strong>；再做細菌分離（7 天到 3 週）或 PCR（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=15">p.15</a>）。<br>(3) 結節使<strong>肝脾腫大 → 破裂出血</strong>（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=10">p.10</a>）。<br>(4) <strong>人畜共通</strong>（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=2">p.2</a>），處理病雞要防護；細菌在環境存活數年，<strong>環境消毒清潔、生物安全</strong>（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=3">p.3</a>、<a class="pdf-link" href="pdf/家禽結核病.pdf#page=16">p.16</a>）；一般消毒劑效果差，5% 石炭酸或日曬可殺滅（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=5">p.5</a>）。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">12. 臨床情境：剖檢一隻雞，發現肺與氣囊有黃白色結節，腸和肝沒有病變；結節壓片可見有隔菌絲。<br>(1) 這比較像結核病還是麴菌病？(2) 理由？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">(1) <strong>麴菌病</strong>。<br>(2) 麴菌是<strong>吸入</strong>感染，病變在<strong>氣囊、胸膜、肺</strong>，鏡下有菌絲（第 13 份講義 p.18、p.26）；結核是<strong>經口</strong>感染，結節主要在<strong>肝、脾、小腸、骨髓</strong>，抗酸染色見桿菌（本講義 <a class="pdf-link" href="pdf/家禽結核病.pdf#page=10">p.10</a>、<a class="pdf-link" href="pdf/家禽結核病.pdf#page=15">p.15</a>）。</p></details>
+      </div>
+      <footer class="note-footer">練習題由整理者依講義出題，不是考古題。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  abstract: '大方向與重點摘要',
+  etiology: '病原與歷史',
+  host: '宿主與傳播',
+  lesion: '症狀與病變',
+  dx: '診斷與防治',
+  focus: '考試方向（推測）',
+  quiz: '練習題',
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+</script>
+<div id="pdfPanel" aria-label="講義 PDF">
+  <div id="pdfDrag" title="拖曳調整寬度"></div>
+  <div class="pdfbar">
+    <strong id="pdfTitle">講義</strong>
+    <button type="button" id="pdfPrev" title="上一頁">‹</button>
+    <button type="button" id="pdfNext" title="下一頁">›</button>
+    <a id="pdfNewTab" href="#" target="_blank" rel="noopener" title="在新分頁開啟">↗</a>
+    <button type="button" id="pdfClose" title="關閉">✕</button>
+  </div>
+  <iframe id="pdfFrame" title="講義 PDF"></iframe>
+</div>
+<script>
+(function () {
+  var panel = document.getElementById('pdfPanel'), frame = document.getElementById('pdfFrame');
+  var cur = { file: '', page: 1 };
+  function show(file, page) {
+    cur.file = file; cur.page = page;
+    var url = file + '#page=' + page;
+    // 同一份 PDF 只改 #page 時 Safari 不會跳頁，先清空再載入
+    if (frame.dataset.file === file) { frame.src = 'about:blank'; setTimeout(function () { frame.src = url; }, 30); }
+    else { frame.src = url; frame.dataset.file = file; }
+    document.getElementById('pdfTitle').textContent = '講義 p.' + page;
+    document.getElementById('pdfNewTab').href = url;
+    document.body.classList.add('pdf-open');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.pdf-link, a.pdf-open-link');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    var m = a.getAttribute('href').match(/^(.*?)(?:#page=(\d+))?$/);
+    show(m[1], parseInt(m[2] || '1', 10));
+  });
+  document.getElementById('pdfClose').onclick = function () { document.body.classList.remove('pdf-open'); };
+  document.getElementById('pdfPrev').onclick = function () { if (cur.page > 1) show(cur.file, cur.page - 1); };
+  document.getElementById('pdfNext').onclick = function () { show(cur.file, cur.page + 1); };
+  var drag = document.getElementById('pdfDrag');
+  drag.addEventListener('mousedown', function (e) {
+    e.preventDefault(); document.body.classList.add('pdf-dragging');
+    function mv(ev) { var w = Math.min(Math.max(window.innerWidth - ev.clientX, 320), window.innerWidth - 360); document.documentElement.style.setProperty('--pdfw', w + 'px'); }
+    function up() { document.body.classList.remove('pdf-dragging'); removeEventListener('mousemove', mv); removeEventListener('mouseup', up);
+      try { localStorage.setItem('pdfw', getComputedStyle(document.documentElement).getPropertyValue('--pdfw')); } catch (_) {} }
+    addEventListener('mousemove', mv); addEventListener('mouseup', up);
+  });
+  try { var w = localStorage.getItem('pdfw'); if (w) document.documentElement.style.setProperty('--pdfw', w); } catch (_) {}
+})();
+</script>
+
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+
+</body>
+</html>

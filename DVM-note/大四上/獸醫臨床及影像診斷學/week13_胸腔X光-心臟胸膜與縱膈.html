@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>獸醫臨床及影像診斷學：胸腔 X 光（二）心臟、胸膜腔、縱膈與心臟超音波 - yc._vetalk</title>
+<link rel="stylesheet" href="../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/ah.css?v=4">
+<style>
+.pdf-link{color:inherit;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}
+.pdf-link:hover{color:var(--accent)}
+.exam-card .figure img{max-width:460px}
+.exam-card .quiz-type{white-space:nowrap}
+:root{--pdfw:46vw}
+#pdfPanel{position:fixed;top:0;right:0;bottom:0;width:var(--pdfw);z-index:900;display:none;flex-direction:column;background:var(--bg,#fff);border-left:1px solid var(--line,#ddd);box-shadow:-6px 0 18px rgba(0,0,0,.08)}
+body.pdf-open #pdfPanel{display:flex}
+body.pdf-open{padding-right:var(--pdfw)}
+#pdfPanel .pdfbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line,#ddd);font-size:.85rem;background:var(--bg-soft,#f7f4ef)}
+#pdfPanel .pdfbar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdfPanel .pdfbar button,#pdfPanel .pdfbar a{font:inherit;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:var(--fg,#333);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none}
+#pdfPanel iframe{flex:1;width:100%;border:0;background:#525659}
+#pdfDrag{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2}
+#pdfDrag::after{content:"";position:absolute;left:4px;top:50%;width:2px;height:48px;margin-top:-24px;border-radius:2px;background:var(--line,#bbb)}
+body.pdf-dragging iframe{pointer-events:none}
+body.pdf-dragging{user-select:none;cursor:col-resize}
+@media (max-width:900px){:root{--pdfw:100vw}body.pdf-open{padding-right:0}}
+</style>
+
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../../index.html">
+    <h1>yc._vetalk</h1>
+    <div class="subtitle">DVM Course Notes · 大一～大四</div>
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../../" data-current="大四"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../../index.html">網頁筆記首頁</a><span class="sep">›</span><a href="index.html">獸醫臨床及影像診斷學</a><span class="sep">›</span><span class="current">胸腔 X 光（二）心臟、胸膜與縱膈</span>
+    </div>
+    <div class="page-head">
+      <h1 class="page-title">胸腔 X 光（二）心臟、胸膜腔、縱膈與心臟超音波 Thoracic Radiography 2</h1>
+      <p class="page-subtitle">心臟各腔室在側位與 VD／DV 的時鐘位置（右前左後）、VHS 與 VLAS 量法、心臟變小與變大的原因、左右心擴大與心包膜疾病，胸水與氣胸，縱膈（胸腺、淋巴結、偏移、縱膈氣腫），以及心臟超音波的 M-mode 與 Doppler 基本原理</p>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">科目</div><div class="meta-value">獸醫臨床及影像診斷學（大四上・課堂）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">課程講義〈Cardiovascular and respiratory systems〉Ya-Jane Lee（期末第 2 份講義，本頁整理 p.71–134；攝影技術、氣管與肺紋理在 p.1–70，整理在〈胸腔 X 光（一）〉頁）＋上課錄音＋文獻補充；圖多取自 BSAVA Manual of Canine and Feline Thoracic Imaging、Clinician's Brief 等</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-11-26</div></div>
+      <div class="meta-item"><div class="meta-label">講義 PDF</div><div class="meta-value"><a class="pdf-open-link" href="pdf/胸腔Thoracic.pdf#page=1">在右側開啟講義</a></div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">完整筆記</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 大方向與重點摘要</a>
+    <div class="section-label" style="margin-top:8px;">心臟</div>
+    <a onclick="showSection('anatomy')" id="nav-anatomy"><span class="nav-icon">🕐</span> 心臟解剖與時鐘位置</a>
+    <a onclick="showSection('position')" id="nav-position"><span class="nav-icon">↕️</span> 心臟位置</a>
+    <a onclick="showSection('size')" id="nav-size"><span class="nav-icon">📏</span> VHS 與 VLAS</a>
+    <a onclick="showSection('small')" id="nav-small"><span class="nav-icon">🔍</span> 正常大小與小心臟</a>
+    <a onclick="showSection('enlarge')" id="nav-enlarge"><span class="nav-icon">❤️</span> 心臟變大</a>
+    <a onclick="showSection('pericardial')" id="nav-pericardial"><span class="nav-icon">🎈</span> 心包膜疾病</a>
+    <div class="section-label" style="margin-top:8px;">胸膜腔與縱膈</div>
+    <a onclick="showSection('pleural')" id="nav-pleural"><span class="nav-icon">💧</span> 胸膜腔：胸水與氣胸</a>
+    <a onclick="showSection('mediastinum')" id="nav-mediastinum"><span class="nav-icon">🫀</span> 縱膈</a>
+    <a onclick="showSection('case')" id="nav-case"><span class="nav-icon">🔎</span> 看圖練習</a>
+    <div class="section-label" style="margin-top:8px;">心臟超音波</div>
+    <a onclick="showSection('echo')" id="nav-echo"><span class="nav-icon">🔊</span> 心臟超音波簡介</a>
+    <div class="section-label" style="margin-top:8px;">複習</div>
+    <a onclick="showSection('table')" id="nav-table"><span class="nav-icon">📊</span> 徵象總表</a>
+    <a onclick="showSection('exam')" id="nav-exam"><span class="nav-icon">🎯</span> 考試方向</a>
+    <a onclick="showSection('quiz')" id="nav-quiz"><span class="nav-icon">📝</span> 練習題</a>
+    <a onclick="showSection('refs')" id="nav-refs"><span class="nav-icon">📚</span> 參考資料</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <!-- ABSTRACT -->
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>大方向與重點摘要</h2></div>
+      <div class="overview">
+        <div class="overview__title">胸腔 X 光（二）的大方向</div>
+        <dl>
+          <dt>這章在講什麼</dt>
+          <dd>胸腔 X 光的後半段：<strong>心臟</strong>（各腔室在哪、怎麼量大小、變大變小代表什麼）、<strong>心包膜疾病</strong>、<strong>胸膜腔</strong>（胸水、氣胸）、<strong>縱膈</strong>（胸腺、淋巴結、偏移、縱膈氣腫），最後簡介<strong>心臟超音波</strong>（M-mode、Doppler）。</dd>
+          <dt>為什麼重要</dt>
+          <dd>咳嗽、喘的狗貓，第一個問題常是「心臟大不大、是心還是肺」。VHS、VLAS 是臨床天天在量的數字；胸水與氣胸是急診要立刻認出來的影像。但老師提醒：<strong>X 光只能告訴你結構，心臟不大不代表沒事</strong>。</dd>
+          <dt>這章要抓的重點</dt>
+          <dd>
+            <ol>
+              <li><a href="#section-anatomy">時鐘位置</a>：<strong>右前左後</strong>；側位 12–3 點左心房、3–6 點左心室、前緣右心房／右心室；VD／DV <strong>1–2 點肺動脈幹、2–3 點左心耳</strong>（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=72">p.72–76</a>）。</li>
+              <li><a href="#section-size">VHS</a>：隆凸到心尖＝L、垂直最寬＝S，從 <strong>T4 前緣</strong>往後數椎體；老師記<strong>犬 10.5、貓 8</strong>（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=79">p.79–82</a>）。<strong>VLAS</strong>：隆凸腹側到左心房後緣與後腔靜脈背側交點；<strong>&lt;2.3 正常、2.3–2.5 疑似、2.5–2.8 提示 B2、2.8–3.1 很可能 B2</strong>（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=83">p.83–85</a>）。</li>
+              <li><a href="#section-small">心臟正常不等於沒病</a>（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=86">p.86</a>）；<strong>小心臟</strong>：深胸、過度充氣、低血容、Addison's、消瘦（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=87">p.87</a>）。</li>
+              <li><a href="#section-enlarge">左心擴大</a>：12–2 點鼓起、tall heart、左主支氣管被抬高壓扁、貓的心型（valentine）；<strong>右心擴大</strong>：前緣變圓、<strong>胸骨接觸增加、倒 D 字</strong>（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=90">p.90–93</a>）。</li>
+              <li><a href="#section-pericardial">心包膜疾病</a>：<strong>整顆變大像一顆球（globular）、邊緣銳利</strong>，看不出哪一腔變大；PPDH（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=95">p.95–98</a>）。</li>
+              <li><a href="#section-pleural">胸膜腔</a>：正常看不到；<strong>胸水→葉間裂線、肺回縮</strong>；<strong>氣胸→肺回縮、心臟與胸骨分離、周邊沒有血管</strong>（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=102">p.102–112</a>）。</li>
+              <li><a href="#section-mediastinum">縱膈</a>：寬度不超過<strong>胸椎椎體寬的 2 倍</strong>；胸腺 4 月齡最大、1 歲消失；三群縱膈淋巴結位置要記；偏移方向；縱膈氣腫（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=113">p.113–125</a>）。</li>
+            </ol>
+          </dd>
+          <dt>容易混淆</dt>
+          <dd><strong>全心擴大 vs 心包積液</strong>：心衰竭是<strong>特定腔室</strong>變大、心包積液是<strong>圓球狀</strong>且邊緣銳利。<strong>胸水 vs 肺泡型</strong>：肺泡型在肺裡面（有 air bronchogram、局部），胸水在肺外面（葉間裂線、肺回縮、整片蓋過心臟）。<strong>氣胸的「心臟浮起來」</strong>是假象，心臟其實是往下沉、只是心臟與胸骨間被空氣隔開。<strong>縱膈偏移方向</strong>：體積變小（肺不張）往患側、佔位（胸水、氣胸、腫塊）推離患側。</dd>
+          <dt>考試可能怎麼問<br><span style="font-weight:400; font-size:.85em;">（推測；期末考古尚未取得）</span></dt>
+          <dd>時鐘位置填圖；VHS／VLAS 怎麼量與正常值；左心與右心擴大的 X 光徵象；心包積液的特徵；胸水與氣胸的徵象；縱膈偏移的方向；胸腺與縱膈淋巴結；PW 與 CW 的差別、color Doppler 顏色意義。詳見<a href="#section-exam">考試方向</a>。</dd>
+        </dl>
+        <div class="lv-legend"><span><span class="lv lv-must">必考</span>要能寫出來</span><span><span class="lv lv-know">理解</span>懂原理，不必逐字背</span><span><span class="lv lv-skim">看過</span>知道有這件事就好</span></div>
+      </div>
+      <div class="alert alert-warn">
+        <div class="alert-label">補充說明</div>
+        <p>內容以老師講義為主體；「<strong>老師上課說</strong>」藍框來自上課錄音（自動轉寫後整理）。標示「補充」的段落是查文獻加上的臨床知識，不是講義內容，出處列在<a href="#section-refs">參考資料</a>；標示「推測」的是依講義與老師強調處推測的出題方向，不是考古題。圖多為講義引用的教科書與期刊截圖，已標講義頁碼。考試範圍以老師上課為準。</p>
+      </div>
+      <footer class="note-footer">資料來源：課程講義〈Cardiovascular and respiratory systems〉<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=71">p.71–134</a> 與上課錄音。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- ANATOMY -->
+    <div class="section" id="section-anatomy">
+      <div class="section-head"><div class="section-num">2</div><h2>心臟的 X 光解剖與時鐘位置 Clock Face</h2></div>
+      <p class="section-desc">右前左後：先記這四個字，再把各腔室放上時鐘。</p>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <ul>
+          <li>「各位，你們一定要用自己的大腦袋記這些小東西……不會很難記。」</li>
+          <li>先記一個口令：<strong>右前左後</strong>。多數情況都是右前左後，<strong>橫膈也是右邊比較前面、左邊比較後面</strong>（你在 GoodNotes <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=72">p.72</a> 也記了這句）。</li>
+          <li>側位：心臟前面繞過去的是主動脈（aorta），後面是後腔靜脈；前面是心房、往下是心室。</li>
+        </ul>
+      </div>
+      <h3>側位的時鐘（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=72">p.72–73</a>）<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:22%;">位置</th><th>構造</th></tr></thead>
+        <tbody>
+          <tr><td>12 點附近（頂端）</td><td>心基部：主動脈弓、氣管分岔（隆凸）</td></tr>
+          <tr><td><strong>12–3 點</strong>（後背側，caudal waist）</td><td><strong>左心房（LA）</strong>，後腔靜脈在其背側後方</td></tr>
+          <tr><td><strong>3–6 點</strong>（後緣）</td><td><strong>左心室（LV）</strong></td></tr>
+          <tr><td>6–9 點（前腹側）</td><td><strong>右心室（RV）</strong></td></tr>
+          <tr><td>9–12 點（前緣，cranial waist）</td><td>主動脈、<strong>右心房（RA）</strong>、肺動脈幹</td></tr>
+        </tbody>
+      </table></div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p072.jpg" alt="【是什麼】側位心臟解剖對照（線圖與 X 光）。【看什麼】LA 在背側後方、LV 在後腹側、RA／RV 在前方；CV＝後腔" loading="lazy"><div class="figure-caption">【是什麼】側位心臟解剖對照（線圖與 X 光）。【看什麼】LA 在背側後方、LV 在後腹側、RA／RV 在前方；CV＝後腔靜脈、AO＝主動脈、PA＝肺動脈。【所以呢】右前左後：右側腔室在前、左側在後。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=72">p.72</a></div></div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p073.jpg" alt="【是什麼】側位時鐘示意（Cardiac margins - clock face）。【看什麼】前緣（cranial ca" loading="lazy"><div class="figure-caption">【是什麼】側位時鐘示意（Cardiac margins - clock face）。【看什麼】前緣（cranial cardiac waist）＝主動脈、右心房、肺動脈幹；後緣上段（caudal cardiac waist）＝左心房；6 點前為右心室、3–6 點為左心室；後腔靜脈從後背側進入。【所以呢】哪一段鼓起，就推是哪一腔變大。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=73">p.73</a></div></div>
+      </div>
+      <h3>VD／DV 的時鐘（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=74">p.74–75</a>）<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:22%;">位置</th><th>構造</th></tr></thead>
+        <tbody>
+          <tr><td><strong>11–1 點</strong>（正上方）</td><td><strong>主動脈弓</strong>（藏在縱膈裡，通常看不到）</td></tr>
+          <tr><td><strong>1–2 點</strong></td><td><strong>主肺動脈幹（main pulmonary trunk）</strong></td></tr>
+          <tr><td><strong>2–3 點</strong></td><td><strong>左心耳（left auricle）</strong></td></tr>
+          <tr><td>3–5 點</td><td>左心室</td></tr>
+          <tr><td>5–9 點</td><td>右心室（心尖約在 6 點偏左）</td></tr>
+          <tr><td>9–11 點</td><td>右心房</td></tr>
+        </tbody>
+      </table></div>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <p>VD／DV 上 12 點是主動脈，「<strong>一點鐘、接近兩點</strong>的位置是 pulmonary artery」，再來小小的是左心耳（left auricle），然後是心室；九點、六點是右心室與右心房。正常時肺動脈幹包在裡面看不到，<strong>在 1–2 點看到東西跑出來</strong>，就是 pulmonary trunk 變大。「沒辦法，只能用背的，但不難背。」（你的 GoodNotes <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=75">p.75</a> 也寫了「要背起來」）</p>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p074.jpg" alt="【是什麼】VD 心臟與解剖線圖。【看什麼】ao＝主動脈、pa＝肺動脈、lau＝左心耳、ra／rau＝右心房／右心耳、rv" loading="lazy"><div class="figure-caption">【是什麼】VD 心臟與解剖線圖。【看什麼】ao＝主動脈、pa＝肺動脈、lau＝左心耳、ra／rau＝右心房／右心耳、rv、lv。【所以呢】把 X 光的輪廓和線圖逐段對上。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=74">p.74</a></div></div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p075.jpg" alt="【是什麼】VD 時鐘示意。【看什麼】12 點主動脈（藏在縱膈）、1 點左右主肺動脈幹、3 點前左心耳、3–6 點左心室、" loading="lazy"><div class="figure-caption">【是什麼】VD 時鐘示意。【看什麼】12 點主動脈（藏在縱膈）、1 點左右主肺動脈幹、3 點前左心耳、3–6 點左心室、9 點右心房、6–9 點右心室。【所以呢】這張就是考試填圖的模板。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=75">p.75</a></div></div>
+      </div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p076.jpg" alt="【是什麼】心臟各腔室的區域（Clinician&#x27;s Brief）。【看什麼】側位：藍線＝cranial waist、白線" loading="lazy"><div class="figure-caption">【是什麼】心臟各腔室的區域（Clinician's Brief）。【看什麼】側位：藍線＝cranial waist、白線＝caudal waist 與左心室、橘線＝右心室；VD：同色標出右心房、右心室、左心耳、左心室。【所以呢】同一腔室在兩個視角的位置對照。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=76">p.76</a></div></div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p077.jpg" alt="【是什麼】正常犬心臟側位與 VD。【所以呢】練習：自己在圖上找出 12、1–2、2–3、6、9 點各是什麼。" loading="lazy"><div class="figure-caption">【是什麼】正常犬心臟側位與 VD。【所以呢】練習：自己在圖上找出 12、1–2、2–3、6、9 點各是什麼。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=77">p.77</a></div></div>
+    </div>
+
+    <!-- POSITION -->
+    <div class="section" id="section-position">
+      <div class="section-head"><div class="section-num">3</div><h2>心臟位置：非心臟原因的背側位移</h2></div>
+      <p>心臟往<strong>背側位移</strong>（離開胸骨）但不是心臟本身的問題（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=78">p.78</a>）：心包膜或腹側縱膈的<strong>脂肪</strong>、<strong>胸骨異常</strong>、<strong>氣胸（側躺時）</strong>、縱膈偏移、腫塊、疝氣、骨骼異常。</p>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <p>比較胖的動物，心臟看起來可能不好看、位置或上面怪怪的，要小心脂肪造成的假象。</p>
+      </div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p078.jpg" alt="【是什麼】心臟背側位移。【看什麼】側位上心臟與胸骨之間出現一段距離。【所以呢】先想氣胸（看有無肺回縮、周邊血管消失）與胸" loading="lazy"><div class="figure-caption">【是什麼】心臟背側位移。【看什麼】側位上心臟與胸骨之間出現一段距離。【所以呢】先想氣胸（看有無肺回縮、周邊血管消失）與胸骨下脂肪，不要直接判為心臟病。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=78">p.78</a></div></div>
+    </div>
+
+    <!-- SIZE -->
+    <div class="section" id="section-size">
+      <div class="section-head"><div class="section-num">4</div><h2>心臟大小：VHS 與 VLAS</h2></div>
+      <h3>VHS（vertebral heart size／score）（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=79">p.79–82</a>）<span class="lv lv-must">必考</span></h3>
+      <ol>
+        <li><strong>L（長軸）</strong>：從<strong>隆凸腹側</strong>（心基部）量到<strong>心尖</strong>，最長軸。</li>
+        <li><strong>S（短軸）</strong>：與 L <strong>垂直</strong>、心臟<strong>最寬</strong>處。</li>
+        <li>把 L 和 S 分別從 <strong>T4 前緣</strong>開始沿胸椎往後放，各數幾節椎體（到 0.1 節）。</li>
+        <li><strong>VHS＝L＋S</strong>；講義例：L＝6、S＝5 → VHS＝11。</li>
+      </ol>
+      <ul>
+        <li>犬：一般正常 <strong>9.2–10.5</strong>（Clinician's Brief 表，<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=80">p.80</a>），<strong>品種差異大</strong>：Boxer 10.8–12.4、鬥牛犬 11.0–14.4、Boston terrier 10.3–13.1、騎士查理王 10.1–11.1、拉布拉多 10.2–11.4、巴哥 9.8–11.6、博美 9.6–11.4、惠比特 10.5–11.8。</li>
+        <li>貓：正常 <strong>6.7–8.1</strong>（平均 7.5），簡化記 <strong>&lt;8 正常</strong>（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=82">p.82</a>）。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <ul>
+          <li>在隆凸那個黑黑的點畫一點、心尖畫一點，連成 L；跟它垂直、最長的是 S。「假設 L 是 10 公分，就從 <strong>T4 前面那個頂</strong>拉 10 公分，開始數 1、2、3……」「不要說 T4 算一個——就是從 T4 前緣直接開始數。你問為什麼？當初那個人就是這樣訂的。」（GoodNotes <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=79">p.79</a>：先畫 L、垂直處找 S、看 L＋S＝幾個椎體）</li>
+          <li>各參考值不太一樣、現在也有品種的數值，「通常我都把它記到 <strong>10.5</strong>」；<strong>貓大概是 8</strong>。</li>
+        </ul>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p079.jpg" alt="【是什麼】VHS 量法示意（Figure 1）。【看什麼】L（藍）＝隆凸到心尖、S（棕）＝垂直最寬；上方兩條線從 T4 " loading="lazy"><div class="figure-caption">【是什麼】VHS 量法示意（Figure 1）。【看什麼】L（藍）＝隆凸到心尖、S（棕）＝垂直最寬；上方兩條線從 T4 前緣沿胸椎放置。【所以呢】L＝6、S＝5，VHS＝11。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=79">p.79</a></div></div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p081.jpg" alt="【是什麼】實際量 VHS（Clinician&#x27;s Brief 2016）。【看什麼】黃色標出 T4；L、S 兩線互相垂直" loading="lazy"><div class="figure-caption">【是什麼】實際量 VHS（Clinician's Brief 2016）。【看什麼】黃色標出 T4；L、S 兩線互相垂直（90°），沿脊椎標出椎體數。【所以呢】此例 4.5（S）＋5.3（L）＝9.8。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=81">p.81</a></div></div>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p080.jpg" alt="【是什麼】各品種 VHS 正常範圍（Clinician&#x27;s Brief 2016）。【所以呢】短吻與胸型特殊的品種本來就" loading="lazy"><div class="figure-caption">【是什麼】各品種 VHS 正常範圍（Clinician's Brief 2016）。【所以呢】短吻與胸型特殊的品種本來就偏大，判讀要對照品種值。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=80">p.80</a></div></div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p082.jpg" alt="【是什麼】貓的 VHS。【看什麼】側位上量得 3.3（S）＋4.4（L）＝7.7。【所以呢】貓正常 6.7–8.1，&amp;l" loading="lazy"><div class="figure-caption">【是什麼】貓的 VHS。【看什麼】側位上量得 3.3（S）＋4.4（L）＝7.7。【所以呢】貓正常 6.7–8.1，&lt;8 視為正常。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=82">p.82</a></div></div>
+      </div>
+      <h3>VLAS（vertebral left atrial size）（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=83">p.83–85</a>）<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>用途：X 光上<strong>客觀</strong>評估<strong>左心房</strong>大小，是<strong>二尖瓣黏液瘤樣退化（myxomatous mitral valve disease, MMVD）</strong>犬左心房擴大的可靠預測指標（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=83">p.83</a>）。</li>
+        <li>要<strong>配合</strong>：臨床檢查（雜音、典型族群——小型犬、中老年）、其他 X 光發現（腔室擴大型態）、其他影像（胸腔 POCUS、心臟超音波）（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=83">p.83</a>）。</li>
+        <li>量法（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=84">p.84</a>）：從<strong>隆凸最腹側的中心</strong>，量到<strong>左心房最後緣與後腔靜脈背側緣的交點</strong>；再把這段長度從 <strong>T4 前緣</strong>沿椎體往後放，數幾節。</li>
+      </ul>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:20%;">VLAS</th><th>意義（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=85">p.85</a>）</th></tr></thead>
+        <tbody>
+          <tr><td><strong>&lt;2.3</strong></td><td>與心臟超音波上<strong>沒有</strong>左心房擴大相符</td></tr>
+          <tr><td><strong>≥2.3–2.5</strong></td><td>提示左心房擴大；超過此範圍可能已是需要治療、需詳細心臟超音波評估的 MMVD</td></tr>
+          <tr><td><strong>2.5–2.8</strong></td><td>提示 <strong>stage B2</strong> MMVD，建議心臟超音波確認</td></tr>
+          <tr><td><strong>≥2.8–3.1</strong></td><td>沒有心臟超音波時，<strong>很可能符合 stage B2</strong></td></tr>
+        </tbody>
+      </table></div>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <ul>
+          <li>MMVD 是二尖瓣關不起來，左心房就會變大；「我不想看整個心臟有沒有變大，只想看局部」，所以有人做了 VLAS。</li>
+          <li>這些方法都<strong>用自己的椎體當單位</strong>：大狗椎體大、小狗椎體小，不用大小狗同一套數字。MMVD 主要在小型犬，有時中型犬也會。</li>
+          <li>2.5–2.8 提示 B2 但還要做心超；2.8–3.1 時「心超沒做也差不多」，大概就是 B2。</li>
+        </ul>
+      </div>
+      <div class="alert alert-info"><div class="alert-label">補充：ACVIM 共識的 B2 標準</div>
+        <p>ACVIM 2019 共識定義 MMVD <strong>stage B2</strong>（無症狀但心臟已重塑、建議開始用 pimobendan）：<strong>雜音 ≥3/6、LA:Ao ≥1.6、LVIDDN ≥1.7、VHS &gt;10.5</strong>（依品種調整）；沒有心臟超音波時，<strong>VLAS ≥3</strong> 很可能是 B2。研究中的切點不一：VLAS &gt;2.3 預測超音波左心房擴大（敏感度約 90%、特異度約 74%）；另一研究以 2.6 判定 B2 最準、2.5 作為轉診心超的門檻；騎士查理王約 2.25。講義的 2.8–3.1 介於這些數字之間，<strong>考試以講義為準</strong>。（Keene 2019 JVIM 共識；PubMed 33439529；PMC7995357）</p>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p084.jpg" alt="【是什麼】VLAS 量法（Clinician&#x27;s Brief 2022）。【看什麼】白色雙箭頭：從隆凸腹側到左心房後緣與" loading="lazy"><div class="figure-caption">【是什麼】VLAS 量法（Clinician's Brief 2022）。【看什麼】白色雙箭頭：從隆凸腹側到左心房後緣與後腔靜脈背側交點；再從 T4 前緣沿椎體量。【所以呢】只量左心房這一段，不受整顆心臟形狀影響。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=84">p.84</a></div></div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p085.jpg" alt="【是什麼】VLAS 判讀切點。【所以呢】&amp;lt;2.3 正常；2.3–2.5 疑似擴大；2.5–2.8 提示 B2；2." loading="lazy"><div class="figure-caption">【是什麼】VLAS 判讀切點。【所以呢】&lt;2.3 正常；2.3–2.5 疑似擴大；2.5–2.8 提示 B2；2.8–3.1 很可能 B2。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=85">p.85</a></div></div>
+      </div>
+    </div>
+
+    <!-- SMALL -->
+    <div class="section" id="section-small">
+      <div class="section-head"><div class="section-num">5</div><h2>心臟大小正常卻有病，以及小心臟 Microcardia</h2></div>
+      <h3>心臟輪廓正常但有病（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=86">p.86</a>）<span class="lv lv-must">必考</span></h3>
+      <p>嚴重心臟病仍可能有正常的心臟輪廓 → 要做<strong>心臟超音波與心電圖（ECG）</strong>：心律不整、過度治療（例如利尿劑用太多）、<strong>向心性心室肥厚</strong>（壁往內長，外輪廓不變）、小的分流、心內膜炎、急性心肌衰竭。</p>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <p>「你一定要記得一件事：<strong>心臟不大，不代表他沒事</strong>。」生病主要有<strong>結構</strong>與<strong>功能</strong>兩種；X 光只能告訴你結構有沒有問題，透視（fluoroscopy）因為是動態的可以看到一點功能，但心律不整這類問題 X 光看不到，要靠其他檢查。</p>
+      </div>
+      <h3>小心臟（microcardia）（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=87">p.87</a>）<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:22%;">類別</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>1. 假象</td><td>深胸犬、肺過度充氣、氣胸與縱膈偏移、深吸氣</td></tr>
+          <tr><td>2. 低血容</td><td>休克、脫水、<strong>副腎皮質功能低下（Addison's disease）</strong></td></tr>
+          <tr><td>3. 肌肉量減少</td><td>消瘦、Addison's disease、萎縮性肌病</td></tr>
+          <tr><td>4.</td><td>縮窄性心包炎（講義寫 constructive，應為 constrictive pericarditis）</td></tr>
+          <tr><td>5.</td><td>開胸手術後</td></tr>
+        </tbody>
+      </table></div>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <p>血管變細、心臟變小，多半和<strong>血容量</strong>有關（脫水、Addison's），或本來就營養不良。</p>
+      </div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p087.jpg" alt="【是什麼】小心臟（側位）。【看什麼】心臟細長、與胸骨接觸少，後腔靜脈與肺血管也細。【所以呢】小心臟＋細血管＝先想低血容（" loading="lazy"><div class="figure-caption">【是什麼】小心臟（側位）。【看什麼】心臟細長、與胸骨接觸少，後腔靜脈與肺血管也細。【所以呢】小心臟＋細血管＝先想低血容（休克、脫水、Addison's）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=87">p.87</a></div></div>
+    </div>
+
+    <!-- ENLARGE -->
+    <div class="section" id="section-enlarge">
+      <div class="section-head"><div class="section-num">6</div><h2>心臟變大 Cardiomegaly：全心、左心、右心</h2></div>
+      <h3>心臟變大的原因（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=88">p.88–89</a>）<span class="lv lv-know">理解</span></h3>
+      <p>X 光<strong>無法分辨</strong>是腔室擴張還是心壁肥厚 → 要心臟超音波（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=88">p.88</a>）。</p>
+      <ol>
+        <li>運動犬種（greyhound）的生理性大心臟。</li>
+        <li>假象：心包膜內與縱膈的脂肪。</li>
+        <li>輸液過量（fluid overload）。</li>
+        <li>心搏過緩（例如鎮靜）：舒張期充盈增加。</li>
+        <li>二尖瓣閉鎖不全造成的左心衰竭：心內膜症（endocardiosis，即 MMVD）、瓣膜發育不良、細菌性心內膜炎。</li>
+        <li>先天性心臟病。</li>
+        <li>非發炎性心肌病。</li>
+        <li>左右兩側瓣膜同時閉鎖不全。</li>
+        <li>心包膜疾病。</li>
+        <li>發炎性心肌病。</li>
+        <li>缺血性心肌病（冠狀動脈大分支血栓）。</li>
+        <li>慢性貧血。</li>
+      </ol>
+      <h3>左心擴大（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=90">p.90–92</a>）<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>側位：心臟輪廓在 <strong>12–2 點鼓起</strong>（左心房）；<strong>左主支氣管被抬高並壓扁</strong>；心臟變高（<strong>tall heart</strong>）。</li>
+        <li>DV：<strong>2–3 點</strong>左心耳變大；左心房像一團<strong>腫塊夾在兩條主支氣管之間</strong>；左心室明顯變大時<strong>心尖被推向右側</strong>。</li>
+        <li>DV 上主支氣管夾角變寬：<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=91">p.91</a> 的兩例分別為 92° 與 72°（補充：一般以夾角變大、接近或超過 90° 提示左心房擴大）。</li>
+        <li>貓的左心房擴大：DV 上心基部兩側變寬，整顆心呈<strong>心型（valentine heart）</strong>（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=92">p.92</a>）。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <p>記得右前左後：左邊變大時，整個心臟好像轉起來、<strong>變高</strong>，12–2 點的地方鼓起來，氣管與支氣管可能被壓到、角度改變、看起來變窄。貓的會像一顆「愛心」的形狀，看到這個要注意心臟有問題。</p>
+      </div>
+      <div class="alert alert-info"><div class="alert-label">補充：貓的心型心臟</div>
+        <p>貓的 valentine-shaped heart 傳統上被視為肥厚性心肌病（HCM）的典型，但它其實反映的是<strong>兩側心房擴大</strong>，任何類型的貓心肌病都可能出現，不能只憑形狀診斷 HCM；貓的心臟病常需心臟超音波或 NT-proBNP 才能確認。（一般心臟學教科書）</p>
+      </div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p090.jpg" alt="【是什麼】左心擴大示意。【看什麼】A 側位：12–2 點鼓起、左主支氣管被抬高壓扁、tall heart；B DV：2–" loading="lazy"><div class="figure-caption">【是什麼】左心擴大示意。【看什麼】A 側位：12–2 點鼓起、左主支氣管被抬高壓扁、tall heart；B DV：2–3 點左心耳變大、左心房像主支氣管間的腫塊、心尖因左心室擴大被推向右。【所以呢】這張是左心擴大的全部徵象。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=90">p.90</a></div></div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p091.jpg" alt="【是什麼】犬左心房擴大（BSAVA；Vet Radiol Ultrasound 2012）。【看什麼】側位心臟後背側鼓起" loading="lazy"><div class="figure-caption">【是什麼】犬左心房擴大（BSAVA；Vet Radiol Ultrasound 2012）。【看什麼】側位心臟後背側鼓起；DV 上兩條主支氣管的夾角，A 為 92°、C 為 72°。【所以呢】夾角變寬是左心房擴大的間接徵象（講義未說明兩例何者為正常）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=91">p.91</a></div></div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p092.jpg" alt="【是什麼】貓左心房擴大（BSAVA）。【看什麼】VD 上藍線描出心型輪廓，心基部兩側變寬。【所以呢】valentine " loading="lazy"><div class="figure-caption">【是什麼】貓左心房擴大（BSAVA）。【看什麼】VD 上藍線描出心型輪廓，心基部兩側變寬。【所以呢】valentine heart：想到心房擴大、貓心肌病。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=92">p.92</a></div></div>
+      </div>
+      <h3>右心擴大（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=93">p.93</a>）<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>側位：<strong>心臟前緣變圓</strong>、<strong>與胸骨接觸增加</strong>。</li>
+        <li>DV／VD：<strong>倒 D 字形（inverted D／reverse D）</strong>。</li>
+        <li>右心衰竭徵象：<strong>後腔靜脈變粗、肝腫大、腹水</strong>。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <p>右前左後：右邊變大時，下面的 <strong>sternal contact 會增加</strong>，前面也會往前鼓；心軸整個被推過去，在 VD／DV 上看起來像<strong>倒 D</strong>，就要想到是右邊的問題。</p>
+      </div>
+      <div class="alert alert-info"><div class="alert-label">補充：常見原因</div>
+        <p>右心擴大常見於<strong>犬心絲蟲病</strong>（合併肺動脈幹 1–2 點鼓起、肺動脈變粗扭曲）、<strong>肺高壓</strong>（慢性呼吸道疾病、肺血栓栓塞）、<strong>肺動脈狹窄</strong>、三尖瓣發育不良或退化。右心擴大＋肺動脈變粗→先想肺高壓或心絲蟲。（一般心臟學教科書）</p>
+      </div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p093.jpg" alt="【是什麼】右心擴大示意。【看什麼】A 側位：前緣變圓、胸骨接觸增加；B DV：倒 D 字形；右心衰竭徵象：後腔靜脈變粗、" loading="lazy"><div class="figure-caption">【是什麼】右心擴大示意。【看什麼】A 側位：前緣變圓、胸骨接觸增加；B DV：倒 D 字形；右心衰竭徵象：後腔靜脈變粗、肝腫大、腹水。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=93">p.93</a></div></div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p094.jpg" alt="【是什麼】心臟擴大病例（側位與 DV，講義未附說明）。【看什麼】側位心臟大、與胸骨接觸面寬；DV 上心臟輪廓偏右且圓。【" loading="lazy"><div class="figure-caption">【是什麼】心臟擴大病例（側位與 DV，講義未附說明）。【看什麼】側位心臟大、與胸骨接觸面寬；DV 上心臟輪廓偏右且圓。【所以呢】練習：用時鐘位置判斷哪一側變大；講義沒有給答案，此處不下結論。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=94">p.94</a></div></div>
+    </div>
+
+    <!-- PERICARDIAL -->
+    <div class="section" id="section-pericardial">
+      <div class="section-head"><div class="section-num">7</div><h2>心包膜疾病與 PPDH</h2></div>
+      <h3>心包膜疾病（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=95">p.95–97</a>）<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>X 光上<strong>很難和全心擴大區分</strong>（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=95">p.95</a>）。</li>
+        <li>主要差別：心衰竭 → <strong>特定腔室</strong>擴大；心包膜疾病 → <strong>圓球狀（globular）</strong>。</li>
+        <li>邊緣<strong>銳利</strong>：積液包住心臟、搏動傳不出來，<strong>動態模糊減少</strong>。</li>
+        <li>確診靠<strong>超音波</strong>。</li>
+        <li>全心變大的原因（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=96">p.96</a>）：① 假象——<strong>肥胖</strong>（脂肪比心肌透射，好的影像可分辨）；② <strong>心包積液</strong>：發炎與非發炎性；<strong>腫瘤性心包積液通常是出血性</strong>；血心包；凝血異常；③ <strong>先天性腹膜心包膜橫膈疝氣（PPDH）</strong>。</li>
+        <li>心臟超音波上<strong>右心房舒張期塌陷</strong>＝<strong>心包填塞（cardiac tamponade）</strong>（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=97">p.97</a>）。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <p>心包膜疾病和心臟本身的問題最大的不同是它是 <strong>general</strong> 的：心包積液時，液體在心臟外圍有個力量把它<strong>繃緊</strong>，所以心臟大得<strong>像一顆球</strong>，但看不出到底是哪一個腔室變大。看到這個，就趕快去做心臟超音波確定。（GoodNotes <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=97">p.97</a>：「大的像一顆球，但分不出是哪一邊變大，積液」）</p>
+      </div>
+      <div class="alert alert-info"><div class="alert-label">補充：犬心包積液的常見原因</div>
+        <ul>
+          <li><strong>血管肉瘤（hemangiosarcoma，右心房／右心耳）</strong>是犬心包積液最常見的腫瘤原因；其他腫瘤：心基部腫瘤（化學受器瘤）、間皮瘤。</li>
+          <li><strong>特發性心包積液</strong>：常見於中大型犬（黃金獵犬、拉布拉多、聖伯納）。</li>
+          <li>其他：感染、外傷、左心房破裂、凝血異常、右心衰竭。</li>
+          <li><strong>心臟超音波是偵測心包積液最敏感且特異的檢查</strong>，可同時找腫塊；X 光的「圓球心」不一定出現。急性出血少量積液就可能填塞，X 光心臟可能不大。</li>
+          <li>心包填塞的臨床：低血壓、頸靜脈怒張、心音遙遠、奇脈、電交替（ECG）；處置是心包膜穿刺（常從右側進針）。</li>
+        </ul>
+        <p>（MSD Veterinary Manual: Pericardial disease；Clinician's Brief: Canine Pericardial Effusion）</p>
+      </div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p097.jpg" alt="【是什麼】心包積液（Clinician&#x27;s Brief 2016）。【看什麼】側位與 VD：心臟圓球狀擴大、邊緣銳利；右" loading="lazy"><div class="figure-caption">【是什麼】心包積液（Clinician's Brief 2016）。【看什麼】側位與 VD：心臟圓球狀擴大、邊緣銳利；右上心臟超音波：心包積液（PE）包圍心臟，箭頭為<strong>右心房舒張期塌陷</strong>。【所以呢】右心房塌陷＝心包填塞，要立即處置。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=97">p.97</a></div></div>
+      <h3>先天性腹膜心包膜橫膈疝氣（peritoneopericardial diaphragmatic hernia, PPDH）（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=98">p.98</a>）<span class="lv lv-know">理解</span></h3>
+      <p>腹腔與心包腔之間先天相通，腹腔器官（肝、膽囊、腸、網膜、脂肪）進入心包膜，X 光上心臟輪廓變大、與橫膈分不開。講義的鋇劑造影圖：3 歲家貓，<strong>胃軸往前腹側位移</strong>，<strong>幽門與近端十二指腸位於心包囊內</strong>。</p>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <p>PPDH 在你們大二的時候已經教過（發生學），這邊不再贅述。</p>
+      </div>
+      <div class="alert alert-info"><div class="alert-label">補充：PPDH 的 X 光線索</div>
+        <ul>
+          <li>心臟輪廓大而圓、<strong>腹側的心臟與橫膈邊界消失</strong>；心包內可見<strong>脂肪、氣體（腸管）或不均質的不透射度</strong>；肺血管正常大小（不像心衰竭）。</li>
+          <li><strong>背側腹膜心包膜間皮殘跡（dorsal peritoneopericardial mesothelial remnant, DPMR）</strong>：側位上心臟後緣與橫膈之間的一條弧形軟組織線，是貓 PPDH 的特徵徵象。</li>
+          <li>可合併<strong>漏斗胸</strong>、胸骨缺損、臍疝。貓很常是<strong>偶然發現、沒有症狀</strong>；有症狀時是運動不耐、呼吸急促、咳嗽或嘔吐。確診靠超音波或造影。</li>
+        </ul>
+        <p>（UF Small Animal Imaging 教學病例；dvm360 Clinical Exposures；PMC9179185 病例報告）</p>
+      </div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p098.jpg" alt="【是什麼】PPDH。【看什麼】左上側位、右 VD：心臟輪廓巨大、與橫膈分不開；左下鋇劑造影（Figure 14.55）：" loading="lazy"><div class="figure-caption">【是什麼】PPDH。【看什麼】左上側位、右 VD：心臟輪廓巨大、與橫膈分不開；左下鋇劑造影（Figure 14.55）：胃與十二指腸位於心包囊內。【所以呢】心臟大到不合理且與橫膈融合→想 PPDH，做造影或超音波。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=98">p.98</a></div></div>
+    </div>
+
+    <!-- PLEURAL -->
+    <div class="section" id="section-pleural">
+      <div class="section-head"><div class="section-num">8</div><h2>胸膜腔 Pleural Cavity：胸水與氣胸</h2></div>
+      <h3>解剖與正常 X 光（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=100">p.100–104</a>）<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>胸部三個空間（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=100">p.100</a>）：<strong>胸膜腔（pleural space）什麼都沒有</strong>；<strong>縱膈（mediastinal space）除了肺、後腔靜脈與伴行的右膈神經之外，什麼都有</strong>；<strong>心包囊只有心臟</strong>。</li>
+        <li>壁層與臟層胸膜圍出胸膜腔；<strong>狗的左右胸膜腔之間有開窗（相通），貓沒有</strong>（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=101">p.101</a>）。</li>
+        <li>X 光上：<strong>正常看不到胸膜腔</strong>，除非裡面有「東西」；<strong>葉間裂正常看不到</strong>（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=102">p.102</a>）。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">補充：狗與貓的胸膜腔相通與否，臨床上有什麼差別</div>
+        <p>狗的縱膈有開窗，胸水或氣胸<strong>常是兩側</strong>，單側胸腔穿刺有時可引流兩側；貓（以及縱膈因發炎沾黏而封閉時）較容易<strong>單側</strong>，需要兩側都穿刺。不過即使在狗，膿胸、乳糜胸等黏稠液體也可能因纖維素封住開窗而變成單側。（一般教科書）</p>
+      </div>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <p>胸膜腔（pleural）裡面不會有任何東西；縱膈很有趣，「看起來也沒東西，但所有東西都在裡面」；心包膜只有心臟。</p>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p101.jpg" alt="【是什麼】胸膜腔解剖示意。【看什麼】肺胸膜貼在肺上，肋胸膜貼胸壁、縱膈胸膜貼縱膈；兩層之間是胸膜腔（pleural sp" loading="lazy"><div class="figure-caption">【是什麼】胸膜腔解剖示意。【看什麼】肺胸膜貼在肺上，肋胸膜貼胸壁、縱膈胸膜貼縱膈；兩層之間是胸膜腔（pleural space）。【所以呢】胸膜腔是潛在空間，正常沒有東西。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=101">p.101</a></div></div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p102.jpg" alt="【是什麼】正常 VD 上的肺葉輪廓（藍線描繪）。【看什麼】各肺葉之間的葉間裂正常看不到。【所以呢】看到葉間裂線＝胸膜腔裡" loading="lazy"><div class="figure-caption">【是什麼】正常 VD 上的肺葉輪廓（藍線描繪）。【看什麼】各肺葉之間的葉間裂正常看不到。【所以呢】看到葉間裂線＝胸膜腔裡有東西（通常是液體）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=102">p.102</a></div></div>
+      </div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p104.jpg" alt="【是什麼】縱膈反折與胸膜裂線的位置（側位 A、VD B）。【看什麼】數字 1–4 為葉間裂的位置；CrV＝前腹側縱膈反折" loading="lazy"><div class="figure-caption">【是什麼】縱膈反折與胸膜裂線的位置（側位 A、VD B）。【看什麼】數字 1–4 為葉間裂的位置；CrV＝前腹側縱膈反折、CaV＝後腹側縱膈反折。【所以呢】胸水時葉間裂線會沿著這些位置出現，要知道正常位置才不會誤判。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=104">p.104</a></div></div>
+      <h3>胸膜腔裡有東西時（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=105">p.105</a>）<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:18%;"></th><th>液體：胸水（pleural effusion）</th><th>氣體：氣胸（pneumothorax）</th></tr></thead>
+        <tbody>
+          <tr><td>肺</td><td>肺塌陷、回縮</td><td>肺塌陷、<strong>回縮</strong>離開胸壁</td></tr>
+          <tr><td>特徵</td><td><strong>看得到葉間裂線（interlobar fissure lines）</strong>；嚴重時整片軟組織不透射度、心臟輪廓消失</td><td><strong>心臟輪廓離開胸骨（側位）</strong>；<strong>肺野周邊沒有血管</strong>、肺野透亮度增加</td></tr>
+          <tr><td>最好的視角</td><td>葉間裂在<strong>側位</strong>最清楚（老師）；VD vs DV 見下</td><td>肺回縮與<strong>肋膈角變鈍</strong>在 <strong>DV</strong> 最清楚（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=111">p.111</a>）</td></tr>
+        </tbody>
+      </table></div>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <ul>
+          <li>胸水包括膿胸、血胸等；看到胸膜腔有東西時，要找 <strong>pleural fissure line</strong>——正常看不到的線現在變白了，告訴你裡面有水、血等液體。很嚴重時就不用找線了，全部都是軟組織。</li>
+          <li>「那胸水怎麼跟 alveolar pattern 區別？」<strong>肺泡型在肺裡面，胸水在肺外面</strong>。肺泡型如果是原因，你還是可能看到 air bronchogram，但位置不一樣；胸水會一邊霧茫茫、連心臟都看不到，比 border effacement <strong>更嚴重——不是只有一區，是全部區域的邊界都不見</strong>，但你還是看得到 fissure line，在<strong>側位最清楚</strong>。</li>
+          <li>氣胸：氣體在胸膜腔，X 光看起來<strong>好像心臟浮起來，其實心臟是沉下去的</strong>，只是心臟和胸骨之間都是空氣；不嚴重時心臟不一定浮起來，但會看到胸膜腔出現氣體，把肺的外緣和胸壁分開。</li>
+        </ul>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p103.jpg" alt="【是什麼】胸膜腔示意（各肺葉 i–iv）與胸水 X 光。【看什麼】右圖白色小箭頭：胸壁與肺之間的液體帶與葉間裂線。【所以" loading="lazy"><div class="figure-caption">【是什麼】胸膜腔示意（各肺葉 i–iv）與胸水 X 光。【看什麼】右圖白色小箭頭：胸壁與肺之間的液體帶與葉間裂線。【所以呢】肺被液體推離胸壁、邊緣變圓。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=103">p.103</a></div></div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p106.jpg" alt="【是什麼】胸水 VD：左正常肺葉輪廓（藍線），右胸水。【看什麼】右圖肺葉邊緣被液體分開、葉間出現白色裂線、肋膈角變圓。【" loading="lazy"><div class="figure-caption">【是什麼】胸水 VD：左正常肺葉輪廓（藍線），右胸水。【看什麼】右圖肺葉邊緣被液體分開、葉間出現白色裂線、肋膈角變圓。【所以呢】和正常對照，學會在 VD 上找裂線。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=106">p.106</a></div></div>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p107.jpg" alt="【是什麼】胸水與姿勢：(a) 側躺示意、(b) 水平光束 X 光。【看什麼】液體受重力流向低處，肺漂浮在液面上。【所以呢" loading="lazy"><div class="figure-caption">【是什麼】胸水與姿勢：(a) 側躺示意、(b) 水平光束 X 光。【看什麼】液體受重力流向低處，肺漂浮在液面上。【所以呢】液體跟著姿勢移動，可以用不同姿勢分辨自由液體與腫塊。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=107">p.107</a></div></div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p108.jpg" alt="【是什麼】胸水在 VD（c 示意）與 DV（d X 光）的差別。【看什麼】VD 時液體流向背側脊椎兩旁，心臟仍被肺襯出；" loading="lazy"><div class="figure-caption">【是什麼】胸水在 VD（c 示意）與 DV（d X 光）的差別。【看什麼】VD 時液體流向背側脊椎兩旁，心臟仍被肺襯出；DV 時液體積在胸骨側包住心臟。【所以呢】DV 上少量胸水就可能蓋掉心臟輪廓；想看心臟用 VD（補充）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=108">p.108</a></div></div>
+      </div>
+      <div class="alert alert-info"><div class="alert-label">補充：VD 還是 DV？</div>
+        <p>胸水時：<strong>VD</strong> 液體往背側流，心臟與肺的邊界較能保留，適合看心臟與肺；但小量液體會積在背側溝，<strong>VD 也可能把少量胸水「藏起來」</strong>。<strong>DV</strong> 時液體積在腹側包住心臟，<strong>輕度胸水就可能完全蓋掉心臟輪廓</strong>，但葉間裂線與肋膈角變化較明顯。呼吸困難的動物優先讓牠舒服（通常 DV 或站姿），<strong>先穿刺抽液或做 POCUS、穩定後再拍</strong>。（BSAVA pleural space 章；Berry, Today's Veterinary Practice；JAAHA 2006）</p>
+      </div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p109.jpg" alt="【是什麼】各種胸膜裂線（pleural fissure lines）。【看什麼】VD 與側位上，白色箭頭指出細白的葉間裂" loading="lazy"><div class="figure-caption">【是什麼】各種胸膜裂線（pleural fissure lines）。【看什麼】VD 與側位上，白色箭頭指出細白的葉間裂線；右下為正常裂線位置的對照圖。【所以呢】考試看到細白線從胸壁往肺門走→胸水。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=109">p.109</a></div></div>
+      <h3>氣胸（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=110">p.110–112</a>）<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>側位：<strong>心臟離開胸骨</strong>、<strong>周邊沒有延伸到外圍的血管</strong>、<strong>肺野透亮度增加</strong>（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=110">p.110</a>）。</li>
+        <li>DV：<strong>肺葉從胸壁回縮、肋膈角變鈍</strong>最容易看（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=111">p.111</a>）。</li>
+      </ul>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p110.jpg" alt="【是什麼】氣胸側位。【看什麼】左示意：側躺時肺塌陷、心臟落下但與胸骨間有空氣；右 X 光：心臟與胸骨分開（A 標示肺邊緣" loading="lazy"><div class="figure-caption">【是什麼】氣胸側位。【看什麼】左示意：側躺時肺塌陷、心臟落下但與胸骨間有空氣；右 X 光：心臟與胸骨分開（A 標示肺邊緣）、周邊沒有肺紋理。【所以呢】「心臟浮起來」是側躺時的投影假象。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=110">p.110</a></div></div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p111.jpg" alt="【是什麼】氣胸 DV（A）與局部放大（B）。【看什麼】黑箭頭＝回縮的肺邊緣、白箭頭＝胸壁，兩者之間是沒有血管的黑色空氣。" loading="lazy"><div class="figure-caption">【是什麼】氣胸 DV（A）與局部放大（B）。【看什麼】黑箭頭＝回縮的肺邊緣、白箭頭＝胸壁，兩者之間是沒有血管的黑色空氣。【所以呢】肺邊緣到胸壁之間沒有血管＝氣胸。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=111">p.111</a></div></div>
+      </div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p112.jpg" alt="【是什麼】嚴重氣胸側位。【看什麼】肺葉縮成一團、心臟與胸骨間大片空氣、胸腔背側也是透亮的空氣。【所以呢】嚴重或張力性氣胸" loading="lazy"><div class="figure-caption">【是什麼】嚴重氣胸側位。【看什麼】肺葉縮成一團、心臟與胸骨間大片空氣、胸腔背側也是透亮的空氣。【所以呢】嚴重或張力性氣胸先穿刺減壓，不要為了拍片延誤。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=112">p.112</a></div></div>
+      <div class="alert alert-info"><div class="alert-label">補充：氣胸的臨床判讀</div>
+        <ul>
+          <li>「心臟離開胸骨」在<strong>側躺</strong>拍時才明顯，站姿側位不明顯；<strong>水平光束、側躺</strong>的照法最敏感；在<strong>呼氣暫停</strong>時曝光可提高少量氣胸的偵測率。</li>
+          <li><strong>張力性氣胸</strong>：胸腔呈桶狀、固定在最大擴張位置，呼吸無效；臨床上先胸腔穿刺減壓再拍片。</li>
+          <li>原因：外傷（最常見）、自發性（肺大泡、肺泡破裂、腫瘤、寄生蟲）、醫源性（胸腔穿刺、正壓通氣）。</li>
+        </ul>
+        <p>（Clinician's Brief: Detection &amp; Treatment of Pneumothorax；Cornell 胸部外傷放射學講義）</p>
+      </div>
+    </div>
+
+    <!-- MEDIASTINUM -->
+    <div class="section" id="section-mediastinum">
+      <div class="section-head"><div class="section-num">9</div><h2>縱膈 Mediastinum：胸腺、淋巴結、偏移與縱膈氣腫</h2></div>
+      <h3>解剖與 X 光特性（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=113">p.113–116</a>）<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>位於兩側胸膜腔之間；<strong>往前與頸部筋膜面相通、往後經主動脈裂孔與腹膜後腔相通</strong>；包含胸腔內<strong>除了肺以外</strong>的所有構造（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=114">p.114</a>）。</li>
+        <li>除了氣管與含氣的食道，其他都是<strong>軟組織不透射度</strong>，<strong>不是每個構造都看得到</strong>（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=115">p.115</a>）。</li>
+        <li><a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=115">p.115</a> 表格——<strong>正常看得到</strong>：氣管（含分岔與支氣管起點）、心包內的心臟、主動脈、<strong>後腔靜脈</strong>（VD 比 DV 好看，因仰躺時心臟位移）、<strong>幼年動物的胸腺</strong>、食道（有時看得到，<strong>左側位</strong>較明顯，或含氣、含液時；正常動物 VD／DV 很少看到）。<strong>正常看不到</strong>：前腔靜脈（但側位上它構成前縱膈的腹側邊界）、頭臂幹、左鎖骨下動脈、奇靜脈、主肺動脈、肺靜脈遠端、迷走神經、喉返神經與膈神經、胸管、<strong>氣管支氣管、縱膈與前胸骨淋巴結</strong>。</li>
+        <li><strong>縱膈寬度不應超過胸椎椎體寬的 2 倍</strong>（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=113">p.113</a>）。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <p>縱膈裡面有胸腺、淋巴結、血管、食道、氣管，非常多東西，但正常時你看不到——因為它們全部都是軟組織。<strong>當你看到它有東西的時候，就有問題了</strong>；而且常常是靠「別的東西」（例如氣體）幫忙才看得到。</p>
+      </div>
+      <div class="alert alert-info"><div class="alert-label">補充：縱膈變寬</div>
+        <p>VD／DV 上縱膈變寬最常見的是<strong>脂肪</strong>（肥胖犬、短吻犬），呈均勻、邊緣平滑的較低不透射度；真正的病變是<strong>前縱膈腫塊</strong>（淋巴瘤、胸腺瘤、異位甲狀腺腫瘤）、淋巴結腫大、縱膈出血或積液、食道擴張。前縱膈腫塊常把氣管往背側推、心臟往後推。（一般影像學教科書）</p>
+      </div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p115.jpg" alt="【是什麼】縱膈的 X 光特性與可見／不可見構造表。【所以呢】表上「Not normally visible」的構造若看得" loading="lazy"><div class="figure-caption">【是什麼】縱膈的 X 光特性與可見／不可見構造表。【所以呢】表上「Not normally visible」的構造若看得到，就要想有沒有氣體襯出（縱膈氣腫）或構造變大。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=115">p.115</a></div></div>
+      <h3>胸腺（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=117">p.117–118</a>）<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>貓看側位、狗看 DV</strong>。</li>
+        <li><strong>4 月齡最大、1 歲消失</strong>。</li>
+        <li>狗的胸腺在 DV 上呈前縱膈左側的三角形帆狀陰影：<strong>thymic sail（胸腺帆徵）</strong>。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <p>縱膈裡如果出現胸腺讓你看到、看到一片怪怪的東西，就有問題——因為胸腺<strong>應該在一歲就不見了</strong>。</p>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p117.jpg" alt="【是什麼】正常胸腺（A 側位、B DV，以白色描繪）。【看什麼】胸腺位於心臟前方的前縱膈。【所以呢】幼年動物看到前縱膈軟" loading="lazy"><div class="figure-caption">【是什麼】正常胸腺（A 側位、B DV，以白色描繪）。【看什麼】胸腺位於心臟前方的前縱膈。【所以呢】幼年動物看到前縱膈軟組織是正常的胸腺。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=117">p.117</a></div></div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p118.jpg" alt="【是什麼】左：貓的胸腺（側位，黑箭頭，心臟前方）；右：狗的 thymic sail（DV，黑箭頭，前縱膈左側三角形）。【" loading="lazy"><div class="figure-caption">【是什麼】左：貓的胸腺（側位，黑箭頭，心臟前方）；右：狗的 thymic sail（DV，黑箭頭，前縱膈左側三角形）。【所以呢】貓看側位、狗看 DV。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=118">p.118</a></div></div>
+      </div>
+      <h3>縱膈淋巴結（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=119">p.119–120</a>）<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>前縱膈淋巴結（cranial mediastinal）</strong>：心臟前方、氣管腹側。</li>
+        <li><strong>氣管支氣管淋巴結（tracheobronchial）</strong>：隆凸周圍（肺門）。</li>
+        <li><strong>胸骨淋巴結（sternal）</strong>：胸骨背側、約第 2–3 胸骨節處。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <p>這些結節其實是淋巴結，位置不在肺裡，在<strong>特定的位置</strong>，「你自己真的要記下來」。（你的 GoodNotes <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=120">p.120</a> 也寫了「要記，特定位置」）</p>
+      </div>
+      <div class="alert alert-info"><div class="alert-label">補充：淋巴結腫大的臨床意義</div>
+        <p><strong>胸骨淋巴結</strong>引流<strong>腹腔</strong>（含腹膜）與胸壁、乳腺前段，腹腔發炎或腫瘤（例如腹膜炎、腹腔腫瘤）時會變大，側位上胸骨背側出現圓形軟組織——看到它要回頭檢查腹腔。<strong>氣管支氣管淋巴結</strong>腫大會在隆凸周圍形成陰影、壓迫主支氣管，常見於淋巴瘤、黴菌感染。<strong>前縱膈淋巴結</strong>腫大常見於淋巴瘤。（一般影像學教科書）</p>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p119.jpg" alt="【是什麼】縱膈淋巴結位置（側位，白色橢圓）。【看什麼】心臟前方氣管腹側（前縱膈）、隆凸周圍（氣管支氣管）、胸骨背側（胸骨" loading="lazy"><div class="figure-caption">【是什麼】縱膈淋巴結位置（側位，白色橢圓）。【看什麼】心臟前方氣管腹側（前縱膈）、隆凸周圍（氣管支氣管）、胸骨背側（胸骨淋巴結）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=119">p.119</a></div></div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p120.jpg" alt="【是什麼】縱膈淋巴結位置（VD）。【看什麼】圖例：前縱膈淋巴結、氣管支氣管縱膈淋巴結、胸骨縱膈淋巴結。【所以呢】三群位置" loading="lazy"><div class="figure-caption">【是什麼】縱膈淋巴結位置（VD）。【看什麼】圖例：前縱膈淋巴結、氣管支氣管縱膈淋巴結、胸骨縱膈淋巴結。【所以呢】三群位置要能在兩個視角畫出來。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=120">p.120</a></div></div>
+      </div>
+      <h3>縱膈偏移（mediastinal shift）（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=121">p.121–123</a>）<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>辨認：<strong>心臟、氣管、主動脈弓、後腔靜脈</strong>的位置改變，以及<strong>兩側半胸大小不對稱</strong>（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=121">p.121</a>）。</li>
+        <li>原因是<strong>一側半胸的體積改變</strong>；判讀前<strong>確認沒有旋轉</strong>（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=122">p.122</a>）。</li>
+      </ul>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:30%;">方向</th><th>原因（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=123">p.123</a>）</th></tr></thead>
+        <tbody>
+          <tr><td><strong>移向患側</strong>（患側體積變小、把縱膈拉過去）</td><td>單側<strong>肺不張</strong>、肺葉扭轉、肺葉切除、肺葉發育不全、沾黏、神經麻痺</td></tr>
+          <tr><td><strong>移離患側</strong>（患側被撐大、把縱膈推走）</td><td>單側或不對稱的<strong>氣胸</strong>或<strong>胸水</strong>、<strong>橫膈破裂或疝氣</strong>、大的肺／胸膜／胸壁腫塊、肺葉或不均等肺氣腫</td></tr>
+        </tbody>
+      </table></div>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <p>縱膈旁邊有問題時，可能讓肺塌掉，縱膈就偏過去——這邊有問題，整個拉過去；這邊有團塊，就把整個縱膈往另一邊推。看到縱膈不在正常位置，就告訴你那邊有問題。</p>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p121.jpg" alt="【是什麼】第 8 胸椎高度的橫切面示意（BSAVA）。【看什麼】後腔靜脈（CdVC）、食道（O）、主動脈（A）、奇靜脈、" loading="lazy"><div class="figure-caption">【是什麼】第 8 胸椎高度的橫切面示意（BSAVA）。【看什麼】後腔靜脈（CdVC）、食道（O）、主動脈（A）、奇靜脈、心臟、縱膈隱窩與縱膈的相對位置。【所以呢】縱膈偏移時這些構造會一起移動。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=121">p.121</a></div></div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p122.jpg" alt="【是什麼】縱膈偏移三例（VD，藍箭頭表示偏移方向）。【看什麼】(a) 心臟偏向右側、(b)(c) 心臟偏向左側，兩側半胸" loading="lazy"><div class="figure-caption">【是什麼】縱膈偏移三例（VD，藍箭頭表示偏移方向）。【看什麼】(a) 心臟偏向右側、(b)(c) 心臟偏向左側，兩側半胸大小不對稱。【所以呢】先確認沒有旋轉，再判斷是被拉（體積變小）還是被推（佔位）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=122">p.122</a></div></div>
+      </div>
+      <h3>縱膈氣腫（pneumomediastinum）（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=124">p.124–125</a>）<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>縱膈內有游離氣體。</li>
+        <li><strong>VD／DV 上不容易看出來</strong>，因為縱膈整體大小沒有增加。</li>
+        <li>氣體提供對比，<strong>平常看不到的構造變得看得見</strong>（例如氣管外壁、食道、主動脈、前腔靜脈、奇靜脈）。</li>
+        <li>縱膈與頸部、腹膜後腔相通 → 可能造成<strong>皮下氣腫</strong>或<strong>腹膜後腔積氣（pneumoretroperitoneum）</strong>。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <ul>
+          <li>「主動脈看得很清楚、氣管也看得很清楚、血管全都看得到——不是因為你拍得很好，是因為<strong>裡面有氣把周圍撐出來了</strong>。」嚴重時氣會跑到後面的腹膜後腔。</li>
+          <li>縱膈氣腫常和<strong>氣胸</strong>連動發生。老師分享一個病例：解剖時縱膈裡全是泡泡、全是氣，後來怎麼救都救不回來。</li>
+        </ul>
+      </div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p125.jpg" alt="【是什麼】左：縱膈氣腫（側位）；右：腹膜後腔積氣（Textbook of Veterinary Diagnostic R" loading="lazy"><div class="figure-caption">【是什麼】左：縱膈氣腫（側位）；右：腹膜後腔積氣（Textbook of Veterinary Diagnostic Radiology）。【看什麼】左圖前縱膈的血管與氣管外緣都被空氣勾勒出來；右圖腎臟周圍與腹膜後腔可見氣體。【所以呢】看到平常看不到的縱膈構造＝縱膈氣腫；氣體可沿主動脈裂孔延伸到腹膜後腔。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=125">p.125</a></div></div>
+      <div class="alert alert-info"><div class="alert-label">補充：縱膈氣腫的原因</div>
+        <p>氣管或支氣管破裂（咬傷、頸部外傷、<strong>氣管插管氣囊過度充氣</strong>或插管造成的氣管撕裂——貓特別常見）、食道穿孔、肺泡破裂後空氣沿支氣管血管束進入縱膈、頸部傷口。縱膈氣腫本身多半自行吸收，但可能進展成氣胸，要追蹤。（一般教科書）</p>
+      </div>
+    </div>
+
+    <!-- CASE -->
+    <div class="section" id="section-case">
+      <div class="section-head"><div class="section-num">10</div><h2>看圖練習：What's your diagnosis?（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=126">p.126–127</a>）</h2></div>
+      <p>講義第 126 頁是一題「What's your diagnosis?」，第 127 頁是一張解剖照片。<strong>上課錄音中老師沒有講解這兩頁</strong>（下課前直接跳到心臟超音波），講義也沒有答案，所以這裡只列出可觀察的現象，不寫診斷。</p>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p126.jpg" alt="【是什麼】胸腔側位（講義題目）。【看什麼】自己試著用本頁與〈胸腔 X 光（一）〉的流程描述：心臟位置與胸骨的關係、肺野背" loading="lazy"><div class="figure-caption">【是什麼】胸腔側位（講義題目）。【看什麼】自己試著用本頁與〈胸腔 X 光（一）〉的流程描述：心臟位置與胸骨的關係、肺野背側與腹側的不透射度、有無葉間裂線、有無 air bronchogram、橫膈與腹部。【所以呢】講義未提供答案。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=126">p.126</a></div></div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p127.jpg" alt="【是什麼】胸腔解剖照片（講義未附說明）。【看什麼】暗紅色、表面不平的肺組織，下方有一塊淡黃色組織。【所以呢】推測與 p." loading="lazy"><div class="figure-caption">【是什麼】胸腔解剖照片（講義未附說明）。【看什麼】暗紅色、表面不平的肺組織，下方有一塊淡黃色組織。【所以呢】推測與 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=126">p.126</a> 是同一病例，但講義與錄音都沒有說明，不在此下結論；之後若老師公布答案再補上。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=127">p.127</a></div></div>
+      </div>
+    </div>
+
+    <!-- ECHO -->
+    <div class="section" id="section-echo">
+      <div class="section-head"><div class="section-num">11</div><h2>心臟超音波簡介 Echocardiography</h2></div>
+      <p class="section-desc">老師上課只花一兩分鐘帶過，說同學在超音波課學過了。</p>
+      <ul>
+        <li>擺位（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=128">p.128</a>）：動物側躺在有開口的檢查台上，探頭<strong>從下方</strong>（貼地側）掃描；圖上的 lift／drop 表示把探頭尾端抬高或放低來調整切面。</li>
+        <li><strong>M-mode（motion mode）</strong>（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=129">p.129–130</a>）：在 B-mode 影像上放一條游標，記錄這條線上的構造<strong>隨時間的運動</strong>。左心室 M-mode 從上到下：右心室壁（RVW）、右心室（RV）、心室中隔（IVS）、左心室（LV）、左心室後壁（PVW／LVW）；可量舒張期（D）與收縮期（S）的內徑，另一張是二尖瓣 M-mode（AMV、PMV）。</li>
+        <li><strong>Doppler shift</strong>（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=131">p.131</a>）：聲源與反射體（紅血球）之間位置改變時，回波的波長（頻率）改變；朝向探頭＝<strong>正向頻移</strong>，遠離探頭＝<strong>負向頻移</strong>。</li>
+        <li><strong>Color flow</strong>（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=132">p.132</a>）：<strong>紅色＝朝向探頭、藍色＝遠離探頭</strong>，越亮速度越快；<strong>亂流呈馬賽克（mosaic）</strong>。</li>
+        <li><strong>PW vs CW</strong>（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=134">p.134</a>）：</li>
+      </ul>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:24%;"></th><th>脈衝波 Pulsed wave（PW）</th><th>連續波 Continuous wave（CW）</th></tr></thead>
+        <tbody>
+          <tr><td>取樣位置</td><td><strong>特定位置</strong>（site specific）</td><td><strong>沿整條聲束</strong>，不分位置</td></tr>
+          <tr><td>最大速度</td><td><strong>有上限</strong>，速度太快無法準確記錄（混疊 aliasing）</td><td><strong>沒有上限</strong></td></tr>
+          <tr><td>用途（補充）</td><td>量特定位置的正常流速（例如二尖瓣流入、主動脈流出）</td><td>量高速逆流或狹窄的噴流（例如二尖瓣逆流、主動脈／肺動脈狹窄）</td></tr>
+        </tbody>
+      </table></div>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <p>心超「太難了」，今天只講基本原理：M-mode 就是 motion mode，在一個地方切一條線、看它怎麼動；Doppler 是音波因為血流離你遠或近產生頻率平移，探頭偵測這個平移就知道方向與速度——用顏色看就是 color Doppler，用頻譜看就是 PW 與 CW。「PW 是單點的；CW 是整條，所有速度都記錄在這邊。」（GoodNotes <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=129">p.129</a>：Motion）</p>
+      </div>
+      <div class="alert alert-info"><div class="alert-label">補充：Doppler 速度與壓力差</div>
+        <p>簡化 Bernoulli 公式：<strong>壓力差 ΔP（mmHg）＝ 4 × v²</strong>（v 是 m/s）。例：三尖瓣逆流速度 3.5 m/s → 右心室與右心房壓差約 49 mmHg，可用來估計肺動脈收縮壓（肺高壓評估）；主動脈狹窄流速 4 m/s → 壓差 64 mmHg。這些高速噴流要用 <strong>CW</strong> 才量得到。（一般心臟超音波教科書）</p>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p129.jpg" alt="【是什麼】M-mode 游標位置與描記示意。【看什麼】游標穿過 RVW、RV、IVS、LV、PVW，右側是各層隨時間的波" loading="lazy"><div class="figure-caption">【是什麼】M-mode 游標位置與描記示意。【看什麼】游標穿過 RVW、RV、IVS、LV、PVW，右側是各層隨時間的波形。【所以呢】M-mode 用來量心室內徑、壁厚與收縮分率。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=129">p.129</a></div></div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p130.jpg" alt="【是什麼】左心室 M-mode（左）與二尖瓣 M-mode（右）。【看什麼】D＝舒張期、S＝收縮期；AMV／PMV＝二尖" loading="lazy"><div class="figure-caption">【是什麼】左心室 M-mode（左）與二尖瓣 M-mode（右）。【看什麼】D＝舒張期、S＝收縮期；AMV／PMV＝二尖瓣前葉／後葉；下方為 ECG。【所以呢】舒張期與收縮期內徑差可算縮短分率（FS）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=130">p.130</a></div></div>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p132.jpg" alt="【是什麼】Color Doppler 速度色條。【看什麼】上方紅黃＝朝向探頭、下方藍＝遠離探頭、中間黑＝零流速，色條上的" loading="lazy"><div class="figure-caption">【是什麼】Color Doppler 速度色條。【看什麼】上方紅黃＝朝向探頭、下方藍＝遠離探頭、中間黑＝零流速，色條上的 .30 為速度上限（m/s）。【所以呢】超過上限的速度會折返成相反顏色（混疊），亂流呈馬賽克。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=132">p.132</a></div></div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p133.jpg" alt="【是什麼】Color Doppler 心臟超音波（右側胸骨旁長軸切面等）。【看什麼】LA、LV、RA、RV、IVS、LV" loading="lazy"><div class="figure-caption">【是什麼】Color Doppler 心臟超音波（右側胸骨旁長軸切面等）。【看什麼】LA、LV、RA、RV、IVS、LVW 的血流顏色；部分畫面在心房內出現馬賽克的亂流。【所以呢】心房內的馬賽克噴流常代表房室瓣逆流（講義未逐張說明，此為一般判讀）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=133">p.133</a></div></div>
+      </div>
+      <div class="figure"><img src="img/week13_胸腔X光-心臟胸膜與縱膈/tc_p134.jpg" alt="【是什麼】PW 與 CW 比較，右下為 CW 頻譜。【看什麼】CW 頻譜呈完整的高速波形，沒有截斷。【所以呢】PW 定位" loading="lazy"><div class="figure-caption">【是什麼】PW 與 CW 比較，右下為 CW 頻譜。【看什麼】CW 頻譜呈完整的高速波形，沒有截斷。【所以呢】PW 定位準但速度有上限；CW 不定位但沒有速度上限。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=134">p.134</a></div></div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="section" id="section-table">
+      <div class="section-head"><div class="section-num">12</div><h2>徵象總表（複習用）</h2></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:24%;">情況</th><th>X 光徵象</th><th>下一步／重點</th></tr></thead>
+        <tbody>
+          <tr><td>左心房擴大</td><td>側位 12–2 點鼓起、主支氣管分開／抬高、氣管抬高；DV 2–3 點鼓起、主支氣管夾角變寬；VLAS ≥2.3</td><td>MMVD 小型中老年犬；心超分期</td></tr>
+          <tr><td>左心室擴大</td><td>tall heart、後緣變直變長；DV 心尖推向右</td><td>VHS 上升</td></tr>
+          <tr><td>右心擴大</td><td>前緣變圓、胸骨接觸增加；DV 倒 D</td><td>右心衰竭：後腔靜脈粗、肝大、腹水；想心絲蟲、肺高壓</td></tr>
+          <tr><td>肺動脈幹擴大</td><td>DV／VD 1–2 點鼓起</td><td>肺高壓、心絲蟲、肺動脈狹窄（狹窄後擴張）</td></tr>
+          <tr><td>心包積液</td><td>圓球狀、邊緣銳利、看不出哪一腔</td><td>心超；右心房塌陷＝填塞</td></tr>
+          <tr><td>PPDH</td><td>心臟巨大、與橫膈融合、心包內有脂肪或氣體；貓 DPMR</td><td>超音波或造影</td></tr>
+          <tr><td>小心臟</td><td>心臟細小、與胸骨接觸少、血管細</td><td>低血容、Addison's、消瘦</td></tr>
+          <tr><td>胸水</td><td>葉間裂線、肺回縮、肋膈角變圓、心臟輪廓消失</td><td>穿刺分析；DV 小心蓋掉心臟</td></tr>
+          <tr><td>氣胸</td><td>心臟離開胸骨、周邊無血管、肺回縮、肋膈角變鈍</td><td>DV 看回縮最清楚；張力性先減壓</td></tr>
+          <tr><td>縱膈偏移</td><td>心臟、氣管、主動脈、後腔靜脈移位，兩側不對稱</td><td>往患側＝體積變小；離患側＝佔位</td></tr>
+          <tr><td>縱膈氣腫</td><td>平常看不到的縱膈構造變清楚</td><td>可延伸成皮下氣腫、腹膜後積氣；常伴氣胸</td></tr>
+          <tr><td>胸腺</td><td>前縱膈軟組織；狗 DV thymic sail、貓側位</td><td>4 月齡最大、1 歲消失</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- EXAM -->
+    <div class="section" id="section-exam">
+      <div class="section-head"><div class="section-num">13</div><h2>考試方向（推測，期末考古尚未取得）</h2></div>
+      <div class="alert alert-warn"><div class="alert-label">注意</div>
+        <p>以下是依講義強調（紅字、獨立成頁）與老師上課說「要記下來」的內容<strong>推測</strong>的出題方向，不是考古題，考試範圍以老師上課為準。</p></div>
+      <ul>
+        <li><strong>時鐘位置</strong>：側位與 VD／DV 各腔室與大血管的位置（老師：只能用背的）。</li>
+        <li><strong>VHS</strong>：量法（隆凸到心尖、垂直最寬、從 T4 前緣數）、正常值（犬 10.5、貓 8）、品種差異；<strong>VLAS</strong> 量法與切點。</li>
+        <li>心臟不大不代表沒病（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=86">p.86</a>）；小心臟的原因（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=87">p.87</a>）。</li>
+        <li><strong>左心與右心擴大</strong>的 X 光徵象（tall heart、主支氣管、倒 D、胸骨接觸）。</li>
+        <li><strong>心包積液</strong>：圓球、銳利邊緣；右心房舒張期塌陷＝填塞。</li>
+        <li>三個胸部空間的定義（pleural／mediastinal／pericardial）；狗胸膜腔有開窗、貓沒有。</li>
+        <li><strong>胸水 vs 氣胸</strong>的徵象；胸水 vs 肺泡型的區別。</li>
+        <li><strong>縱膈</strong>：寬度 ≤2 倍椎體寬；胸腺（4 月齡最大、1 歲消失、狗 DV、貓側位）；三群縱膈淋巴結位置；偏移方向與原因；縱膈氣腫的特徵與併發。</li>
+        <li>心超：M-mode 定義、color Doppler 紅藍與馬賽克、PW vs CW。</li>
+      </ul>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="section" id="section-quiz">
+      <div class="section-head"><div class="section-num">14</div><h2>練習題 Practice Quiz</h2></div>
+      <p class="section-desc">14 題，答案預設隱藏；先自己寫再點開核對。</p>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q1. 犬 VD／DV 胸腔 X 光上，心臟輪廓在 1–2 點鐘方向鼓起，最可能是哪個構造變大？</div>
+        <ul class="quiz-options"><li>(A) 主動脈弓</li><li>(B) 主肺動脈幹</li><li>(C) 右心房</li><li>(D) 左心室</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：主動脈在 11–1 點且藏在縱膈。(B) 對：1–2 點是 main pulmonary trunk（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=75">p.75</a>；老師上課考過同學這一題）。(C) 錯：右心房在 9–11 點。(D) 錯：左心室在 3–5 點。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q2. 關於 VHS 的量法，下列何者正確？</div>
+        <ul class="quiz-options"><li>(A) L 從心尖量到胸骨</li><li>(B) L 與 S 從 T4 前緣開始沿胸椎往後數椎體數</li><li>(C) S 與 L 平行</li><li>(D) T4 本身算作第一節之前的 0.5 節</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：L 是隆凸（心基部）到心尖。(B) 對（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=79">p.79</a>、<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=81">p.81</a>）；老師：從 T4 前面那個頂直接開始數。(C) 錯：S 與 L 垂直、取最寬處。(D) 錯：沒有這種算法，直接從 T4 前緣開始量。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q3. 依講義，一隻小型犬 VLAS＝2.6，最適當的解讀是？</div>
+        <ul class="quiz-options"><li>(A) 左心房正常</li><li>(B) 提示 stage B2 MMVD，建議心臟超音波確認</li><li>(C) 一定是 stage C</li><li>(D) VLAS 只能用於貓</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：&lt;2.3 才與無左心房擴大相符。(B) 對：2.5–2.8 suggests stage B2，但需心超（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=85">p.85</a>）。(C) 錯：stage C 是已有心衰竭症狀，VLAS 無法判斷症狀。(D) 錯：VLAS 是為犬 MMVD 設計（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=83">p.83</a>）。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q4. 下列何者「不是」小心臟（microcardia）的原因？</div>
+        <ul class="quiz-options"><li>(A) Addison's disease</li><li>(B) 嚴重脫水</li><li>(C) 深胸犬的假象</li><li>(D) 心包積液</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A)(B)(C) 都列在 <a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=87">p.87</a>（低血容、肌肉量減少、假象）。(D) 對（是答案）：心包積液讓心臟輪廓變大成圓球（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=96">p.96</a>）。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q5. 犬 DV 上心臟呈「倒 D 字形」，側位胸骨接觸增加，最可能是？</div>
+        <ul class="quiz-options"><li>(A) 左心房擴大</li><li>(B) 右心擴大</li><li>(C) 心包積液</li><li>(D) 氣胸</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：左心房擴大是 12–2 點（側位）與 2–3 點（DV）鼓起。(B) 對（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=93">p.93</a>）。(C) 錯：心包積液是圓球狀。(D) 錯：氣胸側位是心臟離開胸骨，不是接觸增加。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q6. 心臟輪廓呈圓球狀、邊緣異常銳利、看不出哪一腔變大，最應懷疑？</div>
+        <ul class="quiz-options"><li>(A) 左心衰竭</li><li>(B) 心包積液</li><li>(C) 小心臟</li><li>(D) 縱膈氣腫</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：心衰竭是特定腔室擴大。(B) 對：pericardial → globular；margins sharp → reduced movement blur（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=95">p.95</a>）。(C) 錯：小心臟是變小。(D) 錯：縱膈氣腫是縱膈構造被氣體襯出。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q7. 心臟超音波上看到右心房在舒張期塌陷，代表？</div>
+        <ul class="quiz-options"><li>(A) 右心房擴大</li><li>(B) 心包填塞（cardiac tamponade）</li><li>(C) 二尖瓣逆流</li><li>(D) 正常現象</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：塌陷不是擴大。(B) 對：diastolic collapse of the right atrium consistent with cardiac tamponade（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=97">p.97</a>）。(C) 錯：二尖瓣逆流在左側，用 color Doppler 看。(D) 錯：正常右心房舒張期是充盈的。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q8. 關於胸膜腔，下列何者正確？</div>
+        <ul class="quiz-options"><li>(A) 正常 X 光上可見葉間裂</li><li>(B) 狗的左右胸膜腔之間有開窗，貓沒有</li><li>(C) 胸膜腔包含心臟以外的所有胸腔構造</li><li>(D) 貓的左右胸膜腔相通、狗不通</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：葉間裂正常看不到（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=102">p.102</a>）。(B) 對（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=101">p.101</a>）。(C) 錯：那是縱膈的定義；胸膜腔什麼都沒有（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=100">p.100</a>）。(D) 錯：顛倒。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q9. 側位上心臟與胸骨分開、肺野周邊看不到血管、透亮度增加，最可能是？</div>
+        <ul class="quiz-options"><li>(A) 胸水</li><li>(B) 氣胸</li><li>(C) 右心擴大</li><li>(D) 肺泡型肺紋理</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：胸水是軟組織不透射度增加與葉間裂線。(B) 對（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=110">p.110</a>）；老師：看起來心臟浮起來，其實心臟是沉下去的。(C) 錯：右心擴大是胸骨接觸增加。(D) 錯：肺泡型是肺內變白。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q10. 下列何者會造成縱膈「移向」患側？</div>
+        <ul class="quiz-options"><li>(A) 單側氣胸</li><li>(B) 單側胸水</li><li>(C) 單側肺不張</li><li>(D) 橫膈疝氣</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A)(B)(D) 錯：這些都會佔據空間，把縱膈推離患側（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=123">p.123</a>）。(C) 對：肺不張使患側體積變小，縱膈被拉向患側。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q11. 關於胸腺，下列何者正確？</div>
+        <ul class="quiz-options"><li>(A) 1 歲時最大</li><li>(B) 4 月齡最大、1 歲消失；貓看側位、狗看 DV</li><li>(C) 狗看側位、貓看 DV</li><li>(D) 成犬可見胸腺為正常</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：1 歲時已消失。(B) 對（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=118">p.118</a>）。(C) 錯：顛倒。(D) 錯：老師：胸腺應該一歲就不見了，成犬看到前縱膈軟組織要想腫塊（補充：例如胸腺瘤、淋巴瘤）。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q12. 縱膈氣腫的特徵何者正確？</div>
+        <ul class="quiz-options"><li>(A) VD 上縱膈明顯變寬，容易看出</li><li>(B) 平常看不到的縱膈構造因氣體對比而變得清楚，可延伸為皮下氣腫或腹膜後腔積氣</li><li>(C) 只會發生在貓</li><li>(D) 縱膈與腹膜後腔不相通</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：VD／DV 不容易看出，因為縱膈大小沒有增加（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=124">p.124</a>）。(B) 對（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=124">p.124–125</a>）。(C) 錯：犬貓皆可能。(D) 錯：縱膈經主動脈裂孔與腹膜後腔相通（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=114">p.114</a>）。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q13. 要測量主動脈狹窄的高速噴流（約 5 m/s），應選用？</div>
+        <ul class="quiz-options"><li>(A) PW Doppler，因為可定位</li><li>(B) CW Doppler，因為沒有速度上限</li><li>(C) M-mode</li><li>(D) Color Doppler 即可精確量速度</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：PW 有最大速度限制，高速會混疊（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=134">p.134</a>）。(B) 對：CW no limit to the maximum velocity（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=134">p.134</a>）。(C) 錯：M-mode 看構造運動，不量血流速度。(D) 錯：color Doppler 速度上限更低（色條約 .30 m/s，<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=132">p.132</a>），只看方向與亂流。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-short">臨床情境</span>
+        <div class="quiz-q">Q14. 一隻 10 歲拉布拉多急性虛弱、黏膜蒼白、心音遙遠。X 光心臟呈圓球狀、邊緣銳利，肺血管偏細。請描述你的判讀與下一步。</div>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">參考答案</div><p class="quiz-explain">圓球狀、邊緣銳利、看不出特定腔室擴大 → 心包積液（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=95">p.95–96</a>）；肺血管細＋臨床虛弱提示心輸出下降、可能已有填塞。下一步：立即做心臟超音波（或 POCUS）確認積液、看右心房是否舒張期塌陷（<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=97">p.97</a>）並找腫塊；有填塞就心包膜穿刺。補充：大型老犬的出血性心包積液最常見原因是右心房／右心耳血管肉瘤，其次是特發性。</p></details>
+      </div>
+    </div>
+
+    <!-- REFS -->
+    <div class="section" id="section-refs">
+      <div class="section-head"><div class="section-num">15</div><h2>參考資料（補充內容出處）</h2></div>
+      <ul>
+        <li>課程講義〈Cardiovascular and respiratory systems〉Ya-Jane Lee，<a class="pdf-link" href="pdf/胸腔Thoracic.pdf#page=71">p.71–134</a>；上課錄音（2026-11-26，自動轉寫後整理）。</li>
+        <li>Keene BW, et al. ACVIM consensus guidelines for the diagnosis and treatment of myxomatous mitral valve disease in dogs. <em>JVIM</em> 2019. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6524084/" target="_blank" rel="noopener">PMC</a></li>
+        <li>Evaluation of radiographic predictors of left heart enlargement in dogs with known or suspected cardiovascular disease (VLAS &gt;2.3). <a href="https://pubmed.ncbi.nlm.nih.gov/33439529/" target="_blank" rel="noopener">PubMed 33439529</a></li>
+        <li>VLAS in ACVIM stage B2 dogs (cutoff 2.6／2.5). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7995357" target="_blank" rel="noopener">PMC7995357</a></li>
+        <li>MSD Veterinary Manual: Pericardial disease in dogs and cats. <a href="https://www.msdvetmanual.com/circulatory-system/various-heart-diseases-in-dogs-and-cats/pericardial-disease-in-dogs-and-cats" target="_blank" rel="noopener">連結</a></li>
+        <li>Clinician's Brief: Canine Pericardial Effusion. <a href="https://www.cliniciansbrief.com/article/canine-pericardial-effusion" target="_blank" rel="noopener">連結</a></li>
+        <li>UF Small Animal Imaging: 9-year-old MN domestic long haired cat (PPDH). <a href="https://imaging.vetmed.ufl.edu/small-animal/thorax/cardiovascular/9-year-old-mn-domestic-long-haired-cat/" target="_blank" rel="noopener">連結</a></li>
+        <li>Peritoneopericardial diaphragmatic hernia in a healthy adult feline: case report. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9179185/" target="_blank" rel="noopener">PMC9179185</a></li>
+        <li>dvm360 Clinical Exposures: Incidental finding of a peritoneopericardial hernia in a cat. <a href="https://www.dvm360.com/view/clinical-exposures-incidental-finding-peritoneopericardial-hernia-cat" target="_blank" rel="noopener">連結</a></li>
+        <li>BSAVA Manual of Canine and Feline Thoracic Imaging: The pleural space. <a href="https://www.bsavalibrary.com/content/chapter/10.22233/9781910443088.chap13" target="_blank" rel="noopener">連結</a></li>
+        <li>Berry CR. Radiographic diagnosis of pleural effusion and pulmonary edema in dogs and cats. <em>Today's Veterinary Practice</em>. <a href="https://todaysveterinarypractice.com/radiology-imaging/radiographic-diagnosis-of-pleural-effusion-and-pulmonary-edema-in-dogs-and-cats/" target="_blank" rel="noopener">連結</a></li>
+        <li>The clinical usefulness of the ventrodorsal versus dorsoventral thoracic radiograph in dogs. <em>JAAHA</em> 2006;42(6):440–449. <a href="https://jaaha.kglmeridian.com/view/journals/aaha/42/6/article-p440.xml" target="_blank" rel="noopener">連結</a></li>
+        <li>Clinician's Brief: Detection &amp; Treatment of Pneumothorax. <a href="https://www.cliniciansbrief.com/article/detection-treatment-pneumothorax" target="_blank" rel="noopener">連結</a></li>
+        <li>Cornell: Radiology of thoracic trauma. <a href="https://confluence.cornell.edu/download/attachments/272203844/Radiology%20of%20thoracic%20trauma.pdf?api=v2" target="_blank" rel="noopener">PDF</a></li>
+      </ul>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  abstract: '大方向與重點摘要',
+  anatomy: '心臟解剖與時鐘位置',
+  position: '心臟位置',
+  size: 'VHS 與 VLAS',
+  small: '正常大小與小心臟',
+  enlarge: '心臟變大',
+  pericardial: '心包膜疾病',
+  pleural: '胸膜腔：胸水與氣胸',
+  mediastinum: '縱膈',
+  case: '看圖練習',
+  echo: '心臟超音波簡介',
+  table: '徵象總表',
+  exam: '考試方向',
+  quiz: '練習題',
+  refs: '參考資料',
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+</script>
+<div id="pdfPanel" aria-label="講義 PDF">
+  <div id="pdfDrag" title="拖曳調整寬度"></div>
+  <div class="pdfbar">
+    <strong id="pdfTitle">講義</strong>
+    <button type="button" id="pdfPrev" title="上一頁">‹</button>
+    <button type="button" id="pdfNext" title="下一頁">›</button>
+    <a id="pdfNewTab" href="#" target="_blank" rel="noopener" title="在新分頁開啟">↗</a>
+    <button type="button" id="pdfClose" title="關閉">✕</button>
+  </div>
+  <iframe id="pdfFrame" title="講義 PDF"></iframe>
+</div>
+<script>
+(function () {
+  var panel = document.getElementById('pdfPanel'), frame = document.getElementById('pdfFrame');
+  var cur = { file: '', page: 1 };
+  function show(file, page) {
+    cur.file = file; cur.page = page;
+    var url = file + '#page=' + page;
+    // 同一份 PDF 只改 #page 時 Safari 不會跳頁，先清空再載入
+    if (frame.dataset.file === file) { frame.src = 'about:blank'; setTimeout(function () { frame.src = url; }, 30); }
+    else { frame.src = url; frame.dataset.file = file; }
+    document.getElementById('pdfTitle').textContent = '講義 p.' + page;
+    document.getElementById('pdfNewTab').href = url;
+    document.body.classList.add('pdf-open');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.pdf-link, a.pdf-open-link');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    var m = a.getAttribute('href').match(/^(.*?)(?:#page=(\d+))?$/);
+    show(m[1], parseInt(m[2] || '1', 10));
+  });
+  document.getElementById('pdfClose').onclick = function () { document.body.classList.remove('pdf-open'); };
+  document.getElementById('pdfPrev').onclick = function () { if (cur.page > 1) show(cur.file, cur.page - 1); };
+  document.getElementById('pdfNext').onclick = function () { show(cur.file, cur.page + 1); };
+  var drag = document.getElementById('pdfDrag');
+  drag.addEventListener('mousedown', function (e) {
+    e.preventDefault(); document.body.classList.add('pdf-dragging');
+    function mv(ev) { var w = Math.min(Math.max(window.innerWidth - ev.clientX, 320), window.innerWidth - 360); document.documentElement.style.setProperty('--pdfw', w + 'px'); }
+    function up() { document.body.classList.remove('pdf-dragging'); removeEventListener('mousemove', mv); removeEventListener('mouseup', up);
+      try { localStorage.setItem('pdfw', getComputedStyle(document.documentElement).getPropertyValue('--pdfw')); } catch (_) {} }
+    addEventListener('mousemove', mv); addEventListener('mouseup', up);
+  });
+  try { var w = localStorage.getItem('pdfw'); if (w) document.documentElement.style.setProperty('--pdfw', w); } catch (_) {}
+})();
+</script>
+
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>反芻動物疾病學：非傳染性腸胃道疾病 - yc._vetalk</title>
+<link rel="stylesheet" href="../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/ah.css?v=5">
+<style>
+.pdf-link{color:inherit;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}
+.pdf-link:hover{color:var(--accent)}
+.exam-card .figure img{max-width:460px}
+.exam-card .quiz-type{white-space:nowrap}
+:root{--pdfw:46vw}
+#pdfPanel{position:fixed;top:0;right:0;bottom:0;width:var(--pdfw);z-index:900;display:none;flex-direction:column;background:var(--bg,#fff);border-left:1px solid var(--line,#ddd);box-shadow:-6px 0 18px rgba(0,0,0,.08)}
+body.pdf-open #pdfPanel{display:flex}
+body.pdf-open{padding-right:var(--pdfw)}
+#pdfPanel .pdfbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line,#ddd);font-size:.85rem;background:var(--bg-soft,#f7f4ef)}
+#pdfPanel .pdfbar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdfPanel .pdfbar button,#pdfPanel .pdfbar a{font:inherit;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:var(--fg,#333);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none}
+#pdfPanel iframe{flex:1;width:100%;border:0;background:#525659}
+#pdfDrag{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2}
+#pdfDrag::after{content:"";position:absolute;left:4px;top:50%;width:2px;height:48px;margin-top:-24px;border-radius:2px;background:var(--line,#bbb)}
+body.pdf-dragging iframe{pointer-events:none}
+body.pdf-dragging{user-select:none;cursor:col-resize}
+@media (max-width:900px){:root{--pdfw:100vw}body.pdf-open{padding-right:0}}
+</style>
+
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../../index.html">
+    <h1>yc._vetalk</h1>
+    <div class="subtitle">DVM Course Notes · 大一～大四</div>
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../../" data-current="大四"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../../index.html">網頁筆記首頁</a><span class="sep">›</span><a href="index.html">反芻動物疾病學</a><span class="sep">›</span><span class="current">非傳染性腸胃道疾病</span>
+    </div>
+    <div class="page-head">
+      <h1 class="page-title">牛的非傳染性腸胃道疾病 Noninfectious Diseases of the Gastrointestinal Tract</h1>
+      <p class="page-subtitle">前胃（消化不良、乳酸酸中毒、SARA、鼓脹、創傷性網胃腹膜炎、迷走神經性消化不良）→ 皺胃（移位、潰瘍、阻塞）→ 小腸阻塞 → 盲腸擴張扭轉：看腹部輪廓、聽 ping、驗酸鹼、決定內科或開刀</p>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">科目</div><div class="meta-value">反芻動物疾病學（大四上・第9講・期末範圍）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">《反芻動物疾病學》課程講義〈Noninfectious Diseases of the Gastrointestinal Tract〉p.1–49（許凱程 Kevin Kai-Chen Hsu）</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-07</div></div>
+      <div class="meta-item"><div class="meta-label">講義 PDF</div><div class="meta-value"><a class="pdf-open-link" href="pdf/非傳染性腸胃道疾病.pdf#page=1">在右側開啟講義</a></div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">完整筆記（期末考導向）</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 大方向與重點摘要</a>
+    <div class="section-label" style="margin-top:8px;">檢查</div>
+    <a onclick="showSection('pe')" id="nav-pe"><span class="nav-icon">🩺</span> 檢查前：輪廓與 ping</a>
+    <div class="section-label" style="margin-top:8px;">前胃疾病</div>
+    <a onclick="showSection('indigestion')" id="nav-indigestion"><span class="nav-icon">🌾</span> 急性消化不良</a>
+    <a onclick="showSection('lactic')" id="nav-lactic"><span class="nav-icon">🧪</span> 急性乳酸酸中毒</a>
+    <a onclick="showSection('sara')" id="nav-sara"><span class="nav-icon">📉</span> 亞急性瘤胃酸中毒 SARA</a>
+    <a onclick="showSection('bloat')" id="nav-bloat"><span class="nav-icon">🎈</span> 瘤胃鼓脹</a>
+    <a onclick="showSection('hardware')" id="nav-hardware"><span class="nav-icon">🔩</span> 創傷性網胃腹膜炎</a>
+    <a onclick="showSection('vagus')" id="nav-vagus"><span class="nav-icon">🧠</span> 迷走神經性消化不良</a>
+    <div class="section-label" style="margin-top:8px;">皺胃與腸道</div>
+    <a onclick="showSection('abomasum')" id="nav-abomasum"><span class="nav-icon">🩸</span> 皺胃移位與潰瘍</a>
+    <a onclick="showSection('impaction')" id="nav-impaction"><span class="nav-icon">🧱</span> 皺胃阻塞</a>
+    <a onclick="showSection('si')" id="nav-si"><span class="nav-icon">🪢</span> 小腸阻塞</a>
+    <a onclick="showSection('cecum')" id="nav-cecum"><span class="nav-icon">🌀</span> 盲腸擴張與扭轉</a>
+    <div class="section-label" style="margin-top:8px;">整理</div>
+    <a onclick="showSection('compare')" id="nav-compare"><span class="nav-icon">⚖️</span> 鑑別比較</a>
+    <a onclick="showSection('exam')" id="nav-exam"><span class="nav-icon">📝</span> 考試方向</a>
+    <a onclick="showSection('quiz')" id="nav-quiz"><span class="nav-icon">✏️</span> 練習題</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <!-- ABSTRACT -->
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>大方向與重點摘要</h2></div>
+      <div class="overview">
+        <div class="overview__title">這一講的大方向</div>
+        <dl>
+          <dt>這是什麼</dt>
+          <dd>牛<strong>不是感染造成</strong>的消化道疾病，依解剖位置由前往後：<strong>前胃</strong>（瘤胃、網胃、瓣胃）→ <strong>皺胃</strong> → <strong>小腸</strong> → <strong>盲腸</strong>。多數和<strong>飼料</strong>（精料太多、豆科青草）、<strong>異物</strong>（鐵絲、鐵釘）、<strong>運動停滯</strong>（低血鈣、內毒素）或<strong>迷走神經受損</strong>有關。</dd>
+          <dt>為什麼重要</dt>
+          <dd>乳牛場最常見的內科問題之一：食慾與乳量下降是共同表現，但有些可以灌藥處理，有些（嚴重泡沫性鼓脹、小腸阻塞、皺胃扭轉）不開刀會死。<strong>判斷要不要開刀、開哪一側</strong>，是這一講的實用核心。</dd>
+          <dt>這章要抓的重點</dt>
+          <dd>
+            <ol>
+              <li><a href="#section-pe">理學檢查</a>：從<strong>正後方看腹部輪廓</strong>（鼓脹、迷走神經性消化不良的 L 形、腹水、氣腹）；<strong>ping 的位置</strong>對應 LDA、RDA、盲腸、螺旋結腸。</li>
+              <li><a href="#section-indigestion">急性消化不良</a>：輕度＝低血鈣是唯一預期的生化異常；處置＝口服瀉劑／瘤胃促動劑＋注射鈣；重要鑑別是<strong>原發性酮症</strong>。</li>
+              <li><a href="#section-lactic">急性乳酸酸中毒</a>：吃太多易發酵精料 → <em>Streptococcus bovis</em> 產乳酸 → 瘤胃 <strong>pH 4.5–5.0</strong> → 脫水、瘤胃停滯、代謝性酸中毒；2–6 週後蹄葉炎。</li>
+              <li><a href="#section-sara">SARA</a>：泌乳牛多；瘤胃小區域受損 → <strong>肝膿瘍、後腔靜脈栓塞</strong>、乳脂下降、蹄葉炎；量 pH 要抓<strong>最低點</strong>（分開餵 2–4 小時、TMR 6–8 小時）。</li>
+              <li><a href="#section-bloat">鼓脹</a>：<strong>泡沫性</strong>（豆科青草）胃管<strong>無法</strong>緩解，用界面活性劑或緊急瘤胃切開；<strong>游離氣體性</strong>胃管可以緩解；套管針穿刺原則上<strong>禁忌</strong>。</li>
+              <li><a href="#section-hardware">創傷性網胃腹膜炎</a>：鐵絲 5–15 cm、鐵釘；懷孕末期易穿孔；<strong>低氯、低鉀、代謝性鹼中毒</strong>；口服磁鐵、抗生素、限制活動；續發心包炎與迷走神經性消化不良。</li>
+              <li><a href="#section-vagus">迷走神經性消化不良</a>：從後面看<strong>左上、左下、右下</strong>脹（L 形瘤胃）、<strong>心搏過緩</strong>；左側剖腹＋瘤胃切開確診。</li>
+              <li><a href="#section-abomasum">皺胃潰瘍</a>：泌乳前 4–6 週最多；出血型＝黑便、蒼白、PCV 低；穿孔型＝腹膜炎；<strong>禁用皮質類固醇與 NSAIDs</strong>；大量出血要輸全血 4–6 L。</li>
+              <li><a href="#section-impaction">皺胃阻塞</a>：續發性較常見（TRP、穿孔潰瘍造成的腹膜炎最常見）；腹膜炎續發者預後差。</li>
+              <li><a href="#section-si">小腸阻塞</a>：急性厭食、<strong>右下腹脹</strong>、腹痛、<strong>沒有糞便</strong>；出血性腸道症候群（HBS）最常見；只能右側剖腹。<strong>還有大量排便的牛不是小腸阻塞</strong>。</li>
+              <li><a href="#section-cecum">盲腸擴張與扭轉</a>：泌乳早期；直腸檢查一進去就摸到；依心跳、糞便、脫水、腹脹、腹痛決定內科或右側剖腹，<strong>預後好</strong>。</li>
+            </ol>
+          </dd>
+          <dt>容易混淆</dt>
+          <dd><strong>酸中毒 vs 鹼中毒</strong>：乳酸酸中毒是<strong>代謝性酸中毒</strong>；TRP、皺胃阻塞、十二指腸阻塞這類「皺胃排空受阻」是<strong>低氯低鉀代謝性鹼中毒</strong>。<strong>兩種鼓脹</strong>：胃管能放氣＝游離氣體性；不能＝泡沫性。<strong>乳酸酸中毒的瘤胃 pH</strong>：急性期 4.5–5.0，但存活超過 24 小時的牛 pH 會回到 6.5–7.0（唾液緩衝、血漿稀釋），不代表黏膜沒壞。</dd>
+          <dt>考試可能怎麼問<br><span style="font-weight:400; font-size:.85em;">（推測）</span></dt>
+          <dd>各病的病因、酸鹼與電解質變化（為什麼鹼中毒）；兩種鼓脹的差別與處置；TRP 的異物、處置與後遺症；迷走神經性消化不良的腹部輪廓與心跳；皺胃潰瘍的禁忌藥物；小腸阻塞與單純消化不良的鑑別；盲腸擴張內科與手術的條件；量瘤胃 pH 的時機。許凱程老師期中考古題的特色是「考古率高、四大病與機轉圖」，見<a href="期中考古.html">期中考古</a>。</dd>
+        </dl>
+        <div class="lv-legend"><span><span class="lv lv-must">必考</span>要能寫出來</span><span><span class="lv lv-know">理解</span>懂原理，不必逐字背</span><span><span class="lv lv-skim">看過</span>知道有這件事就好</span></div>
+      </div>
+      <div class="alert alert-warn">
+        <div class="alert-label">補充說明</div>
+        <p>內容以老師講義為主體（講義為英文，中文為整理）。標示「補充」的段落是講義以外的延伸；標示「推測」的是依講義強調處推測的出題方向，不是考古題。講義用英制單位，換算（1 lb ≈ 0.45 kg、1 gallon ≈ 3.8 L、1 quart ≈ 0.95 L）為整理時加上。<strong>皺胃移位（LDA／RDA）講義只有照片（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=3">p.3–4</a>、<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=31">p.31</a>），沒有文字頁</strong>，本頁只整理照片看得到的內容。圖片為老師講義截圖。</p>
+      </div>
+      <div class="flow">
+        <div class="flow-node">飼料（精料、豆科青草）<br>異物、低血鈣、內毒素</div><div class="flow-arrow">→</div>
+        <div class="flow-node">前胃／皺胃／腸道<br>運動停滯或阻塞</div><div class="flow-arrow">→</div>
+        <div class="flow-node">厭食、乳量降、腹脹、腹痛<br>酸鹼電解質異常</div><div class="flow-arrow">→</div>
+        <div class="flow-node">內科（瀉劑、促動劑、鈣）<br>或手術（左側／右側）</div>
+      </div>
+      <h3>講義的疾病地圖<span class="lv lv-know">理解</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>部位</th><th>疾病（講義頁碼）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>前胃</strong> Forestomach</td><td>急性消化不良（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=6">p.6–9</a>）、急性乳酸酸中毒（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=10">p.10–13</a>）、SARA（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=14">p.14–15</a>）、鼓脹（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=16">p.16–20</a>）、創傷性網胃腹膜炎（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=21">p.21–25</a>）、迷走神經性消化不良（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=26">p.26–29</a>）</td></tr>
+            <tr><td><strong>皺胃</strong> Abomasum</td><td>皺胃移位與 RDA 後扭轉（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=31">p.31</a> 照片）、皺胃潰瘍（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=32">p.32–35</a>）、皺胃瘻管（只列名稱）、皺胃阻塞（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=36">p.36–38</a>）</td></tr>
+            <tr><td><strong>小腸</strong></td><td>小腸阻塞：扭轉、套疊、出血性腸道症候群（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=39">p.39–43</a>）</td></tr>
+            <tr><td><strong>盲腸</strong></td><td>盲腸擴張與扭轉（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=44">p.44–48</a>）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="note-footer">資料來源：《反芻動物疾病學》課程講義〈Noninfectious Diseases of the GI Tract〉<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=5">p.5</a>、<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=30">p.30</a>；「考試可能怎麼問」為個人推測。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- PE -->
+    <div class="section" id="section-pe">
+      <div class="section-head"><div class="section-num">2</div><h2>檢查前的觀察：腹部輪廓與 ping Pre-Examination</h2></div>
+      <p class="section-desc">還沒碰到牛，<strong>站在正後方看腹部輪廓</strong>就能縮小鑑別；再用叩診聽診找 ping，決定是哪個臟器有氣。</p>
+      <h3>從後方看腹部輪廓<span class="lv lv-must">必考</span></h3>
+      <p>講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=2">p.2</a> 用「從牛的正後方看，腹部分四象限（左上、右上、左下、右下）」的示意圖比較五種狀況：</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>狀況</th><th>從後方看的輪廓（依講義示意圖）</th><th>本頁哪裡講</th></tr></thead>
+          <tbody>
+            <tr><td>正常 Normal</td><td>左右大致對稱</td><td>—</td></tr>
+            <tr><td><strong>瘤胃鼓脹</strong> Ruminal bloat</td><td><strong>左上</strong>（左腰旁窩）明顯鼓起，向背側超過中線</td><td><a href="#section-bloat">第 6 節</a></td></tr>
+            <tr><td><strong>迷走神經性消化不良</strong> Vagal indigestion</td><td><strong>左上、左下、右下</strong>都脹（L 形瘤胃），右上不脹</td><td><a href="#section-vagus">第 8 節</a></td></tr>
+            <tr><td><strong>腹水</strong> Ascites</td><td>兩側<strong>下半部</strong>對稱向外鼓（像梨形）</td><td>補充：腹水本身講義沒有另立章節</td></tr>
+            <tr><td><strong>氣腹</strong> Pneumoperitoneum</td><td>兩側<strong>上半部</strong>對稱鼓起</td><td>補充：常見於腹腔手術後或消化道穿孔</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="figure"><img src="img/week09_非傳染性腸胃道疾病/gi_p002.jpg" alt="從牛的正後方看腹部輪廓：正常、瘤胃鼓脹、腹水、氣腹、迷走神經性消化不良（左右上下四象限）。" loading="lazy"><div class="figure-caption">從牛的正後方看腹部輪廓：正常、瘤胃鼓脹、腹水、氣腹、迷走神經性消化不良（左右上下四象限）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=2">p.2</a></div></div>
+      <h3>Ping 的位置<span class="lv lv-must">必考</span></h3>
+      <p>叩診併聽診的做法、原理與位置圖在<a href="week02_臨床檢查.html#section-palpation">臨床檢查頁第 8 節</a>已整理，這裡只補這份講義照片標的範圍：</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>側別</th><th>講義照片標示</th><th>重點</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="3"><strong>左側</strong>（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=3">p.3</a>）</td><td>皺胃左方移位 Left displaced abomasum（LDA）</td><td>範圍在左側<strong>最後幾根肋骨</strong>區（照片 A–C 標示的範圍）</td></tr>
+            <tr><td>Ping－瘤胃氣帽 Rumen gas cap</td><td>瘤胃背側的氣體本來就會 ping，位置較背側、靠腰旁窩</td></tr>
+            <tr><td>Ping－LDA＋瘤胃氣帽</td><td>兩者同時存在時 ping 範圍連成一片，要靠位置與音調判斷</td></tr>
+            <tr><td rowspan="3"><strong>右側</strong>（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=4">p.4</a>）</td><td>皺胃右方移位 ± 扭轉 RDA ± torsion</td><td>右側肋弓到腰旁窩前方，範圍最大</td></tr>
+            <tr><td>螺旋結腸 Spiral colon ping</td><td>右腰旁窩中段，範圍小</td></tr>
+            <tr><td>盲腸 Cecum ping</td><td>右腰旁窩<strong>背側、靠後</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid-2">
+        <div class="figure"><img src="img/week09_非傳染性腸胃道疾病/gi_p003.jpg" alt="左側 ping：左方移位皺胃（LDA）的位置示意與照片；只有瘤胃氣帽、LDA 合併瘤胃氣帽的範圍。" loading="lazy"><div class="figure-caption">左側 ping：左方移位皺胃（LDA）的位置示意與照片；只有瘤胃氣帽、LDA 合併瘤胃氣帽的範圍。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=3">p.3</a></div></div>
+        <div class="figure"><img src="img/week09_非傳染性腸胃道疾病/gi_p004.jpg" alt="右側 ping：RDA ± 扭轉、螺旋結腸、盲腸；右下為右側腹腔臟器解剖圖（盲腸、上行結腸、十二指腸、空腸、皺胃、瓣胃）" loading="lazy"><div class="figure-caption">右側 ping：RDA ± 扭轉、螺旋結腸、盲腸；右下為右側腹腔臟器解剖圖（盲腸、上行結腸、十二指腸、空腸、皺胃、瓣胃）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=4">p.4</a></div></div>
+      </div>
+      <div class="alert alert-info"><div class="alert-label">補充</div><p><a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=4">p.4</a> 左下照片的 A–E 字母代表右側不同的 ping 區域（講義沒有文字說明各字母，對照上方三張照片，大範圍 A 對應 RDA，小範圍對應螺旋結腸與盲腸）。確診不能只靠 ping，要配合衝擊觸診、直腸觸診或超音波。</p></div>
+      <footer class="note-footer">資料來源：《反芻動物疾病學》課程講義〈Noninfectious Diseases of the GI Tract〉<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=2">p.2–4</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- INDIGESTION -->
+    <div class="section" id="section-indigestion">
+      <div class="section-head"><div class="section-num">3</div><h2>急性消化不良 Acute Indigestion</h2></div>
+      <p class="section-desc">最輕的一型：吃了不對的東西或運動變慢，瘤胃（或小腸）暫時罷工。重一點就接近乳酸酸中毒。</p>
+      <h3>單純急性消化不良 Simple Acute Indigestion<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:18%;">項目</th><th>講義內容</th></tr></thead>
+          <tbody>
+            <tr><td>部位</td><td><strong>瘤胃最常見</strong>，其次<strong>小腸</strong>；兩者可同時或分別發生。盲腸消化不良可能是盲腸鼓脹症候群（cecal tympany syndrome）的一部分（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=6">p.6</a>）</td></tr>
+            <tr><td>瘤胃型症狀</td><td>厭食、乳量下降、<strong>四肢末端冰冷</strong>、瘤胃功能異常</td></tr>
+            <tr><td>小腸型症狀</td><td>小腸積液積氣拉扯腸繫膜 → <strong>腹痛（colic）</strong>：踢腹、吼叫、躁動、反覆起臥、後肢踏步</td></tr>
+            <tr><td>輔助檢查</td><td>輕度瘤胃型：<strong>低血鈣是唯一預期的生化異常</strong>；小腸型：<strong>低血鈣＋低血氯</strong>常見（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=7">p.7</a>）</td></tr>
+            <tr><td>治療目標</td><td>① 恢復消化道運動與正常菌叢；② 排空消化道、清除致病物</td></tr>
+            <tr><td>治療方法</td><td><strong>口服</strong>瀉劑－瘤胃促動劑合劑（laxative-ruminotoric mixture）＋<strong>注射</strong>鈣劑（parenteral calcium）</td></tr>
+            <tr><td>重要鑑別</td><td><strong>原發性酮症</strong> primary ketosis（症狀相似：食慾、乳量下降）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>中度到重度急性瘤胃消化不良<span class="lv lv-know">理解</span></h3>
+      <ul>
+        <li>嚴重型接近<strong>乳酸酸中毒</strong>（又稱 lactic acid indigestion、toxic indigestion），很難明確分界（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=8">p.8</a>）。</li>
+        <li>症狀：食慾與乳量<strong>大幅</strong>下降、<strong>消化道完全停滯</strong>、末梢冰冷、體溫正常或偏低、心跳呼吸正常或上升；<strong>2–6 週後</strong>可能出現跛行（蹄葉炎）。</li>
+        <li>輔助檢查：<strong>低血鈣一定有</strong>（consistent finding）；酸鹼電解質依乳酸酸中毒程度而變；可能有氮血症（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=9">p.9</a>）。</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>處置（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=9">p.9</a>）</th><th>途徑</th><th>說明</th></tr></thead>
+          <tbody>
+            <tr><td>鈣劑</td><td><strong>緩慢 IV 或 SC</strong></td><td>倒臥牛可能需要</td></tr>
+            <tr><td>粉狀瘤胃促動劑－瀉劑－制酸劑溶於水</td><td><strong>胃管灌入</strong>（PO）</td><td>瘤胃停滯較嚴重，用溶液比較有效</td></tr>
+            <tr><td>活性碳 1 lb（約 0.45 kg）</td><td><strong>胃管灌入</strong>（PO）</td><td>吸附毒素（作用為補充）</td></tr>
+            <tr><td>瘤胃灌洗 rumen lavage</td><td>經胃管</td><td>瘤胃液很容易從胃管回流時才做</td></tr>
+            <tr><td>瘤胃切開 rumenotomy</td><td>手術</td><td>獸醫判斷可能進展為乳酸酸中毒時</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="alert alert-success"><div class="alert-label">重點：治療反應</div><p>反應是<strong>漸進的，24–48 小時</strong>；可能需要<strong>每 24 小時重複</strong>。消化道開始動時，通常會先看到<strong>軟便</strong>（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=9">p.9</a>）——這是好轉的訊號，不是惡化。</p></div>
+      <footer class="note-footer">資料來源：《反芻動物疾病學》課程講義〈Noninfectious Diseases of the GI Tract〉<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=6">p.6–9</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- LACTIC -->
+    <div class="section" id="section-lactic">
+      <div class="section-head"><div class="section-num">4</div><h2>猛爆性急性乳酸性瘤胃酸中毒 Fulminant Acute Lactic Rumen Acidosis</h2></div>
+      <p class="section-desc">消化不良最嚴重的一型。關鍵數字：<strong>6 小時</strong>內開始產乳酸、瘤胃 <strong>pH 4.5–5.0</strong>、心跳 <strong>90–120</strong>、呼吸 <strong>50–80</strong>。</p>
+      <h3>別名與原因<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>別名：<strong>toxic indigestion、grain overload、rumen overload、acute carbohydrate engorgement</strong>（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=10">p.10</a>）。</li>
+        <li>原因：<strong>吃太多易發酵精料</strong>，或突然換成含大量<strong>磨細、易發酵</strong>飼料（玉米、小麥）的飼糧。</li>
+      </ul>
+      <h3>致病機轉<span class="lv lv-must">必考</span></h3>
+      <div class="flow">
+        <div class="flow-node">吃下大量易發酵精料</div><div class="flow-arrow">→</div>
+        <div class="flow-node"><strong>6 小時內</strong><br><em>S. bovis</em> 分解成 D 型與 L 型乳酸</div><div class="flow-arrow">→</div>
+        <div class="flow-node">pH 降到 <strong>4.5–5.0</strong><br>其他微生物死亡、瘤胃停滯</div><div class="flow-arrow">→</div>
+        <div class="flow-node"><em>S. bovis</em> 仍存活<br>繼續產乳酸（惡性循環）</div>
+      </div>
+      <ul>
+        <li><strong>D 型與 L 型乳酸</strong>：L 型可以很快被利用；<strong>D 型留在體內 → D-乳酸酸中毒</strong>（D-lactic acidosis）（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=10">p.10</a>）。</li>
+        <li><strong><em>Streptococcus bovis</em></strong> 是把精料轉成乳酸的<strong>主要菌</strong>，也是低 pH 下少數還能活的菌。</li>
+        <li><strong>脫水</strong>：瘤胃內乳酸快速堆積 → <strong>滲透壓</strong>把水拉進瘤胃 → 牛脫水（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=11">p.11</a>）。</li>
+        <li><strong>化學性（酸性）瘤胃炎</strong>：黏膜受損 → 血漿滲入瘤胃、<strong>內毒素與細菌進入門脈循環</strong>（→ 這也是 SARA 造成肝膿瘍的路徑，見下一節）。</li>
+      </ul>
+      <div class="figure"><img src="img/week09_非傳染性腸胃道疾病/gi_p010.jpg" alt="瘤胃 pH 隨精料攝取下降的示意曲線（左上）與講義文字：6 小時內產生 D／L 乳酸，pH 4.5–5.0 時 S. b" loading="lazy"><div class="figure-caption">瘤胃 pH 隨精料攝取下降的示意曲線（左上）與講義文字：6 小時內產生 D／L 乳酸，pH 4.5–5.0 時 <em>S. bovis</em> 以外的微生物死亡。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=10">p.10</a></div></div>
+      <div class="figure"><img src="img/week09_非傳染性腸胃道疾病/gi_p011.jpg" alt="瘤胃 pH 循環（Nocek 1997）：精料 → VFA → 乳酸，乳酸利用菌（Megasphaera elsdeni" loading="lazy"><div class="figure-caption">瘤胃 pH 循環（Nocek 1997）：精料 → VFA → 乳酸，乳酸利用菌（<em>Megasphaera elsdenii</em>）減少；pH &lt; 6 為 SARA、&lt; 5.5 為急性酸中毒。右：唾液 pH 8.2，吃粗料時每天約 150 L、吃穀物精料時只有約 40 L。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=11">p.11</a></div></div>
+      <div class="alert alert-success"><div class="alert-label">重點：<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=11">p.11</a> 右圖在說什麼</div><p>唾液（pH 8.2）是瘤胃最重要的緩衝。<strong>吃粗料</strong>要大量咀嚼反芻，唾液約 <strong>150 L/天</strong>；<strong>吃穀物精料</strong>咀嚼少，唾液只有約 <strong>40 L/天</strong>。所以精料多 → 酸產得多、緩衝反而少，雙重打擊。左圖的 pH 切點：<strong>&lt; 6 為 SARA、&lt; 5.5 為急性酸中毒</strong>（圖中數字；講義內文寫急性時瘤胃 pH 4.5–5.0）。</p></div>
+      <h3>臨床症狀與輔助檢查<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>項目</th><th>內容（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=11">p.11–12</a>）</th></tr></thead>
+          <tbody>
+            <tr><td>全身</td><td>完全不吃、乳量大降、<strong>脫水</strong>、心跳 <strong>90–120 次/分</strong>、呼吸 <strong>50–80 次/分</strong>、<strong>皮膚冰冷、體溫偏低</strong></td></tr>
+            <tr><td>瘤胃</td><td><strong>晃水聲（splashy）、完全停滯</strong></td></tr>
+            <tr><td>糞便</td><td>下痢或軟便</td></tr>
+            <tr><td>瘤胃液</td><td>胃管、<strong>經皮左腰旁窩穿刺</strong>或急性死亡剖檢取樣 → <strong>pH 4.5–5.0</strong>；可用 pH 試紙（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=12">p.12</a> 照片）</td></tr>
+            <tr><td>血液</td><td><strong>代謝性酸中毒</strong>、<strong>嗜中性球減少合併左移</strong>、<strong>明顯氮血症</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="figure"><img src="img/week09_非傳染性腸胃道疾病/gi_p012.jpg" alt="瘤胃液取樣（胃管、左腰旁窩穿刺）與 pH 試紙。" loading="lazy"><div class="figure-caption">瘤胃液取樣（胃管、左腰旁窩穿刺）與 pH 試紙。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=12">p.12</a></div></div>
+      <h3>治療<span class="lv lv-must">必考</span></h3>
+      <div class="alert alert-warn"><div class="alert-label">注意：存活 24 小時後的 pH 會騙人</div><p>存活 <strong>24 小時以上</strong>的牛，瘤胃 pH 常回升到 <strong>6.5–7.0</strong>（吞下的唾液緩衝、血漿滲入稀釋）。而且<strong>黏膜損傷程度在那時已經決定</strong>，任何治療可能都改變不了（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=13">p.13</a>）。</p></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>步驟</th><th>內容與途徑（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=13">p.13</a>）</th></tr></thead>
+          <tbody>
+            <tr><td>決策</td><td>內科是否足夠，或需要<strong>瘤胃切開</strong></td></tr>
+            <tr><td>瘤胃灌洗</td><td>每次 <strong>10–20 gallons</strong>（約 38–76 L）清水，<strong>灌洗數次</strong>；回流要順暢才有效</td></tr>
+            <tr><td>制酸劑等（灌洗後）</td><td><strong>氧化鎂乳（milk of magnesia, MgO）2–4 quarts</strong>（約 1.9–3.8 L）、<strong>活性碳</strong>、瘤胃促動劑，皆經胃管 <strong>PO</strong></td></tr>
+            <tr><td>支持療法</td><td><strong>鈣劑</strong>（IV／SC）與 <strong>IV 輸液</strong>（視需要）</td></tr>
+            <tr><td>飲水</td><td><strong>不要讓牠狂喝水</strong>：瘤胃無力（atonic），只會再脹起來；<strong>瘤胃恢復活動後</strong>才自由飲水</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details class="alert alert-warn study-note" style="font-size:.9em;line-height:1.65;margin:1rem 0"><summary style="cursor:pointer;font-weight:700;color:var(--amber-700)">讀書補充Note - 為什麼乳酸酸中毒會脫水、還會引起蹄葉炎</summary>
+        <h4>1. 脫水的機制（講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=11">p.11</a>＋補充）</h4>
+        <ol>
+          <li>乳酸是小分子、在瘤胃內大量累積 → 瘤胃液<strong>滲透壓升高</strong>（明顯高於血漿）。</li>
+          <li>水從血液往瘤胃移動 → 瘤胃裡「水很多」（晃水聲），但<strong>血管內缺水</strong> → 臨床上脫水、眼球凹陷、心跳快。</li>
+          <li>所以「瘤胃有水聲」和「牛很脫水」同時出現並不矛盾。</li>
+        </ol>
+        <h4>2. 酸中毒怎麼影響全身（補充）</h4>
+        <ol>
+          <li>D-乳酸代謝慢，吸收入血後造成<strong>全身性代謝性酸中毒</strong>。</li>
+          <li>受損黏膜讓<strong>內毒素、細菌</strong>進入門脈 → 肝膿瘍、內毒素血症（嗜中性球減少與左移就是這個反應）。</li>
+          <li>內毒素與血管活性物質影響蹄真皮微循環 → <strong>蹄葉炎</strong>，所以講義說跛行在<strong>2–6 週後</strong>才出現（蹄角質長出來才看得到病變）。</li>
+        </ol>
+        <p>跨章整理見<a href="../../國考/專題/瘤胃pH與酸中毒.html">國考專題：瘤胃 pH 與酸中毒</a>。</p>
+      </details>
+      <footer class="note-footer">資料來源：《反芻動物疾病學》課程講義〈Noninfectious Diseases of the GI Tract〉<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=10">p.10–13</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- SARA -->
+    <div class="section" id="section-sara">
+      <div class="section-head"><div class="section-num">5</div><h2>亞急性至慢性瘤胃酸中毒 Subacute Ruminal Acidosis (SARA)</h2></div>
+      <p class="section-desc">不會一夕之間倒下，而是整群牛慢慢出問題：肝膿瘍、蹄葉炎、乳脂下降、皺胃病變。</p>
+      <h3>機轉與後果<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>又稱 SARA，<strong>泌乳牛</strong>較常見（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=14">p.14</a>）。</li>
+        <li>機轉和乳酸酸中毒相同，只是範圍小：瘤胃黏膜<strong>小區域</strong>受損 → 成為伺機性細菌的入口 → 經<strong>門脈</strong>上行 → <strong>肝膿瘍</strong>。</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>SARA 牛群常見的問題（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=14">p.14</a>）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>肝膿瘍</strong>、<strong>後腔靜脈栓塞症候群</strong>（caudal vena caval thrombosis syndrome）</td></tr>
+            <tr><td><strong>皺胃疾病</strong>發生率高、消化不良</td></tr>
+            <tr><td>乾物質攝取量（DMI）下降或忽高忽低</td></tr>
+            <tr><td>下痢、乳量下降、<strong>乳脂下降</strong>（milk fat depression）</td></tr>
+            <tr><td><strong>蹄葉炎</strong>與之後的跛行</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="figure"><img src="img/week09_非傳染性腸胃道疾病/gi_p014.jpg" alt="一頭牛連續數天的瘤胃 pH 紀錄（曲線在 6 上下反覆起伏）；SARA 的定義與後果。" loading="lazy"><div class="figure-caption">一頭牛連續數天的瘤胃 pH 紀錄（曲線在 6 上下反覆起伏）；SARA 的定義與後果。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=14">p.14</a></div></div>
+      <h3>量瘤胃 pH 的時機<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>餵飼方式</th><th>瘤胃 pH 最低點（nadir）（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=15">p.15</a>）</th></tr></thead>
+          <tbody>
+            <tr><td>分開餵（component-fed，粗料、精料分開給）</td><td>餵後 <strong>2–4 小時</strong></td></tr>
+            <tr><td><strong>TMR</strong>（完全混合日糧）</td><td>餵後 <strong>6–8 小時</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>採樣要抓<strong>最低點</strong>，否則會低估酸中毒。</li>
+        <li><strong>餵 TMR 不代表不會 SARA</strong>（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=15">p.15</a>）。</li>
+      </ul>
+      <div class="figure"><img src="img/week09_非傳染性腸胃道疾病/gi_p015.jpg" alt="24 小時瘤胃 pH 變化：只吃牧草、牧草＋穀物、TMR、部分混合日糧（PMR）；右為 TMR 攪拌車。" loading="lazy"><div class="figure-caption">24 小時瘤胃 pH 變化：只吃牧草、牧草＋穀物、TMR、部分混合日糧（PMR）；右為 TMR 攪拌車。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=15">p.15</a></div></div>
+      <p style="font-size:.9em; color:var(--fg-muted);">補充：為什麼 TMR 最低點比較晚？TMR 把精料混在粗料裡，每一口都有粗料，發酵速度被拉平，pH 下降比較慢、比較平緩；分開餵時精料一次吃下，pH 很快掉到最低。SARA 的營養面（NDF、精粗比、DMI）見<a href="week01_乳牛營養與飼養管理.html#section-vfa">乳牛營養頁 VFA 節</a>的補充 Note。</p>
+      <footer class="note-footer">資料來源：《反芻動物疾病學》課程講義〈Noninfectious Diseases of the GI Tract〉<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=14">p.14–15</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- BLOAT -->
+    <div class="section" id="section-bloat">
+      <div class="section-head"><div class="section-num">6</div><h2>急性瘤胃鼓脹 Acute Bloat</h2></div>
+      <p class="section-desc">一句話分兩型：<strong>插胃管能放氣＝游離氣體性；不能＝泡沫性</strong>。</p>
+      <h3>兩型比較<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:16%;"></th><th>泡沫性鼓脹 Frothy bloat</th><th>游離氣體性鼓脹 Free-gas bloat</th></tr></thead>
+          <tbody>
+            <tr><td>機制</td><td>飼料來源的<strong>穩定泡沫</strong>，含大量<strong>葉綠體膜碎片與可溶性蛋白</strong>，氣體被包在泡沫裡打不出來（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=17">p.17</a>）</td><td>氣體無法打嗝排出（噯氣障礙）或流出受阻（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=18">p.18</a>）</td></tr>
+            <tr><td>原因</td><td>吃到<strong>多汁豆科牧草與苜蓿、三葉草</strong>（succulent legumes、clovers、alfalfa）；乳牛多為原因不明的消化不良或突然大量吃青草（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=16">p.16</a>）</td><td>① <strong>吃太多穀物</strong> → VFA 多、pH 降、乳酸堆積 → 瘤胃停滯；② 機械性、發炎、神經、代謝問題：<strong>食道阻塞（choke）、迷走神經性消化不良、低血鈣、李斯特菌症、破傷風</strong>；③ <strong>仔牛</strong>瘤胃誤飲乳（ruminal drinking），餵乳後 30 分鐘內（多為桶餵）</td></tr>
+            <tr><td>胃管</td><td><strong>不能緩解</strong>（This form of bloat is not relieved by a stomach tube）</td><td><strong>能輕鬆通過並緩解 → 確診</strong></td></tr>
+            <tr><td>治療</td><td>胃管主要用來診斷並灌入<strong>界面活性劑</strong>（Therabloat、<strong>植物油</strong>）打破泡沫；進行性、嚴重者 → <strong>緊急瘤胃切開</strong>是首選（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=20">p.20</a>）</td><td>胃管放氣＋<strong>注射鈣劑</strong>，視需要加瀉劑、制酸劑、瘤胃促動劑（消化不良合併鼓脹）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="figure"><img src="img/week09_非傳染性腸胃道疾病/gi_p017.jpg" alt="泡沫性鼓脹與游離氣體性鼓脹的瘤胃剖面示意：游離氣體集中在背側（左），泡沫性則氣體分散在整個瘤胃內容物中（右）。" loading="lazy"><div class="figure-caption">泡沫性鼓脹與游離氣體性鼓脹的瘤胃剖面示意：游離氣體集中在背側（左），泡沫性則氣體分散在整個瘤胃內容物中（右）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=17">p.17</a></div></div>
+      <h3>臨床症狀<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>急性發作；典型<strong>左側</strong>腹脹，向背側超過中線、<strong>左腰旁窩飽滿</strong>；直腸檢查瘤胃脹大延伸到右腹背側與腹側（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=19">p.19</a>）。</li>
+        <li><strong>呼吸困難</strong>（脹大的瘤胃壓迫橫膈，補充）。嚴重度從輕微、嚴重到危險（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=16">p.16</a>）。</li>
+        <li><strong>食道阻塞、食道或咽部受傷穿孔</strong>：<strong>大量流涎</strong>、焦慮表情、<strong>頭頸伸直</strong>、鼓脹、發燒；胃管會<strong>卡住（choke）</strong>或牛會<strong>抗拒</strong>（咽或食道受傷）（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=19">p.19</a>）。</li>
+      </ul>
+      <div class="figure"><img src="img/week09_非傳染性腸胃道疾病/gi_p016.jpg" alt="急性鼓脹：左側腰旁窩鼓起的牛與從後方看的程度（輕度到危險）。" loading="lazy"><div class="figure-caption">急性鼓脹：左側腰旁窩鼓起的牛與從後方看的程度（輕度到危險）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=16">p.16</a></div></div>
+      <h3>套管針穿刺<span class="lv lv-must">必考</span></h3>
+      <div class="alert alert-danger"><div class="alert-label">禁忌</div><p><strong>經皮瘤胃套管針穿刺（percutaneous rumen trocharization）</strong>在乳牛<strong>任何原因的急性鼓脹都屬禁忌</strong>，只有在<strong>需要緊急減壓的極端情況</strong>才用（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=20">p.20</a>）。補充：原因是瘤胃內容物可能漏進腹腔造成腹膜炎，而且對泡沫性鼓脹也沒用。</p></div>
+      <div class="figure"><img src="img/week09_非傳染性腸胃道疾病/gi_p020.jpg" alt="瘤胃套管針與穿刺；右圖為穿刺部位感染的併發症。" loading="lazy"><div class="figure-caption">瘤胃套管針與穿刺；右圖為穿刺部位感染的併發症。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=20">p.20</a></div></div>
+      <footer class="note-footer">資料來源：《反芻動物疾病學》課程講義〈Noninfectious Diseases of the GI Tract〉<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=16">p.16–20</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- HARDWARE -->
+    <div class="section" id="section-hardware">
+      <div class="section-head"><div class="section-num">7</div><h2>創傷性網胃腹膜炎 Traumatic Reticuloperitonitis (TRP, Hardware Disease)</h2></div>
+      <p class="section-desc">牛吃東西不挑，金屬異物掉進網胃、刺穿胃壁。記住：<strong>鐵絲 5–15 cm、24–48 小時到網胃、懷孕末期、低氯低鉀代謝性鹼中毒、磁鐵</strong>。</p>
+      <h3>病因<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>最常見是<strong>金屬異物：鐵絲與鐵釘</strong>；鐵絲多 <strong>5.0–15.0 cm</strong>、稍彎或一端有勾；偶爾是<strong>注射針或採血針</strong>（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=21">p.21</a>）。</li>
+        <li>吞下 → 掉進瘤胃 → <strong>24–48 小時內</strong>被推進<strong>網胃</strong>，因重力或卡在網胃黏膜（蜂巢）而留下。</li>
+        <li>不會穿孔的：螺帽、螺栓、墊圈、<strong>短於 2.5 cm</strong> 的鐵絲。</li>
+        <li><strong>懷孕最後三分之一</strong>：子宮重量像鐘擺，牛起身躺下時壓迫瘤胃與網胃 → 促使既有尖銳物穿孔。</li>
+      </ul>
+      <div class="figure"><img src="img/week09_非傳染性腸胃道疾病/gi_p021.jpg" alt="網胃位置緊貼橫膈與心臟（右下示意圖）：異物穿出網胃可直接傷到心包。" loading="lazy"><div class="figure-caption">網胃位置緊貼橫膈與心臟（右下示意圖）：異物穿出網胃可直接傷到心包。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=21">p.21</a></div></div>
+      <h3>臨床症狀<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>型態</th><th>症狀（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=22">p.22</a>）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>急性局部網胃腹膜炎</strong>（典型）</td><td><strong>突然</strong>、劇烈、常是<strong>完全</strong>厭食與<strong>停乳</strong>；理學檢查可能只有瘤胃蠕動減少或輕度鼓脹、<strong>前腹部疼痛</strong></td></tr>
+            <tr><td><strong>慢性局部腹膜炎</strong></td><td>體重減輕、被毛粗、間歇性厭食、乳量降、糞便性狀改變、瘤胃功能異常（± 輕度鼓脹）；<strong>拱背站姿</strong>、可測到腹痛</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="figure"><img src="img/week09_非傳染性腸胃道疾病/gi_p022.jpg" alt="網胃位置示意與剖檢：網胃黏膜上的金屬異物（鐵絲、鐵釘）。" loading="lazy"><div class="figure-caption">網胃位置示意與剖檢：網胃黏膜上的金屬異物（鐵絲、鐵釘）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=22">p.22</a></div></div>
+      <h3>輔助檢查<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>前胃與皺胃蠕動減少或停滯 → <strong>低氯、低鉀、代謝性鹼中毒</strong>，嚴重度與停滯程度成正比（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=23">p.23</a>）。</li>
+        <li>猛爆性瀰漫性敗血性腹膜炎 → 可能<strong>低蛋白血症</strong>（液體與蛋白流失到腹腔），但不如<strong>皺胃穿孔</strong>常見。</li>
+        <li><strong>最有幫助的檢查：腹部超音波、網胃 X 光</strong>。</li>
+      </ul>
+      <div class="figure"><img src="img/week09_非傳染性腸胃道疾病/gi_p023.jpg" alt="剖檢與手術所見：網胃膿瘍、纖維素沾黏；右為網胃 X 光片中的金屬異物。" loading="lazy"><div class="figure-caption">剖檢與手術所見：網胃膿瘍、纖維素沾黏；右為網胃 X 光片中的金屬異物。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=23">p.23</a></div></div>
+      <details class="alert alert-warn study-note" style="font-size:.9em;line-height:1.65;margin:1rem 0"><summary style="cursor:pointer;font-weight:700;color:var(--amber-700)">讀書補充Note - 為什麼前胃或皺胃停滯會造成「低氯低鉀代謝性鹼中毒」</summary>
+        <h4>1. 皺胃一直在分泌鹽酸（補充）</h4>
+        <ol>
+          <li>皺胃壁細胞持續分泌 <strong>HCl</strong>；每分泌一個 H⁺ 到胃腔，血液就多一個 <strong>HCO₃⁻</strong>。</li>
+          <li>正常情況下 HCl 往下流到十二指腸，被胰液的 HCO₃⁻ 中和，酸鹼總帳是平的。</li>
+        </ol>
+        <h4>2. 排空受阻時（補充）</h4>
+        <ol>
+          <li>皺胃內容物流不下去 → HCl 留在皺胃，或<strong>逆流回瘤胃</strong>（「內部嘔吐」internal vomiting）。</li>
+          <li>結果：<strong>Cl⁻ 被困在消化道</strong>（低血氯）、<strong>血液 HCO₃⁻ 上升</strong>（代謝性鹼中毒）。</li>
+          <li>腎臟為了保留鈉與水，用 K⁺、H⁺ 交換 → <strong>低血鉀</strong>，而且尿液可能反常地偏酸（paradoxical aciduria）。</li>
+        </ol>
+        <h4>3. 這一講哪些病是這個模式</h4>
+        <ol>
+          <li>TRP（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=23">p.23</a>）、皺胃阻塞（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=37">p.37</a>，依 HCl 滯留或逆流程度）、小腸阻塞（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=40">p.40</a>，<strong>十二指腸阻塞嚴重、遠端小腸阻塞輕微</strong>）。</li>
+          <li>對照：<strong>乳酸酸中毒是代謝性酸中毒</strong>（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=12">p.12</a>）——兩者相反，考題常拿來對比。</li>
+          <li>瘤胃液的氯離子濃度上升（正常約 &lt; 30 mEq/L）是「皺胃逆流」的佐證，臨床常用（補充，講義未提）。</li>
+        </ol>
+      </details>
+      <h3>治療<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>方式</th><th>內容（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=24">p.24</a>）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>內科（保守）</strong></td><td><strong>口服磁鐵（PO）</strong>＋<strong>全身性抗生素</strong>控制腹膜炎（講義未寫藥名與途徑）＋<strong>限制活動（stall rest）</strong>幫助形成沾黏；其他支持療法：口服輸液、瘤胃促動劑、鈣劑、口服電解質</td></tr>
+            <tr><td><strong>手術</strong></td><td>經濟價值高的牛應<strong>立即</strong>瘤胃切開取出異物，避免異物繼續移動、腹膜炎惡化</td></tr>
+            <tr><td>左側剖腹＋瘤胃切開</td><td>可<strong>確診</strong>、<strong>取出</strong>異物，並把<strong>網胃膿瘍引流進胃腔</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>後遺症與預防<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>敗血性心包炎</strong>（septic pericarditis）：最有名的併發症（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=25">p.25</a>）。補充：典型表現為頸靜脈怒張、胸前水腫、心音模糊、心包摩擦音或拍水音。</li>
+        <li><strong>網胃膿瘍</strong>：常在網胃<strong>前壁或右壁</strong>，直接或間接影響<strong>腹側迷走神經分支</strong> → <strong>迷走神經性消化不良</strong>（輕度瘤胃網胃障礙 → 瓣胃運送困難 → 皺胃功能障礙／阻塞）。</li>
+        <li><strong>預防</strong>：所有<strong>配種年齡女牛或 1 歲女牛、年輕公牛</strong>給予<strong>預防性強力磁鐵</strong>（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=25">p.25</a>）。</li>
+      </ul>
+      <div class="figure"><img src="img/week09_非傳染性腸胃道疾病/gi_p025.jpg" alt="預防用瘤胃磁鐵（口服，停留在網胃吸住金屬異物）。" loading="lazy"><div class="figure-caption">預防用瘤胃磁鐵（口服，停留在網胃吸住金屬異物）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=25">p.25</a></div></div>
+      <footer class="note-footer">資料來源：《反芻動物疾病學》課程講義〈Noninfectious Diseases of the GI Tract〉<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=21">p.21–25</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- VAGUS -->
+    <div class="section" id="section-vagus">
+      <div class="section-head"><div class="section-num">8</div><h2>迷走神經性消化不良 Vagus Indigestion</h2></div>
+      <p class="section-desc">不是單一疾病，而是「迷走神經受損 → 前胃或皺胃排空障礙」的總稱。招牌是 <strong>L 形瘤胃</strong>與<strong>心搏過緩</strong>。</p>
+      <h3>定義與原因<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>迷走神經到前胃與皺胃的路徑上<strong>任何一處</strong>受損，都會造成某種程度的前胃或皺胃功能障礙，統稱迷走神經性消化不良（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=26">p.26</a>）。</li>
+        <li>講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=29">p.29</a>（日文教材圖）：迷走神經障礙引起<strong>第一胃（瘤胃）擴張、第三胃（瓣胃）擴張、第四胃（皺胃）擴張</strong>的總稱。</li>
+        <li>典型路徑：<strong>創傷性網胃腹膜炎 → 網胃壁膿瘍或沾黏 → 迷走神經受損 → 網瓣胃口或皺胃幽門功能障礙（狹窄） → 胃內容物無法送到後段消化道</strong>（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=29">p.29</a>）。</li>
+      </ul>
+      <div class="figure"><img src="img/week09_非傳染性腸胃道疾病/gi_p029.jpg" alt="迷走神經性消化不良的原因：創傷性網胃橫膈膜炎 → 網胃膿瘍或沾黏 → 迷走神經受損 → 網瓣胃口與皺胃幽門兩處「狹窄」。" loading="lazy"><div class="figure-caption">迷走神經性消化不良的原因：創傷性網胃橫膈膜炎 → 網胃膿瘍或沾黏 → 迷走神經受損 → 網瓣胃口與皺胃幽門兩處「狹窄」。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=29">p.29</a></div></div>
+      <details class="alert alert-warn study-note" style="font-size:.9em;line-height:1.65;margin:1rem 0"><summary style="cursor:pointer;font-weight:700;color:var(--amber-700)">讀書補充Note - Hoflund 分型（講義沒寫，教科書常用）</summary>
+        <h4>1. 依「卡在哪裡」分四型（補充，依 Hoflund 分類）</h4>
+        <ol>
+          <li><strong>第 I 型：噯氣障礙（failure of eructation）</strong>：游離氣體性鼓脹反覆發生。</li>
+          <li><strong>第 II 型：瓣胃運送障礙（omasal transport failure）</strong>：網瓣胃口過不去，最常見。</li>
+          <li><strong>第 III 型：幽門流出障礙（pyloric outflow failure）</strong>：皺胃阻塞（第 10 節）。</li>
+          <li><strong>第 IV 型：懷孕末期的部分前胃阻塞</strong>（indigestion of late pregnancy）。</li>
+        </ol>
+        <h4>2. 對應講義</h4>
+        <ol>
+          <li>講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=25">p.25</a> 的「輕度瘤胃網胃障礙 → 瓣胃運送困難 → 皺胃功能障礙或阻塞」就是 I → II → III 的順序。</li>
+          <li><a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=29">p.29</a> 圖上兩個「狹窄」標記：網瓣胃口（第 II 型）、幽門（第 III 型）。</li>
+          <li>分型名稱與編號是教科書用法，考試是否要求以老師上課為準。</li>
+        </ol>
+      </details>
+      <h3>臨床症狀<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>徵候</th><th>內容（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=26">p.26</a>）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>腹部輪廓</strong></td><td>從後方看<strong>左上、左下、右下</strong>脹 → <strong>L 形瘤胃</strong>（L-shaped rumen）；補充：俗稱「papple shape」（左邊像蘋果、右邊像梨）</td></tr>
+            <tr><td><strong>心搏過緩</strong></td><td><strong>心跳約 60 次/分</strong>；原因是<strong>反射性逆行刺激迷走神經</strong> → 副交感使心跳變慢</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid-2">
+        <div class="figure"><img src="img/week09_非傳染性腸胃道疾病/gi_p026.jpg" alt="迷走神經性消化不良：從後方看左側背側與右側腹側脹大；右圖為皺胃扭轉矯正後出現迷走神經症狀的牛（圖說：通常預後差，這頭幸運" loading="lazy"><div class="figure-caption">迷走神經性消化不良：從後方看左側背側與右側腹側脹大；右圖為皺胃扭轉矯正後出現迷走神經症狀的牛（圖說：通常預後差，這頭幸運存活）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=26">p.26</a></div></div>
+        <div class="figure"><img src="img/week09_非傳染性腸胃道疾病/gi_p027.jpg" alt="皺胃阻塞（左）與迷走神經性消化不良（右）的典型腹部輪廓。" loading="lazy"><div class="figure-caption">皺胃阻塞（左）與迷走神經性消化不良（右）的典型腹部輪廓。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=27">p.27</a></div></div>
+      </div>
+      <p style="font-size:.9em; color:var(--fg-muted);">※ 心跳數字：本課程成牛正常值是 60–80 次/分（<a href="week02_臨床檢查.html#section-vitals">臨床檢查頁</a>），講義寫的 60 次/分位在下限；補充：教科書描述迷走神經性消化不良的心搏過緩常寫 40–60 次/分，而且只有部分病例出現。重點是「腹脹的牛心跳反而慢」，和疼痛、脫水造成的心搏過速相反。</p>
+      <h3>檢查與治療<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>腹部超音波</strong>很有幫助：判斷腹水性質、有沒有<strong>纖維素</strong>或<strong>腹腔膿瘍</strong>（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=27">p.27</a>）。</li>
+        <li>預後很差、不一定需要探查手術的病因：<strong>腫瘤、右側皺胃扭轉續發的迷走神經性消化不良、瀰漫性腹膜炎</strong>（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=28">p.28</a>）。</li>
+        <li>內科性原因（<strong>咽部外傷、嚴重肺炎</strong>等造成噯氣失敗）：只需處理原發問題的症狀治療。</li>
+        <li><strong>左側探查性剖腹＋瘤胃切開</strong>：找出迷走神經功能障礙原發原因的最好方法。</li>
+      </ul>
+      <footer class="note-footer">資料來源：《反芻動物疾病學》課程講義〈Noninfectious Diseases of the GI Tract〉<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=25">p.25–29</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- ABOMASUM -->
+    <div class="section" id="section-abomasum">
+      <div class="section-head"><div class="section-num">9</div><h2>皺胃移位與皺胃潰瘍 Abomasal Displacement &amp; Ulcers</h2></div>
+      <p class="section-desc">講義的皺胃疾病列了五項：移位、RDA 後扭轉、潰瘍、瘻管、阻塞。移位只有照片；潰瘍有完整文字。</p>
+      <h3>皺胃移位與扭轉（照片頁）<span class="lv lv-know">理解</span></h3>
+      <ul>
+        <li><a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=31">p.31</a> 照片：<strong>LDA 時左側最後幾根肋骨向外撐（sprung rib cage）</strong>；左腰旁窩切開看到移位的皺胃；剖檢的皺胃扭轉（皺胃、瘤網胃、十二指腸）；右腰旁窩切開看到 RDA，下行十二指腸在皺胃尾側。嚴重 LDA 的皺胃甚至可經直腸摸到（Figure 5-31 圖說）。</li>
+        <li>ping 的位置見<a href="#section-pe">第 2 節</a>。RDA 續發扭轉後出現迷走神經性消化不良，預後差（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=28">p.28</a>）。</li>
+      </ul>
+      <div class="figure"><img src="img/week09_非傳染性腸胃道疾病/gi_p031.jpg" alt="皺胃移位與扭轉：LDA 造成的肋骨外撐（Figure 5-31 A、B）、皺胃扭轉牛的「sprung」肋骨（Figure" loading="lazy"><div class="figure-caption">皺胃移位與扭轉：LDA 造成的肋骨外撐（Figure 5-31 A、B）、皺胃扭轉牛的「sprung」肋骨（Figure 5-41）、左腰旁窩切開看到的 LDA、剖檢的皺胃扭轉（A 皺胃、B 瘤網胃、C 十二指腸）、右腰旁窩切開看到的 RDA。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=31">p.31</a></div></div>
+      <p style="font-size:.9em; color:var(--fg-muted);">補充：皺胃移位的危險因子（產後 4–6 週、低血鈣、酮症、高精料、轉換期 DMI 下降）在<a href="week01_轉換期低血鈣與DCAD.html#section-syndrome">轉換期頁</a>有提到；這份講義沒有另外寫移位的文字頁。</p>
+      <h3>皺胃潰瘍 Abomasal Ulcers<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:18%;">項目</th><th>講義內容（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=32">p.32–35</a>）</th></tr></thead>
+          <tbody>
+            <tr><td>危險因子</td><td>以<strong>高水分玉米與玉米青貯</strong>為主的牛群</td></tr>
+            <tr><td>好發時期</td><td>最常見<strong>泌乳前 4–6 週</strong>；第二常見是<strong>分娩前</strong>（血漿<strong>皮質醇</strong>上升、心輸出量分流到胎兒使<strong>皺胃灌流下降</strong>）</td></tr>
+            <tr><td>分型</td><td>大多是<strong>出血型</strong>或<strong>穿孔型</strong>，偶爾兩者同時</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="figure"><img src="img/week09_非傳染性腸胃道疾病/gi_p032.jpg" alt="皺胃潰瘍：小穿孔潰瘍造成的局部腹膜炎、皺胃黏膜潰瘍與出血；右為出血性潰瘍造成的黑便。" loading="lazy"><div class="figure-caption">皺胃潰瘍：小穿孔潰瘍造成的局部腹膜炎、皺胃黏膜潰瘍與出血；右為出血性潰瘍造成的黑便。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=32">p.32</a></div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>穿孔型 Perforating</th><th>出血型 Bleeding</th></tr></thead>
+          <tbody>
+            <tr><td>症狀</td><td><strong>局部腹膜炎</strong>：類似<strong>創傷性網胃腹膜炎</strong>；<strong>瀰漫性腹膜炎</strong>：敗血性休克，類似<strong>嚴重大腸桿菌型乳房炎</strong></td><td><strong>少量出血最難診斷</strong>（症狀不明顯）；大量出血：<strong>體溫正常</strong>、明顯<strong>黑便（melena）</strong>、部分到完全厭食</td></tr>
+            <tr><td>診斷</td><td>症狀＋排除其他腹膜炎＋<strong>腹腔穿刺</strong>：<strong>WBC &gt; 5,000–6,000/µL</strong>、<strong>蛋白 &gt; 3.0 g/dL</strong></td><td><strong>黏膜蒼白、心跳快而有力、黑便、PCV 與蛋白低</strong></td></tr>
+            <tr><td>治療</td><td>局部腹膜炎：<strong>改飼料＋內科</strong>；瀰漫性腹膜炎：治療困難、成功率極低</td><td>危及生命，內科＋飼料調整；嚴重失血時<strong>輸全血 4–6 L（IV）</strong>是唯一能穩定的方法，加上<strong>等張晶體液（IV）</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="alert alert-danger"><div class="alert-label">禁忌</div><p><strong>皮質類固醇與 NSAIDs 禁用</strong>，會使潰瘍更嚴重（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=35">p.35</a>）。</p></div>
+      <div class="figure"><img src="img/week09_非傳染性腸胃道疾病/gi_p033.jpg" alt="出血性皺胃潰瘍：黑便（A）與蒼白黏膜（B，PCV 11%）。" loading="lazy"><div class="figure-caption">出血性皺胃潰瘍：黑便（A）與蒼白黏膜（B，PCV 11%）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=33">p.33</a></div></div>
+      <ul>
+        <li><strong>仔牛</strong>：原發性穿孔潰瘍 vs <strong>皺胃炎－潰瘍症候群</strong>（abomasitis-ulcer syndrome）——後者皺胃有<strong>液體與氣體脹大</strong>（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=34">p.34</a>）。仔牛皺胃症候群見<a href="week03_仔牛疾病.html#section-abomasal">仔牛疾病頁</a>。</li>
+        <li><a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=34">p.34</a> 照片：牛腹腔穿刺最常用的位置（Figure 5-59，腹部最低點附近）。</li>
+      </ul>
+      <footer class="note-footer">資料來源：《反芻動物疾病學》課程講義〈Noninfectious Diseases of the GI Tract〉<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=30">p.30–35</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- IMPACTION -->
+    <div class="section" id="section-impaction">
+      <div class="section-head"><div class="section-num">10</div><h2>皺胃阻塞 Abomasal Impaction</h2></div>
+      <p class="section-desc">續發性比原發性常見；最常見原因是 TRP 與穿孔性潰瘍造成的腹膜炎。外觀和迷走神經性消化不良一樣。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:18%;">項目</th><th>講義內容（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=36">p.36–38</a>）</th></tr></thead>
+          <tbody>
+            <tr><td>原發性</td><td>飼料<strong>纖維極粗</strong>，或<strong>異食癖（pica）</strong>吃下大量沙、果殼、石頭，或<strong>原因不明</strong></td></tr>
+            <tr><td><strong>續發性（較常見）</strong></td><td>幽門流出障礙：<strong>腹側迷走神經受傷</strong>、皺胃扭轉後的血管或神經損傷、腹腔沾黏、幽門腫塊或沾黏、<strong>淋巴肉瘤</strong></td></tr>
+            <tr><td><strong>最常見原因</strong></td><td><strong>創傷性網胃腹膜炎</strong>與<strong>穿孔性皺胃潰瘍</strong>造成的腹膜炎</td></tr>
+            <tr><td>症狀</td><td>不具特異性、同迷走神經性消化不良；<strong>下痢常見</strong>（只有液體能繞過阻塞流出）；腹脹＝左上、左下、右下；間歇性食慾、體重減輕、乳量下降</td></tr>
+            <tr><td>檢查</td><td>不同程度的<strong>代謝性鹼中毒</strong>（依 HCl 滯留或逆流到前胃的程度）；確診靠<strong>右側探查剖腹</strong>或<strong>左側剖腹＋瘤胃切開</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="figure"><img src="img/week09_非傳染性腸胃道疾病/gi_p036.jpg" alt="皺胃阻塞：手術中切開皺胃（Trichobezoar，毛球阻塞的仔牛皺胃）。" loading="lazy"><div class="figure-caption">皺胃阻塞：手術中切開皺胃（Trichobezoar，毛球阻塞的仔牛皺胃）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=36">p.36</a></div></div>
+      <h3>治療與預後<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>類型</th><th>預後</th><th>處置（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=38">p.38</a>）</th></tr></thead>
+          <tbody>
+            <tr><td>續發於<strong>任何腹膜炎</strong></td><td><strong>差</strong>（poor）</td><td>—</td></tr>
+            <tr><td><strong>神經受傷</strong>造成</td><td><strong>保留</strong>（guarded）</td><td>瀉劑、瘤胃促動劑、緩瀉飼料很少成功；<strong>咖啡 1 lb（約 0.45 kg）給入瘤胃</strong>對部分病例有幫助</td></tr>
+            <tr><td><strong>原因不明</strong>（idiopathic）</td><td>可能<strong>良好</strong></td><td><strong>右腰旁窩剖腹按摩</strong>皺胃＋瘤胃促動劑、咖啡（1 lb）或瀉劑，連續 <strong>2–5 天</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:.9em; color:var(--fg-muted);">補充：咖啡的作用講義沒有說明，可能與咖啡因刺激胃腸蠕動有關（推測）。</p>
+      <footer class="note-footer">資料來源：《反芻動物疾病學》課程講義〈Noninfectious Diseases of the GI Tract〉<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=36">p.36–38</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- SI -->
+    <div class="section" id="section-si">
+      <div class="section-head"><div class="section-num">11</div><h2>小腸阻塞 Obstructive Diseases of the Small Intestine</h2></div>
+      <p class="section-desc">最實用的一句：<strong>還在大量排便的牛，不是小腸阻塞</strong>。治療只有一條路：右側剖腹。</p>
+      <h3>原因<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>腸扭轉（volvulus、torsion）、腸套疊（intussusception）</strong>：原因多半不明，回頭看剖腹或剖檢才找到誘因（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=39">p.39</a>）。</li>
+        <li><strong>腸套疊：仔牛比成牛常見</strong>，可能和<strong>感染性下痢</strong>有關。</li>
+        <li><strong>腸繫膜根部完全扭轉</strong>：曾見於手術時<strong>放倒保定</strong>之後。</li>
+        <li><strong>腸管內阻塞</strong>：以<strong>出血性腸道症候群（hemorrhagic bowel syndrome, HBS）</strong>最常見；<strong>HBS 是小腸阻塞最常見的原因，病因不明</strong>（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=39">p.39</a>、<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=41">p.41</a>）。</li>
+      </ul>
+      <h3>臨床症狀<span class="lv lv-must">必考</span></h3>
+      <ol>
+        <li><strong>急性</strong>厭食、消化道停滯</li>
+        <li>腹脹，尤其<strong>右下腹</strong></li>
+        <li>腹痛（colic）</li>
+        <li><strong>沒有糞便</strong></li>
+        <li>右下腹衝擊觸診與聽診有積液腸管</li>
+        <li>直腸或超音波找到<strong>擴張的小腸環</strong></li>
+        <li>脫水、精神、心跳<strong>持續惡化</strong>（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=40">p.40</a>）</li>
+      </ol>
+      <div class="alert alert-success"><div class="alert-label">重點：兩個星號</div><p>★ <strong>代謝性鹼中毒</strong>：遠端小腸阻塞<strong>輕微</strong>，<strong>十二指腸阻塞嚴重</strong>（越靠近皺胃，HCl 越被困住）。<br>★ <strong>劇烈腹痛</strong>：腸繫膜根部扭轉、各種腸扭轉、遠端腸袢（distal flange）扭轉（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=40">p.40</a>）。</p></div>
+      <h3>診斷<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>直腸檢查摸到擴張的小腸環是診斷關鍵</strong>；有時可摸到緊繃的腸繫膜帶、扭轉或套疊（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=41">p.41</a>）。</li>
+        <li><strong>超音波</strong>：成牛與仔牛都重要，擴張的小腸在<strong>右腰旁窩</strong>容易看到。</li>
+      </ul>
+      <div class="figure"><img src="img/week09_非傳染性腸胃道疾病/gi_p041.jpg" alt="出血性腸道症候群：腹痛牛排出的血便（Figure 5-76，這頭牛血便不到 12 小時，經輸液與 flunixin 治療" loading="lazy"><div class="figure-caption">出血性腸道症候群：腹痛牛排出的血便（Figure 5-76，這頭牛血便不到 12 小時，經輸液與 flunixin 治療後恢復）、手術中的擴張小腸、空腸出血症候群（JHS）右腰旁窩站立剖腹看到充滿血的空腸。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=41">p.41</a></div></div>
+      <h3>鑑別診斷（會腹痛的病）<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>鑑別</th><th>重點（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=42">p.42</a>）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>單純消化不良</strong>（小腸積氣積液）</td><td><strong>最主要</strong>的鑑別；<strong>有大量排便的牛不是小腸阻塞</strong></td></tr>
+            <tr><td>急性腎盂腎炎、腎或輸尿管結石</td><td>泌尿道疼痛也會腹痛</td></tr>
+            <tr><td>盲腸擴張或扭轉</td><td>輕到中度腹痛；腹脹在<strong>右上與右下</strong>；<strong>直腸檢查可確診</strong></td></tr>
+            <tr><td><strong>子宮扭轉</strong></td><td>懷孕中期或末期，輕度腹痛合併<strong>後肢踏步</strong></td></tr>
+            <tr><td>腸繫膜血腫</td><td>也可能表現急性腹痛</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>治療<span class="lv lv-must">必考</span></h3>
+      <p><strong>唯一治療是右側探查剖腹</strong>，找出位置異常並矯正；牛的小腸手術即使條件最好也很困難，出現併發症或需要<strong>腸切除</strong>時常需要訓練有素的助手或多位外科醫師（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=43">p.43</a>）。</p>
+      <div class="figure"><img src="img/week09_非傳染性腸胃道疾病/gi_p043.jpg" alt="小腸切除示意：用腸鉗夾住正常腸管與病變段（Diseased）。" loading="lazy"><div class="figure-caption">小腸切除示意：用腸鉗夾住正常腸管與病變段（Diseased）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=43">p.43</a></div></div>
+      <footer class="note-footer">資料來源：《反芻動物疾病學》課程講義〈Noninfectious Diseases of the GI Tract〉<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=39">p.39–43</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- CECUM -->
+    <div class="section" id="section-cecum">
+      <div class="section-head"><div class="section-num">12</div><h2>盲腸擴張與扭轉 Cecal Dilatation and Volvulus</h2></div>
+      <p class="section-desc">直腸檢查「手腕一進去就摸到」；內科或開刀看五個條件；<strong>預後好</strong>。</p>
+      <h3>機轉與流行病學<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>單純擴張：盲腸積氣積液，<strong>盲端（apex）往骨盆入口方向上升</strong>（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=44">p.44</a>）。</li>
+        <li>再脹大 → 盲腸旋轉，<strong>從右側看多為順時針</strong>。</li>
+        <li>多數發生在<strong>泌乳早期</strong>，和代謝疾病、皺胃移位的高峰同時；但任何泌乳或懷孕階段都可能。</li>
+        <li>原因和皺胃移位的理論類似：盲腸和皺胃一樣會產生 <strong>VFA</strong>；高精料與青貯提供大量受質；<strong>低血鈣、內毒素血症</strong>（續發於子宮炎或乳房炎）或消化不良造成腸道停滯，進一步促成擴張（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=45">p.45</a>）。</li>
+      </ul>
+      <div class="figure"><img src="img/week09_非傳染性腸胃道疾病/gi_p044.jpg" alt="盲腸擴張與扭轉示意：盲端往骨盆方向移動與旋轉；下圖為右腰旁窩看到的擴張盲腸。" loading="lazy"><div class="figure-caption">盲腸擴張與扭轉示意：盲端往骨盆方向移動與旋轉；下圖為右腰旁窩看到的擴張盲腸。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=44">p.44</a></div></div>
+      <h3>症狀與診斷<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>食慾差、<strong>糞便減少</strong>、腹脹、腹痛（後肢踏步、踢腹）（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=46">p.46</a>）。</li>
+        <li><strong>直腸檢查是診斷關鍵</strong>：擴張的盲腸在<strong>右後腹</strong>很容易摸到，盲端常朝向<strong>骨盆入口</strong>，<strong>手腕一進直腸就摸到</strong>盲腸或上行結腸。</li>
+      </ul>
+      <div class="figure"><img src="img/week09_非傳染性腸胃道疾病/gi_p046.jpg" alt="直腸觸診示意：盲腸擴張時盲端在骨盆入口附近即可摸到（縱切面與橫切面）。" loading="lazy"><div class="figure-caption">直腸觸診示意：盲腸擴張時盲端在骨盆入口附近即可摸到（縱切面與橫切面）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=46">p.46</a></div></div>
+      <h3>內科或手術<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>條件</th><th>適合內科（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=47">p.47</a>）</th><th>需要手術（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=48">p.48</a>）</th></tr></thead>
+          <tbody>
+            <tr><td>心跳</td><td><strong>正常</strong></td><td><strong>上升</strong></td></tr>
+            <tr><td>糞便與食慾</td><td><strong>還有</strong>一些糞便與食慾（通常對粗料）</td><td>很少或沒有</td></tr>
+            <tr><td>脫水</td><td>輕微或沒有</td><td>可測到脫水</td></tr>
+            <tr><td>腹脹與直腸所見</td><td>輕到中度，<strong>盲端在骨盆入口摸得到</strong></td><td>中到重度，<strong>盲腸與近端結腸非常脹</strong></td></tr>
+            <tr><td>其他</td><td>可能有低血鈣（容易治療）</td><td><strong>腹痛</strong></td></tr>
+            <tr><td>處置</td><td>每日瀉劑－瘤胃促動劑、需要時給鈣、治療併發的酮症、子宮炎、乳房炎</td><td><strong>右腰旁窩剖腹</strong>＋<strong>盲腸切開（typhlotomy）或盲腸切除（typhlectomy）</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="alert alert-success"><div class="alert-label">重點</div><p>盲腸擴張－扭轉的<strong>預後良好</strong>（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=48">p.48</a>）。和小腸阻塞（只能開刀、手術困難）相比，是腹痛鑑別裡「比較好處理」的一個。</p></div>
+      <footer class="note-footer">資料來源：《反芻動物疾病學》課程講義〈Noninfectious Diseases of the GI Tract〉<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=44">p.44–48</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- COMPARE -->
+    <div class="section" id="section-compare">
+      <div class="section-head"><div class="section-num">13</div><h2>鑑別比較</h2></div>
+      <p class="section-desc">把整份講義壓成三張表：酸鹼、腹部輪廓與 ping、內科 vs 手術。</p>
+      <h3>酸鹼與電解質<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>疾病</th><th>講義寫的酸鹼／電解質</th><th>頁碼</th></tr></thead>
+          <tbody>
+            <tr><td>單純消化不良（瘤胃）</td><td>只有<strong>低血鈣</strong></td><td><a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=7">p.7</a></td></tr>
+            <tr><td>單純消化不良（小腸）</td><td><strong>低血鈣＋低血氯</strong></td><td><a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=7">p.7</a></td></tr>
+            <tr><td>中重度消化不良</td><td>低血鈣一定有；酸鹼依乳酸程度；可能氮血症</td><td><a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=9">p.9</a></td></tr>
+            <tr><td><strong>急性乳酸酸中毒</strong></td><td><strong>代謝性酸中毒</strong>、嗜中性球減少與左移、明顯氮血症；瘤胃 pH 4.5–5.0</td><td><a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=12">p.12</a></td></tr>
+            <tr><td><strong>創傷性網胃腹膜炎</strong></td><td><strong>低氯、低鉀、代謝性鹼中毒</strong>（與停滯程度成正比）；瀰漫性腹膜炎可能低蛋白</td><td><a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=23">p.23</a></td></tr>
+            <tr><td>皺胃阻塞</td><td>不同程度<strong>代謝性鹼中毒</strong></td><td><a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=37">p.37</a></td></tr>
+            <tr><td>小腸阻塞</td><td>代謝性鹼中毒：<strong>遠端輕、十二指腸重</strong></td><td><a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=40">p.40</a></td></tr>
+            <tr><td>出血型皺胃潰瘍</td><td><strong>PCV 與蛋白低</strong></td><td><a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=34">p.34</a></td></tr>
+            <tr><td>穿孔型皺胃潰瘍</td><td>腹水 WBC &gt; 5,000–6,000/µL、蛋白 &gt; 3.0 g/dL</td><td><a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=34">p.34</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>腹部輪廓與 ping<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>疾病</th><th>從後方看</th><th>ping／觸診</th></tr></thead>
+          <tbody>
+            <tr><td>瘤胃鼓脹</td><td>左上（超過中線）</td><td>左腰旁窩鼓、瘤胃氣帽 ping</td></tr>
+            <tr><td>迷走神經性消化不良、皺胃阻塞</td><td><strong>左上＋左下＋右下</strong>（L 形）</td><td>—</td></tr>
+            <tr><td>小腸阻塞</td><td><strong>右下</strong></td><td>右下腹衝擊觸診有液體；直腸摸到擴張小腸環</td></tr>
+            <tr><td>盲腸擴張</td><td><strong>右上＋右下</strong></td><td>右腰旁窩背側 ping；直腸一進去就摸到</td></tr>
+            <tr><td>LDA</td><td>—</td><td>左側最後幾根肋骨區 ping；肋骨外撐</td></tr>
+            <tr><td>RDA ± 扭轉</td><td>—</td><td>右側肋弓到腰旁窩前方的大範圍 ping</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>內科 vs 手術（側別）<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>疾病</th><th>內科</th><th>手術</th></tr></thead>
+          <tbody>
+            <tr><td>急性消化不良</td><td>口服瀉劑－促動劑＋注射鈣</td><td>可能進展成乳酸酸中毒時瘤胃切開</td></tr>
+            <tr><td>乳酸酸中毒</td><td>灌洗＋MgO＋活性碳＋鈣＋IV 輸液</td><td>瘤胃切開</td></tr>
+            <tr><td>泡沫性鼓脹</td><td>界面活性劑、植物油（胃管）</td><td>嚴重進行性 → <strong>緊急瘤胃切開</strong></td></tr>
+            <tr><td>TRP</td><td>磁鐵＋抗生素＋限制活動</td><td><strong>左側</strong>剖腹＋瘤胃切開</td></tr>
+            <tr><td>迷走神經性消化不良</td><td>內科原因（咽部外傷、肺炎）做症狀治療</td><td><strong>左側</strong>探查剖腹＋瘤胃切開</td></tr>
+            <tr><td>皺胃阻塞</td><td>瀉劑、促動劑、咖啡（成功率低）</td><td><strong>右側</strong>剖腹按摩（原因不明者）</td></tr>
+            <tr><td>小腸阻塞</td><td>—</td><td><strong>只能右側</strong>探查剖腹</td></tr>
+            <tr><td>盲腸擴張</td><td>心跳正常、有排便者</td><td><strong>右側</strong>剖腹＋盲腸切開或切除</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>容易混淆的數字<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>數字</th><th>意義</th></tr></thead>
+          <tbody>
+            <tr><td>6 小時</td><td>吃精料後開始產乳酸</td></tr>
+            <tr><td>pH 4.5–5.0</td><td>急性乳酸酸中毒的瘤胃液</td></tr>
+            <tr><td>pH 6.5–7.0</td><td>乳酸酸中毒存活 24 小時後（緩衝與稀釋）</td></tr>
+            <tr><td>2–4 小時／6–8 小時</td><td>分開餵／TMR 的瘤胃 pH 最低點</td></tr>
+            <tr><td>2–6 週</td><td>酸中毒後出現蹄葉炎跛行</td></tr>
+            <tr><td>24–48 小時</td><td>消化不良的治療反應；也是異物從瘤胃到網胃的時間</td></tr>
+            <tr><td>30 分鐘</td><td>仔牛瘤胃誤飲乳後鼓脹出現</td></tr>
+            <tr><td>5–15 cm／2.5 cm</td><td>TRP 鐵絲長度／不會穿孔的短鐵絲</td></tr>
+            <tr><td>4–6 週</td><td>泌乳早期皺胃潰瘍最多</td></tr>
+            <tr><td>4–6 L</td><td>出血性皺胃潰瘍輸全血量</td></tr>
+            <tr><td>1 lb</td><td>活性碳（中重度消化不良）、咖啡（皺胃阻塞）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="note-footer">資料來源：整理自本講義各節。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- EXAM -->
+    <div class="section" id="section-exam">
+      <div class="section-head"><div class="section-num">14</div><h2>考試方向（推測）</h2></div>
+      <p class="section-desc">依講義紅字、星號與底線推測，不是考古題。許凱程老師期中考古「考古率高、愛考機轉」，可參考<a href="期中考古.html">期中考古頁</a>的出題型態。</p>
+      <div class="alert alert-success"><div class="alert-label">重點：期中考古出過的題</div><p>許凱程老師期中考 105 年（2016）考過：<strong>瘤胃過酸的病理機轉＋除蹄葉炎與肝膿瘍外至少四項影響（20%）</strong>、<strong>急性鼓脹：frothy vs free-gas、怎麼區分（插胃管）、free-gas 的病因（10%）</strong>；108 年也考過類似題。老師考古率高，這兩題對應本頁<a href="#section-lactic">第 4</a>、<a href="#section-sara">5</a>、<a href="#section-bloat">6 節</a>。原題與答案要點見<a href="期中考古.html#section-xu-ans">期中考古・許凱程答案要點</a>。</p></div>
+      <ul>
+        <li><strong>申論或簡答</strong>：乳酸酸中毒的致病機轉（精料 → <em>S. bovis</em> → D／L 乳酸 → pH → 脫水、瘤胃炎、門脈）；SARA 的後果；兩種鼓脹的原因、診斷、治療比較；TRP 的病因、症狀、檢查、治療、後遺症、預防；小腸阻塞的七個症狀與鑑別。</li>
+        <li><strong>選擇或是非</strong>：哪個病是代謝性酸中毒、哪個是低氯低鉀代謝性鹼中毒；泡沫性鼓脹能不能用胃管緩解；套管針是否禁忌；皺胃潰瘍禁用的藥；迷走神經性消化不良的心跳與腹部輪廓；量瘤胃 pH 的時間；盲腸扭轉方向與預後。</li>
+        <li><strong>情境題</strong>：給腹部輪廓或 ping 位置，問最可能的疾病；給「腹痛但大量排便」，問是不是小腸阻塞；給盲腸擴張的心跳、糞便、脫水，問要不要開刀。</li>
+        <li>英文講義：名詞要能中英對照（vagus indigestion、hardware disease、frothy bloat、ruminotoric、trocharization、typhlotomy）。</li>
+      </ul>
+      <footer class="note-footer">本節為個人推測，不代表實際考題。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="section" id="section-quiz">
+      <div class="section-head"><div class="section-num">15</div><h2>練習題</h2></div>
+      <p class="section-desc">先自己寫，再點開核對。</p>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q1. 輕度單純瘤胃消化不良，講義認為唯一預期會出現的生化異常是？</div>
+        <ul class="quiz-options"><li>(A) 低血鉀</li><li>(B) 低血鈣</li><li>(C) 代謝性酸中毒</li><li>(D) 低血氯</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain"><a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=7">p.7</a>：輕度瘤胃消化不良唯一預期的生化異常是低血鈣；小腸消化不良則常見低血鈣＋低血氯。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q2. 急性乳酸性瘤胃酸中毒中，把易發酵精料轉成乳酸的主要細菌是？</div>
+        <ul class="quiz-options"><li>(A) <em>Megasphaera elsdenii</em></li><li>(B) <em>Fusobacterium necrophorum</em></li><li>(C) <em>Streptococcus bovis</em></li><li>(D) <em>Escherichia coli</em></li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain"><a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=10">p.10</a>：<em>S. bovis</em> 是主要菌，且在 pH 4.5–5.0 仍存活繼續產酸。(A) 是乳酸利用菌（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=11">p.11</a> 圖），pH 下降時減少。(B) 是 SARA 後肝膿瘍常見菌（補充，講義未寫菌名）。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-tf">是非題</span>
+        <div class="quiz-q">Q3. 乳酸酸中毒的牛存活 24 小時後，瘤胃 pH 回到 6.5–7.0，表示瘤胃黏膜已經恢復，不需要再積極治療。</div>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：錯</div><p class="quiz-explain"><a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=13">p.13</a>：pH 回升是因為吞下的唾液緩衝與血漿稀釋；黏膜損傷在那時已經決定，治療可能無法改變。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q4. 一個餵 TMR 的牛群要量瘤胃 pH 評估 SARA，最適合的採樣時間是？</div>
+        <ul class="quiz-options"><li>(A) 餵前</li><li>(B) 餵後 2–4 小時</li><li>(C) 餵後 6–8 小時</li><li>(D) 餵後 12 小時</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain"><a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=15">p.15</a>：要抓 pH 最低點；分開餵 2–4 小時，TMR 6–8 小時。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q5. 下列何者「不是」講義列出的 SARA 牛群常見問題？</div>
+        <ul class="quiz-options"><li>(A) 肝膿瘍</li><li>(B) 乳脂下降</li><li>(C) 後腔靜脈栓塞症候群</li><li>(D) 乳脂上升、乳蛋白下降</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain"><a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=14">p.14</a>：SARA 造成乳脂<strong>下降</strong>，其餘還有皺胃疾病、DMI 波動、下痢、蹄葉炎。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q6. 一頭牛在苜蓿田放牧後急性左腹鼓脹，插胃管後氣體幾乎沒有排出。最可能的類型與首選處置是？</div>
+        <ul class="quiz-options"><li>(A) 游離氣體性鼓脹；經皮套管針穿刺</li><li>(B) 泡沫性鼓脹；經胃管灌入界面活性劑或植物油，嚴重者緊急瘤胃切開</li><li>(C) 游離氣體性鼓脹；注射鈣劑即可</li><li>(D) 泡沫性鼓脹；反覆插胃管放氣</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain"><a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=17">p.17</a>、<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=20">p.20</a>：豆科青草造成穩定泡沫，胃管無法緩解；用 Therabloat 或植物油打破泡沫，進行性嚴重者緊急瘤胃切開。套管針在乳牛原則上禁忌。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-tf">是非題</span>
+        <div class="quiz-q">Q7. 長度小於 2.5 cm 的短鐵絲、螺帽與墊圈，是創傷性網胃腹膜炎最常見的穿孔異物。</div>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：錯</div><p class="quiz-explain"><a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=21">p.21</a>：這些是常見的<strong>不穿孔</strong>異物；造成穿孔的多是 5–15 cm、一端有勾的鐵絲與鐵釘。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q8. 創傷性網胃腹膜炎的牛，血液最可能出現的變化是？</div>
+        <ul class="quiz-options"><li>(A) 高氯、高鉀、代謝性酸中毒</li><li>(B) 低氯、低鉀、代謝性鹼中毒</li><li>(C) 低鈉、高鉀、代謝性酸中毒</li><li>(D) 正常酸鹼</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain"><a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=23">p.23</a>：前胃與皺胃停滯 → HCl 滯留或逆流 → 低氯低鉀代謝性鹼中毒，嚴重度與停滯程度成正比。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q9. 迷走神經性消化不良的牛，從正後方看腹部輪廓與心跳的典型組合是？</div>
+        <ul class="quiz-options"><li>(A) 只有左上脹；心搏過速</li><li>(B) 左上、左下、右下脹（L 形瘤胃）；心搏過緩</li><li>(C) 兩側下半部對稱脹；心跳正常</li><li>(D) 右上、右下脹；心搏過速</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain"><a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=26">p.26</a>：L 形瘤胃；心跳約 60 次/分，反射性逆行刺激迷走神經。(C) 為腹水、(D) 較像盲腸擴張。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q10. 出血性皺胃潰瘍的牛，下列處置何者「不適當」？</div>
+        <ul class="quiz-options"><li>(A) 調整飼料</li><li>(B) 嚴重失血時輸全血 4–6 L</li><li>(C) 給予 NSAIDs 止痛</li><li>(D) 等張晶體液 IV</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain"><a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=35">p.35</a>：皮質類固醇與 NSAIDs 禁用，會讓潰瘍更嚴重。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q11. 穿孔型皺胃潰瘍的腹腔穿刺液，講義寫的典型數值是？</div>
+        <ul class="quiz-options"><li>(A) WBC &lt; 1,000/µL、蛋白 &lt; 2.5 g/dL</li><li>(B) WBC &gt; 5,000–6,000/µL、蛋白 &gt; 3.0 g/dL</li><li>(C) WBC 正常、蛋白 &gt; 5 g/dL</li><li>(D) 只看 PCV 是否下降</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain"><a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=34">p.34</a>。PCV 與蛋白下降是<strong>出血型</strong>的診斷依據。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-tf">是非題</span>
+        <div class="quiz-q">Q12. 一頭腹痛的牛仍排出大量糞便，仍應優先懷疑小腸阻塞並立即手術。</div>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：錯</div><p class="quiz-explain"><a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=42">p.42</a>：有大量排便的牛不是小腸阻塞；最主要的鑑別是單純消化不良（小腸積氣積液）。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q13. 下列哪一項符合「盲腸擴張適合內科治療」的條件？</div>
+        <ul class="quiz-options"><li>(A) 心跳上升、明顯脫水</li><li>(B) 心跳正常、還有些糞便與食慾、盲端在骨盆入口摸得到</li><li>(C) 盲腸與近端結腸非常脹、腹痛</li><li>(D) 完全無糞便</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain"><a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=47">p.47–48</a>：(A)(C)(D) 都是需要右腰旁窩剖腹（盲腸切開或切除）的指標。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-saq">簡答題（劑量換算）</span>
+        <div class="quiz-q">Q14. 講義寫乳酸酸中毒灌洗後給「2–4 quarts 的氧化鎂乳」、每次灌洗「10–20 gallons 清水」。請換算成公升（1 quart ≈ 0.95 L、1 gallon ≈ 3.8 L），並寫出給藥途徑。</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">MgO 乳：2 × 0.95 ≈ <strong>1.9 L</strong> 到 4 × 0.95 ≈ <strong>3.8 L</strong>，經胃管 <strong>PO</strong>。灌洗：10 × 3.8 ＝ <strong>38 L</strong> 到 20 × 3.8 ＝ <strong>76 L</strong>，要灌洗<strong>數次</strong>且回流順暢（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=13">p.13</a>）。換算係數為整理時加上。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-vignette">臨床情境題</span>
+        <div class="quiz-q">Q15.【臨床情境】一頭懷孕 8 個月的荷蘭乳牛，昨天突然完全不吃、乳量幾乎歸零。體溫 39.3°C，瘤胃蠕動減少、輕度鼓脹，壓迫劍狀軟骨後方時會呻吟、拱背。血液檢查 Cl⁻ 偏低、K⁺ 偏低、HCO₃⁻ 上升。請問：(1) 最可能診斷與為什麼懷孕末期是危險因子？(2) 酸鹼異常的原因？(3) 最有幫助的影像檢查？(4) 內科與手術處置？(5) 最需要擔心的後遺症與預防？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain"><strong>(1)</strong> <strong>創傷性網胃腹膜炎（急性局部型）</strong>：突然完全厭食、停乳、前腹痛（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=22">p.22</a>）；懷孕最後三分之一，子宮像鐘擺壓迫瘤網胃，促使異物穿孔（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=21">p.21</a>）。<br><strong>(2)</strong> 前胃與皺胃停滯 → 低氯低鉀代謝性鹼中毒（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=23">p.23</a>）。<br><strong>(3)</strong> 腹部超音波、網胃 X 光（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=23">p.23</a>）。<br><strong>(4)</strong> 口服磁鐵（PO）＋全身性抗生素＋限制活動，支持療法（口服輸液、促動劑、鈣、電解質）；經濟價值高 → 立即左側剖腹＋瘤胃切開取出異物並引流膿瘍（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=24">p.24</a>）。<br><strong>(5)</strong> 敗血性心包炎；網胃膿瘍 → 迷走神經性消化不良（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=25">p.25</a>）。預防：配種年齡女牛（或 1 歲）與年輕公牛給予預防性磁鐵。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-vignette">臨床情境題</span>
+        <div class="quiz-q">Q16.【臨床情境】某牧場上週換了一批磨得很細的玉米精料，今天有一頭乳牛完全不吃、脫水、心跳 110、呼吸 64、體溫 37.8°C、皮膚冰冷、下痢，瘤胃有晃水聲但完全不動。請問：(1) 最可能診斷？(2) 要做什麼檢查、預期結果？(3) 治療步驟與注意事項？(4) 牧場其他牛幾週後可能出現什麼問題？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain"><strong>(1)</strong> 猛爆性急性乳酸性瘤胃酸中毒（grain overload）（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=10">p.10–11</a>）：心跳 90–120、呼吸 50–80、體溫偏低、瘤胃晃水聲且停滯。<br><strong>(2)</strong> 胃管或左腰旁窩穿刺取瘤胃液：pH 4.5–5.0；血液：代謝性酸中毒、嗜中性球減少與左移、明顯氮血症（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=12">p.12</a>）。<br><strong>(3)</strong> 決定內科或瘤胃切開；10–20 gallons 清水灌洗數次 → 胃管灌 MgO 乳 2–4 quarts、活性碳、瘤胃促動劑 → 鈣劑與 IV 輸液；<strong>不要讓牠狂喝水</strong>，瘤胃恢復活動後再自由飲水（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=13">p.13</a>）。<br><strong>(4)</strong> 2–6 週後的蹄葉炎跛行（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=8">p.8</a>）；整群若長期精料偏高 → SARA：肝膿瘍、乳脂下降、皺胃疾病（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=14">p.14</a>）。</p></details>
+      </div>
+      <footer class="note-footer">練習題依本講義內容自擬，非考古題。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  abstract: '大方向與重點摘要',
+  pe: '檢查前：輪廓與 ping',
+  indigestion: '急性消化不良',
+  lactic: '急性乳酸酸中毒',
+  sara: '亞急性瘤胃酸中毒 SARA',
+  bloat: '瘤胃鼓脹',
+  hardware: '創傷性網胃腹膜炎',
+  vagus: '迷走神經性消化不良',
+  abomasum: '皺胃移位與潰瘍',
+  impaction: '皺胃阻塞',
+  si: '小腸阻塞',
+  cecum: '盲腸擴張與扭轉',
+  compare: '鑑別比較',
+  exam: '考試方向',
+  quiz: '練習題',
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+</script>
+<div id="pdfPanel" aria-label="講義 PDF">
+  <div id="pdfDrag" title="拖曳調整寬度"></div>
+  <div class="pdfbar">
+    <strong id="pdfTitle">講義</strong>
+    <button type="button" id="pdfPrev" title="上一頁">‹</button>
+    <button type="button" id="pdfNext" title="下一頁">›</button>
+    <a id="pdfNewTab" href="#" target="_blank" rel="noopener" title="在新分頁開啟">↗</a>
+    <button type="button" id="pdfClose" title="關閉">✕</button>
+  </div>
+  <iframe id="pdfFrame" title="講義 PDF"></iframe>
+</div>
+<script>
+(function () {
+  var panel = document.getElementById('pdfPanel'), frame = document.getElementById('pdfFrame');
+  var cur = { file: '', page: 1 };
+  function show(file, page) {
+    cur.file = file; cur.page = page;
+    var url = file + '#page=' + page;
+    // 同一份 PDF 只改 #page 時 Safari 不會跳頁，先清空再載入
+    if (frame.dataset.file === file) { frame.src = 'about:blank'; setTimeout(function () { frame.src = url; }, 30); }
+    else { frame.src = url; frame.dataset.file = file; }
+    document.getElementById('pdfTitle').textContent = '講義 p.' + page;
+    document.getElementById('pdfNewTab').href = url;
+    document.body.classList.add('pdf-open');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.pdf-link, a.pdf-open-link');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    var m = a.getAttribute('href').match(/^(.*?)(?:#page=(\d+))?$/);
+    show(m[1], parseInt(m[2] || '1', 10));
+  });
+  document.getElementById('pdfClose').onclick = function () { document.body.classList.remove('pdf-open'); };
+  document.getElementById('pdfPrev').onclick = function () { if (cur.page > 1) show(cur.file, cur.page - 1); };
+  document.getElementById('pdfNext').onclick = function () { show(cur.file, cur.page + 1); };
+  var drag = document.getElementById('pdfDrag');
+  drag.addEventListener('mousedown', function (e) {
+    e.preventDefault(); document.body.classList.add('pdf-dragging');
+    function mv(ev) { var w = Math.min(Math.max(window.innerWidth - ev.clientX, 320), window.innerWidth - 360); document.documentElement.style.setProperty('--pdfw', w + 'px'); }
+    function up() { document.body.classList.remove('pdf-dragging'); removeEventListener('mousemove', mv); removeEventListener('mouseup', up);
+      try { localStorage.setItem('pdfw', getComputedStyle(document.documentElement).getPropertyValue('--pdfw')); } catch (_) {} }
+    addEventListener('mousemove', mv); addEventListener('mouseup', up);
+  });
+  try { var w = localStorage.getItem('pdfw'); if (w) document.documentElement.style.setProperty('--pdfw', w); } catch (_) {}
+})();
+</script>
+
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+
+</body>
+</html>

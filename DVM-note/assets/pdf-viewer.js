@@ -166,6 +166,26 @@ body.pv-open .pagewrap{margin-right:50vw}
   }
 
   $('pvIn').onclick = () => rezoom(1); $('pvOut').onclick = () => rezoom(-1);
+  /* 觸控板捏合縮放（Chrome／Edge／Firefox：ctrl+wheel；Safari：gesture 事件）：先直接拉伸頁面，停手後再以新倍率重畫 */
+  let pinchT = 0, g0 = 1;
+  function pinch(ns, cx, cy) {
+    if (!doc || !pages.length) return;
+    ns = Math.min(4, Math.max(0.5, ns)); if (Math.abs(ns - scale) < 1e-4) return;
+    const r = ns / scale, x = scroller.scrollLeft + cx, y = scroller.scrollTop + cy;
+    scale = ns; const w = baseWidth() * scale;
+    pages.forEach(d => { const k = d.offsetHeight / d.offsetWidth; d.style.width = w + 'px'; d.style.height = (w * k) + 'px'; });
+    scroller.scrollLeft = x * r - cx; scroller.scrollTop = y * r - cy;
+    clearTimeout(pinchT);
+    pinchT = setTimeout(() => { rendered.clear(); io.disconnect(); pages.forEach(d => io.observe(d)); }, 200);
+  }
+  function relPt(e) { const b = scroller.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
+  scroller.addEventListener('wheel', e => {
+    if (!e.ctrlKey) return; e.preventDefault();
+    const dy = Math.max(-25, Math.min(25, e.deltaY)), c = relPt(e); pinch(scale * Math.exp(-dy * 0.008), c[0], c[1]);
+  }, { passive: false });
+  scroller.addEventListener('gesturestart', e => { e.preventDefault(); g0 = scale; }, { passive: false });
+  scroller.addEventListener('gesturechange', e => { e.preventDefault(); const c = relPt(e); pinch(g0 * e.scale, c[0], c[1]); }, { passive: false });
+  scroller.addEventListener('gestureend', e => e.preventDefault(), { passive: false });
   $('pvClose').onclick = () => { pv.classList.remove('open'); document.body.classList.remove('pv-open'); };
   $('pvToc').onclick = () => { side.classList.toggle('open'); $('pvToc').classList.toggle('on'); if (doc) { const p = currentPage(); buildPages(); requestAnimationFrame(() => goto(p, false)); } };
   $('pvPg').addEventListener('keydown', e => { if (e.key === 'Enter' && doc) { goto(parseInt(e.target.value, 10) || 1, false); e.target.blur(); } });

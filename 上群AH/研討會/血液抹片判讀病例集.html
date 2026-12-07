@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>血液抹片判讀病例集 - 上群動物醫院</title>
+<link rel="stylesheet" href="../assets/nav.css?v=3">
+<link rel="stylesheet" href="../assets/ah.css?v=6">
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="上群動物醫院" class="brand-logo">
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../" data-current="研討會"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../index.html">上群動物醫院 首頁</a>
+      <span class="sep">›</span>
+      <a href="../FASAVA2026/index.html#1031">FASAVA 2026</a>
+      <span class="sep">›</span>
+      <span class="current">血液抹片判讀病例集</span>
+    </div>
+
+    <div class="page-head">
+      <h1 class="page-title">血液抹片判讀病例集：CBC 加抹片改變診斷的 11 個病例</h1>
+      <p class="page-subtitle">FeLV 貓的腹水不是 FIP、而是細菌性腹膜炎；看起來像小淋巴球其實是淋巴母細胞；子宮蓄膿術後 PCV 不升原來是續發 IHA；東京醫院錯過的焦蟲；騎士犬的假性血小板減少；FIV 貓的免疫性嗜中性球減少背後的腎淋巴瘤（FASAVA 2026 Takuo Ishida 第 2 講）。</p>
+    </div>
+    <div class="pagehead__actions">
+      <a class="btn fig-link" href="../../研討會講義/FASAVA2026/Ishida_L4_CBC_Smear_2_Cases.pdf#page=1" data-label="第2講 p.1">📄 第2講投影片（184 張）</a>
+    </div>
+    <div class="fas-sources" data-sessions="1031|F|4"></div>
+
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">場次</div><div class="meta-value">FASAVA 2026 台北｜10/31（六）F 廳 臨床病理學（Clinical pathology）第 4 節 16:00–17:30（英語）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">Ishida 投影片（184 張）；沒有錄音；講者聲明無利益衝突</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-03</div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">依投影片整理；判讀原則見第 1 講：<a href="血液抹片判讀-白血球紅血球與血小板.html">血液抹片判讀：白血球、紅血球與血小板</a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 重點摘要</a>
+    <div class="section-label">發炎與感染</div>
+    <a onclick="showSection('peritonitis')" id="nav-peritonitis"><span class="nav-icon">🐈</span> 病例 1：FeLV 貓的腹水</a>
+    <a onclick="showSection('pyometra')" id="nav-pyometra"><span class="nav-icon">🐕</span> 病例 4b：子宮蓄膿術後的 IHA</a>
+    <a onclick="showSection('babesia')" id="nav-babesia"><span class="nav-icon">🦠</span> 病例 8：被當成 IHA 的焦蟲</a>
+    <div class="section-label">腫瘤</div>
+    <a onclick="showSection('lgl')" id="nav-lgl"><span class="nav-icon">🧬</span> 病例 2：貓腸道大顆粒淋巴球淋巴瘤</a>
+    <a onclick="showSection('myeloma')" id="nav-myeloma"><span class="nav-icon">📊</span> 病例 3：貓多發性骨髓瘤</a>
+    <a onclick="showSection('lymphoma')" id="nav-lymphoma"><span class="nav-icon">🔬</span> 病例 4：臘腸犬多中心型淋巴瘤第 5 期</a>
+    <a onclick="showSection('all')" id="nav-all"><span class="nav-icon">⚠️</span> 病例 5：看起來像小淋巴球的淋巴母細胞</a>
+    <a onclick="showSection('mct')" id="nav-mct"><span class="nav-icon">🔴</span> 病例 6：嗜酸性球增多與內臟肥大細胞瘤</a>
+    <div class="section-label">其他</div>
+    <a onclick="showSection('cavalier')" id="nav-cavalier"><span class="nav-icon">🩹</span> 病例 7：騎士犬的假性血小板減少</a>
+    <a onclick="showSection('nrima')" id="nav-nrima"><span class="nav-icon">🦴</span> 病例 9：貓非再生性 IHA</a>
+    <a onclick="showSection('fiv')" id="nav-fiv"><span class="nav-icon">⚪</span> 病例 10：FIV 貓的嗜中性球減少與腎淋巴瘤</a>
+    <div class="section-label">複習</div>
+    <a onclick="showSection('lessons')" id="nav-lessons"><span class="nav-icon">✅</span> 從病例學到的判讀原則</a>
+    <a onclick="showSection('glossary')" id="nav-glossary"><span class="nav-icon">🔤</span> 縮寫與名詞對照</a>
+    <a onclick="showSection('quiz')" id="nav-quiz"><span class="nav-icon">📝</span> 練習題</a>
+    <a onclick="showSection('references')" id="nav-references"><span class="nav-icon">📖</span> 參考資料</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>重點摘要 <span style="font-weight:400;font-size:.62em;opacity:.75;">Key points</span></h2></div>
+      <h3 style="margin:4px 0 10px;">臨床速覽：看完這堂，臨床要改什麼</h3>
+      <div class="glance">
+        <div class="card"><h4>病例一覽</h4><ul style="margin:6px 0 0;padding-left:1.1em;line-height:1.6;font-size:.88em;">
+          <li>1 FeLV 貓腹水：細菌性腹膜炎，不是 FIP</li>
+          <li>2 貓腸道大顆粒淋巴球淋巴瘤</li>
+          <li>3 貓 IgG 型多發性骨髓瘤</li>
+          <li>4 臘腸犬 B 細胞淋巴瘤第 5 期</li>
+          <li>4b 柯基子宮蓄膿術後續發 IHA</li>
+          <li>5 拉布拉多 T 淋巴母細胞白血病</li>
+          <li>6 馬爾濟斯內臟肥大細胞瘤</li>
+          <li>7 騎士犬假性血小板減少</li>
+          <li>8 貴賓犬焦蟲（被當成 IHA）</li>
+          <li>9 貓非再生性 IHA</li>
+          <li>10 FIV 貓免疫性嗜中性球減少與腎淋巴瘤</li>
+        </ul></div>
+        <div class="card"><h4>病患身上的警訊</h4><ul style="margin:6px 0 0;padding-left:1.1em;line-height:1.75;font-size:.92em;">
+          <li><strong>生病的動物淋巴球正常或偏高</strong>（應該要有壓力性淋巴球減少）→ 想到艾迪森氏症、免疫疾病、淋巴球腫瘤。</li>
+          <li>再生性貧血但 PCV 不升 → 還在流失或破壞。</li>
+          <li>嗜中性球增加加左移但<strong>沒有毒性變化</strong> → 不一定是感染，可能是免疫疾病。</li>
+          <li>嗜酸性球明顯增加加腹部腫塊 → 想到肥大細胞瘤、T 細胞淋巴瘤。</li>
+        </ul></div>
+        <div class="card"><h4>流程上的錯誤</h4><ul style="margin:6px 0 0;padding-left:1.1em;line-height:1.75;font-size:.92em;">
+          <li>貧血病患沒看抹片、沒做分類（「這不是 CBC」）。</li>
+          <li>沒問旅遊史（從沖繩搬來的狗）。</li>
+          <li>IHA 治療太激進。</li>
+          <li>抗生素試驗 48–72 小時沒反應，就該早點做骨髓檢查。</li>
+        </ul></div>
+      </div>
+      <h3 style="margin:18px 0 10px;">五個重點</h3>
+      <div class="alert alert-info"><div class="alert-label">重點</div>
+        <ul style="margin:8px 0 0 0;padding-left:1.2em;line-height:1.85;">
+          <li><strong>FCoV PCR 陽性不等於 FIP：</strong>FeLV 陽性貓的腹水 FCoV PCR 陽性，原本懷疑濕式 FIP；但血液有左移與毒性變化、腹水細胞多且嗜中性球有毒性變化，不像 FIP，而是慢性活動性細菌性腹膜炎（可能腸道小穿孔讓腸道冠狀病毒漏進腹水）。抗生素後腹水消失，停藥就復發。</li>
+          <li><strong>「很多小淋巴球」要看清楚：</strong>拉布拉多的淋巴球 91,300/µL，看起來像小淋巴球；細看是小到中型、染色質不成熟、有小核仁的淋巴母細胞，骨髓母細胞 &gt;90%，T 細胞前驅淋巴母細胞腫瘤。「淋巴母細胞」只用在前驅淋巴細胞，中心母細胞、免疫母細胞、間變性大細胞是周邊淋巴細胞的高惡性度淋巴瘤。</li>
+          <li><strong>子宮蓄膿術後 PCV 不升：</strong>網狀紅血球 380,000–410,000/µL、溶血、球形紅血球、左移但沒有毒性變化 → 子宮蓄膿續發的 IHA；嗜中性球增加是免疫疾病刺激骨髓（GM-CSF），不是持續感染。</li>
+          <li><strong>焦蟲被當成 IHA：</strong>東京的玩具貴賓溶血，沒看抹片就當非再生性 IHA，用了類固醇、cyclosporine、大劑量 methylprednisolone、輸血、人類免疫球蛋白；第 6 天才問出一個月前住沖繩，抹片看到 <i>Babesia gibsoni</i>，改用 atovaquone ＋ azithromycin 後 PCV 回升。</li>
+          <li><strong>先看抹片再下結論：</strong>騎士犬血小板 57,000/µL 是大血小板造成的假性減少；FIV 貓的嗜中性球減少，抗生素 72 小時沒反應後骨髓顯示顆粒球增生、周邊破壞（免疫性），之後又出現 IHA、ITP，最後找到腎淋巴瘤。</li>
+        </ul></div>
+      <div class="alert alert-warn"><div class="alert-label">資料來源</div><p>這堂<strong>沒有錄音</strong>，依投影片整理（184 張，一頁一張）。講者的病例編號有兩個「Case 4」，這頁把第二個寫成 4b。病例 1 的第一張理學檢查投影片和病例 3 完全相同，可能是誤植，這頁採用病例 1 的第二張（體重 5.85 kg、體溫 39.5°C）。</p></div>
+    </div>
+
+    <div class="section" id="section-peritonitis">
+      <div class="section-head"><div class="section-num">2</div><h2>病例 1：FeLV 貓的腹水 <span style="font-weight:400;font-size:.62em;opacity:.75;">Bacterial peritonitis, not FIP</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Ishida_L4_CBC_Smear_2_Cases.pdf#page=3" data-label="第2講 p.3">第2講 p.3–24</a></p>
+      <p>米克斯公貓（已去勢，年齡不詳），收容所貓（之前在外遊蕩），FeLV 陽性，2 週前驅過球蟲與曼氏裂頭絛蟲。10 天來活動力下降、噁心乾嘔；體重 5.85 kg、體溫 39.5°C、腹部膨大疑似有液體。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>日期</th><th>PCV</th><th>TP</th><th>WBC</th><th>桿狀核</th><th>分葉核</th><th>淋巴球</th><th>單核球</th></tr></thead>
+        <tbody>
+          <tr><td>3/13</td><td>27%</td><td>9.0</td><td>9,900</td><td>0</td><td>8,524</td><td>683</td><td>584</td></tr>
+          <tr><td>3/20</td><td>25%</td><td>7.6</td><td>12,400</td><td>595</td><td>8,469</td><td>2,629</td><td>719</td></tr>
+          <tr><td>4/22</td><td>21%</td><td>11.4</td><td>24,800</td><td>620</td><td>19,741</td><td>2,951</td><td>1,488</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><strong>腹水：</strong>黃色、稍混濁，TP 4.4 g/dL、比重 1.036，嗜中性球與巨噬細胞；血清蛋白電泳懷疑多株性高球蛋白；<strong>腹水 FCoV PCR 陽性</strong> → 主治醫師先懷疑濕式 FIP。</li>
+        <li><strong>重看血液：</strong>3/20 出現左移與毒性變化，暗示細菌感染，<strong>這不是 FIP 典型的表現</strong>。</li>
+        <li><strong>重看腹水：</strong>比 FIP 腹水細胞多、嗜中性球有毒性變化 → 慢性活動性細菌性腹膜炎？腸道小穿孔？腸道冠狀病毒漏進腹水？</li>
+        <li><strong>處置與結果：</strong>積極抗生素治療後腹水消失、貓恢復活力；停抗生素後腹水復發。4/22 嗜中性球增加加左移、TP 11.4。</li>
+        <li><strong>評估：</strong>很可能是細菌感染，可能與 FeLV 免疫抑制有關，可能需要手術。</li>
+      </ul>
+      <figure class="figure">
+        <img src="img/ishida_cbc2/I4_p12.jpg" alt="血液中的毒性桿狀核" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>血液中的毒性桿狀核</strong>　3/20 的抹片：桿狀核，細胞質嗜鹼性（毒性變化）；背景有鋸齒狀紅血球。</figcaption>
+        <div class="figure-source">來源：Takuo Ishida，FASAVA 2026 <a class="fig-link" href="../../研討會講義/FASAVA2026/Ishida_L4_CBC_Smear_2_Cases.pdf#page=12" data-label="第2講 p.12">第2講投影片 12</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <figure class="figure">
+        <img src="img/ishida_cbc2/I4_p16.jpg" alt="腹水細胞學" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>腹水細胞學</strong>　大量嗜中性球與巨噬細胞，細胞量比典型 FIP 腹水多。</figcaption>
+        <div class="figure-source">來源：Takuo Ishida，FASAVA 2026 <a class="fig-link" href="../../研討會講義/FASAVA2026/Ishida_L4_CBC_Smear_2_Cases.pdf#page=16" data-label="第2講 p.16">第2講投影片 16</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+    </div>
+
+    <div class="section" id="section-pyometra">
+      <div class="section-head"><div class="section-num">3</div><h2>病例 4b：子宮蓄膿術後的 IHA <span style="font-weight:400;font-size:.62em;opacity:.75;">IHA secondary to pyometra</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Ishida_L4_CBC_Smear_2_Cases.pdf#page=71" data-label="第2講 p.71">第2講 p.71–85</a></p>
+      <p>11 歲未絕育母柯基，12 kg；陰道分泌物，2 個月前發情；體溫 39.9°C、腹部膨大、陰門流膿；X 光見擴大的子宮角 → 子宮蓄膿，卵巢子宮切除。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>時間</th><th>PCV</th><th>TP</th><th>WBC</th><th>桿狀核</th><th>分葉核</th><th>網狀紅血球</th><th>抹片</th></tr></thead>
+        <tbody>
+          <tr><td>術前</td><td>38%</td><td>8.3</td><td>25,100</td><td>0</td><td>19,829</td><td>—</td><td>嗜中性球毒性變化</td></tr>
+          <tr><td>第 2 天</td><td>24%</td><td>5.0</td><td>47,000</td><td>1,880</td><td>41,830</td><td>35,000</td><td>毒性變化、再生性左移</td></tr>
+          <tr><td>第 5 天</td><td>23%</td><td>6.8</td><td>70,800</td><td>1,416</td><td>63,012</td><td>380,000</td><td>大小不一、溶血</td></tr>
+          <tr><td>第 6 天</td><td>24%</td><td>6.2</td><td>75,100</td><td>3,004</td><td>65,337</td><td>410,000</td><td>大小不一、溶血、球形紅血球</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><strong>問題：</strong>手術失血加上再生性貧血，但<strong>PCV 沒有上升</strong>；嗜中性球增加加左移；球形紅血球；溶血。是持續細菌感染？慢性出血？</li>
+        <li><strong>答案在抹片：</strong>左移但<strong>沒有毒性變化</strong>；球形紅血球（IHA）；網狀紅血球多（骨髓正常）。嗜中性球增加的原因是骨髓活化（GM-CSF），回應免疫疾病。</li>
+        <li><strong>評估：子宮蓄膿續發 IHA。</strong>可能機轉：對細菌抗原的抗體反應、抗生素吸附在紅血球上、壓力與免疫平衡改變。</li>
+      </ul>
+      <figure class="figure">
+        <img src="img/ishida_cbc2/I4_p81.jpg" alt="再生性貧血與球形紅血球" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>再生性貧血與球形紅血球</strong>　箭頭指球形紅血球（小、圓、沒有中央淡染區）；背景有多染性紅血球。</figcaption>
+        <div class="figure-source">來源：Takuo Ishida，FASAVA 2026 <a class="fig-link" href="../../研討會講義/FASAVA2026/Ishida_L4_CBC_Smear_2_Cases.pdf#page=81" data-label="第2講 p.81">第2講投影片 81</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+    </div>
+
+    <div class="section" id="section-babesia">
+      <div class="section-head"><div class="section-num">4</div><h2>病例 8：被當成 IHA 的焦蟲 <span style="font-weight:400;font-size:.62em;opacity:.75;">Babesia gibsoni</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Ishida_L4_CBC_Smear_2_Cases.pdf#page=130" data-label="第2講 p.130">第2講 p.130–153</a></p>
+      <p>2 歲已去勢公玩具貴賓，東京郊區的醫院。前一天開始沒活力、沒食慾、尿液有顏色；1 個月前打過五合一疫苗。4.5 kg、38.6°C、黏膜蒼白、心雜音。原醫院懷疑溶血性貧血（與疫苗有關？）。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>項目</th><th>結果</th></tr></thead>
+        <tbody>
+          <tr><td>CBC</td><td>RBC 2.41 × 10⁶/µL、PCV 18%、Hb 5.7、MCV 75.1、MCHC 31.5、WBC 13,800、血小板 90,000；<strong>沒有分類計數、沒有看抹片</strong>（講者：「這不是 CBC」）</td></tr>
+          <tr><td>生化</td><td>BUN 29.7、肌酸酐 0.6、TBil 0.7 mg/dL、ALP 152；其他大致正常（講者：「他們喜歡生化，因為是自動的」）</td></tr>
+          <tr><td>尿檢</td><td>比重 1.054、膽紅素 +++、潛血 +++、蛋白 +、沉渣有脂肪滴</td></tr>
+          <tr><td>X 光</td><td>輕度脾腫大</td></tr>
+        </tbody>
+      </table></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>時間</th><th>PCV</th><th>原醫院的處置</th></tr></thead>
+        <tbody>
+          <tr><td>第 1 天</td><td>18%</td><td>暫定非再生性 IHA；送 Coombs；prednisolone 2 mg/kg SC、cyclosporine 5 mg/kg PO、famotidine 0.5 mg/kg SC</td></tr>
+          <tr><td>第 2 天</td><td>19.5%</td><td>PCV 沒上升，判斷無效，改「更積極」：methylprednisolone sodium succinate 30 mg/kg IV</td></tr>
+          <tr><td>第 3–4 天</td><td>16.5% → 18%</td><td>Coombs 陰性</td></tr>
+          <tr><td>第 5 天</td><td>10.5%</td><td>全血 60 mL IV、人類免疫球蛋白 1.5 g IV</td></tr>
+          <tr><td>第 6 天</td><td>21%</td><td>重新問診：飼主 1 個月前還住在沖繩</td></tr>
+          <tr><td>第 7 天</td><td>22%</td><td>抹片見焦蟲 → atovaquone（Mepron）13.5 mg/kg PO TID 10 天 ＋ azithromycin 10 mg/kg PO SID 10 天；PCR：<i>Babesia gibsoni</i> 陽性</td></tr>
+          <tr><td>第 19 天</td><td>約 37%</td><td>PCV 逐步回升</td></tr>
+        </tbody>
+      </table></div>
+      <div class="alert alert-danger"><div class="alert-label">不要照抄</div><p>methylprednisolone 30 mg/kg IV 是原醫院「過度激進」的錯誤示範，講者把它列在常見錯誤裡，不是建議劑量。</p></div>
+      <figure class="figure">
+        <img src="img/ishida_cbc2/I4_p149.jpg" alt="紅血球內的 B. gibsoni" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>紅血球內的 B. gibsoni</strong>　紅血球內小型的點狀、環狀蟲體。</figcaption>
+        <div class="figure-source">來源：Takuo Ishida，FASAVA 2026 <a class="fig-link" href="../../研討會講義/FASAVA2026/Ishida_L4_CBC_Smear_2_Cases.pdf#page=149" data-label="第2講 p.149">第2講投影片 149</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <ul>
+        <li><strong>講者整理的常見錯誤：</strong>沒做貧血的診斷流程；貧血病患沒看抹片；IHA 治療太激進；免疫抑制治療可能反而讓被感染的紅血球變多，焦蟲更容易被看到。</li>
+        <li>東京的醫師通常不會想到感染性貧血，但沖繩有很多東京看不到的感染症。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">對台灣的意義（我的補充）</div><p><i>B. gibsoni</i> 在台灣犬隻很常見，溶血性貧血的狗在開免疫抑制劑前，一定要先看抹片、考慮做焦蟲 PCR。</p></div>
+    </div>
+
+    <div class="section" id="section-lgl">
+      <div class="section-head"><div class="section-num">5</div><h2>病例 2：貓腸道大顆粒淋巴球淋巴瘤 <span style="font-weight:400;font-size:.62em;opacity:.75;">Intestinal LGL lymphoma</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Ishida_L4_CBC_Smear_2_Cases.pdf#page=25" data-label="第2講 p.25">第2講 p.25–47</a></p>
+      <p>8 歲已去勢公短毛貓，嘔吐、腹水，來尋求第二意見。前一家醫院：CK 高 →「可能心肌病」；血糖 198 mg/dL →「可能糖尿病」，打胰島素後低血糖；腹水 →「可能淋巴瘤」。飼主覺得「該換醫院了」。</p>
+      <p>理學檢查：7.48 kg、37.8°C、心跳 180、黏膜蒼白、黃疸、腹部膨大、腸袢增厚。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>項目</th><th>結果</th><th>講者的解讀</th></tr></thead>
+        <tbody>
+          <tr><td>CBC</td><td>PCV 13%、MCV 54、WBC 42,400、桿狀核 1,272、分葉核 34,937、單核球 5,427、淋巴球 508；嗜中性球毒性變化與左移</td><td>慢性活動性發炎，可能細菌性；生產增加、退化不嚴重（控制得還可以）；單核球多可能是壞死或巨噬細胞反應。重度非再生性貧血，不是慢性病貧血，可能是腸道出血造成缺鐵；黃疸不是溶血，可能與肝或細菌感染有關</td></tr>
+          <tr><td>尿檢</td><td>比重 &gt;1.040、尿糖 +++、膽紅素 ++、潛血 +++++、大量紅白血球</td><td>—</td></tr>
+          <tr><td>生化</td><td>白蛋白 1.86、球蛋白 3.97、ALT 16、ALP 30、TBil 0.74、Ca 7.25、CK 473、血糖 147</td><td>可能蛋白流失性疾病（尿中沒有白蛋白流失）；沒有肝衰竭或肝膽傷害；沒有腎病、沒有糖尿病、沒有嚴重肌肉傷害</td></tr>
+          <tr><td>腹水</td><td>稀薄帶血、TP 2.7、比重 1.023</td><td>改良型漏出液，沒有嚴重發炎</td></tr>
+          <tr><td>影像</td><td>X 光：沒有心衰竭、肝腫大、少量腹水；超音波：腸壁增厚、腸繫膜淋巴結腫大</td><td>—</td></tr>
+          <tr><td>腸道腫塊 FNA</td><td>細菌感染證據 ＋ 大顆粒淋巴球</td><td>γδ T 細胞受體、含穿孔素的 LGL 淋巴瘤，可能腸穿孔</td></tr>
+        </tbody>
+      </table></div>
+      <figure class="figure">
+        <img src="img/ishida_cbc2/I4_p40.jpg" alt="腸道腫塊 FNA：大顆粒淋巴球" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>腸道腫塊 FNA：大顆粒淋巴球</strong>　細胞質內有紅紫色顆粒的大型淋巴球。</figcaption>
+        <div class="figure-source">來源：Takuo Ishida，FASAVA 2026 <a class="fig-link" href="../../研討會講義/FASAVA2026/Ishida_L4_CBC_Smear_2_Cases.pdf#page=40" data-label="第2講 p.40">第2講投影片 40</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <p><strong>處置：</strong>切除腫塊；能進食後開始 COPLA 合併化療；一開始有反應，之後復發，用 CCNU 救援；進展到第 5 期，4 個月後死亡。</p>
+      <p style="font-size:.9em;color:var(--text3);">尿糖 +++ 而血糖 147 mg/dL，投影片沒有解釋（我的備註）。</p>
+    </div>
+
+    <div class="section" id="section-myeloma">
+      <div class="section-head"><div class="section-num">6</div><h2>病例 3：貓多發性骨髓瘤 <span style="font-weight:400;font-size:.62em;opacity:.75;">Multiple myeloma</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Ishida_L4_CBC_Smear_2_Cases.pdf#page=48" data-label="第2講 p.48">第2講 p.48–59</a></p>
+      <p>14 歲已絕育母短毛貓，食慾與體重下降、腹瀉、嘔吐；4.02 kg、BCS 3/5、37.9°C、肌肉量減少、黏膜蒼白。</p>
+      <ul>
+        <li><strong>CBC：</strong>PCV 14.5%、網狀紅血球 5,000/µL（非再生）、WBC 3,400、分葉核 2,142、淋巴球 918、<strong>TP 12 g/dL</strong>、血小板 435,000。</li>
+        <li><strong>生化：</strong>TP &gt;11.0、球蛋白 &gt;7.5 g/dL、白蛋白 3.5、<strong>Ca 13.0 mg/dL</strong>、Na 160、肌酸酐 1.6、AST 189；尿蛋白 ++、比重 1.027。</li>
+        <li>脾腫大；血清蛋白電泳<strong>單株性高球蛋白</strong>；骨髓與脾臟大量非典型漿細胞；免疫電泳：IgG。</li>
+        <li><strong>診斷：IgG 型多發性骨髓瘤。</strong>飼主沒有選擇治療。</li>
+      </ul>
+      <figure class="figure">
+        <img src="img/ishida_cbc2/I4_p55.jpg" alt="血清蛋白電泳：單株性高球蛋白" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>血清蛋白電泳：單株性高球蛋白</strong>　γ 區一個高而窄的尖峰。</figcaption>
+        <div class="figure-source">來源：Takuo Ishida，FASAVA 2026 <a class="fig-link" href="../../研討會講義/FASAVA2026/Ishida_L4_CBC_Smear_2_Cases.pdf#page=55" data-label="第2講 p.55">第2講投影片 55</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+    </div>
+
+    <div class="section" id="section-lymphoma">
+      <div class="section-head"><div class="section-num">7</div><h2>病例 4：臘腸犬多中心型淋巴瘤第 5 期 <span style="font-weight:400;font-size:.62em;opacity:.75;">Stage V lymphoma</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Ishida_L4_CBC_Smear_2_Cases.pdf#page=60" data-label="第2講 p.60">第2講 p.60–70</a></p>
+      <p>8 歲已絕育母迷你臘腸犬，體重下降、頸部腫脹；37.0°C、體重 2.0 kg（依投影片）；淺頸、下顎、膕淋巴結腫大。</p>
+      <ul>
+        <li><strong>CBC：</strong>PCV 27%、網狀紅血球 50,000/µL（非再生）、WBC 12,500、分葉核 8,830、<strong>淋巴球 3,047</strong>、嗜酸性球 0、TP 5.6。</li>
+        <li><strong>問題清單：</strong>非再生性貧血；明顯生病、應該有壓力；嗜酸性球低；<strong>淋巴球卻正常——奇怪！</strong></li>
+        <li><strong>生病的動物淋巴球正常或偏高：</strong>艾迪森氏症、免疫疾病、淋巴球腫瘤。</li>
+        <li>血液中出現異常淋巴球 → 懷疑第 5 期；淋巴結 FNA：母細胞 &gt;50%，高惡性度淋巴瘤；X 光肝脾腫大；骨髓正常到增生（M:E 3:1，巨核細胞存在，各系終產物都有）；PCR：B 細胞單株性。</li>
+        <li><strong>評估：</strong>多中心型 B 細胞高惡性度淋巴瘤第 5 期；可能續發免疫疾病（非再生性 IHA）。建議 UW-25 或 COPLA。</li>
+      </ul>
+      <figure class="figure">
+        <img src="img/ishida_cbc2/I4_p66.jpg" alt="血液中的異常淋巴球" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>血液中的異常淋巴球</strong>　暗示第 5 期淋巴瘤。</figcaption>
+        <div class="figure-source">來源：Takuo Ishida，FASAVA 2026 <a class="fig-link" href="../../研討會講義/FASAVA2026/Ishida_L4_CBC_Smear_2_Cases.pdf#page=66" data-label="第2講 p.66">第2講投影片 66</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+    </div>
+
+    <div class="section" id="section-all">
+      <div class="section-head"><div class="section-num">8</div><h2>病例 5：看起來像小淋巴球的淋巴母細胞 <span style="font-weight:400;font-size:.62em;opacity:.75;">T-lymphoblastic neoplasia</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Ishida_L4_CBC_Smear_2_Cases.pdf#page=86" data-label="第2講 p.86">第2講 p.86–100</a></p>
+      <p>6 歲已絕育母拉布拉多，食慾下降、後肢無力 1 週；40.4°C、25.9 kg、心跳 120、呼吸稍快、黏膜蒼白、膕淋巴結稍大。</p>
+      <ul>
+        <li><strong>CBC：</strong>WBC 99,240、<strong>淋巴球 91,300</strong>、分葉核 994、PCV 22%、<strong>血小板 39,000</strong>。三系都受影響（嗜中性球減少、貧血、血小板減少）→ 懷疑骨髓癆。</li>
+        <li>抹片看起來像「很多小淋巴球，低惡性度淋巴瘤？」——<strong>不是！</strong>大小是小到中型、染色質不成熟、有小核仁，是典型的淋巴母細胞（核質比高、細胞質藍）。</li>
+        <li>骨髓：母細胞 &gt;90%、過氧化酶陰性、T 細胞單株性，正常造血細胞消失。</li>
+        <li><strong>結果：</strong>T 前驅淋巴細胞腫瘤；UW-25 → CCNU → 救援治療；對化療很抗，但存活 160 天。</li>
+      </ul>
+      <figure class="figure">
+        <img src="img/ishida_cbc2/I4_p92.jpg" alt="乍看像小淋巴球" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>乍看像小淋巴球</strong>　細看：小到中型、染色質細緻不成熟、可見小核仁。</figcaption>
+        <div class="figure-source">來源：Takuo Ishida，FASAVA 2026 <a class="fig-link" href="../../研討會講義/FASAVA2026/Ishida_L4_CBC_Smear_2_Cases.pdf#page=92" data-label="第2講 p.92">第2講投影片 92</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <figure class="figure">
+        <img src="img/ishida_cbc2/I4_p95.jpg" alt="這些不是淋巴母細胞" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>這些不是淋巴母細胞</strong>　中心母細胞、免疫母細胞、間變性大細胞都是周邊淋巴細胞的高惡性度淋巴瘤；「淋巴母細胞」只用在未成熟的前驅淋巴細胞。</figcaption>
+        <div class="figure-source">來源：Takuo Ishida，FASAVA 2026 <a class="fig-link" href="../../研討會講義/FASAVA2026/Ishida_L4_CBC_Smear_2_Cases.pdf#page=95" data-label="第2講 p.95">第2講投影片 95</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+    </div>
+
+    <div class="section" id="section-mct">
+      <div class="section-head"><div class="section-num">9</div><h2>病例 6：嗜酸性球增多與內臟肥大細胞瘤 <span style="font-weight:400;font-size:.62em;opacity:.75;">Visceral mast cell tumor</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Ishida_L4_CBC_Smear_2_Cases.pdf#page=101" data-label="第2講 p.101">第2講 p.101–121</a></p>
+      <p>8 歲已絕育母馬爾濟斯，餐後嘔吐 10 天；3 個月前切除良性乳腺腫瘤；體溫 40.3°C、心跳 168、3.5 kg，腹部可能有小腫塊。</p>
+      <ul>
+        <li><strong>CBC：</strong>PCV 46.8%、WBC 15,800、分葉核 7,663、淋巴球 711、單核球 1,738、<strong>嗜酸性球 5,609</strong>、有核紅血球 1/200 WBC。</li>
+        <li>X 光前腹部腫塊；超音波疑似腸道低回音腫塊。</li>
+        <li><strong>嗜酸性球增多的鑑別：</strong>過敏、寄生蟲、嗜酸性球增多性疾病（嗜酸性胃腸炎、嗜酸性肺浸潤、嗜酸性肌炎）、T 細胞淋巴瘤、肥大細胞瘤；其他惡性腫瘤（卵巢、骨腫瘤、腹腔或胸腔轉移）。</li>
+        <li>第二次 CBC：嗜酸性球 6,133，<strong>血中肥大細胞 1,901/µL</strong> → 暫定內臟肥大細胞瘤。</li>
+        <li><strong>剖腹：</strong>腹水、腸繫膜淋巴結與脾臟腫大、橫結腸腫塊表面壞死，FNA 為肥大細胞。無法切除，只能症狀治療（抗組織胺、H2 阻斷劑、sucralfate）；剖腹後 1 個月急性嘔吐死亡。</li>
+      </ul>
+      <figure class="figure">
+        <img src="img/ishida_cbc2/I4_p117.jpg" alt="血液中的肥大細胞" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>血液中的肥大細胞</strong>　細胞質充滿紫色顆粒的圓形細胞。</figcaption>
+        <div class="figure-source">來源：Takuo Ishida，FASAVA 2026 <a class="fig-link" href="../../研討會講義/FASAVA2026/Ishida_L4_CBC_Smear_2_Cases.pdf#page=117" data-label="第2講 p.117">第2講投影片 117</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+    </div>
+
+    <div class="section" id="section-cavalier">
+      <div class="section-head"><div class="section-num">10</div><h2>病例 7：騎士犬的假性血小板減少 <span style="font-weight:400;font-size:.62em;opacity:.75;">Macrothrombocytopenia</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Ishida_L4_CBC_Smear_2_Cases.pdf#page=122" data-label="第2講 p.122">第2講 p.122–129</a></p>
+      <p>2 歲已絕育母騎士查理王小獵犬，上顎左側前臼齒裂開要拔牙；術前血檢血小板 57,000/µL，其他正常。</p>
+      <figure class="figure">
+        <img src="img/ishida_cbc2/I4_p127.jpg" alt="騎士犬的大血小板" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>騎士犬的大血小板</strong>　視野中有許多和紅血球差不多大的血小板；實際血小板量足夠。</figcaption>
+        <div class="figure-source">來源：Takuo Ishida，FASAVA 2026 <a class="fig-link" href="../../研討會講義/FASAVA2026/Ishida_L4_CBC_Smear_2_Cases.pdf#page=127" data-label="第2講 p.127">第2講投影片 127</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <p><strong>評估：</strong>騎士查理王小獵犬的大血小板症造成假性血小板減少；電阻式計數儀不把大血小板算進去。抹片上血小板量足夠。</p>
+    </div>
+
+    <div class="section" id="section-nrima">
+      <div class="section-head"><div class="section-num">11</div><h2>病例 9：貓非再生性 IHA <span style="font-weight:400;font-size:.62em;opacity:.75;">Non-regenerative IHA</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Ishida_L4_CBC_Smear_2_Cases.pdf#page=154" data-label="第2講 p.154">第2講 p.154–165</a></p>
+      <p>3 歲公短毛貓，食慾下降、沒活力。</p>
+      <ul>
+        <li><strong>CBC：</strong>PCV 15%、MCV 54.6、網狀紅血球 200（投影片數字，幾乎沒有再生）、WBC 10,400、分葉核 3,422、<strong>淋巴球 5,842</strong>、TP 9.2；血小板足夠。</li>
+        <li><strong>評估：</strong>非再生性貧血、紅血球沒有形態變化；白血球與血小板數正常；嗜中性球 ＜ 淋巴球——沒活力的貓淋巴球偏高很奇怪。</li>
+        <li>重度非再生性貧血，不像慢性病貧血 → 一定要骨髓檢查：骨髓抑制？腫瘤？骨髓正常？</li>
+        <li><strong>骨髓：</strong>增生、紅血球系增生（M:E ＝ 1:3），巨核細胞與顆粒球系正常，沒有腫瘤或癌前變化；骨髓裡有多染性紅血球（終產物），血液卻看不到 → 一釋放就被破壞？</li>
+        <li><strong>其他：</strong>Coombs 陽性；多株性高球蛋白；血清鐵 242 µg/dL（30–180）偏高、TIBC 432、UIBC 190。</li>
+        <li><strong>診斷：非再生性 IHA。</strong></li>
+      </ul>
+      <figure class="figure">
+        <img src="img/ishida_cbc2/I4_p160.jpg" alt="骨髓：紅血球系增生" loading="lazy" style="max-width:100%;height:auto;">
+        <figcaption class="figure-caption"><strong>骨髓：紅血球系增生</strong>　大量各階段的紅血球前驅細胞。</figcaption>
+        <div class="figure-source">來源：Takuo Ishida，FASAVA 2026 <a class="fig-link" href="../../研討會講義/FASAVA2026/Ishida_L4_CBC_Smear_2_Cases.pdf#page=160" data-label="第2講 p.160">第2講投影片 160</a>；經講者同意轉載（依使用者回報，我未見書面同意）。</div>
+      </figure>
+      <div class="table-wrap"><table>
+        <thead><tr><th>情況</th><th>血清鐵</th><th>TIBC</th><th>UIBC</th><th>飽和度</th><th>鐵儲存</th></tr></thead>
+        <tbody>
+          <tr><td>缺鐵</td><td>↓</td><td>↑→</td><td>↑</td><td>↓</td><td>↓</td></tr>
+          <tr><td>慢性病</td><td>↓</td><td>↓</td><td>↓</td><td>↓</td><td>↑</td></tr>
+          <tr><td>鐵粒母細胞性貧血、再生不良性貧血、骨髓化生不良</td><td>↑</td><td>→</td><td>↓</td><td>↑</td><td>↑</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="section" id="section-fiv">
+      <div class="section-head"><div class="section-num">12</div><h2>病例 10：FIV 貓的嗜中性球減少與腎淋巴瘤 <span style="font-weight:400;font-size:.62em;opacity:.75;">Immune-mediated neutropenia</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Ishida_L4_CBC_Smear_2_Cases.pdf#page=166" data-label="第2講 p.166">第2講 p.166–184</a></p>
+      <p>13 歲已去勢公短毛貓，1 歲從收容所領養，FIV 陽性，之後室內飼養。食慾減半後完全不吃、沒活力；5.2 kg、BCS 2.5、心跳 180、黏膜蒼白、牙結石與牙齦炎。</p>
+      <ul>
+        <li><strong>CBC：</strong>PCV 25%（沒有再生）、WBC 2,900、<strong>分葉核 520</strong>、淋巴球 1,350、單核球 950。生化：ALT 118、血糖 182、K 3.0、Na 156。</li>
+        <li><strong>評估：</strong>非再生性貧血、嗜中性球減少：嚴重感染？骨髓疾病？免疫性？不吃：胰臟炎？</li>
+        <li><strong>計畫：</strong>以防嗜中性球減少與敗血症有關，先給抗生素。<strong>通常 48–72 小時就足以判斷。</strong></li>
+      </ul>
+      <div class="table-wrap"><table>
+        <thead><tr><th>第幾天</th><th>1</th><th>2</th><th>5</th><th>8</th><th>10</th></tr></thead>
+        <tbody>
+          <tr><td>PCV</td><td>25</td><td>28</td><td>23</td><td>22</td><td>26</td></tr>
+          <tr><td>WBC</td><td>2,920</td><td>6,120</td><td>2,700</td><td>3,300</td><td>3,100</td></tr>
+          <tr><td>分葉核</td><td>520</td><td>3,631</td><td>1,228</td><td>180</td><td>589</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li>講者：抗生素 72 小時沒反應就應該<strong>更早做骨髓</strong>，區分生產不足（骨髓疾病）或生產正常（免疫性破壞）。</li>
+        <li><strong>骨髓：</strong>顆粒球增生、終產物足夠，但分葉核（儲存池）少 → 周邊破壞，可能免疫疾病 → <strong>FIV 續發的免疫性嗜中性球減少</strong>。</li>
+        <li><strong>治療：</strong>prednisolone 1 mg/kg SID 開始試驗，需要增加到 2–4 mg/kg BID；2 mg/kg BID 無效，接著出現 IHA 和 ITP。</li>
+        <li>再找原發疾病：<strong>腎淋巴瘤突然變得明顯</strong>。診斷為腎淋巴瘤相關的多重免疫疾病，治療應針對淋巴瘤。</li>
+      </ul>
+      <div class="alert alert-warn"><div class="alert-label">注意</div><p>投影片的 prednisolone「2–4 mg/kg BID」換算每天 4–8 mg/kg；常見的貓免疫抑制劑量多寫成每天總量 2–4 mg/kg。使用前請自行核對，不要直接照抄投影片。</p></div>
+    </div>
+
+    <div class="section" id="section-lessons">
+      <div class="section-head"><div class="section-num">13</div><h2>從病例學到的判讀原則 <span style="font-weight:400;font-size:.62em;opacity:.75;">Lessons</span></h2></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>線索</th><th>想到什麼</th><th>病例</th></tr></thead>
+        <tbody>
+          <tr><td>左移＋毒性變化</td><td>細菌感染（即使有其他「診斷」）</td><td>1、2</td></tr>
+          <tr><td>左移但沒有毒性變化、伴隨球形紅血球</td><td>免疫疾病刺激骨髓</td><td>4b</td></tr>
+          <tr><td>生病但淋巴球正常或偏高</td><td>艾迪森氏症、免疫疾病、淋巴球腫瘤</td><td>4、9</td></tr>
+          <tr><td>大量看似成熟的淋巴球＋三系減少</td><td>細看核仁與染色質：淋巴母細胞</td><td>5</td></tr>
+          <tr><td>嗜酸性球明顯增加＋腹部腫塊</td><td>肥大細胞瘤、T 細胞淋巴瘤；找血中肥大細胞</td><td>6</td></tr>
+          <tr><td>高 TP、高鈣、非再生性貧血</td><td>蛋白電泳：多發性骨髓瘤</td><td>3</td></tr>
+          <tr><td>重度非再生性貧血、不像慢性病</td><td>骨髓檢查；非再生性 IHA</td><td>9</td></tr>
+          <tr><td>血小板低但沒出血、特定品種</td><td>抹片確認大血小板或凝集</td><td>7</td></tr>
+          <tr><td>溶血性貧血</td><td>抹片找寄生蟲、問旅遊史，再考慮免疫抑制</td><td>8</td></tr>
+          <tr><td>嗜中性球減少，抗生素 72 小時無效</td><td>骨髓檢查；免疫性破壞；找原發腫瘤</td><td>10</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="section" id="section-glossary">
+      <div class="section-head"><div class="section-num">14</div><h2>縮寫與名詞對照 <span style="font-weight:400;font-size:.62em;opacity:.75;">Glossary</span></h2></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>縮寫／名詞</th><th>英文全名</th><th>中文</th></tr></thead>
+        <tbody>
+          <tr><td>FIP／FCoV</td><td>Feline infectious peritonitis／Feline coronavirus</td><td>貓傳染性腹膜炎／貓冠狀病毒</td></tr>
+          <tr><td>FeLV／FIV</td><td>Feline leukemia virus／Feline immunodeficiency virus</td><td>貓白血病病毒／貓免疫不全病毒</td></tr>
+          <tr><td>LGL</td><td>Large granular lymphocyte</td><td>大顆粒淋巴球</td></tr>
+          <tr><td>IHA／ITP</td><td>Immune hemolytic anemia／Immune thrombocytopenia</td><td>免疫性溶血性貧血／免疫性血小板減少症</td></tr>
+          <tr><td>GM-CSF</td><td>Granulocyte-macrophage colony-stimulating factor</td><td>顆粒球巨噬細胞群落刺激因子</td></tr>
+          <tr><td>M:E ratio</td><td>Myeloid to erythroid ratio</td><td>骨髓系與紅血球系比例</td></tr>
+          <tr><td>TIBC／UIBC</td><td>Total／Unsaturated iron-binding capacity</td><td>總鐵結合能力／未飽和鐵結合能力</td></tr>
+          <tr><td>COPLA</td><td>Cyclophosphamide, vincristine (Oncovin), prednisolone, L-asparaginase, doxorubicin (Adriamycin)</td><td>淋巴瘤合併化療</td></tr>
+          <tr><td>UW-25</td><td>University of Wisconsin-Madison 25-week protocol</td><td>威斯康辛 25 週化療方案</td></tr>
+          <tr><td>CCNU</td><td>Lomustine</td><td>洛莫司汀</td></tr>
+          <tr><td>FNA</td><td>Fine-needle aspiration</td><td>細針抽吸</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="section" id="section-quiz">
+      <div class="section-head"><div class="section-num">15</div><h2>練習題 <span style="font-weight:400;font-size:.62em;opacity:.75;">Practice questions</span></h2></div>
+      <p class="section-desc">臨床情境題，先自己作答再展開答案。</p>
+      <div class="quiz-item"><span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q1. 一隻 FeLV 陽性貓有腹水，腹水 FCoV PCR 陽性。同事說「就是 FIP」。你還想看什麼？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">看血液抹片和腹水細胞學。病例 1 血液有左移與毒性變化，腹水細胞量比 FIP 多、嗜中性球有毒性變化，都不像 FIP，而是慢性活動性細菌性腹膜炎（可能腸道小穿孔讓腸道冠狀病毒漏進腹水）。抗生素後腹水消失、停藥復發，支持細菌感染；可能需要手術找感染源。</p></details></div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q2. 一隻子宮蓄膿術後的狗，第 5 天白血球 70,800/µL、網狀紅血球 380,000/µL，但 PCV 停在 23%。你懷疑持續感染還是別的？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">看抹片：左移但沒有毒性變化、出現球形紅血球、有溶血 → 子宮蓄膿續發的 IHA。網狀紅血球很多代表骨髓正常，PCV 不升是因為紅血球持續被破壞。嗜中性球增加是免疫疾病刺激骨髓（GM-CSF），不是感染持續。</p></details></div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q3. 一隻台灣的狗溶血性貧血、血小板偏低，Coombs 結果還沒出來。你要直接開 prednisolone 加 cyclosporine 嗎？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">先看抹片找焦蟲，並做焦蟲 PCR、問旅遊與打架史。病例 8 的醫院沒看抹片就當 IHA 治療，用了大劑量類固醇、cyclosporine、輸血與人類免疫球蛋白，第 7 天才發現 <i>B. gibsoni</i>；改用 atovaquone 13.5 mg/kg PO TID ＋ azithromycin 10 mg/kg PO SID 10 天後 PCV 回升。台灣 <i>B. gibsoni</i> 常見，更要先排除。</p></details></div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q4. 一隻沒精神、不吃的狗，淋巴球 3,000/µL、嗜酸性球 0。哪裡不對勁？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">生病的動物應該有壓力性淋巴球減少（&lt;1,500/µL）。淋巴球正常或偏高要想到艾迪森氏症（低血鈉、高血鉀、ACTH 刺激試驗）、免疫疾病、淋巴球腫瘤（看抹片有沒有異常淋巴球、摸淋巴結）。病例 4 就是第 5 期 B 細胞淋巴瘤。</p></details></div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q5. 一隻 FIV 貓嗜中性球 520/µL，你給了廣效抗生素。要等多久？沒反應下一步是什麼？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">講者：通常 48–72 小時就足以判斷。沒反應就做骨髓：區分生產不足（骨髓疾病）或生產正常但周邊破壞（免疫性）。病例 10 骨髓顆粒球增生、儲存池少，是免疫性嗜中性球減少；之後又出現 IHA、ITP，最後找到腎淋巴瘤，治療要針對淋巴瘤。</p></details></div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q6. 一隻 6 歲大型犬淋巴球 91,000/µL，抹片上的細胞看起來「小而圓」。你會說是慢性淋巴球性白血病嗎？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">先細看：病例 5 的細胞是小到中型、染色質不成熟、有小核仁、核質比高、細胞質藍——是淋巴母細胞，不是成熟小淋巴球。加上嗜中性球減少、貧血、血小板減少（三系受影響），懷疑骨髓癆；骨髓母細胞 &gt;90%，T 前驅淋巴細胞腫瘤，對化療很抗。預後與處置和慢性淋巴球性白血病完全不同。</p></details></div>
+    </div>
+
+    <div class="section" id="section-references">
+      <div class="section-head"><div class="section-num">16</div><h2>參考資料 <span style="font-weight:400;font-size:.62em;opacity:.75;">References</span></h2></div>
+      <ul style="padding-left:1.2em;line-height:1.85;">
+        <li>Ishida T. Your blood work is never complete without blood smear evaluation, Lecture 2. FASAVA 2026, Taipei, 31 Oct 2026（184 張投影片；無錄音；講者聲明無利益衝突）。</li>
+        <li>同講者第 1 講：上群AH〈<a href="血液抹片判讀-白血球紅血球與血小板.html">血液抹片判讀：白血球、紅血球與血小板</a>〉。</li>
+      </ul>
+    </div>
+
+    <footer class="note-footer">
+      本頁整理自 FASAVA 2026 台北 Takuo Ishida 醫師（日本獸醫臨床病理專科）的投影片（無錄音），投影片經講者同意轉載（依使用者回報）；僅供院內教學複習使用，不作為正式診斷或用藥依據。
+    </footer>
+
+  </main>
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+  document.querySelectorAll('nav.toc a.toc-sub').forEach(x => x.classList.toggle('open', x.dataset.sec === id));
+}
+function goSub(hid) {
+  const el = document.getElementById(hid);
+  if (el) el.scrollIntoView({ block: 'start' });
+  document.querySelectorAll('nav.toc a.toc-sub').forEach(x => x.classList.toggle('active', x.id === 'nav-' + hid));
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+  const hio = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) document.querySelectorAll('nav.toc a.toc-sub').forEach(x => x.classList.toggle('active', x.id === 'nav-' + e.target.id)); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  document.querySelectorAll('.section h3[id^="h3-"]').forEach(h => hio.observe(h));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  abstract: '重點摘要',
+  peritonitis: '病例 1：FeLV 貓的腹水',
+  pyometra: '病例 4b：子宮蓄膿術後的 IHA',
+  babesia: '病例 8：被當成 IHA 的焦蟲',
+  lgl: '病例 2：貓腸道大顆粒淋巴球淋巴瘤',
+  myeloma: '病例 3：貓多發性骨髓瘤',
+  lymphoma: '病例 4：臘腸犬多中心型淋巴瘤第 5 期',
+  all: '病例 5：看起來像小淋巴球的淋巴母細胞',
+  mct: '病例 6：嗜酸性球增多與內臟肥大細胞瘤',
+  cavalier: '病例 7：騎士犬的假性血小板減少',
+  nrima: '病例 9：貓非再生性 IHA',
+  fiv: '病例 10：FIV 貓的嗜中性球減少與腎淋巴瘤',
+  lessons: '從病例學到的判讀原則',
+  glossary: '縮寫與名詞對照',
+  quiz: '練習題',
+  references: '參考資料'
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js?v=4"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+<script src="../FASAVA2026/fasava-files.js?v=3"></script>
+<script src="../assets/fasava-sources.js?v=3"></script>
+<script src="../assets/pdf-panel.js?v=3"></script>
+
+</body>
+</html>

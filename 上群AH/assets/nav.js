@@ -229,3 +229,213 @@ function initSiteNav(containerId, panelId) {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* 臨床重點收藏（移植自 DVM-note 的臨床重點）：內頁的表格、提示框、圖、流程、卡片組、練習題右上角有 ☆，
+   點一下就把那一塊的「當下內容」存進這台裝置的瀏覽器（localStorage），
+   集中顯示在 上群AH/臨床重點.html。
+   存的是內容快照，原頁之後改版不會影響已收藏的內容；要更新就到原頁重新收藏。 */
+(function () {
+  var KEY = 'ah-pins-v1';
+  var SEL = '.pagebody .table-wrap, .pagebody .alert, .pagebody .figure, .pagebody .flow, .pagebody .overview, ' +
+            '.pagebody .grid-2, .pagebody .grid-3, .pagebody .grid-4, .pagebody .quiz-item';
+  var CSS =
+    '.pin-host { position: relative; }' +
+    '.pin-btn { position: absolute; top: 6px; right: 6px; z-index: 5; width: 30px; height: 30px; padding: 0; border: 1px solid var(--line, #ddd); border-radius: 50%;' +
+    ' background: var(--bg, #fff); color: var(--fg-faint, #999); font-size: 16px; line-height: 28px; text-align: center; cursor: pointer; opacity: .35; transition: opacity .15s, color .15s, background .15s; }' +
+    '.pin-host:hover > .pin-btn, .pin-btn:focus-visible { opacity: 1; }' +
+    '.pin-btn.on { opacity: 1; color: #fff; background: var(--accent, #7a5c45); border-color: var(--accent, #7a5c45); }' +
+    '@media (hover: none) { .pin-btn { opacity: .6; } }' +
+    '.pin-wrap { position: relative; }' +
+    '.pin-pick { position: absolute; right: 0; top: 100%; z-index: 20; width: 360px; max-width: 100%; box-sizing: border-box; max-height: 60vh; overflow: auto; padding: 12px 14px; border: 1px solid var(--line, #ddd);' +
+    ' border-radius: 10px; background: var(--bg, #fff); box-shadow: 0 10px 30px rgba(0,0,0,.15); font-size: 14px; font-weight: 400; }' +
+    '.pin-pick__t { font-weight: 700; margin-bottom: 6px; }' +
+    '.pin-pick label { display: block; padding: 4px 0; cursor: pointer; line-height: 1.4; }' +
+    '.pin-pick__b { display: flex; gap: 6px; margin-top: 10px; align-items: center; }' +
+    '.pin-pick__b span { flex: 1; }' +
+    '.pin-pick__b button { font: inherit; padding: 4px 10px; border: 1px solid var(--line, #ccc); border-radius: 6px; background: var(--bg, #fff); color: var(--fg, #333); cursor: pointer; }' +
+    '.pin-pick__b button.pri { background: var(--accent, #7a5c45); border-color: var(--accent, #7a5c45); color: #fff; }' +
+    '.section-head.pin-host { position: relative; }' +
+    '.section-head.pin-host, h3.pin-host, h4.pin-host { padding-right: 40px; }' +
+    '.section-head.pin-host > .pin-btn { top: 50%; margin-top: -15px; }' +
+    '.pin-wrap > .pin-btn { top: -14px; right: 4px; }' +
+    '.pin-fab { position: fixed; right: 16px; bottom: 16px; z-index: 900; display: none; padding: 9px 14px; border-radius: 999px; background: var(--accent, #7a5c45); color: #fff !important;' +
+    ' font-size: 14px; font-weight: 700; text-decoration: none !important; box-shadow: 0 6px 20px rgba(0,0,0,.18); }' +
+    '.pin-fab.show { display: inline-block; }' +
+    '.pin-toast { position: fixed; left: 50%; bottom: 70px; z-index: 950; transform: translateX(-50%); padding: 8px 16px; border-radius: 999px; background: rgba(30,25,20,.9); color: #fff;' +
+    ' font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; }' +
+    '.pin-toast.show { opacity: 1; }';
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+  function save(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); return true; } catch (e) { return false; } }
+  window.ReviewPins = { KEY: KEY, load: load, save: save };
+
+  function rootHref() {
+    var nav = document.getElementById('siteNav');
+    var base = nav ? (nav.getAttribute('data-base') || '') : '';
+    return new URL(base || './', location.href).href;
+  }
+  function relToRoot(href, root) {
+    try { var a = new URL(href, location.href).href; return a.indexOf(root) === 0 ? a.slice(root.length) : a; } catch (e) { return href; }
+  }
+  function text(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+
+  function init() {
+    if (!document.querySelector('.pagebody') || document.body.getAttribute('data-page') === 'review') { fab(); return; }
+    var st = document.createElement('style'); st.setAttribute('data-pin', ''); st.textContent = CSS; document.head.appendChild(st);
+    var root = rootHref();
+    var page = relToRoot(location.href.split('#')[0], root);
+    var pageTitle = text(document.querySelector('.page-title')) || document.title;
+    // 依科別（網址的第一層資料夾，例如 內科、研討會）分組
+    var subject = decodeURIComponent(page.split('/')[0] || '');
+    if (/\.html$/.test(subject)) subject = '其他';
+    // 沒有外框的純文字（節開頭說明、h3 底下的段落／條列／步驟）：把連續的一段包成 .pin-text，也能收藏
+    var TEXT = 'p, ul, ol, dl, .step';
+    document.querySelectorAll('.pagebody .section').forEach(function (sec) {
+      var run = [];
+      function flush() {
+        if (!run.length) return;
+        var w = document.createElement('div'); w.className = 'pin-text';
+        run[0].parentNode.insertBefore(w, run[0]);
+        run.forEach(function (x) { w.appendChild(x); });
+        run = [];
+      }
+      [].slice.call(sec.children).forEach(function (c) {
+        if (c.matches(TEXT) && !c.matches(SEL) && !c.querySelector('.pin-btn')) run.push(c); else flush();
+      });
+      flush();
+    });
+    var counter = {};
+    var blocks = [].filter.call(document.querySelectorAll(SEL + ', .pagebody .pin-text'), function (el) {
+      // 外層已經可收藏時，內層不再加星號（例如提示框裡的表格、卡片組裡的圖）
+      var p = el.parentElement;
+      while (p && !p.classList.contains('pagebody')) { if (p.matches && p.matches(SEL)) return false; p = p.parentElement; }
+      return true;
+    });
+    // 大中小標題：節標題收藏整節，h3 收藏到下一個 h3，h4 收藏到下一個 h3／h4
+    var HEAD = '.pagebody .section > .section-head, .pagebody .section > h3, .pagebody .section > h4';
+    blocks = blocks.concat([].slice.call(document.querySelectorAll(HEAD)));
+    function isHead(el) { return el.matches('.section-head, h3, h4'); }
+    var lastSrc = null;   // 這次收藏涵蓋的最後一個原文節點，用來算 end
+    function snap(el, keep) {
+      lastSrc = el;
+      if (!isHead(el)) return el.cloneNode(true);
+      var box = document.createElement('div'); box.className = 'pin-snap';
+      if (el.classList.contains('section-head')) {
+        // keep：要保留的 h3（null＝全部）；第一個 h3 之前的說明一律保留
+        var on = true;
+        [].forEach.call(el.parentElement.children, function (x) {
+          if (x.matches('footer')) return;
+          if (x.tagName === 'H3') on = !keep || keep.indexOf(x) >= 0;
+          if (on) { box.appendChild(x.cloneNode(true)); lastSrc = x; }
+        });
+        return box;
+      }
+      box.appendChild(el.cloneNode(true));
+      var stop = el.tagName === 'H3' ? 'h3, footer, .section-head' : 'h3, h4, footer, .section-head';
+      for (var n = el.nextElementSibling; n && !n.matches(stop); n = n.nextElementSibling) { box.appendChild(n.cloneNode(true)); lastSrc = n; }
+      return box;
+    }
+    var all = [].slice.call(document.querySelectorAll('.pagebody .section *'));
+    function endOf(node) {   // node 在 all 中最後一個後代的位置
+      var k = all.indexOf(node); if (k < 0) return -1;
+      while (k + 1 < all.length && node.contains(all[k + 1])) k++;
+      return k;
+    }
+    blocks.forEach(function (el) {
+      var pos = all.indexOf(el);
+      var sec = el.closest('.section');
+      var secId = sec ? sec.id : '';
+      // 純文字塊、標題用獨立的計數，既有收藏（表格、提示框…）的編號不受影響
+      var ck = el.classList.contains('pin-text') ? secId + '#t' : isHead(el) ? secId + '#h' : secId;
+      counter[ck] = (counter[ck] || 0) + 1;
+      var id = page + '#' + secId + '#' + (ck === secId ? '' : ck.slice(-1)) + counter[ck] + '#' + text(el).slice(0, 24);
+      var host = el;
+      if (el.classList.contains('table-wrap')) {
+        var w = document.createElement('div'); w.className = 'pin-wrap';
+        el.parentNode.insertBefore(w, el); w.appendChild(el); host = w;
+      } else el.classList.add('pin-host');
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'pin-btn'; b.textContent = '☆';
+      b.setAttribute('aria-label', '加入臨床重點'); b.title = '加入臨床重點';
+      host.appendChild(b);
+      function paint(on) { b.classList.toggle('on', on); b.textContent = on ? '★' : '☆'; b.title = on ? '已在臨床重點（再點一次移除）' : '加入臨床重點'; }
+      paint(load().some(function (x) { return x.id === id; }));
+      b.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        var a = load(), i = -1;
+        a.forEach(function (x, k) { if (x.id === id) i = k; });
+        if (i >= 0) { a.splice(i, 1); save(a); paint(false); toast('已從臨床重點移除'); fab(); return; }
+        if (el.classList.contains('section-head') && sec.querySelector(':scope > h3')) { pick(el, sec, b, function (keep) { store(keep); }); return; }
+        store(null);
+      });
+      function store(keep) {
+        var a = load();
+        var c = snap(el, keep);
+        c.querySelectorAll('.pin-btn').forEach(function (x) { x.remove(); });
+        c.classList.remove('pin-host');
+        c.querySelectorAll('[src]').forEach(function (x) { x.setAttribute('src', relToRoot(x.getAttribute('src'), root)); });
+        c.querySelectorAll('a[href]').forEach(function (x) {
+          var h = x.getAttribute('href');
+          if (h.charAt(0) === '#') x.setAttribute('href', page + h); else if (!/^[a-z]+:/i.test(h)) x.setAttribute('href', relToRoot(h, root));
+        });
+        c.querySelectorAll('[onclick]').forEach(function (x) { x.removeAttribute('onclick'); });
+        c.querySelectorAll('details').forEach(function (x) { x.removeAttribute('open'); });
+        var h2 = sec ? sec.querySelector('.section-head h2') : null;
+        var h2t = h2 ? h2.cloneNode(true) : null;
+        if (h2t) h2t.querySelectorAll('.lv, .tag, span').forEach(function (x) { x.remove(); });   // 上群AH 的 h2 後面有英文副標 span
+        var prevH = /^H[34]$/.test(el.tagName) ? el : null, n = el.classList.contains('section-head') ? null : el;
+        while (!prevH && n && n !== sec) { var s = n.previousElementSibling; while (s) { if (/^H[34]$/.test(s.tagName)) { prevH = s; break; } s = s.previousElementSibling; } if (prevH) break; n = n.parentElement; }
+        var sub = prevH ? prevH.cloneNode(true) : null;
+        if (sub) sub.querySelectorAll('.lv, .tag, .pin-btn').forEach(function (x) { x.remove(); });
+        var end = endOf(lastSrc);
+        if (keep && keep.length === 0) {   // 只存了節開頭說明：end 算到第一個 h3 之前
+          var f = sec.querySelector(':scope > h3'); if (f) end = all.indexOf(f) - 1;
+        }
+        a.push({ id: id, page: page, anchor: secId, pageTitle: pageTitle, subject: subject, pos: pos, end: end,
+                 section: text(h2t), sub: text(sub), html: c.outerHTML, savedAt: new Date().toISOString() });
+        if (!save(a)) { toast('儲存空間不足，無法收藏'); return; }
+        paint(true); toast('已加入臨床重點'); fab();
+      }
+    });
+    // 大標題收藏時，勾選要一起存的小標
+    function pick(head, sec, btn, done) {
+      var old = document.querySelector('.pin-pick'); if (old) old.remove();
+      var hs = [].slice.call(sec.querySelectorAll(':scope > h3'));
+      var box = document.createElement('div'); box.className = 'pin-pick';
+      box.innerHTML = '<div class="pin-pick__t">要一起存哪些小標？</div>' +
+        hs.map(function (h, k) { var t = h.cloneNode(true); t.querySelectorAll('.lv, .tag, .pin-btn').forEach(function (x) { x.remove(); });
+          return '<label><input type="checkbox" checked data-k="' + k + '"> ' + text(t).replace(/[<>&]/g, '') + '</label>'; }).join('') +
+        '<div class="pin-pick__b"><button type="button" data-a="none">全不選</button><button type="button" data-a="all">全選</button><span></span>' +
+        '<button type="button" data-a="cancel">取消</button><button type="button" data-a="ok" class="pri">儲存</button></div>';
+      head.appendChild(box);
+      box.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var a = e.target.getAttribute && e.target.getAttribute('data-a'); if (!a) return;
+        var cb = box.querySelectorAll('input');
+        if (a === 'all' || a === 'none') { cb.forEach(function (x) { x.checked = a === 'all'; }); return; }
+        var keep = [].filter.call(hs, function (h, k) { return cb[k].checked; });
+        box.remove();
+        if (a === 'ok') done(keep);
+      });
+    }
+    fab();
+  }
+  function fab() {
+    if (document.body.getAttribute('data-page') === 'review') return;
+    var f = document.querySelector('.pin-fab');
+    if (!f) {
+      if (!document.querySelector('style[data-pin]')) { var st = document.createElement('style'); st.setAttribute('data-pin', ''); st.textContent = CSS; document.head.appendChild(st); }
+      f = document.createElement('a'); f.className = 'pin-fab'; f.href = rootHref() + '臨床重點.html'; document.body.appendChild(f);
+    }
+    var n = load().length;
+    f.textContent = '★ 臨床重點 ' + n;
+    f.classList.toggle('show', n > 0);
+  }
+  var tt;
+  function toast(msg) {
+    var t = document.querySelector('.pin-toast');
+    if (!t) { t = document.createElement('div'); t.className = 'pin-toast'; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove('show'); }, 1400);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();

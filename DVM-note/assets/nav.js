@@ -496,6 +496,20 @@ function initSiteNav(containerId, panelId) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
 
+/* 講義 PDF 側欄：頁面有 #pdfPanel 才載入 assets/pdf-panel.js（觸控板捏合縮放） */
+(function () {
+  var me = document.currentScript;
+  if (!me) return;
+  function go() {
+    if (!document.getElementById('pdfPanel') || window.__pdfPanelLoading) return;
+    window.__pdfPanelLoading = true;
+    var s = document.createElement('script');
+    s.src = me.src.replace(/nav\.js(\?.*)?$/, 'pdf-panel.js');
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+
 /* 回到頂端：往下捲超過一個畫面後，右下角出現「↑」按鈕；點頁首空白處也會回到頂端 */
 (function () {
   function init() {

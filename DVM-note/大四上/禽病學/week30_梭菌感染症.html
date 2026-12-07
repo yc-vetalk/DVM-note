@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>禽病學：梭菌感染症（潰瘍性腸炎、壞死性腸炎、肉毒中毒、壞疽性皮膚炎） - yc._vetalk</title>
+<link rel="stylesheet" href="../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/ah.css?v=5">
+<style>
+.pdf-link{color:inherit;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}
+.pdf-link:hover{color:var(--accent)}
+.exam-card .figure img{max-width:460px}
+.exam-card .quiz-type{white-space:nowrap}
+:root{--pdfw:46vw}
+#pdfPanel{position:fixed;top:0;right:0;bottom:0;width:var(--pdfw);z-index:900;display:none;flex-direction:column;background:var(--bg,#fff);border-left:1px solid var(--line,#ddd);box-shadow:-6px 0 18px rgba(0,0,0,.08)}
+body.pdf-open #pdfPanel{display:flex}
+body.pdf-open{padding-right:var(--pdfw)}
+#pdfPanel .pdfbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line,#ddd);font-size:.85rem;background:var(--bg-soft,#f7f4ef)}
+#pdfPanel .pdfbar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdfPanel .pdfbar button,#pdfPanel .pdfbar a{font:inherit;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:var(--fg,#333);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none}
+#pdfPanel iframe{flex:1;width:100%;border:0;background:#525659}
+#pdfDrag{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2}
+#pdfDrag::after{content:"";position:absolute;left:4px;top:50%;width:2px;height:48px;margin-top:-24px;border-radius:2px;background:var(--line,#bbb)}
+body.pdf-dragging iframe{pointer-events:none}
+body.pdf-dragging{user-select:none;cursor:col-resize}
+@media (max-width:900px){:root{--pdfw:100vw}body.pdf-open{padding-right:0}}
+</style>
+
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../../index.html">
+    <h1>yc._vetalk</h1>
+    <div class="subtitle">DVM Course Notes · 大一～大四</div>
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../../" data-current="大四"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../../index.html">網頁筆記首頁</a><span class="sep">›</span><a href="index.html">禽病學</a><span class="sep">›</span><span class="current">梭菌感染症</span>
+    </div>
+    <div class="page-head">
+      <h1 class="page-title">梭菌感染症 Clostridial Diseases：潰瘍性腸炎、壞死性腸炎、肉毒中毒、壞疽性皮膚炎</h1>
+      <p class="page-subtitle">四種病四種菌：C. colinum 潰瘍性腸炎（鵪鶉病，十二指腸潰瘍、肝壞死）；C. perfringens 壞死性腸炎（2–5 週肉雞，空迴腸 Turkish towel，和球蟲有關）；C. botulinum 肉毒中毒（C 型毒素、腐屍蛆循環、由腳往頭的弛緩性麻痺、無病變、驗血清毒素）；C. septicum 等壞疽性皮膚炎（免疫抑制後）</p>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">科目</div><div class="meta-value">禽病學（大四上・課堂）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">《禽病學》課程講義〈Clostridial Diseases 家禽梭狀桿菌感染症〉（吳乃慧 DVM, PhD）</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-07</div></div>
+      <div class="meta-item"><div class="meta-label">講義 PDF</div><div class="meta-value"><a class="pdf-open-link" href="pdf/梭菌感染症.pdf#page=1">在右側開啟講義</a></div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">完整筆記（期末考導向）</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 大方向與重點摘要</a>
+    <div class="section-label" style="margin-top:8px;">潰瘍性腸炎 UE</div>
+    <a onclick="showSection('ue')" id="nav-ue"><span class="nav-icon">🐦</span> 潰瘍性腸炎（鵪鶉病）</a>
+    <div class="section-label" style="margin-top:8px;">壞死性腸炎 NE</div>
+    <a onclick="showSection('ne')" id="nav-ne"><span class="nav-icon">🍖</span> 壞死性腸炎</a>
+    <div class="section-label" style="margin-top:8px;">肉毒中毒 Botulism</div>
+    <a onclick="showSection('bot')" id="nav-bot"><span class="nav-icon">🪱</span> 肉毒中毒</a>
+    <div class="section-label" style="margin-top:8px;">壞疽性皮膚炎 GD</div>
+    <a onclick="showSection('gd')" id="nav-gd"><span class="nav-icon">🩸</span> 壞疽性皮膚炎</a>
+    <div class="section-label" style="margin-top:8px;">複習</div>
+    <a onclick="showSection('focus')" id="nav-focus"><span class="nav-icon">🎯</span> 考試方向（推測）</a>
+    <a onclick="showSection('quiz')" id="nav-quiz"><span class="nav-icon">✏️</span> 練習題</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <!-- ABSTRACT -->
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>大方向與重點摘要</h2></div>
+      <div class="overview">
+        <div class="overview__title">梭菌感染症的大方向</div>
+        <dl>
+          <dt>這章在講什麼</dt>
+          <dd>梭菌屬（<em>Clostridium</em>）是<strong>革蘭氏陽性、產芽孢、厭氧</strong>的桿菌，全世界都有（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=2">p.2</a>）。講義講四個病（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=2">p.2</a>）：<strong>潰瘍性腸炎（Ulcerative enteritis, UE）</strong>—<em>C. colinum</em>；<strong>壞死性腸炎（Necrotic enteritis, NE）</strong>—<em>C. perfringens</em>；<strong>肉毒中毒（Botulism）</strong>—<em>C. botulinum</em>；<strong>壞疽性皮膚炎（Gangrenous dermatitis, GD）</strong>—<em>C. septicum</em>（等）。</dd>
+          <dt>為什麼重要</dt>
+          <dd>梭菌到處都有、會產芽孢，<strong>環境一旦汙染就是永久的</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=7">p.7</a>）；而且「<strong>細菌存在不代表發病</strong>」，大多要有誘因：<strong>球蟲、免疫抑制（IBD、CIA）、緊迫、飼料、墊料</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=6">p.6</a>、<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=25">p.25</a>、<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=34">p.34</a>、<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=55">p.55</a>）。控制重點是<strong>管理誘發因素</strong>，而不是消滅細菌（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=34">p.34</a>）。</dd>
+          <dt>這章要抓的重點</dt>
+          <dd>
+            <ol>
+              <li><a href="#section-ue">潰瘍性腸炎（鵪鶉病）</a>：<em>C. colinum</em>；<strong>鵪鶉最敏感</strong>（數天內死亡率可 100%）；雞 4–12 週、常跟隨球蟲、CIA、IBD；慢性帶原者；<strong>十二指腸潰瘍、穿孔腹膜炎、肝臟淺黃色壞死斑、脾腫大</strong>；雞死亡率很少超過 10%。</li>
+              <li><a href="#section-ne">壞死性腸炎</a>：<em>C. perfringens</em> <strong>type A（α 毒素）、C（β）、G（NetB）</strong>，主要 A 與 C；<strong>急性腸毒血症</strong>；<strong>2–5 週白肉雞</strong>、7–12 週火雞；<strong>與球蟲有關</strong>（腸黏膜損傷）、高纖飼料；<strong>空腸、迴腸</strong>充氣易碎、棕色臭液、<strong>黏附性偽膜（Turkish towel）</strong>。</li>
+              <li><a href="#section-bot">肉毒中毒</a>：<strong>外毒素中毒</strong>；又名 <strong>limberneck（軟頸病）</strong>、Western duck sickness；家禽多為 <strong>C 型</strong>（禽類敏感 A、C、E）；<strong>腐屍－蛆循環</strong>；溫暖月份；<strong>腳 → 翅 → 頸 → 眼瞼的弛緩性麻痺</strong>，死於心肺衰竭；<strong>無肉眼與組織病變</strong>；確診靠<strong>血清（首選）、嗉囊、腸內容物中的毒素</strong>。</li>
+              <li><a href="#section-gd">壞疽性皮膚炎</a>：<strong><em>C. septicum</em>、<em>C. perfringens</em> type A、<em>S. aureus</em></strong> 單獨或合併；急性死亡；胸、腹、翅、腿的皮膚與皮下壞死；<strong>常是免疫抑制後</strong>、環境差、擁擠，不改善會反覆。</li>
+            </ol>
+          </dd>
+          <dt>容易混淆</dt>
+          <dd><strong>UE vs NE</strong>：UE 病變在<strong>十二指腸</strong>（深潰瘍、會穿孔）並有<strong>肝壞死</strong>，鵪鶉最敏感；NE 在<strong>空腸迴腸</strong>（偽膜、Turkish towel），2–5 週肉雞、和球蟲綁在一起。<strong>肉毒中毒是「毒素」不是「感染」</strong>：沒有病變、培養細菌幫助不大，要驗毒素；麻痺是<strong>外毒素</strong>造成（國考以「內毒素」為錯誤選項）。<strong>肉毒中毒的病原是 <em>C. botulinum</em>，不是 <em>C. tetani</em></strong>（國考 112-2）。</dd>
+          <dt>考試可能怎麼問<br><span style="font-weight:400; font-size:.85em;">（推測）</span></dt>
+          <dd>四病配四菌；UE 的宿主、病變位置、與球蟲／CIA／IBD 的關係、治療藥物；NE 的毒素型、好發年齡、誘因、病變位置與外觀；肉毒中毒的毒素型、傳播循環、麻痺順序、無病變、診斷樣本；壞疽性皮膚炎的病原組合與誘因；為什麼「細菌存在不代表疾病」。</dd>
+        </dl>
+        <div class="lv-legend"><span><span class="lv lv-must">必考</span>要能寫出來</span><span><span class="lv lv-know">理解</span>懂原理，不必逐字背</span><span><span class="lv lv-skim">看過</span>知道有這件事就好</span></div>
+      </div>
+      <div class="alert alert-warn">
+        <div class="alert-label">補充說明</div>
+        <p>內容以老師講義為主體。標示「補充」的段落（含「讀書補充Note」）是講義以外的延伸；標示「推測」的是依講義強調處推測的出題方向，不是考古題；「國考」標示的題目來自考選部歷屆試題（本站國考專區）。考試範圍以老師上課為準。圖片為老師講義截圖。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>疾病</th><th>病原</th><th>好發</th><th>主要病變</th><th>關鍵誘因／特點</th></tr></thead>
+          <tbody>
+            <tr><td><strong>潰瘍性腸炎</strong>（鵪鶉病）</td><td><em>C. colinum</em></td><td>鵪鶉最敏感；雞 4–12 週、火雞 3–8 週</td><td>十二指腸潰瘍、穿孔；肝淺黃壞死斑；脾腫大</td><td>球蟲、CIA、IBD、緊迫；慢性帶原</td></tr>
+            <tr><td><strong>壞死性腸炎</strong></td><td><em>C. perfringens</em> A、C、G</td><td>2–5 週白肉雞、7–12 週火雞</td><td>空腸迴腸充氣易碎、偽膜、Turkish towel</td><td>球蟲、高纖、菌叢改變；腸毒血症</td></tr>
+            <tr><td><strong>肉毒中毒</strong></td><td><em>C. botulinum</em>（BoNT，家禽多 C 型）</td><td>鴨、肉雞、雉雞，溫暖月份</td><td><strong>無病變</strong></td><td>腐屍－蛆循環；弛緩性麻痺；驗血清毒素</td></tr>
+            <tr><td><strong>壞疽性皮膚炎</strong></td><td><em>C. septicum</em>、<em>C. perfringens</em> A、<em>S. aureus</em></td><td>雞、火雞</td><td>胸腹翅腿皮膚與皮下壞死</td><td>免疫抑制、環境差、擁擠</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="alert alert-info"><div class="alert-label">國考</div><p>112-2 #25 病名與病原組合錯誤的是「<strong>肉毒桿菌症：<em>C. tetani</em></strong>」；105-2 #23 屬家禽正常菌叢、特定緊迫下易誘發疾病的是 <strong><em>C. septicum</em> 與 <em>C. perfringens</em></strong>。</p></div>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈Clostridial Diseases〉<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=2">p.2–60</a>；國考題見本站國考專區；「考試可能怎麼問」為個人推測。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- UE -->
+    <div class="section" id="section-ue">
+      <div class="section-head"><div class="section-num">2</div><h2>潰瘍性腸炎 Ulcerative Enteritis（Quail Disease）</h2></div>
+      <p class="section-desc">鵪鶉最怕的病：十二指腸潰瘍、肝壞死，幾天內可以死光。</p>
+      <h3>概要與病原<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>幼雞、火雞與高地野禽的<strong>急性細菌感染</strong>，<strong>突然發生、死亡率迅速上升</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=4">p.4</a>）。</li>
+        <li>最早在<strong>鵪鶉</strong>呈地方流行，所以叫<strong>鵪鶉病（quail disease）</strong>；1907 年美國首報（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=4">p.4</a>）。</li>
+        <li><strong><em>Clostridium colinum</em></strong>：<strong>革蘭氏陽性</strong>、單個、直或稍彎、兩端圓的桿菌；<strong>厭氧</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=5">p.5</a>）。</li>
+      </ul>
+      <div class="figure"><img src="img/week30_梭菌感染症/clo_p005.jpg" alt="C. colinum 革蘭氏染色：紫色（革蘭氏陽性）桿菌。" loading="lazy"><div class="figure-caption"><em>C. colinum</em> 革蘭氏染色：紫色（革蘭氏陽性）桿菌。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/梭菌感染症.pdf#page=5">p.5</a></div></div>
+      <h3>宿主<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>宿主範圍廣；<strong>鵪鶉最敏感</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=6">p.6</a>）。</li>
+        <li>多見於幼禽：<strong>雞 4–12 週、火雞 3–8 週、鵪鶉 4–12 週</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=6">p.6</a>）。</li>
+        <li>雞的爆發常<strong>伴隨或跟隨球蟲病、CIA、IBD 或緊迫</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=6">p.6</a>）。</li>
+      </ul>
+      <h3>傳播與致病<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>最重要的因素：<strong>慢性帶原者</strong>（慢性 UE 或康復的禽）（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=7">p.7</a>）。</li>
+        <li><strong>糞便</strong>；汙染的水、飼料、墊料（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=7">p.7</a>）。</li>
+        <li><strong>產芽孢 → 爆發後場地永久汙染</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=7">p.7</a>）。</li>
+        <li>致病：細菌黏附<strong>腸絨毛</strong>，在<strong>小腸與大腸上段</strong>造成腸炎與潰瘍 → 經<strong>門脈循環到肝臟</strong>產生壞死灶，融合成廣泛肝壞死；<strong>脾臟梗塞</strong>很常見（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=8">p.8</a>）。</li>
+      </ul>
+      <h3>症狀與病變<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>急性或慢性；<strong>急性死亡、沒有症狀（不消瘦）</strong>；<strong>水狀白色或帶血糞便</strong>；感染一週以上出現消瘦、胸肌萎縮（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=9">p.9</a>）。</li>
+        <li><strong>幼鵪鶉幾天內死亡率可達 100%</strong>；<strong>雞 2–3 週內恢復，死亡率很少超過 10%</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=9">p.9</a>）。</li>
+        <li>病變（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=10">p.10</a>）：鵪鶉急性為<strong>出血性腸炎</strong>；<strong>十二指腸潰瘍可能範圍很廣</strong>；<strong>腸穿孔 → 腹膜炎、腸粘連</strong>；<strong>肝臟淺黃色斑點</strong>；<strong>脾臟腫大、充出血</strong>。</li>
+      </ul>
+      <div class="grid-2">
+        <div class="figure"><img src="img/week30_梭菌感染症/clo_p011.jpg" alt="(A) 腸管：漿膜面可見潰瘍病灶。講義此頁無文字說明。" loading="lazy"><div class="figure-caption">(A) 腸管：漿膜面可見潰瘍病灶。講義此頁無文字說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/梭菌感染症.pdf#page=11">p.11</a></div></div>
+        <div class="figure"><img src="img/week30_梭菌感染症/clo_p012.jpg" alt="腸管與肝臟：腸壁潰瘍、肝臟腫大。講義此頁無文字說明。" loading="lazy"><div class="figure-caption">腸管與肝臟：腸壁潰瘍、肝臟腫大。講義此頁無文字說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/梭菌感染症.pdf#page=12">p.12</a></div></div>
+      </div>
+      <div class="grid-2">
+        <div class="figure"><img src="img/week30_梭菌感染症/clo_p013.jpg" alt="剖開的腸管：黏膜上多發性、圓形潰瘍，部分覆蓋綠黃色壞死物（C）。" loading="lazy"><div class="figure-caption">剖開的腸管：黏膜上多發性、圓形潰瘍，部分覆蓋綠黃色壞死物（C）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/梭菌感染症.pdf#page=13">p.13</a></div></div>
+        <div class="figure"><img src="img/week30_梭菌感染症/clo_p014.jpg" alt="(D) 肝臟表面淺黃色壞死斑點。" loading="lazy"><div class="figure-caption">(D) 肝臟表面淺黃色壞死斑點。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/梭菌感染症.pdf#page=14">p.14</a></div></div>
+      </div>
+      <div class="figure"><img src="img/week30_梭菌感染症/clo_p015.jpg" alt="組織：腸黏膜壞死與潰瘍（上）；肝臟局部壞死與菌落（下）。講義此頁無文字說明。" loading="lazy"><div class="figure-caption">組織：腸黏膜壞死與潰瘍（上）；肝臟局部壞死與菌落（下）。講義此頁無文字說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/梭菌感染症.pdf#page=15">p.15</a></div></div>
+      <h3>診斷與防治<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>組織病理中鑑定細菌、細菌培養或 PCR；病灶抹片染色可見桿狀的 <em>C. colinum</em>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=16">p.16</a>）。</li>
+        <li><strong>雞的 UE 與球蟲病可能很難區分，因為兩者常同時存在</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=16">p.16</a>）。</li>
+        <li>生物安全；避免擁擠造成的緊迫、<strong>控制球蟲</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=17">p.17</a>）。</li>
+        <li><strong>Streptomycin 與 furazolidone</strong> 為有效治療，需<strong>藥敏</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=17">p.17</a>）。</li>
+        <li>某持續性爆發中，<strong>monensin 與 salinomycin 預防球蟲，合併 tylosin</strong>，是唯一有效的控制（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=17">p.17</a>）。</li>
+      </ul>
+      <p style="font-size:.9em; color:var(--fg-muted);">講義沒有寫以上藥物的劑量與給藥途徑；monensin、salinomycin 為抗球蟲藥（補充：通常拌料）。台灣用藥須依法規與停藥期。</p>
+      <div class="alert alert-info"><div class="alert-label">國考</div><p>鵪鶉病病原 <strong><em>C. colinum</em></strong>（102-1 #33、108-2 #23）；<em>C. colinum</em> 感染又稱<strong>潰瘍性腸炎</strong>（100-1 #25、109-2 #33）；鵪鶉急性 UE 典型出血病變在<strong>十二指腸</strong>（105-2 #30）；109-1 #31 UE 病原分離最佳採樣部位答<strong>肝臟</strong>（講義 <a class="pdf-link" href="pdf/梭菌感染症.pdf#page=8">p.8</a> 說細菌經門脈到肝臟，補充）。</p></div>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈Clostridial Diseases〉<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=3">p.3–17</a>；國考題見本站國考專區。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- NE -->
+    <div class="section" id="section-ne">
+      <div class="section-head"><div class="section-num">3</div><h2>壞死性腸炎 Necrotic Enteritis</h2></div>
+      <p class="section-desc">肉雞場最常見的梭菌病，幾乎總是跟球蟲一起出現：球蟲把腸黏膜弄破，<em>C. perfringens</em> 的毒素接手。</p>
+      <h3>概要<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>急性腸毒血症</strong>；臨床期很短，常只有嚴重沉鬱後<strong>雞群死亡突然增加</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=19">p.19</a>）。</li>
+        <li><strong>好發於 2–5 週白肉雞、7–12 週火雞</strong>；早期死亡上升常<strong>和球蟲有關</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=19">p.19</a>）。</li>
+        <li>宿主：雞 2 週到 6 月齡（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=23">p.23</a>）。</li>
+      </ul>
+      <h3>病原與毒素<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong><em>Clostridium perfringens</em> type A、C、G</strong>（產毒型）；革蘭氏陽性、厭氧（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=20">p.20</a>）。</li>
+        <li><strong>雞與火雞腸道常在菌</strong>；土壤、灰塵、糞便、飼料、墊料<strong>無所不在</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=20">p.20</a>、<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=24">p.24</a>）。</li>
+        <li>NE 的特徵病變：<strong>腸黏膜壞死</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=20">p.20</a>）。</li>
+        <li>毒素：<strong>type A（α 或 CPA 毒素）、type C（β 或 CPB 與 α）、type G（NetB 毒素）</strong>；<strong>主要 A 與 C</strong>；毒素造成小腸損傷、肝病變與死亡（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=21">p.21</a>）。</li>
+      </ul>
+      <div class="figure"><img src="img/week30_梭菌感染症/clo_p022.jpg" alt="C. perfringens 主要毒素（Table 22.1）：CPA（染色體，壞死、溶血、平滑肌收縮，磷脂酶 C）、C" loading="lazy"><div class="figure-caption"><em>C. perfringens</em> 主要毒素（Table 22.1）：CPA（染色體，壞死、溶血、平滑肌收縮，磷脂酶 C）、CPB、CPB2（質體，皮膚壞死、水腫、腸毒性，成孔）、CPE（腸毒素）、NetB（質體，溶血，成孔）、TpeL。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/梭菌感染症.pdf#page=22">p.22</a></div></div>
+      <div class="alert alert-info"><div class="alert-label">國考</div><p>NE 病原 <strong><em>C. perfringens</em></strong>（103-1 #37、114-2 #35），109-1 #25 答 <strong>type A</strong>；110-2 #39 致病機轉為<strong>細菌毒素破壞腸黏膜上皮細胞</strong>。</p></div>
+      <h3>傳播與致病<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>糞便、土壤、灰塵、汙染飼料墊料，甚至正常雞的腸內容物都有（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=24">p.24</a>）。</li>
+        <li><strong>腸黏膜損傷是誘發因素</strong>（高纖墊料或球蟲）；<strong>公火雞群</strong>顯著多於母火雞群（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=24">p.24</a>）。</li>
+        <li>腸毒血症最常發生在（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=25">p.25</a>）：
+          <ul>
+            <li><strong>腸道菌叢改變</strong>。</li>
+            <li><strong>腸黏膜損傷</strong>（球蟲病、黴菌毒素、沙門氏菌病、蛔蟲幼蟲）；<strong>肉雞爆發常和球蟲有關</strong>。</li>
+            <li>飼料含<strong>太多高纖物質</strong>。</li>
+            <li>任何促進小腸細菌過度生長、毒素產生或<strong>減緩飼料通過腸道速度</strong>的物質。</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">國考</div><p>105-1 #27 雞小腸球蟲併發 NE 的主要因素：<strong>被球蟲破壞的小腸黏膜提供梭狀桿菌繁殖條件</strong>。</p></div>
+      <h3>症狀與病變<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>臨床期很短，<strong>常只發現急性死亡</strong>；嚴重沉鬱、食慾下降、不願動、下痢、羽毛凌亂（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=26">p.26</a>）。</li>
+        <li>病變<strong>主要在腸道，空腸、迴腸</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=27">p.27</a>）。</li>
+        <li><strong>充滿氣體、易碎</strong>；<strong>難聞的棕色液體</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=27">p.27</a>）。</li>
+        <li>黏膜有<strong>緊密黏附的棕褐色到黃色或綠色偽膜</strong> — <strong>Turkish towel（土耳其毛巾）</strong>外觀（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=27">p.27</a>）。</li>
+        <li>顯微：<strong>腸黏膜嚴重壞死</strong>，大量纖維素與細胞碎屑黏附；壞死區周圍<strong>異嗜球</strong>；可延伸到黏膜下層與肌層（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=28">p.28</a>）。</li>
+      </ul>
+      <div class="grid-2">
+        <div class="figure"><img src="img/week30_梭菌感染症/clo_p029.jpg" alt="C. perfringens 感染（NE）肉雞小腸黏膜面：棕紅色、粗糙的偽膜（Dr. Billy Hargis）。" loading="lazy"><div class="figure-caption"><em>C. perfringens</em> 感染（NE）肉雞小腸黏膜面：棕紅色、粗糙的偽膜（Dr. Billy Hargis）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/梭菌感染症.pdf#page=29">p.29</a></div></div>
+        <div class="figure"><img src="img/week30_梭菌感染症/clo_p030.jpg" alt="(A) NE 的小腸：腸管脹氣、壁薄、顏色暗。講義此頁無文字說明。" loading="lazy"><div class="figure-caption">(A) NE 的小腸：腸管脹氣、壁薄、顏色暗。講義此頁無文字說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/梭菌感染症.pdf#page=30">p.30</a></div></div>
+      </div>
+      <div class="grid-2">
+        <div class="figure"><img src="img/week30_梭菌感染症/clo_p031.jpg" alt="(C) 剖開的小腸，黏膜粗糙如毛巾（Turkish towel）；(D) 組織：絨毛頂端壞死。" loading="lazy"><div class="figure-caption">(C) 剖開的小腸，黏膜粗糙如毛巾（Turkish towel）；(D) 組織：絨毛頂端壞死。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/梭菌感染症.pdf#page=31">p.31</a></div></div>
+        <div class="figure"><img src="img/week30_梭菌感染症/clo_p032.jpg" alt="組織：腸黏膜壞死（箭頭）與表面大量桿菌（深紫色）。" loading="lazy"><div class="figure-caption">組織：腸黏膜壞死（箭頭）與表面大量桿菌（深紫色）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/梭菌感染症.pdf#page=32">p.32</a></div></div>
+      </div>
+      <div class="alert alert-info"><div class="alert-label">國考</div><p>NE 肉眼病變主要在<strong>空腸和迴腸</strong>（102-2 #22）；小腸黏膜 Turkish towel 外觀是 <strong><em>C. perfringens</em></strong>（109-2 #24）；106-1 #24「何者錯誤」答「<strong>病變僅限於大腸</strong>」。</p></div>
+      <h3>防治<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>生物安全、環境清潔（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=33">p.33</a>）。</li>
+        <li>病禽對 <strong>penicillin 或 bacitracin</strong> 等抗生素反應良好，但<strong>更好的是控制誘發因素，尤其是球蟲</strong>，以及在法規允許下飼料添加抗菌劑（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=33">p.33</a>）。</li>
+        <li><strong><em>C. perfringens</em> 的存在不一定代表疾病</strong>；NE 需要多個因素同時存在（飲食、球蟲合併感染）（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=34">p.34</a>）。</li>
+        <li>減少抗生素使用的趨勢改變了控制方法：<strong>目前策略側重管理誘發因素，而不是消除細菌</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=34">p.34</a>）。</li>
+      </ul>
+      <p style="font-size:.9em; color:var(--fg-muted);">講義未列 penicillin、bacitracin 的劑量與給藥途徑；「飼料添加」即經口拌料。</p>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈Clostridial Diseases〉<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=18">p.18–34</a>；國考題見本站國考專區。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- BOT -->
+    <div class="section" id="section-bot">
+      <div class="section-head"><div class="section-num">4</div><h2>肉毒中毒 Botulism</h2></div>
+      <p class="section-desc">不是感染，是吃到毒素：腐屍長蛆，蛆濃縮毒素，鴨吃了蛆就麻痺。</p>
+      <h3>概要<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>肉毒中毒是<strong>肉毒梭菌外毒素</strong>引起的中毒（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=36">p.36</a>）。</li>
+        <li>又名 <strong>limberneck（軟頸病）</strong>、<strong>Western duck sickness</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=36">p.36</a>）。</li>
+        <li><strong>大多數禽類病例由 <em>C. botulinum</em> type C 引起</strong>；<strong>沒有人類 C 型肉毒中毒和禽類爆發相關</strong>的病例（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=36">p.36</a>）。</li>
+        <li>1917 年首次在雞報告（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=36">p.36</a>）。全世界家禽與水禽都有；<strong>鴨、肉雞、雉雞在溫暖月份更常、更嚴重</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=37">p.37</a>）。</li>
+      </ul>
+      <h3>病原<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>多種梭菌可能涉及，所以更精確的說法是「<strong>產肉毒神經毒素（BoNT）的梭菌</strong>」造成；最常見的是 <em>C. botulinum</em>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=38">p.38</a>）。</li>
+        <li><strong>嚴格厭氧、產芽孢、革蘭氏陽性</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=38">p.38</a>）。</li>
+        <li>產 BoNT 的菌分 6 群：<em>C. botulinum</em>（I–IV）、<em>C. butyricum</em>（V）、<em>C. baratii</em>（VI）（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=39">p.39</a>）。</li>
+        <li>BoNT 傳統分血清型 A 到 G；現有亞型：A、B、C alpha、C beta、D、E、F、G（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=39">p.39–40</a>）。</li>
+        <li><strong>人類：A、B、E、F</strong>；<strong>家禽：A、C、E</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=40">p.40</a>）。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">國考</div><p>最常引起水禽肉毒中毒的是 <strong>C 型</strong>（106-1 #32）；鳥禽對 <strong>A、C</strong> 型感受性最高（108-1 #31）；112-2 #34「何者錯誤」答「最主要導致家禽肉毒中毒的毒素為 <strong>B、E 和 F</strong>」。</p></div>
+      <h3>宿主與潛伏期<span class="lv lv-know">理解</span></h3>
+      <ul>
+        <li>C 型肉毒中毒發生在多種鳥類：<strong>肉雞、蛋雞、火雞、鴨</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=41">p.41</a>）。</li>
+        <li>其他受 C 型影響的動物：貂、雪貂、囓齒類、牛、豬、犬、馬、魚、動物園哺乳類（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=41">p.41</a>）。</li>
+        <li>潛伏期通常短：<strong>數小時到 13 天</strong>，取決於吃入的芽孢數或體內毒素量（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=42">p.42</a>）。</li>
+      </ul>
+      <h3>傳播：腐屍－蛆循環<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>Carcass–maggot cycle</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=43">p.43</a>）。</li>
+        <li><strong>蒼蠅幼蟲（蛆）</strong>是水禽爆發時 BoNT 的載體；<strong>鳥吃了帶毒的無脊椎動物而中毒</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=45">p.45</a>）。</li>
+        <li><strong>池塘低水位</strong>：鳥可從池底攝食；<strong>腐爛植被與沉積物形成厭氧環境</strong>，促進肉毒梭菌生長與產毒（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=45">p.45</a>）。</li>
+        <li>溫度：15–33 °C（60–92 °F）（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=44">p.44</a>）。</li>
+      </ul>
+      <div class="grid-2">
+        <div class="figure"><img src="img/week30_梭菌感染症/clo_p043.jpg" alt="腐屍－蛆循環（Rossetto et al. 2014）：腐敗有機物中的 C. botulinum 產毒 → 蠅產卵、蛆" loading="lazy"><div class="figure-caption">腐屍－蛆循環（Rossetto et al. 2014）：腐敗有機物中的 <em>C. botulinum</em> 產毒 → 蠅產卵、蛆吃屍體濃縮毒素 → 水禽吃蛆中毒死亡 → 新屍體再產毒。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/梭菌感染症.pdf#page=43">p.43</a></div></div>
+        <div class="figure"><img src="img/week30_梭菌感染症/clo_p044.jpg" alt="禽肉毒中毒的腐屍－蛆循環（USGS National Wildlife Health Center）：15–33 °C " loading="lazy"><div class="figure-caption">禽肉毒中毒的腐屍－蛆循環（USGS National Wildlife Health Center）：15–33 °C 時屍體內產毒，蛆濃縮毒素，被其他鳥吃下，循環加速造成大量死亡。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/梭菌感染症.pdf#page=44">p.44</a></div></div>
+      </div>
+      <h3>症狀與病變<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>毒素量高：數小時內發病；量低：1–2 天內麻痺（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=46">p.46</a>）。</li>
+        <li>雞：<strong>腳、翅、頸、眼瞼的弛緩性麻痺</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=46">p.46</a>）。</li>
+        <li><strong>麻痺由腳往頭方向進展</strong>（腳 → 翅 → 頸 → 眼瞼）；起初雞坐著不願動（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=46">p.46</a>）。</li>
+        <li><strong>死於心臟與呼吸衰竭</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=46">p.46</a>）。</li>
+        <li><strong>C 型肉毒中毒沒有肉眼或組織病變</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=49">p.49</a>）。</li>
+      </ul>
+      <div class="grid-2">
+        <div class="figure"><img src="img/week30_梭菌感染症/clo_p047.jpg" alt="(A)(B) 肉毒中毒雞：翅膀與下眼瞼麻痺、因呼吸肌部分麻痺而呼吸困難、頸羽蓬亂（Fig. 22.3）。" loading="lazy"><div class="figure-caption">(A)(B) 肉毒中毒雞：翅膀與下眼瞼麻痺、因呼吸肌部分麻痺而呼吸困難、頸羽蓬亂（Fig. 22.3）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/梭菌感染症.pdf#page=47">p.47</a></div></div>
+        <div class="figure"><img src="img/week30_梭菌感染症/clo_p048.jpg" alt="肉毒中毒雞：頸部軟垂（limberneck）、癱臥。講義此頁無文字說明。" loading="lazy"><div class="figure-caption">肉毒中毒雞：頸部軟垂（limberneck）、癱臥。講義此頁無文字說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/梭菌感染症.pdf#page=48">p.48</a></div></div>
+      </div>
+      <div class="alert alert-info"><div class="alert-label">國考</div><p>水禽肉毒中毒的症狀答<strong>翅膀下垂</strong>（102-2 #24）；最主要影響<strong>運動神經元突觸</strong>（108-2 #26）；110-2 #40「何者錯誤」答「肌肉麻痺是由<strong>內毒素</strong>所造成」（應為外毒素）；110-2 #27「何者錯誤」答「發病率與死亡率均與攝入的<strong>細菌量</strong>有關」（講義：取決於芽孢數或<strong>毒素量</strong>）。</p></div>
+      <p style="font-size:.9em; color:var(--fg-muted);">補充：BoNT 阻斷運動神經末梢釋放乙醯膽鹼，所以是弛緩性（軟的）麻痺。</p>
+      <h3>診斷與防治<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>鑑別診斷依<strong>臨床症狀與沒有肉眼或組織病變</strong>；輕症要和<strong>馬立克病、藥物與化學毒性</strong>鑑別（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=50">p.50</a>）。</li>
+        <li><strong>分離 <em>C. botulinum</em> 需厭氧培養，對診斷幫助不大</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=50">p.50</a>）。</li>
+        <li><strong>金標準：證明血清、嗉囊、腸內容物中有 BoNT</strong>；<strong>確診需要檢出毒素，血清是首選樣本</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=51">p.51</a>）。</li>
+        <li>治療：<strong>很難知道特定治療是否有效</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=52">p.52</a>）。</li>
+        <li>生物安全、環境衛生；<strong>爆發時屍體的處理</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=52">p.52</a>）。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">國考</div><p>確診肉毒中毒檢測毒素的最佳採樣部位：<strong>血清</strong>（103-1 #24）。</p></div>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈Clostridial Diseases〉<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=35">p.35–52</a>；國考題見本站國考專區。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- GD -->
+    <div class="section" id="section-gd">
+      <div class="section-head"><div class="section-num">5</div><h2>壞疽性皮膚炎 Gangrenous Dermatitis</h2></div>
+      <p class="section-desc">梭菌和葡萄球菌都到處都有；真正的病因是讓雞免疫力下降與皮膚受損的環境。</p>
+      <h3>概要<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>火雞與雞的疾病，由 <strong><em>Clostridium septicum</em>、<em>C. perfringens</em> type A、<em>Staphylococcus aureus</em></strong> 單獨或合併造成（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=54">p.54</a>）。</li>
+        <li><strong>快速、急性死亡</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=54">p.54</a>）。</li>
+        <li><strong>皮膚與皮下組織壞死</strong>，通常在<strong>胸、腹、翅、大腿</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=54">p.54</a>）。</li>
+      </ul>
+      <h3>誘因<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>梭菌與葡萄球菌在環境中無所不在 → <strong>細菌存在不代表疾病發生</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=55">p.55</a>）。</li>
+        <li>GD 常被認為是<strong>免疫抑制後</strong>引起的疾病（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=55">p.55</a>）。</li>
+        <li><strong>不良環境</strong>：墊料、<strong>過度擁擠、緊迫</strong>；<strong>不改善環境會反覆發病</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=55">p.55</a>）。</li>
+        <li>發生率與嚴重度取決於菌株、產毒能力與毒素種類（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=55">p.55</a>）。</li>
+      </ul>
+      <div class="grid-2">
+        <div class="figure"><img src="img/week30_梭菌感染症/clo_p056.jpg" alt="雞 GD 的致病機制（Gornatti-Churria et al. 2018）：環境條件 → 緊迫 → 免疫抑制；皮膚" loading="lazy"><div class="figure-caption">雞 GD 的致病機制（Gornatti-Churria et al. 2018）：環境條件 → 緊迫 → 免疫抑制；皮膚傷口；共同導致壞疽性皮膚炎。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/梭菌感染症.pdf#page=56">p.56</a></div></div>
+        <div class="figure"><img src="img/week30_梭菌感染症/clo_p057.jpg" alt="火雞 GD 的致病機制：外而內（皮膚傷口）與內而外（腸道病灶）兩種理論，加上環境、緊迫與免疫抑制。" loading="lazy"><div class="figure-caption">火雞 GD 的致病機制：外而內（皮膚傷口）與內而外（腸道病灶）兩種理論，加上環境、緊迫與免疫抑制。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/梭菌感染症.pdf#page=57">p.57</a></div></div>
+      </div>
+      <div class="grid-2">
+        <div class="figure"><img src="img/week30_梭菌感染症/clo_p058.jpg" alt="Fig. 3：雞 GD，無羽毛、濕潤的皮膚區域呈瀰漫性暗紅到紫色變色（Gornatti-Churria et al. 2" loading="lazy"><div class="figure-caption">Fig. 3：雞 GD，無羽毛、濕潤的皮膚區域呈瀰漫性暗紅到紫色變色（Gornatti-Churria et al. 2018）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/梭菌感染症.pdf#page=58">p.58</a></div></div>
+        <div class="figure"><img src="img/week30_梭菌感染症/clo_p059.jpg" alt="GD：翅膀與胸部皮膚暗紅、皮下出血水腫（Poultrysite）。" loading="lazy"><div class="figure-caption">GD：翅膀與胸部皮膚暗紅、皮下出血水腫（Poultrysite）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/梭菌感染症.pdf#page=59">p.59</a></div></div>
+      </div>
+      <div class="figure"><img src="img/week30_梭菌感染症/clo_p060.jpg" alt="Fig. 6：火雞 GD，胸肌蒼白變色區與多發至融合的出血區（Gornatti-Churria et al. 2018）" loading="lazy"><div class="figure-caption">Fig. 6：火雞 GD，胸肌蒼白變色區與多發至融合的出血區（Gornatti-Churria et al. 2018）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/梭菌感染症.pdf#page=60">p.60</a></div></div>
+      <p style="font-size:.9em; color:var(--fg-muted);">補充：CIA 造成的「藍翅病」就是免疫抑制後的壞疽性皮膚炎（<a href="week11_雞傳染性貧血.html">CIA 頁</a>）；葡萄球菌的部分見<a href="week23_葡萄球菌感染症.html">葡萄球菌感染症</a>。</p>
+      <div class="alert alert-info"><div class="alert-label">國考</div><p>GD 最主要病原 <strong><em>C. septicum</em></strong>（112-2 #29）；113-2 #25「不是 GD 主要病原」答 <strong><em>E. coli</em></strong>。</p></div>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈Clostridial Diseases〉<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=53">p.53–60</a>；國考題見本站國考專區。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- FOCUS -->
+    <div class="section" id="section-focus">
+      <div class="section-head"><div class="section-num">6</div><h2>考試方向（推測）</h2></div>
+      <div class="alert alert-warn"><div class="alert-label">注意</div>
+        <p>以下是依講義強調的內容<strong>推測</strong>的出題方向，不是吳乃慧老師的考古題，考試範圍以老師上課為準。國考對梭菌考得很多（見各節國考框）。</p></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>可能考法</th><th>答題重點</th></tr></thead>
+          <tbody>
+            <tr><td>梭菌共同特性</td><td>革蘭氏陽性、產芽孢、厭氧</td></tr>
+            <tr><td>四病四菌</td><td>UE：<em>C. colinum</em>；NE：<em>C. perfringens</em>；肉毒：<em>C. botulinum</em>；GD：<em>C. septicum</em>（＋<em>C. perfringens</em> A、<em>S. aureus</em>）</td></tr>
+            <tr><td>UE 宿主與病變</td><td>鵪鶉最敏感；十二指腸潰瘍穿孔、肝淺黃壞死、脾腫大</td></tr>
+            <tr><td>UE 誘因與治療</td><td>球蟲、CIA、IBD；streptomycin、furazolidone</td></tr>
+            <tr><td>NE 毒素型與年齡</td><td>A（α）、C（β）、G（NetB）；2–5 週肉雞</td></tr>
+            <tr><td>NE 誘因與病變</td><td>球蟲、高纖、菌叢改變；空腸迴腸偽膜、Turkish towel</td></tr>
+            <tr><td>NE 控制</td><td>控制球蟲等誘因；penicillin、bacitracin 有效</td></tr>
+            <tr><td>肉毒毒素型</td><td>禽多 C 型；人 A、B、E、F；家禽 A、C、E</td></tr>
+            <tr><td>肉毒傳播與症狀</td><td>腐屍－蛆循環、低水位池塘；腳→翅→頸→眼瞼弛緩性麻痺</td></tr>
+            <tr><td>肉毒診斷</td><td>無病變；血清毒素（首選）、嗉囊、腸內容</td></tr>
+            <tr><td>GD 病原與誘因</td><td><em>C. septicum</em>、<em>C. perfringens</em> A、<em>S. aureus</em>；免疫抑制、擁擠、墊料</td></tr>
+            <tr><td>共同原則</td><td>細菌存在不代表疾病；管理誘發因素</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="note-footer">本節為個人推測，不是考古題。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="section" id="section-quiz">
+      <div class="section-head"><div class="section-num">7</div><h2>練習題 Practice Quiz</h2></div>
+      <p class="section-desc">14 題：選擇 9、是非 2、簡答 1、臨床情境 2。答案預設隱藏，點開才看。</p>
+      <div class="quiz-item">
+        <div class="quiz-q">1. 鵪鶉病（quail disease）的病原與病名是？</div>
+        <ul class="quiz-options"><li>(A) <em>C. perfringens</em>，壞死性腸炎</li><li>(B) <em>C. colinum</em>，潰瘍性腸炎</li><li>(C) <em>C. botulinum</em>，肉毒中毒</li><li>(D) <em>C. septicum</em>，壞疽性皮膚炎</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=2">p.2–5</a>。(A)(C)(D) 是其他三種梭菌病。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">2. 潰瘍性腸炎在鵪鶉的典型病變部位是？</div>
+        <ul class="quiz-options"><li>(A) 十二指腸潰瘍，可穿孔造成腹膜炎；肝臟淺黃色斑點</li><li>(B) 空腸迴腸 Turkish towel</li><li>(C) 皮下壞死</li><li>(D) 沒有病變</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 對：<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=10">p.10</a>；國考 105-2 #30 答十二指腸。(B) 是 NE。(C) 是 GD。(D) 是肉毒中毒。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">3. 壞死性腸炎好發於？</div>
+        <ul class="quiz-options"><li>(A) 1 週內雛雞</li><li>(B) 2–5 週白肉雞、7–12 週火雞</li><li>(C) 只有產蛋雞</li><li>(D) 只有水禽</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=19">p.19</a>。(A)(C)(D) 不符講義；宿主為 2 週到 6 月齡雞（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=23">p.23</a>）。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">4. 肉雞壞死性腸炎最重要的誘發因素是？</div>
+        <ul class="quiz-options"><li>(A) 球蟲造成腸黏膜損傷</li><li>(B) 蚊蟲叮咬</li><li>(C) 光照不足</li><li>(D) 飼料蛋白質不足</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 對：<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=19">p.19</a>、<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=24">p.24–25</a>；國考 105-1 #27。(B)(C)(D) 講義未列。高纖飼料、菌叢改變也是誘因。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">5. 家禽肉毒中毒最常見的毒素型是？</div>
+        <ul class="quiz-options"><li>(A) A 型</li><li>(B) B 型</li><li>(C) C 型</li><li>(D) F 型</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(C) 對：<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=36">p.36</a>。(A) 家禽可受 A、C、E 影響，但最常見是 C。(B)(D) B、F 主要是人類（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=40">p.40</a>）。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">6. 肉毒中毒雞的麻痺順序與性質為？</div>
+        <ul class="quiz-options"><li>(A) 痙攣性，由頭往腳</li><li>(B) 弛緩性，由腳往翅、頸、眼瞼</li><li>(C) 只有單側腳</li><li>(D) 角弓反張</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=46">p.46</a>，死於心肺衰竭。(A) 方向與性質都錯。(C) 單側腳麻痺是馬立克病的典型（補充；講義 <a class="pdf-link" href="pdf/梭菌感染症.pdf#page=50">p.50</a> 也提到要與 MD 鑑別）。(D) 是 DVH 的死亡姿勢。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">7. 確診肉毒中毒最佳的檢驗樣本與方法是？</div>
+        <ul class="quiz-options"><li>(A) 腸道厭氧培養 <em>C. botulinum</em></li><li>(B) 血清中檢出 BoNT</li><li>(C) 組織病理找病變</li><li>(D) 抗體 ELISA</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=51">p.51</a>；國考 103-1 #24。(A) 分離細菌對診斷幫助不大（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=50">p.50</a>）。(C) C 型肉毒沒有病變（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=49">p.49</a>）。(D) 講義未提。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">8. 下列何者「不是」壞疽性皮膚炎的主要病原？</div>
+        <ul class="quiz-options"><li>(A) <em>C. septicum</em></li><li>(B) <em>C. perfringens</em> type A</li><li>(C) <em>S. aureus</em></li><li>(D) <em>E. coli</em></li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(D) 不是：<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=54">p.54</a> 只列 A、B、C；國考 113-2 #25。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">9. 關於壞死性腸炎的控制，講義的立場是？</div>
+        <ul class="quiz-options"><li>(A) 只要消滅 <em>C. perfringens</em> 就能根除</li><li>(B) 細菌存在不代表發病；策略側重管理誘發因素，尤其球蟲</li><li>(C) 抗生素無效</li><li>(D) 只能靠疫苗</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=33">p.33–34</a>。(A) 錯：它是腸道常在菌，無法消滅。(C) 錯：病禽對 penicillin、bacitracin 反應良好（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=33">p.33</a>）。(D) 講義沒有提 NE 疫苗。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">10. 是非題：C 型肉毒中毒的雞剖檢可見明顯的神經組織病變。</div>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：×（錯）</div><p class="quiz-explain"><a class="pdf-link" href="pdf/梭菌感染症.pdf#page=49">p.49</a>：沒有肉眼或組織病變；診斷靠臨床加上「沒有病變」並驗毒素（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=50">p.50–51</a>）。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">11. 是非題：梭菌產芽孢，潰瘍性腸炎爆發後場地會永久汙染。</div>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：○（對）</div><p class="quiz-explain"><a class="pdf-link" href="pdf/梭菌感染症.pdf#page=7">p.7</a>。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">12. 簡答：說明水禽肉毒中毒的腐屍－蛆循環，以及低水位池塘為什麼危險。</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">腐屍在 15–33 °C 時，屍體內的 <em>C. botulinum</em> 在厭氧下產毒；蒼蠅在屍體產卵，<strong>蛆吃屍體而濃縮毒素</strong>；水禽吃了帶毒的蛆或無脊椎動物而中毒死亡，新屍體再產毒，循環加速造成大量死亡（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=43">p.43–45</a>）。低水位時鳥可從池底攝食，腐爛植被與沉積物形成<strong>厭氧環境</strong>，促進肉毒梭菌生長與產毒（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=45">p.45</a>）。所以爆發時要<strong>處理屍體</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=52">p.52</a>）。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">13. 臨床情境：一群 3 週齡白肉雞，前幾天球蟲爆發，今天死亡突然增加，死雞體況良好。剖檢空腸、迴腸脹氣易碎，內有難聞棕色液體，黏膜覆蓋黃綠色、緊密黏附的偽膜，像毛巾一樣。<br>(1) 診斷與病原？(2) 為什麼和球蟲有關？(3) 組織學會看到什麼？(4) 處置？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">(1) <strong>壞死性腸炎，<em>C. perfringens</em></strong>（主要 type A、C）（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=19">p.19–21</a>、<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=27">p.27</a>）。<br>(2) 球蟲<strong>破壞腸黏膜</strong>，提供 <em>C. perfringens</em> 過度生長與產毒的條件（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=24">p.24–25</a>；國考 105-1 #27）。<br>(3) 腸黏膜嚴重壞死、纖維素與細胞碎屑黏附、周圍異嗜球，可深及黏膜下層與肌層（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=28">p.28</a>）。<br>(4) penicillin 或 bacitracin 等反應良好（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=33">p.33</a>；劑量與途徑講義未列），但重點是<strong>控制球蟲與其他誘因</strong>（高纖、菌叢改變）、生物安全（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=33">p.33–34</a>）。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">14. 臨床情境：夏季，水位很低的鴨場池塘，岸邊有死鴨長蛆。陸續有鴨先腳軟坐著，接著翅膀下垂、頸部軟垂無法抬頭、眼瞼閉不起，最後呼吸困難死亡。剖檢沒有看到明顯病變。<br>(1) 最可能的診斷？(2) 為什麼剖檢找不到病變？(3) 送什麼樣本、驗什麼？(4) 怎麼處理？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">(1) <strong>肉毒中毒</strong>（C 型 BoNT）（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=36">p.36–37</a>、<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=46">p.46</a>）。<br>(2) 這是<strong>毒素中毒</strong>，BoNT 阻斷神經肌肉傳導，<strong>不造成肉眼或組織病變</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=49">p.49</a>）。<br>(3) <strong>血清（首選）</strong>、嗉囊、腸內容物，<strong>檢測 BoNT</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=51">p.51</a>）；分離細菌幫助不大（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=50">p.50</a>）。<br>(4) 治療效果難判斷（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=52">p.52</a>）；<strong>移除並處理屍體</strong>、阻斷腐屍－蛆循環、改善低水位池塘的厭氧環境、生物安全與環境衛生（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=45">p.45</a>、<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=52">p.52</a>）。</p></details>
+      </div>
+      <footer class="note-footer">練習題由整理者依講義出題，不是考古題。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  abstract: '大方向與重點摘要',
+  ue: '潰瘍性腸炎（鵪鶉病）',
+  ne: '壞死性腸炎',
+  bot: '肉毒中毒',
+  gd: '壞疽性皮膚炎',
+  focus: '考試方向（推測）',
+  quiz: '練習題',
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+</script>
+<div id="pdfPanel" aria-label="講義 PDF">
+  <div id="pdfDrag" title="拖曳調整寬度"></div>
+  <div class="pdfbar">
+    <strong id="pdfTitle">講義</strong>
+    <button type="button" id="pdfPrev" title="上一頁">‹</button>
+    <button type="button" id="pdfNext" title="下一頁">›</button>
+    <a id="pdfNewTab" href="#" target="_blank" rel="noopener" title="在新分頁開啟">↗</a>
+    <button type="button" id="pdfClose" title="關閉">✕</button>
+  </div>
+  <iframe id="pdfFrame" title="講義 PDF"></iframe>
+</div>
+<script>
+(function () {
+  var panel = document.getElementById('pdfPanel'), frame = document.getElementById('pdfFrame');
+  var cur = { file: '', page: 1 };
+  function show(file, page) {
+    cur.file = file; cur.page = page;
+    var url = file + '#page=' + page;
+    // 同一份 PDF 只改 #page 時 Safari 不會跳頁，先清空再載入
+    if (frame.dataset.file === file) { frame.src = 'about:blank'; setTimeout(function () { frame.src = url; }, 30); }
+    else { frame.src = url; frame.dataset.file = file; }
+    document.getElementById('pdfTitle').textContent = '講義 p.' + page;
+    document.getElementById('pdfNewTab').href = url;
+    document.body.classList.add('pdf-open');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.pdf-link, a.pdf-open-link');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    var m = a.getAttribute('href').match(/^(.*?)(?:#page=(\d+))?$/);
+    show(m[1], parseInt(m[2] || '1', 10));
+  });
+  document.getElementById('pdfClose').onclick = function () { document.body.classList.remove('pdf-open'); };
+  document.getElementById('pdfPrev').onclick = function () { if (cur.page > 1) show(cur.file, cur.page - 1); };
+  document.getElementById('pdfNext').onclick = function () { show(cur.file, cur.page + 1); };
+  var drag = document.getElementById('pdfDrag');
+  drag.addEventListener('mousedown', function (e) {
+    e.preventDefault(); document.body.classList.add('pdf-dragging');
+    function mv(ev) { var w = Math.min(Math.max(window.innerWidth - ev.clientX, 320), window.innerWidth - 360); document.documentElement.style.setProperty('--pdfw', w + 'px'); }
+    function up() { document.body.classList.remove('pdf-dragging'); removeEventListener('mousemove', mv); removeEventListener('mouseup', up);
+      try { localStorage.setItem('pdfw', getComputedStyle(document.documentElement).getPropertyValue('--pdfw')); } catch (_) {} }
+    addEventListener('mousemove', mv); addEventListener('mouseup', up);
+  });
+  try { var w = localStorage.getItem('pdfw'); if (w) document.documentElement.style.setProperty('--pdfw', w); } catch (_) {}
+})();
+</script>
+
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+
+</body>
+</html>
