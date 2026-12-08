@@ -645,6 +645,111 @@ const SEARCH_INDEX = [
     snippet: "羅筱茜獸醫師 11/4、11/11 兩堂課錄音的逐字稿（4 段、約 3 小時），繁體、依停頓分段並有主題跳轉；語音辨識未逐句校對。"
   },
   {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 13, weekTitle: "牛雜項外科技術",
+    url: "大四上/大動物外科手術及實習/week13_牛雜項外科技術.html",
+    section: "umbilical", sectionName: "臍疝氣與臍膿瘍",
+    keywords: "臍疝氣 臍膿瘍 umbilical hernia abscess urachus 臍尿管 臍靜脈 臍動脈 皺胃 Vest-over-pants Zimmerman 網片 mesh 疝囊",
+    snippet: "疝囊最常含皺胃；感染最常在臍尿管；<4 週齡只有緊急才開、禁食 24 小時、背臥；Vest-over-pants 與 Zimmerman；>10–15 cm 用網片。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 13, weekTitle: "牛雜項外科技術",
+    url: "大四上/大動物外科手術及實習/week13_牛雜項外科技術.html",
+    section: "arthritis", sectionName: "敗血性關節炎（joint ill）",
+    keywords: "敗血性關節炎 joint ill navel ill 臍炎 被動免疫 血清總蛋白 55 關節灌洗 septic arthritis",
+    snippet: "臍帶感染三大因素：衛生差、沒消毒臍帶、被動免疫失敗；3–4 週齡；關節灌洗；臍靜脈感染到肝要手術切除。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 13, weekTitle: "牛雜項外科技術",
+    url: "大四上/大動物外科手術及實習/week13_牛雜項外科技術.html",
+    section: "tendon", sectionName: "屈肌腱攣縮",
+    keywords: "屈肌腱攣縮 contracted flexor tendons 肌腱切斷 tenotomy SDFT DDFT 懸韌帶 夾板 先天性",
+    snippet: "乳牛先天異常、前肢雙側；輕度夾板跨兩個關節；重度先切淺屈肌腱再視情況切深屈肌腱與懸韌帶。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 13, weekTitle: "牛雜項外科技術",
+    url: "大四上/大動物外科手術及實習/week13_牛雜項外科技術.html",
+    section: "atresia", sectionName: "無肛症",
+    keywords: "無肛症 atresia ani rectal pull-through 直腸 陰道 瘻管",
+    snippet: "直腸可與陰道、尿道或膀胱相通；1 cm 圓形切口、直腸拉出縫皮下與皮膚；術後吃 5–6 分飽。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 13, weekTitle: "牛雜項外科技術",
+    url: "大四上/大動物外科手術及實習/week13_牛雜項外科技術.html",
+    section: "eye", sectionName: "眼球摘除與神經阻斷",
+    keywords: "眼球摘除 enucleation 球後阻斷 retrobulbar Peterson 神經阻斷 顴弓 眶上突 冠狀突 exenteration",
+    snippet: "4 點球後阻斷：18G 15 cm 彎針；眼球突出、角膜無感覺、瞳孔放大。Peterson 阻斷除視神經外的眼球神經。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 13, weekTitle: "牛雜項外科技術",
+    url: "大四上/大動物外科手術及實習/week13_牛雜項外科技術.html",
+    section: "digit", sectionName: "截趾與蹄關節固定術",
+    keywords: "截趾 digit amputation 蹄關節固定 arthrodesis pedal joint IVRA 產科鋸 舟狀骨 ankylosis",
+    snippet: "截趾快速便宜但壽命縮短；蹄關節固定壽命較長、對重的牛與後肢外側前肢內側趾較好；經蹄底途徑切除 DFT 與舟狀骨。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 13, weekTitle: "牛雜項外科技術",
+    url: "大四上/大動物外科手術及實習/week13_牛雜項外科技術.html",
+    section: "transfusion", sectionName: "牛輸血",
+    keywords: "輸血 blood transfusion 牛焦蟲 檸檬酸鈉 供血牛 交叉配血 休克 BLV BVDV",
+    snippet: "血量 7–9% 體重；PCV 10–15% 輸血；3.8% 檸檬酸鈉；採 4–5 L 約 5–10 分鐘；前幾分鐘慢輸；供血牛年輕健康離分娩遠。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 12, weekTitle: "牛消化道外科",
+    url: "大四上/大動物外科手術及實習/week12_牛消化道外科.html",
+    section: "explore", sectionName: "探查性剖腹",
+    keywords: "探查性剖腹 exploratory laparotomy 心率 100 腸蠕動 腹痛 8 小時 ping 可觸診 左側 右側 創傷性網胃腹膜炎",
+    snippet: "適應症：心率>100、腸蠕動低下排糞少、腹痛>8 小時、右側 ping；左側走創傷性網胃腹膜炎，右側走皺胃扭轉盲腸腸套疊糞石。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 12, weekTitle: "牛消化道外科",
+    url: "大四上/大動物外科手術及實習/week12_牛消化道外科.html",
+    section: "cecum", sectionName: "盲腸擴張與扭轉",
+    keywords: "盲腸 cecal dilatation dislocation volvulus typhlotomy typhlectomy 雙層縫合 復發率 20%",
+    snippet: "盲腸拉出、尖端切開排空、擠出近端結腸與迴腸內容物、雙層縫合；壞死或復發做部分盲腸切除；復發率可達 20%。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 12, weekTitle: "牛消化道外科",
+    url: "大四上/大動物外科手術及實習/week12_牛消化道外科.html",
+    section: "anastomosis", sectionName: "小腸切除與吻合",
+    keywords: "小腸切除 吻合 anastomosis Gambee GIA stapler 腸腫瘤 腸套疊",
+    snippet: "適應症腫瘤、扭轉、腸套疊、缺血、外傷；Gambee 縫法或 GIA 吻合器。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 9, weekTitle: "馬匹外傷照護與包紮技術",
+    url: "大四上/大動物外科手術及實習/week09_馬匹外傷照護與包紮技術.html",
+    section: "phases", sectionName: "傷口修復四階段",
+    keywords: "傷口修復 凝血期 清創期 增生期 成熟期 類固醇 迷你馬 馬 傷口癒合",
+    snippet: "凝血期／急性炎症期 1–3 天（被類固醇抑制）→ 清創期約 6 小時 → 修復期 3–5 天起 2–4 週 → 成熟期 17–20 天起。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 9, weekTitle: "馬匹外傷照護與包紮技術",
+    url: "大四上/大動物外科手術及實習/week09_馬匹外傷照護與包紮技術.html",
+    section: "first", sectionName: "外傷處理原則",
+    keywords: "外傷 縫合黃金時間 2-4 小時 冰敷 沖洗 破傷風 關節穿刺傷",
+    snippet: "縫合黃金時間 2–4 小時；冰敷 10–15 分鐘；乾淨流動水沖洗；確認破傷風；關節附近穿刺傷要警覺。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 9, weekTitle: "馬匹外傷照護與包紮技術",
+    url: "大四上/大動物外科手術及實習/week09_馬匹外傷照護與包紮技術.html",
+    section: "healing", sectionName: "癒合方式與肉芽腫",
+    keywords: "初級癒合 延遲初級癒合 次級縫合 次級癒合 肉芽腫 proud flesh",
+    snippet: "初級 7–10 天拆線、延遲初級 1–3 天、次級縫合 5–7 天後、次級癒合 4–8 週到半年；肢端好發肉芽腫。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 9, weekTitle: "馬匹外傷照護與包紮技術",
+    url: "大四上/大動物外科手術及實習/week09_馬匹外傷照護與包紮技術.html",
+    section: "products", sectionName: "乾式與濕式癒合、傷口用品",
+    keywords: "乾式癒合 濕式癒合 痂皮 金包銀 噴劑 Manuka 蜂蜜 優碘糖 Sugardine 敷料 水凝膠",
+    snippet: "濕式癒合促進纖維母細胞與上皮細胞、較快少疤；噴劑、藥膏、敷料依傷口深度與階段選。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 9, weekTitle: "馬匹外傷照護與包紮技術",
+    url: "大四上/大動物外科手術及實習/week09_馬匹外傷照護與包紮技術.html",
+    section: "bandage", sectionName: "包紮",
+    keywords: "包紮 三層 傷口接觸層 彈性繃帶 棉捲 屈肌肌腱 蹄冠 八字纏繞 腕關節",
+    snippet: "三層：接觸層、中間層、外層；彈性繃帶不超過棉捲邊緣；palmar／plantar 不拉緊；蹄部不壓蹄冠；腕關節八字纏繞。"
+  },
+  {
     subject: "大動物外科手術及實習", semester: "大四上", week: null, weekTitle: "期中考古",
     url: "大四上/大動物外科手術及實習/期中考古.html",
     section: "overview", sectionName: "總覽：年份 × 老師",
@@ -3368,6 +3473,48 @@ const SEARCH_INDEX = [
     snippet: "6 題練習題，含 1 題臨床情境題。"
   },
   {
+    subject: "獸醫病理學", semester: "國考", week: null, weekTitle: "歷屆試題練習（依章節讀／整份試卷／練習與錯題本）",
+    url: "國考/練習/index.html?s=獸醫病理學&m=practice",
+    section: "", sectionName: "練習與錯題本",
+    keywords: "國考 練習 錯題本 模擬考 整份試卷 歷屆試題 題庫 專技高考 獸醫病理學 97-115 年 計時 匯出 匯入 做題紀錄 物種篩選",
+    snippet: "專技高考獸醫病理學 97–115 年 2560 題：整份試卷計時作答、依物種／年份／作答狀態篩選練習，答錯自動收進錯題本；看圖題附原卷截圖。"
+  },
+  {
+    subject: "獸醫藥理學", semester: "國考", week: null, weekTitle: "歷屆試題練習（依章節讀／整份試卷／練習與錯題本）",
+    url: "國考/練習/index.html?s=獸醫藥理學&m=practice",
+    section: "", sectionName: "練習與錯題本",
+    keywords: "國考 練習 錯題本 模擬考 整份試卷 歷屆試題 題庫 專技高考 獸醫藥理學 97-115 年 計時 匯出 匯入 做題紀錄 物種篩選",
+    snippet: "專技高考獸醫藥理學 97–115 年 2560 題：整份試卷計時作答、依物種／年份／作答狀態篩選練習，答錯自動收進錯題本；看圖題附原卷截圖。"
+  },
+  {
+    subject: "獸醫實驗診斷學", semester: "國考", week: null, weekTitle: "歷屆試題練習（依章節讀／整份試卷／練習與錯題本）",
+    url: "國考/練習/index.html?s=獸醫實驗診斷學&m=practice",
+    section: "", sectionName: "練習與錯題本",
+    keywords: "國考 練習 錯題本 模擬考 整份試卷 歷屆試題 題庫 專技高考 獸醫實驗診斷學 97-115 年 計時 匯出 匯入 做題紀錄 物種篩選",
+    snippet: "專技高考獸醫實驗診斷學 97–115 年 2560 題：整份試卷計時作答、依物種／年份／作答狀態篩選練習，答錯自動收進錯題本；看圖題附原卷截圖。"
+  },
+  {
+    subject: "獸醫普通疾病學", semester: "國考", week: null, weekTitle: "歷屆試題練習（依章節讀／整份試卷／練習與錯題本）",
+    url: "國考/練習/index.html?s=獸醫普通疾病學&m=practice",
+    section: "", sectionName: "練習與錯題本",
+    keywords: "國考 練習 錯題本 模擬考 整份試卷 歷屆試題 題庫 專技高考 獸醫普通疾病學 97-115 年 計時 匯出 匯入 做題紀錄 物種篩選",
+    snippet: "專技高考獸醫普通疾病學 97–115 年 2560 題：整份試卷計時作答、依物種／年份／作答狀態篩選練習，答錯自動收進錯題本；看圖題附原卷截圖。"
+  },
+  {
+    subject: "獸醫公共衛生學", semester: "國考", week: null, weekTitle: "歷屆試題練習（依章節讀／整份試卷／練習與錯題本）",
+    url: "國考/練習/index.html?s=獸醫公共衛生學&m=practice",
+    section: "", sectionName: "練習與錯題本",
+    keywords: "國考 練習 錯題本 模擬考 整份試卷 歷屆試題 題庫 專技高考 獸醫公共衛生學 97-115 年 計時 匯出 匯入 做題紀錄 物種篩選",
+    snippet: "專技高考獸醫公共衛生學 97–115 年 2560 題：整份試卷計時作答、依物種／年份／作答狀態篩選練習，答錯自動收進錯題本；看圖題附原卷截圖。"
+  },
+  {
+    subject: "獸醫傳染病學", semester: "國考", week: null, weekTitle: "歷屆試題練習（依章節讀／整份試卷／練習與錯題本）",
+    url: "國考/練習/index.html?s=獸醫傳染病學&m=practice",
+    section: "", sectionName: "練習與錯題本",
+    keywords: "國考 練習 錯題本 模擬考 整份試卷 歷屆試題 題庫 專技高考 獸醫傳染病學 97-115 年 計時 匯出 匯入 做題紀錄",
+    snippet: "專技高考獸醫傳染病學 97–115 年 2560 題：依章節讀、整份試卷計時作答、依動物／病原／物種／系統／題型／通報篩選練習，答錯自動收進錯題本。"
+  },
+  {
     subject: "獸醫傳染病學", semester: "國考", week: null, weekTitle: "豬病學統整（歷屆國考題）",
     url: "國考/獸醫傳染病學/豬病學統整.html",
     section: "s0", sectionName: "豬瘟（Classical Swine Fever, CSF）與非洲豬瘟（ASF）",
@@ -4901,6 +5048,104 @@ const SEARCH_INDEX = [
     snippet: "期中最常被問的數字，按主題放在一起。"
   },
   {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末統整",
+    url: "大四上/禽病學/期末統整.html",
+    section: "abstract", sectionName: "怎麼用這頁",
+    keywords: "期末統整 禽病學 期末 收錄範圍 21 份講義 ",
+    snippet: "期末統整的使用方式與收錄範圍（21 份講義，含細菌、原蟲、披衣菌）。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末統整",
+    url: "大四上/禽病學/期末統整.html",
+    section: "master", sectionName: "一頁總表",
+    keywords: "aMPV 腫頭症候群 禽痘 鴨病毒性肝炎 DVH 鴨瘟 DVE 水禽小病毒 HNEG 坦布蘇 麴菌病 念珠菌 黃麴毒素 佝僂病 腹水症 家禽霍亂 傳染性漿膜炎 雷氏桿菌 傳染性鼻炎 大腸桿菌症 MG MS 雛白痢 家禽傷寒 副傷寒 葡萄球菌 結核 潰瘍性腸炎 壞死性腸炎 肉毒中毒 壞疽性皮膚炎 球蟲 黑頭病 白冠病 披衣菌 鸚鵡熱 ",
+    snippet: "期末範圍病毒、細菌、黴菌、非傳染性、原蟲、披衣菌的病原、臨床、診斷、疫苗、防治總表。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末統整",
+    url: "大四上/禽病學/期末統整.html",
+    section: "general", sectionName: "生產與免疫總論",
+    keywords: "育種金字塔 孵化 華氏囊 IgY 母源抗體 接種途徑 飲水免疫 噴霧 抗體判讀 樣本數 CV VI ",
+    snippet: "家禽生產、免疫器官、疫苗接種途徑與抗體力價判讀的重點整理。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末統整",
+    url: "大四上/禽病學/期末統整.html",
+    section: "vaccine", sectionName: "疫苗時間表",
+    keywords: "aMPV 疫苗 禽痘 翼膜 take DVH 卵黃抗體 鴨瘟 禁用 水禽小病毒 疫苗 無疫苗 家禽霍亂 鋁膠 PlpE 漿膜炎 1 2 5 型 傳染性鼻炎 不活化 大腸桿菌 BT-7 MG F 6/85 TS-11 副傷寒 活菌苗 球蟲 早熟株 ",
+    snippet: "期末範圍各病疫苗的型別、時間、途徑，以及沒有疫苗的病怎麼防。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末統整",
+    url: "大四上/禽病學/期末統整.html",
+    section: "diagnosis", sectionName: "診斷方法",
+    keywords: "病毒分離 雞胚 鴨胚 CAM 尿囊腔 TOC 包涵體 Bollinger 核內 細胞質內 細菌培養 MacConkey EMB 兩端濃染 衛星現象 NAD 凝固酶 抗酸染色 全血凝集 試管凝集 SPA 浮游法 血液抹片 ",
+    snippet: "病毒分離部位、包涵體、細菌染色培養與鑑定、原蟲與披衣菌檢查法的對照。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末統整",
+    url: "大四上/禽病學/期末統整.html",
+    section: "lookup", sectionName: "症狀反查",
+    keywords: "症狀反查 角弓反張 環狀帶出血 短嘴 痛風 偽膜 粟粒狀結節 嗉囊 白色下痢 臉腫 跛腳 纖維素性心包炎 弛緩性麻痺 Turkish towel 鮮血便 硫磺黃色便 喀血 結膜炎 ",
+    snippet: "看到症狀或病變，該想到哪個病。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末統整",
+    url: "大四上/禽病學/期末統整.html",
+    section: "sets", sectionName: "集合題：哪些會",
+    keywords: "集合題 哪些會 垂直傳播 經卵傳播 人畜共通 兩端濃染 MacConkey 無運動性 革蘭氏陽性 纖維素性漿膜炎 關節腫 臉腫 神經症狀 綠色便 肝壞死 肉芽腫 火雞比雞嚴重",
+    snippet: "期末各病依「垂直傳播、人畜共通、兩端濃染、不長 MacConkey」等問法一次列齊。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末統整",
+    url: "大四上/禽病學/期末統整.html",
+    section: "treat", sectionName: "治療與處置",
+    keywords: "治療 抗生素 不建議抗生素 藥敏 penicillin erythromycin oxytetracycline tiamulin tylosin streptomycin bacitracin 抗球蟲藥 穿梭 輪換 pyrimethamine clopidol 停藥期 ppm 氯四環素 硫酸銅",
+    snippet: "期末講義列出的藥物、給藥途徑與停藥期，以及不建議用抗生素的病。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末統整",
+    url: "大四上/禽病學/期末統整.html",
+    section: "numbers", sectionName: "數字速背",
+    keywords: "數字速背 潛伏期 好發年齡 死亡率 血清型 疫苗 週齡 ppm 停藥期 孵化 21 天",
+    snippet: "潛伏期、好發年齡、死亡率、血清型與疫苗時間等期末數字。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末讀書地圖",
+    url: "大四上/禽病學/期末讀書地圖.html",
+    section: "abstract", sectionName: "大方向：這 21 份在講什麼",
+    keywords: "讀書地圖 讀書方法 期末 大方向 骨架 6 格 誘因 免疫抑制 群體醫學 怎麼讀",
+    snippet: "期末 21 份講義的四層結構、每個病都問的 6 題骨架與三個貫穿觀念。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末讀書地圖",
+    url: "大四上/禽病學/期末讀書地圖.html",
+    section: "map", sectionName: "讀書地圖",
+    keywords: "讀書地圖 心智圖 Heptabase 白板 故事線 免疫抑制鏈 呼吸道複合鏈 腸道鏈 種雞 垂直傳播 鑑別 蟲媒 人畜共通 自我測驗",
+    snippet: "互動白板：37 張卡片、九個群組與因果、鑑別連線，可切換自我測驗模式。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末讀書地圖",
+    url: "大四上/禽病學/期末讀書地圖.html",
+    section: "order", sectionName: "讀書順序",
+    keywords: "讀書順序 讀書計畫 地基 總論 呼吸道 敗血症 腸道 水禽",
+    snippet: "七個區塊的建議讀書順序，以及每區塊讀完要能說出什麼。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末讀書地圖",
+    url: "大四上/禽病學/期末讀書地圖.html",
+    section: "method", sectionName: "每一份怎麼讀",
+    keywords: "讀書方法 主動回想 病例句子 鑑別配對 練習題",
+    snippet: "每份講義的五步讀法：看地圖、讀大方向、闔上填 6 格、補細節、做題。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末讀書地圖",
+    url: "大四上/禽病學/期末讀書地圖.html",
+    section: "final", sectionName: "考前怎麼收尾",
+    keywords: "考前 複習 期末統整 集合題 症狀反查 數字速背",
+    snippet: "考前用期末統整與地圖自我測驗收尾的方法。"
+  },
+  {
     subject: "禽病學", semester: "大四上", week: 1, weekTitle: "禽流感 (AI)",
     url: "大四上/禽病學/week01_禽流感.html",
     section: "abstract", sectionName: "大方向與重點摘要",
@@ -6348,6 +6593,167 @@ const SEARCH_INDEX = [
     section: "quiz", sectionName: "練習題",
     keywords: "練習題 練習題 Practice Quiz 家禽霍亂 Fowl cholera avian cholera avian pasteurellosis 禽出血性敗血症 Pasteurella multocida 多殺性巴氏桿菌 兩端濃染 bipolar 莢膜抗原 A B D E F 菌體抗原 Heddleston 1:A 火雞 水禽 肉垂腫大 慢性 PlpE 次單位疫苗 鋁膠疫苗 penicillin 藥敏 MacConkey",
     snippet: "13 題：選擇 8、是非 2、簡答 1、臨床情境 2。答案預設隱藏，點開才看。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 32, weekTitle: "原蟲感染症（球蟲、黑頭病、白冠病）",
+    url: "大四上/禽病學/week32_原蟲感染症.html",
+    section: "abstract", sectionName: "大方向與重點摘要",
+    keywords: "大方向與重點摘要 原蟲 Protozoal infections 雞球蟲症 Coccidiosis Eimeria tenella necatrix acervulina maxima brunetti mitis praecox 卵囊 oocyst 芽孢化 sporulation 裂殖體 schizont 裂殖子 merozoite 配子體 prepatent period 盲腸出血 鮮血便 ballooning salt and pepper 浮游法 Bass 抗球蟲藥 穿梭計畫 shuttle program 輪換計畫 rotation program ionophore nicarbazin diclazuril sulfonamide 早熟株 precocious strain trickle immunity 黑頭病 Blackhead Histomoniasis 組織滴蟲 Histomonas meleagridis 盲腸蟲 Heterakis gallinarum 蚯蚓 硫磺黃色便 菊花狀 火山口 Carbarsone dimetridazole 住血原蟲白冠病 Leucocytozoonosis Leucocytozoon caulleryi sabrazesi andrewsi 糠蚊 庫蠓 Culicoides 蚋 Simuliidae 喀血 貧血 pyrimethamine clopidol amprolium ethopabate sulfaquinoxaline 停藥期",
+    snippet: "原蟲感染症的大方向 這章在講什麼 三個家禽原蟲病： 雞球蟲症（Coccidiosis, Eimeria spp.） 、 黑頭病（Blackhead diseas…"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 32, weekTitle: "原蟲感染症（球蟲、黑頭病、白冠病）",
+    url: "大四上/禽病學/week32_原蟲感染症.html",
+    section: "coc", sectionName: "球蟲：概論與病原",
+    keywords: "球蟲：概論與病原 雞球蟲症 Coccidiosis in Chickens：概論與病原 概論 病原 原蟲 Protozoal infections 雞球蟲症 Coccidiosis Eimeria tenella necatrix acervulina maxima brunetti mitis praecox 卵囊 oocyst 芽孢化 sporulation 裂殖體 schizont 裂殖子 merozoite 配子體 prepatent period 盲腸出血 鮮血便 ballooning salt and pepper 浮游法 Bass 抗球蟲藥 穿梭計畫 shuttle program 輪換計畫 rotation program ionophore nicarbazin diclazuril sulfonamide 早熟株 precocious strain trickle immunity 黑頭病 Blackhead Histomoniasis 組織滴蟲 Histomonas meleagridis 盲腸蟲 Heterakis gallinarum 蚯蚓 硫磺黃色便 菊花狀 火山口 Carbarsone dimetridazole 住血原蟲白冠病 Leucocytozoonosis Leucocytozoon caulleryi sabrazesi andrewsi 糠蚊 庫蠓 Culicoides 蚋 Simuliidae 喀血 貧血 pyrimethamine clopidol amprolium ethopabate sulfaquinoxaline 停藥期",
+    snippet: "球蟲幾乎每個平飼雞場都有，多數時候只是讓雞長不好；它非常挑宿主，雞球蟲只會感染雞。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 32, weekTitle: "原蟲感染症（球蟲、黑頭病、白冠病）",
+    url: "大四上/禽病學/week32_原蟲感染症.html",
+    section: "cocsp", sectionName: "七種球蟲比較",
+    keywords: "七種球蟲比較 七種雞球蟲的寄生部位與特徵 鑑別用的傳統特徵 七種球蟲總表 講義列出的極端值 原蟲 Protozoal infections 雞球蟲症 Coccidiosis Eimeria tenella necatrix acervulina maxima brunetti mitis praecox 卵囊 oocyst 芽孢化 sporulation 裂殖體 schizont 裂殖子 merozoite 配子體 prepatent period 盲腸出血 鮮血便 ballooning salt and pepper 浮游法 Bass 抗球蟲藥 穿梭計畫 shuttle program 輪換計畫 rotation program ionophore nicarbazin diclazuril sulfonamide 早熟株 precocious strain trickle immunity 黑頭病 Blackhead Histomoniasis 組織滴蟲 Histomonas meleagridis 盲腸蟲 Heterakis gallinarum 蚯蚓 硫磺黃色便 菊花狀 火山口 Carbarsone dimetridazole 住血原蟲白冠病 Leucocytozoonosis Leucocytozoon caulleryi sabrazesi andrewsi 糠蚊 庫蠓 Culicoides 蚋 Simuliidae 喀血 貧血 pyrimethamine clopidol amprolium ethopabate sulfaquinoxaline 停藥期",
+    snippet: "鑑別球蟲種類最實用的線索是「寄生在哪一段腸」，再加上病變型態、卵囊大小與 prepatent period。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 32, weekTitle: "原蟲感染症（球蟲、黑頭病、白冠病）",
+    url: "大四上/禽病學/week32_原蟲感染症.html",
+    section: "coclife", sectionName: "球蟲：傳播與生活史",
+    keywords: "球蟲：傳播與生活史 球蟲的傳播與生活史 Transmission & Life Cycle 傳播 發生年齡 E. tenella 的 7 天生活史 卵囊鏡檢 原蟲 Protozoal infections 雞球蟲症 Coccidiosis Eimeria tenella necatrix acervulina maxima brunetti mitis praecox 卵囊 oocyst 芽孢化 sporulation 裂殖體 schizont 裂殖子 merozoite 配子體 prepatent period 盲腸出血 鮮血便 ballooning salt and pepper 浮游法 Bass 抗球蟲藥 穿梭計畫 shuttle program 輪換計畫 rotation program ionophore nicarbazin diclazuril sulfonamide 早熟株 precocious strain trickle immunity 黑頭病 Blackhead Histomoniasis 組織滴蟲 Histomonas meleagridis 盲腸蟲 Heterakis gallinarum 蚯蚓 硫磺黃色便 菊花狀 火山口 Carbarsone dimetridazole 住血原蟲白冠病 Leucocytozoonosis Leucocytozoon caulleryi sabrazesi andrewsi 糠蚊 庫蠓 Culicoides 蚋 Simuliidae 喀血 貧血 pyrimethamine clopidol amprolium ethopabate sulfaquinoxaline 停藥期",
+    snippet: "卵囊剛排出時還不能感染，要在溫暖潮濕有氧的墊料裡芽孢化後，雞吃進去才會得病。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 32, weekTitle: "原蟲感染症（球蟲、黑頭病、白冠病）",
+    url: "大四上/禽病學/week32_原蟲感染症.html",
+    section: "coclesion", sectionName: "球蟲：症狀與病變",
+    keywords: "球蟲：症狀與病變 球蟲的發病誘因、症狀與病變 發病誘因 臨床症狀 各種球蟲的肉眼病變 原蟲 Protozoal infections 雞球蟲症 Coccidiosis Eimeria tenella necatrix acervulina maxima brunetti mitis praecox 卵囊 oocyst 芽孢化 sporulation 裂殖體 schizont 裂殖子 merozoite 配子體 prepatent period 盲腸出血 鮮血便 ballooning salt and pepper 浮游法 Bass 抗球蟲藥 穿梭計畫 shuttle program 輪換計畫 rotation program ionophore nicarbazin diclazuril sulfonamide 早熟株 precocious strain trickle immunity 黑頭病 Blackhead Histomoniasis 組織滴蟲 Histomonas meleagridis 盲腸蟲 Heterakis gallinarum 蚯蚓 硫磺黃色便 菊花狀 火山口 Carbarsone dimetridazole 住血原蟲白冠病 Leucocytozoonosis Leucocytozoon caulleryi sabrazesi andrewsi 糠蚊 庫蠓 Culicoides 蚋 Simuliidae 喀血 貧血 pyrimethamine clopidol amprolium ethopabate sulfaquinoxaline 停藥期",
+    snippet: "寄生得越深，出血越多：E. tenella 在盲腸拉鮮血，E. necatrix 在小腸中段拉黏血便。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 32, weekTitle: "原蟲感染症（球蟲、黑頭病、白冠病）",
+    url: "大四上/禽病學/week32_原蟲感染症.html",
+    section: "cocdx", sectionName: "球蟲：診斷",
+    keywords: "球蟲：診斷 球蟲的診斷 Diagnosis 檢查球蟲 糞便蟲卵檢查法 原蟲 Protozoal infections 雞球蟲症 Coccidiosis Eimeria tenella necatrix acervulina maxima brunetti mitis praecox 卵囊 oocyst 芽孢化 sporulation 裂殖體 schizont 裂殖子 merozoite 配子體 prepatent period 盲腸出血 鮮血便 ballooning salt and pepper 浮游法 Bass 抗球蟲藥 穿梭計畫 shuttle program 輪換計畫 rotation program ionophore nicarbazin diclazuril sulfonamide 早熟株 precocious strain trickle immunity 黑頭病 Blackhead Histomoniasis 組織滴蟲 Histomonas meleagridis 盲腸蟲 Heterakis gallinarum 蚯蚓 硫磺黃色便 菊花狀 火山口 Carbarsone dimetridazole 住血原蟲白冠病 Leucocytozoonosis Leucocytozoon caulleryi sabrazesi andrewsi 糠蚊 庫蠓 Culicoides 蚋 Simuliidae 喀血 貧血 pyrimethamine clopidol amprolium ethopabate sulfaquinoxaline 停藥期",
+    snippet: "血便剛出現時糞便裡還看不到卵囊，要刮腸黏膜找裂殖體；一週後才會出現卵囊。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 32, weekTitle: "原蟲感染症（球蟲、黑頭病、白冠病）",
+    url: "大四上/禽病學/week32_原蟲感染症.html",
+    section: "coccontrol", sectionName: "球蟲：防治、藥物與疫苗",
+    keywords: "球蟲：防治、藥物與疫苗 球蟲的預防、藥物治療與免疫 預防與管理 抗球蟲藥的用藥計畫 藥物作用在生活史哪一期 免疫 球蟲疫苗 原蟲 Protozoal infections 雞球蟲症 Coccidiosis Eimeria tenella necatrix acervulina maxima brunetti mitis praecox 卵囊 oocyst 芽孢化 sporulation 裂殖體 schizont 裂殖子 merozoite 配子體 prepatent period 盲腸出血 鮮血便 ballooning salt and pepper 浮游法 Bass 抗球蟲藥 穿梭計畫 shuttle program 輪換計畫 rotation program ionophore nicarbazin diclazuril sulfonamide 早熟株 precocious strain trickle immunity 黑頭病 Blackhead Histomoniasis 組織滴蟲 Histomonas meleagridis 盲腸蟲 Heterakis gallinarum 蚯蚓 硫磺黃色便 菊花狀 火山口 Carbarsone dimetridazole 住血原蟲白冠病 Leucocytozoonosis Leucocytozoon caulleryi sabrazesi andrewsi 糠蚊 庫蠓 Culicoides 蚋 Simuliidae 喀血 貧血 pyrimethamine clopidol amprolium ethopabate sulfaquinoxaline 停藥期",
+    snippet: "管好墊料濕度、避免免疫抑制；藥物要輪替避免抗藥性；疫苗靠小量感染或早熟株讓雞自己產生免疫。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 32, weekTitle: "原蟲感染症（球蟲、黑頭病、白冠病）",
+    url: "大四上/禽病學/week32_原蟲感染症.html",
+    section: "bh", sectionName: "黑頭病：病原與傳播",
+    keywords: "黑頭病：病原與傳播 黑頭病 Blackhead Disease（組織滴蟲症 Histomoniasis）：病原、宿主與傳播 病原 宿主 傳播：盲腸蟲與蚯蚓 組織滴蟲的型態 原蟲 Protozoal infections 雞球蟲症 Coccidiosis Eimeria tenella necatrix acervulina maxima brunetti mitis praecox 卵囊 oocyst 芽孢化 sporulation 裂殖體 schizont 裂殖子 merozoite 配子體 prepatent period 盲腸出血 鮮血便 ballooning salt and pepper 浮游法 Bass 抗球蟲藥 穿梭計畫 shuttle program 輪換計畫 rotation program ionophore nicarbazin diclazuril sulfonamide 早熟株 precocious strain trickle immunity 黑頭病 Blackhead Histomoniasis 組織滴蟲 Histomonas meleagridis 盲腸蟲 Heterakis gallinarum 蚯蚓 硫磺黃色便 菊花狀 火山口 Carbarsone dimetridazole 住血原蟲白冠病 Leucocytozoonosis Leucocytozoon caulleryi sabrazesi andrewsi 糠蚊 庫蠓 Culicoides 蚋 Simuliidae 喀血 貧血 pyrimethamine clopidol amprolium ethopabate sulfaquinoxaline 停藥期",
+    snippet: "組織滴蟲在外界只活幾分鐘，靠躲進盲腸蟲卵（再被蚯蚓集中）才能存活多年並傳給下一隻鳥。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 32, weekTitle: "原蟲感染症（球蟲、黑頭病、白冠病）",
+    url: "大四上/禽病學/week32_原蟲感染症.html",
+    section: "bhlesion", sectionName: "黑頭病：症狀、病變與防治",
+    keywords: "黑頭病：症狀、病變與防治 黑頭病的症狀、病變與防治 臨床症狀 肉眼病變 組織病變 預防與治療 原蟲 Protozoal infections 雞球蟲症 Coccidiosis Eimeria tenella necatrix acervulina maxima brunetti mitis praecox 卵囊 oocyst 芽孢化 sporulation 裂殖體 schizont 裂殖子 merozoite 配子體 prepatent period 盲腸出血 鮮血便 ballooning salt and pepper 浮游法 Bass 抗球蟲藥 穿梭計畫 shuttle program 輪換計畫 rotation program ionophore nicarbazin diclazuril sulfonamide 早熟株 precocious strain trickle immunity 黑頭病 Blackhead Histomoniasis 組織滴蟲 Histomonas meleagridis 盲腸蟲 Heterakis gallinarum 蚯蚓 硫磺黃色便 菊花狀 火山口 Carbarsone dimetridazole 住血原蟲白冠病 Leucocytozoonosis Leucocytozoon caulleryi sabrazesi andrewsi 糠蚊 庫蠓 Culicoides 蚋 Simuliidae 喀血 貧血 pyrimethamine clopidol amprolium ethopabate sulfaquinoxaline 停藥期",
+    snippet: "火雞拉硫磺黃色便，剖開是增厚的盲腸乾酪栓，加上肝臟一圈一圈的菊花狀壞死。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 32, weekTitle: "原蟲感染症（球蟲、黑頭病、白冠病）",
+    url: "大四上/禽病學/week32_原蟲感染症.html",
+    section: "leuco", sectionName: "白冠病：病原與生活史",
+    keywords: "白冠病：病原與生活史 住血原蟲白冠病 Leucocytozoonosis：病原與生活史 流行與病原 生活史 L. caulleryi 的生活史 原蟲 Protozoal infections 雞球蟲症 Coccidiosis Eimeria tenella necatrix acervulina maxima brunetti mitis praecox 卵囊 oocyst 芽孢化 sporulation 裂殖體 schizont 裂殖子 merozoite 配子體 prepatent period 盲腸出血 鮮血便 ballooning salt and pepper 浮游法 Bass 抗球蟲藥 穿梭計畫 shuttle program 輪換計畫 rotation program ionophore nicarbazin diclazuril sulfonamide 早熟株 precocious strain trickle immunity 黑頭病 Blackhead Histomoniasis 組織滴蟲 Histomonas meleagridis 盲腸蟲 Heterakis gallinarum 蚯蚓 硫磺黃色便 菊花狀 火山口 Carbarsone dimetridazole 住血原蟲白冠病 Leucocytozoonosis Leucocytozoon caulleryi sabrazesi andrewsi 糠蚊 庫蠓 Culicoides 蚋 Simuliidae 喀血 貧血 pyrimethamine clopidol amprolium ethopabate sulfaquinoxaline 停藥期",
+    snippet: "要有吸血昆蟲才會傳染；在雞身上真正造成出血的是第二代裂殖體，血液抹片看到的則是配子體。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 32, weekTitle: "原蟲感染症（球蟲、黑頭病、白冠病）",
+    url: "大四上/禽病學/week32_原蟲感染症.html",
+    section: "leucolesion", sectionName: "白冠病：症狀與病變",
+    keywords: "白冠病：症狀與病變 白冠病的症狀與病變 死亡率與年齡 L. caulleryi 的症狀與病變 組織病變 L. sabrazesi 與 L. andrewsi 原蟲 Protozoal infections 雞球蟲症 Coccidiosis Eimeria tenella necatrix acervulina maxima brunetti mitis praecox 卵囊 oocyst 芽孢化 sporulation 裂殖體 schizont 裂殖子 merozoite 配子體 prepatent period 盲腸出血 鮮血便 ballooning salt and pepper 浮游法 Bass 抗球蟲藥 穿梭計畫 shuttle program 輪換計畫 rotation program ionophore nicarbazin diclazuril sulfonamide 早熟株 precocious strain trickle immunity 黑頭病 Blackhead Histomoniasis 組織滴蟲 Histomonas meleagridis 盲腸蟲 Heterakis gallinarum 蚯蚓 硫磺黃色便 菊花狀 火山口 Carbarsone dimetridazole 住血原蟲白冠病 Leucocytozoonosis Leucocytozoon caulleryi sabrazesi andrewsi 糠蚊 庫蠓 Culicoides 蚋 Simuliidae 喀血 貧血 pyrimethamine clopidol amprolium ethopabate sulfaquinoxaline 停藥期",
+    snippet: "台灣夏天，小雞突然喀血、雞冠蒼白、倒提時口流綠水，就要想到白冠病。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 32, weekTitle: "原蟲感染症（球蟲、黑頭病、白冠病）",
+    url: "大四上/禽病學/week32_原蟲感染症.html",
+    section: "leucotx", sectionName: "白冠病：治療與預防",
+    keywords: "白冠病：治療與預防 白冠病的治療及預防 藥物 預防 原蟲 Protozoal infections 雞球蟲症 Coccidiosis Eimeria tenella necatrix acervulina maxima brunetti mitis praecox 卵囊 oocyst 芽孢化 sporulation 裂殖體 schizont 裂殖子 merozoite 配子體 prepatent period 盲腸出血 鮮血便 ballooning salt and pepper 浮游法 Bass 抗球蟲藥 穿梭計畫 shuttle program 輪換計畫 rotation program ionophore nicarbazin diclazuril sulfonamide 早熟株 precocious strain trickle immunity 黑頭病 Blackhead Histomoniasis 組織滴蟲 Histomonas meleagridis 盲腸蟲 Heterakis gallinarum 蚯蚓 硫磺黃色便 菊花狀 火山口 Carbarsone dimetridazole 住血原蟲白冠病 Leucocytozoonosis Leucocytozoon caulleryi sabrazesi andrewsi 糠蚊 庫蠓 Culicoides 蚋 Simuliidae 喀血 貧血 pyrimethamine clopidol amprolium ethopabate sulfaquinoxaline 停藥期",
+    snippet: "沒有疫苗；可用的藥都是飼料添加，ppm 就是每公斤飼料幾毫克，要記得停藥期。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 32, weekTitle: "原蟲感染症（球蟲、黑頭病、白冠病）",
+    url: "大四上/禽病學/week32_原蟲感染症.html",
+    section: "compare", sectionName: "三病鑑別",
+    keywords: "三病鑑別 三個原蟲病的鑑別比較 原蟲 Protozoal infections 雞球蟲症 Coccidiosis Eimeria tenella necatrix acervulina maxima brunetti mitis praecox 卵囊 oocyst 芽孢化 sporulation 裂殖體 schizont 裂殖子 merozoite 配子體 prepatent period 盲腸出血 鮮血便 ballooning salt and pepper 浮游法 Bass 抗球蟲藥 穿梭計畫 shuttle program 輪換計畫 rotation program ionophore nicarbazin diclazuril sulfonamide 早熟株 precocious strain trickle immunity 黑頭病 Blackhead Histomoniasis 組織滴蟲 Histomonas meleagridis 盲腸蟲 Heterakis gallinarum 蚯蚓 硫磺黃色便 菊花狀 火山口 Carbarsone dimetridazole 住血原蟲白冠病 Leucocytozoonosis Leucocytozoon caulleryi sabrazesi andrewsi 糠蚊 庫蠓 Culicoides 蚋 Simuliidae 喀血 貧血 pyrimethamine clopidol amprolium ethopabate sulfaquinoxaline 停藥期",
+    snippet: "同樣是原蟲，傳播途徑、主要宿主、病變位置都不同，抓這三軸就分得開。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 32, weekTitle: "原蟲感染症（球蟲、黑頭病、白冠病）",
+    url: "大四上/禽病學/week32_原蟲感染症.html",
+    section: "focus", sectionName: "考試方向（推測）",
+    keywords: "考試方向（推測） 原蟲 Protozoal infections 雞球蟲症 Coccidiosis Eimeria tenella necatrix acervulina maxima brunetti mitis praecox 卵囊 oocyst 芽孢化 sporulation 裂殖體 schizont 裂殖子 merozoite 配子體 prepatent period 盲腸出血 鮮血便 ballooning salt and pepper 浮游法 Bass 抗球蟲藥 穿梭計畫 shuttle program 輪換計畫 rotation program ionophore nicarbazin diclazuril sulfonamide 早熟株 precocious strain trickle immunity 黑頭病 Blackhead Histomoniasis 組織滴蟲 Histomonas meleagridis 盲腸蟲 Heterakis gallinarum 蚯蚓 硫磺黃色便 菊花狀 火山口 Carbarsone dimetridazole 住血原蟲白冠病 Leucocytozoonosis Leucocytozoon caulleryi sabrazesi andrewsi 糠蚊 庫蠓 Culicoides 蚋 Simuliidae 喀血 貧血 pyrimethamine clopidol amprolium ethopabate sulfaquinoxaline 停藥期",
+    snippet: "注意 以下是依講義強調的內容 推測 的出題方向，不是吳乃慧老師的考古題，考試範圍以老師上課為準。標「國考」的列有考選部歷屆試題為根據。 可能考法 答題重點 球蟲…"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 32, weekTitle: "原蟲感染症（球蟲、黑頭病、白冠病）",
+    url: "大四上/禽病學/week32_原蟲感染症.html",
+    section: "quiz", sectionName: "練習題",
+    keywords: "練習題 練習題 Practice Quiz 原蟲 Protozoal infections 雞球蟲症 Coccidiosis Eimeria tenella necatrix acervulina maxima brunetti mitis praecox 卵囊 oocyst 芽孢化 sporulation 裂殖體 schizont 裂殖子 merozoite 配子體 prepatent period 盲腸出血 鮮血便 ballooning salt and pepper 浮游法 Bass 抗球蟲藥 穿梭計畫 shuttle program 輪換計畫 rotation program ionophore nicarbazin diclazuril sulfonamide 早熟株 precocious strain trickle immunity 黑頭病 Blackhead Histomoniasis 組織滴蟲 Histomonas meleagridis 盲腸蟲 Heterakis gallinarum 蚯蚓 硫磺黃色便 菊花狀 火山口 Carbarsone dimetridazole 住血原蟲白冠病 Leucocytozoonosis Leucocytozoon caulleryi sabrazesi andrewsi 糠蚊 庫蠓 Culicoides 蚋 Simuliidae 喀血 貧血 pyrimethamine clopidol amprolium ethopabate sulfaquinoxaline 停藥期",
+    snippet: "15 題：選擇 9、是非 2、簡答 1、計算 1、臨床情境 2。答案預設隱藏，點開才看。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 33, weekTitle: "禽披衣菌病（鸚鵡熱）",
+    url: "大四上/禽病學/week33_禽披衣菌病.html",
+    section: "abstract", sectionName: "大方向與重點摘要",
+    keywords: "大方向與重點摘要 家禽披衣菌症 禽披衣菌病 Avian chlamydiosis 鸚鵡披衣菌 Chlamydia psittaci Chlamydophila psittaci 鸚鵡病 Psittacosis 飼鳥症 Ornithosis 鸚鵡熱 Parrot fever 人畜共通 zoonosis 絕對細胞內寄生 立克次體 基因型 genotype C. gallinacea C. avium 鴿子 火雞 鴨 不顯性感染 緊迫 運輸 Ornithobacterium rhinotracheale 垂直傳播 結膜炎 胸膜炎 肝腫大 脾腫大 心包炎 心肌炎 雞胚 細胞培養 盲目繼代 PCR DNA microarray 四環素 氯四環素 chlortetracycline 45 天",
+    snippet: "家禽披衣菌症的大方向 這是什麼病 由 鸚鵡披衣菌（ Chlamydia psittaci ） 引起的 呼吸道疾病，常為全身性感染 ，偶會致死；又稱 鸚鵡病（Ps…"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 33, weekTitle: "禽披衣菌病（鸚鵡熱）",
+    url: "大四上/禽病學/week33_禽披衣菌病.html",
+    section: "etiology", sectionName: "病原",
+    keywords: "病原 病原 Etiology 病原特性 家禽披衣菌症 禽披衣菌病 Avian chlamydiosis 鸚鵡披衣菌 Chlamydia psittaci Chlamydophila psittaci 鸚鵡病 Psittacosis 飼鳥症 Ornithosis 鸚鵡熱 Parrot fever 人畜共通 zoonosis 絕對細胞內寄生 立克次體 基因型 genotype C. gallinacea C. avium 鴿子 火雞 鴨 不顯性感染 緊迫 運輸 Ornithobacterium rhinotracheale 垂直傳播 結膜炎 胸膜炎 肝腫大 脾腫大 心包炎 心肌炎 雞胚 細胞培養 盲目繼代 PCR DNA microarray 四環素 氯四環素 chlortetracycline 45 天",
+    snippet: "披衣菌只能在細胞裡活，在糞便墊料可撐一個月，卻怕紫外線。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 33, weekTitle: "禽披衣菌病（鸚鵡熱）",
+    url: "大四上/禽病學/week33_禽披衣菌病.html",
+    section: "host", sectionName: "宿主與基因型",
+    keywords: "宿主與基因型 宿主與基因型 Host & Genotypes 宿主 以鳥類為主要宿主的披衣菌（Table 1） C. psittaci 的基因型與宿主（Table 2） 家禽披衣菌症 禽披衣菌病 Avian chlamydiosis 鸚鵡披衣菌 Chlamydia psittaci Chlamydophila psittaci 鸚鵡病 Psittacosis 飼鳥症 Ornithosis 鸚鵡熱 Parrot fever 人畜共通 zoonosis 絕對細胞內寄生 立克次體 基因型 genotype C. gallinacea C. avium 鴿子 火雞 鴨 不顯性感染 緊迫 運輸 Ornithobacterium rhinotracheale 垂直傳播 結膜炎 胸膜炎 肝腫大 脾腫大 心包炎 心肌炎 雞胚 細胞培養 盲目繼代 PCR DNA microarray 四環素 氯四環素 chlortetracycline 45 天",
+    snippet: "幾乎所有鳥都會感染，鴿子最常見；大部分是看不出來的帶原者。不同基因型各有偏好的鳥類。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 33, weekTitle: "禽披衣菌病（鸚鵡熱）",
+    url: "大四上/禽病學/week33_禽披衣菌病.html",
+    section: "trans", sectionName: "傳播與誘因",
+    keywords: "傳播與誘因 傳播與發病誘因 Transmission 傳播 誘發發病的因子 家禽披衣菌症 禽披衣菌病 Avian chlamydiosis 鸚鵡披衣菌 Chlamydia psittaci Chlamydophila psittaci 鸚鵡病 Psittacosis 飼鳥症 Ornithosis 鸚鵡熱 Parrot fever 人畜共通 zoonosis 絕對細胞內寄生 立克次體 基因型 genotype C. gallinacea C. avium 鴿子 火雞 鴨 不顯性感染 緊迫 運輸 Ornithobacterium rhinotracheale 垂直傳播 結膜炎 胸膜炎 肝腫大 脾腫大 心包炎 心肌炎 雞胚 細胞培養 盲目繼代 PCR DNA microarray 四環素 氯四環素 chlortetracycline 45 天",
+    snippet: "看起來健康的鳥一直在排菌；運輸、擁擠這類緊迫讓潛伏感染變成發病。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 33, weekTitle: "禽披衣菌病（鸚鵡熱）",
+    url: "大四上/禽病學/week33_禽披衣菌病.html",
+    section: "clinical", sectionName: "症狀與病變",
+    keywords: "症狀與病變 臨床症狀與病變 鳥的臨床症狀 人的症狀 病變 家禽披衣菌症 禽披衣菌病 Avian chlamydiosis 鸚鵡披衣菌 Chlamydia psittaci Chlamydophila psittaci 鸚鵡病 Psittacosis 飼鳥症 Ornithosis 鸚鵡熱 Parrot fever 人畜共通 zoonosis 絕對細胞內寄生 立克次體 基因型 genotype C. gallinacea C. avium 鴿子 火雞 鴨 不顯性感染 緊迫 運輸 Ornithobacterium rhinotracheale 垂直傳播 結膜炎 胸膜炎 肝腫大 脾腫大 心包炎 心肌炎 雞胚 細胞培養 盲目繼代 PCR DNA microarray 四環素 氯四環素 chlortetracycline 45 天",
+    snippet: "症狀沒有特異性；剖檢看結膜、胸膜、肝脾，火雞要看心包。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 33, weekTitle: "禽披衣菌病（鸚鵡熱）",
+    url: "大四上/禽病學/week33_禽披衣菌病.html",
+    section: "dxctrl", sectionName: "診斷與防治",
+    keywords: "診斷與防治 診斷、預防與控制 診斷 預防與控制 家禽披衣菌症 禽披衣菌病 Avian chlamydiosis 鸚鵡披衣菌 Chlamydia psittaci Chlamydophila psittaci 鸚鵡病 Psittacosis 飼鳥症 Ornithosis 鸚鵡熱 Parrot fever 人畜共通 zoonosis 絕對細胞內寄生 立克次體 基因型 genotype C. gallinacea C. avium 鴿子 火雞 鴨 不顯性感染 緊迫 運輸 Ornithobacterium rhinotracheale 垂直傳播 結膜炎 胸膜炎 肝腫大 脾腫大 心包炎 心肌炎 雞胚 細胞培養 盲目繼代 PCR DNA microarray 四環素 氯四環素 chlortetracycline 45 天",
+    snippet: "細胞內寄生，所以一般培養基長不出來，要用活的細胞、雞胚或小鼠；沒有疫苗，靠生物安全與四環素。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 33, weekTitle: "禽披衣菌病（鸚鵡熱）",
+    url: "大四上/禽病學/week33_禽披衣菌病.html",
+    section: "focus", sectionName: "考試方向（推測）",
+    keywords: "考試方向（推測） 家禽披衣菌症 禽披衣菌病 Avian chlamydiosis 鸚鵡披衣菌 Chlamydia psittaci Chlamydophila psittaci 鸚鵡病 Psittacosis 飼鳥症 Ornithosis 鸚鵡熱 Parrot fever 人畜共通 zoonosis 絕對細胞內寄生 立克次體 基因型 genotype C. gallinacea C. avium 鴿子 火雞 鴨 不顯性感染 緊迫 運輸 Ornithobacterium rhinotracheale 垂直傳播 結膜炎 胸膜炎 肝腫大 脾腫大 心包炎 心肌炎 雞胚 細胞培養 盲目繼代 PCR DNA microarray 四環素 氯四環素 chlortetracycline 45 天",
+    snippet: "注意 以下是依講義強調的內容 推測 的出題方向，不是吳乃慧老師的考古題，考試範圍以老師上課為準。標「國考」的列有考選部歷屆試題為根據。 可能考法 答題重點 病原…"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 33, weekTitle: "禽披衣菌病（鸚鵡熱）",
+    url: "大四上/禽病學/week33_禽披衣菌病.html",
+    section: "quiz", sectionName: "練習題",
+    keywords: "練習題 練習題 Practice Quiz 家禽披衣菌症 禽披衣菌病 Avian chlamydiosis 鸚鵡披衣菌 Chlamydia psittaci Chlamydophila psittaci 鸚鵡病 Psittacosis 飼鳥症 Ornithosis 鸚鵡熱 Parrot fever 人畜共通 zoonosis 絕對細胞內寄生 立克次體 基因型 genotype C. gallinacea C. avium 鴿子 火雞 鴨 不顯性感染 緊迫 運輸 Ornithobacterium rhinotracheale 垂直傳播 結膜炎 胸膜炎 肝腫大 脾腫大 心包炎 心肌炎 雞胚 細胞培養 盲目繼代 PCR DNA microarray 四環素 氯四環素 chlortetracycline 45 天",
+    snippet: "12 題：選擇 7、是非 2、簡答 1、臨床情境 2。答案預設隱藏，點開才看。"
   },
   {
     subject: "獸醫臨床及影像診斷學", semester: "大四上", week: 2, weekTitle: "超音波診斷入門",
@@ -8203,6 +8609,524 @@ const SEARCH_INDEX = [
     section: "quiz", sectionName: "練習題",
     keywords: "練習題 選擇題 是非題 簡答題 臨床情境題 抗膽鹼 神經肌肉阻斷劑",
     snippet: "涵蓋Atropine/Glycopyrrolate選擇、NMJ痛覺觀念、逆轉方式、SuCh風險的練習題（共5題，含1題臨床情境整合題）。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：心臟超音波判讀",
+    url: "上群/2026-12-08_專題-心臟超音波判讀.html",
+    section: "overview", sectionName: "超音波回答什麼",
+    keywords: "心臟超音波 echocardiography 結構 功能 血流",
+    snippet: "超音波看結構、功能、血流；常用數字 LA:Ao、LVIDDN、FS、壁厚、TR 流速、心包積液。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：心臟超音波判讀",
+    url: "上群/2026-12-08_專題-心臟超音波判讀.html",
+    section: "views", sectionName: "切面與模式",
+    keywords: "右側胸骨旁 長軸 短軸 賓士標誌 心尖四腔 M-mode Color Doppler PW CW Bernoulli 混疊",
+    snippet: "短軸心基部量 LA:Ao、乳頭肌層 M-mode 量 FS；CW 量高速流、壓力差≈4V²。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：心臟超音波判讀",
+    url: "上群/2026-12-08_專題-心臟超音波判讀.html",
+    section: "numbers", sectionName: "報告上的數字",
+    keywords: "LA:Ao LVIDDN FS 縮短分率 EPSS 室壁厚度 E波 TR 三尖瓣逆流 切點",
+    snippet: "LA:Ao ≥1.6 左心房大、LVIDDN ≥1.7、FS <20–25% 收縮差、貓壁厚 ≥6 mm、TR >3.4 m/s 肺高壓可能高。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：心臟超音波判讀",
+    url: "上群/2026-12-08_專題-心臟超音波判讀.html",
+    section: "mmvd", sectionName: "犬二尖瓣疾病",
+    keywords: "MMVD 二尖瓣 ACVIM 分期 B1 B2 C D Pimobendan VHS MINE Score 腱索斷裂",
+    snippet: "B2：心雜音 ≥3/6 且 LA:Ao ≥1.6、LVIDDN ≥1.7（VHS >10.5）→ 開始 Pimobendan。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：心臟超音波判讀",
+    url: "上群/2026-12-08_專題-心臟超音波判讀.html",
+    section: "hcm", sectionName: "貓肥厚性心肌病",
+    keywords: "HCM 肥厚性心肌病 貓 6 mm 甲狀腺亢進 高血壓 假性肥厚 ATE 血栓 Clopidogrel SAM smoke",
+    snippet: "壁厚 ≥6 mm；先排除甲亢、高血壓、脫水；左心房中度以上變大為 B2 → Clopidogrel；SAM 慎用 Pimobendan。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：心臟超音波判讀",
+    url: "上群/2026-12-08_專題-心臟超音波判讀.html",
+    section: "dcm", sectionName: "犬擴張性心肌病",
+    keywords: "DCM 擴張性心肌病 杜賓 大丹 飲食相關 牛磺酸 無穀 FS EPSS Holter 心律不整",
+    snippet: "左心室圓大、FS 低、EPSS 大；杜賓加做 Holter；急性期 Dobutamine。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：心臟超音波判讀",
+    url: "上群/2026-12-08_專題-心臟超音波判讀.html",
+    section: "peri", sectionName: "心包積液與肺高壓",
+    keywords: "心包積液 心包填塞 右心房塌陷 心包膜穿刺 血管肉瘤 化學受器瘤 肺高壓 Sildenafil D字形",
+    snippet: "右心房舒張期塌陷＝填塞，立刻穿刺；TR 流速與右心變化評估肺高壓。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：心臟超音波判讀",
+    url: "上群/2026-12-08_專題-心臟超音波判讀.html",
+    section: "takeaway", sectionName: "以後看到這樣",
+    keywords: "心臟超音波 checklist",
+    snippet: "抓六個數字；B2 開 Pimobendan；貓先排除甲亢高血壓、左心房大開 Clopidogrel；心包填塞立刻穿刺。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：大細胞與小細胞淋巴瘤",
+    url: "上群/2026-12-08_專題-大細胞與小細胞淋巴瘤.html",
+    section: "overview", sectionName: "大小細胞在講什麼",
+    keywords: "大細胞 小細胞 淋巴瘤 惡性度 high grade low grade 紅血球 細胞核大小",
+    snippet: "細胞核以紅血球為尺：小細胞 1–1.5 個、大細胞 >2–2.5 個；大細胞高惡性度、小細胞低惡性度。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：大細胞與小細胞淋巴瘤",
+    url: "上群/2026-12-08_專題-大細胞與小細胞淋巴瘤.html",
+    section: "dog", sectionName: "犬常見的型",
+    keywords: "DLBCL 瀰漫性大B細胞 T細胞 T區淋巴瘤 TZL CD45 黃金獵犬 邊緣區 上皮趨向性",
+    snippet: "犬最常見 DLBCL；TZL 為小細胞 CD45 陰性、黃金獵犬好發、存活約 600 天以上。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：大細胞與小細胞淋巴瘤",
+    url: "上群/2026-12-08_專題-大細胞與小細胞淋巴瘤.html",
+    section: "cat", sectionName: "貓常見的型",
+    keywords: "貓 低惡性度腸道淋巴瘤 LGAL 小細胞 肌層增厚 大顆粒淋巴球 LGL IBD",
+    snippet: "貓最常見 LGAL，與 IBD 相似、小腸肌層增厚；LGL 預後很差。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：大細胞與小細胞淋巴瘤",
+    url: "上群/2026-12-08_專題-大細胞與小細胞淋巴瘤.html",
+    section: "dx", sectionName: "怎麼診斷",
+    keywords: "細胞學 FNA 切片 組織病理 IHC 免疫組織化學 流式細胞儀 PARR clonality 類固醇",
+    snippet: "大細胞細胞學常可診斷；小細胞需切片＋IHC／流式／PARR；採樣前不給類固醇。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：大細胞與小細胞淋巴瘤",
+    url: "上群/2026-12-08_專題-大細胞與小細胞淋巴瘤.html",
+    section: "tx", sectionName: "治療與預後",
+    keywords: "CHOP Chlorambucil Prednisolone COP 中位存活期 預後 B12",
+    snippet: "犬大 B 約 12–14 個月、大 T 約 6–7 個月、TZL 約 600 天以上；貓 LGAL 約 1.5–2.5 年、大細胞 7–10 個月。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：大細胞與小細胞淋巴瘤",
+    url: "上群/2026-12-08_專題-大細胞與小細胞淋巴瘤.html",
+    section: "case", sectionName: "院內病例對照",
+    keywords: "控巴 大細胞淋巴瘤 IBD 鑑別",
+    snippet: "控巴為大細胞走 CHOP、未見分型；慢性腸病控制不好的貓要想小細胞淋巴瘤。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：大細胞與小細胞淋巴瘤",
+    url: "上群/2026-12-08_專題-大細胞與小細胞淋巴瘤.html",
+    section: "takeaway", sectionName: "以後看到這樣",
+    keywords: "淋巴瘤 大細胞 小細胞 checklist",
+    snippet: "大細胞分型分期談 CHOP；小細胞切片加分子檢查；貓 LGAL 口服長期控制。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：犬貓胰臟炎",
+    url: "上群/2026-12-08_專題-犬貓胰臟炎.html",
+    section: "overview", sectionName: "胰臟炎是什麼",
+    keywords: "胰臟炎 pancreatitis 急性 慢性 高脂 迷你雪納瑞 高三酸甘油酯 三體炎 triaditis",
+    snippet: "胰臟酵素自我消化引發發炎；沒有單一檢查可確診；治療以支持療法為主。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：犬貓胰臟炎",
+    url: "上群/2026-12-08_專題-犬貓胰臟炎.html",
+    section: "blood", sectionName: "血檢在測什麼",
+    keywords: "cPL fPL Spec cPL SNAP cPL Vcheck PLI 胰臟脂肪酶 Lipase Amylase DGGR 切點 200 400 3.5 5.4 灰色地帶",
+    snippet: "PLI 測胰臟專屬脂肪酶的量、專一性最好；Spec cPL ≥400 符合、201–399 灰色；SNAP 陰性可排除；fPL ≥5.4。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：犬貓胰臟炎",
+    url: "上群/2026-12-08_專題-犬貓胰臟炎.html",
+    section: "other", sectionName: "其他血檢與嚴重度",
+    keywords: "游離鈣 低血鈣 膽紅素 肝外膽道阻塞 血糖 三酸甘油酯 CRP DIC 嚴重度",
+    snippet: "低游離鈣預後較差；膽紅素上升想到總膽管被壓迫；看 DIC 與腎指數。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：犬貓胰臟炎",
+    url: "上群/2026-12-08_專題-犬貓胰臟炎.html",
+    section: "us", sectionName: "超音波",
+    keywords: "胰臟 低回音 周圍脂肪高回音 積液 十二指腸 總膽管擴張",
+    snippet: "胰臟低回音腫大、周圍脂肪高回音；早期可能正常、依賴操作者。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：犬貓胰臟炎",
+    url: "上群/2026-12-08_專題-犬貓胰臟炎.html",
+    section: "tx", sectionName: "治療流程",
+    keywords: "輸液 止痛 Buprenorphine Methadone Fentanyl Lidocaine Ketamine Maropitant Ondansetron 早期進食 餵食管 低脂 Mirtazapine Capromorelin 禁食 抗生素 制酸劑 類固醇",
+    snippet: "輸液、止痛（不用 NSAIDs）、止吐、24–48 小時內開始進食；抗生素、制酸劑、血漿不是常規。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：犬貓胰臟炎",
+    url: "上群/2026-12-08_專題-犬貓胰臟炎.html",
+    section: "panoquell", sectionName: "Panoquell",
+    keywords: "Panoquell Fuzapladib Brenda-Z LFA-1 嗜中性球 0.4 mg/kg IV 3 天 FDA 有條件核准",
+    snippet: "LFA-1 活化抑制劑，減少嗜中性球進入胰臟；0.4 mg/kg IV q24h ×3 天；輔助標準治療；限犬。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：犬貓胰臟炎",
+    url: "上群/2026-12-08_專題-犬貓胰臟炎.html",
+    section: "cat", sectionName: "貓哪裡不一樣",
+    keywords: "貓 胰臟炎 三體炎 肝脂肪沉積 hepatic lipidosis fPL B12 糖尿病 胰臟外分泌不全",
+    snippet: "症狀模糊、常合併腸炎膽管炎；不吃要早餵防肝脂肪沉積；不一定要低脂。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：犬貓胰臟炎",
+    url: "上群/2026-12-08_專題-犬貓胰臟炎.html",
+    section: "takeaway", sectionName: "以後看到這樣",
+    keywords: "胰臟炎 checklist",
+    snippet: "SNAP 陰性排除、Spec 定量；游離鈣與超音波；輸液止痛止吐早進食；Panoquell 輔助。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：Dopamine、Dobutamine 與泡藥計算",
+    url: "上群/2026-12-08_專題-Dopamine與Dobutamine泡藥計算.html",
+    section: "overview", sectionName: "低血壓先問哪裡壞",
+    keywords: "低血壓 hypotension MAP 前負荷 收縮力 血管張力 補液 升壓藥 強心藥 麻醉",
+    snippet: "血壓＝心輸出量×血管阻力：水不夠補液、幫浦沒力用 Dobutamine、水管太鬆用升壓藥；先補液再上藥。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：Dopamine、Dobutamine 與泡藥計算",
+    url: "上群/2026-12-08_專題-Dopamine與Dobutamine泡藥計算.html",
+    section: "dopamine", sectionName: "Dopamine",
+    keywords: "Dopamine 多巴胺 D1 β1 α1 腎臟劑量 renal dose CRI μg/kg/min",
+    snippet: "低劑量 D1（無護腎證據）、中劑量 β1 強心、高劑量 α1 縮血管；需 CRI。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：Dopamine、Dobutamine 與泡藥計算",
+    url: "上群/2026-12-08_專題-Dopamine與Dobutamine泡藥計算.html",
+    section: "dobutamine", sectionName: "Dobutamine",
+    keywords: "Dobutamine β1 強心 正性肌力 DCM 心因性休克 貓 癲癇 受體下調 HCM",
+    snippet: "β1 為主、強心多於加快心跳；犬 2–15、貓 1–5 μg/kg/min（高劑量可能癲癇）；阻塞性心臟病不用。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：Dopamine、Dobutamine 與泡藥計算",
+    url: "上群/2026-12-08_專題-Dopamine與Dobutamine泡藥計算.html",
+    section: "compare", sectionName: "怎麼選",
+    keywords: "Norepinephrine Ephedrine Vasopressin Epinephrine 敗血性休克 升壓藥 選擇",
+    snippet: "Dobutamine 強心、Dopamine 通用、Norepinephrine 敗血性休克首選、Ephedrine 單次 bolus。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：Dopamine、Dobutamine 與泡藥計算",
+    url: "上群/2026-12-08_專題-Dopamine與Dobutamine泡藥計算.html",
+    section: "math", sectionName: "「1＝2」怎麼算",
+    keywords: "泡藥 CRI 計算 1=2 rule of 6 6的法則 濃度 μg/kg/min mL/h 稀釋",
+    snippet: "「1＝D」＝幫浦 1 mL/h 等於 D μg/kg/min；藥量 mg＝3×體重×D（50 mL）或 6×體重×D（100 mL）。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：Dopamine、Dobutamine 與泡藥計算",
+    url: "上群/2026-12-08_專題-Dopamine與Dobutamine泡藥計算.html",
+    section: "calc", sectionName: "泡藥計算機",
+    keywords: "計算機 calculator 泡藥 CRI Dopamine 40 mg/mL Dobutamine 12.5 mg/mL 速率對照",
+    snippet: "輸入體重、藥瓶濃度、D、總體積，算出抽藥量、稀釋液與速率對照表。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：Dopamine、Dobutamine 與泡藥計算",
+    url: "上群/2026-12-08_專題-Dopamine與Dobutamine泡藥計算.html",
+    section: "practice", sectionName: "給藥與監測",
+    keywords: "微量輸液幫浦 管路 沖管 bolus 碳酸氫鈉 外滲 血壓 心電圖 乳酸 尿量 減量",
+    snippet: "CRI 管路不推藥不沖管；不和碳酸氫鈉混；每 5–10 分鐘依血壓調整；慢慢減量。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：Dopamine、Dobutamine 與泡藥計算",
+    url: "上群/2026-12-08_專題-Dopamine與Dobutamine泡藥計算.html",
+    section: "takeaway", sectionName: "以後看到這樣",
+    keywords: "低血壓 升壓 強心 checklist",
+    snippet: "三種低血壓原因對應處置、Dopamine 與 Dobutamine 差別、泡藥速算。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：抗生素什麼時候用",
+    url: "上群/2026-12-08_專題-抗生素使用時機.html",
+    section: "overview", sectionName: "開抗生素前的四個問題",
+    keywords: "抗生素 選擇 培養 藥敏 感染部位 菌種",
+    snippet: "先問有沒有細菌、在哪、什麼菌、藥到得了嗎；能採樣先培養。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：抗生素什麼時候用",
+    url: "上群/2026-12-08_專題-抗生素使用時機.html",
+    section: "cefazolin", sectionName: "Cefazolin 是什麼",
+    keywords: "Cefazolin 第一代頭孢菌素 cephalosporin Cephalexin 葡萄球菌 MRSP",
+    snippet: "第一代頭孢、只有 IV，打葡萄球菌與鏈球菌；口服同類為 Cephalexin；不涵蓋 Pseudomonas、MRSP。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：抗生素什麼時候用",
+    url: "上群/2026-12-08_專題-抗生素使用時機.html",
+    section: "surgery", sectionName: "手術預防性抗生素",
+    keywords: "術前 預防性抗生素 surgical prophylaxis 傷口分級 乾淨 污染 植入物 劃刀前 追加 90 分鐘 術後停藥 WSAVA",
+    snippet: "乾淨手術不用（植入物、>90 分鐘例外）；劃刀前 30–60 分鐘 IV 22 mg/kg、每 90–120 分鐘追加、手術完就停。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：抗生素什麼時候用",
+    url: "上群/2026-12-08_專題-抗生素使用時機.html",
+    section: "inpatient", sectionName: "住院動物要不要打",
+    keywords: "住院 留置針 導尿管 敗血症 嗜中性球低下 發燒 小病毒",
+    snippet: "有感染、敗血症、發燒合併嗜中性球低下才打；留置針、導尿管不是理由。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：抗生素什麼時候用",
+    url: "上群/2026-12-08_專題-抗生素使用時機.html",
+    section: "wound", sectionName: "傷口要不要打",
+    keywords: "傷口 清創 沖洗 咬傷 Amoxicillin-clavulanate Pasteurella 組織培養",
+    snippet: "清創沖洗優先；咬傷、污染久、全身症狀、免疫抑制才給全身抗生素。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：抗生素什麼時候用",
+    url: "上群/2026-12-08_專題-抗生素使用時機.html",
+    section: "crp", sectionName: "CRP 是什麼、為什麼會降",
+    keywords: "CRP C-reactive protein C反應蛋白 急性期蛋白 IL-6 肝臟 SAA 血清類澱粉A 貓",
+    snippet: "肝臟對發炎的反應、不專一、半衰期短適合追蹤；貓用 SAA；CRP 高不等於要打 Meropenem。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：抗生素什麼時候用",
+    url: "上群/2026-12-08_專題-抗生素使用時機.html",
+    section: "meropenem", sectionName: "Meropenem 什麼時候用",
+    keywords: "Meropenem carbapenem 碳青黴烯 ESBL AmpC Pseudomonas PBP 降階 de-escalation Amikacin Ampicillin Enrofloxacin SC IV 沒有口服",
+    snippet: "培養證實其他藥無效才用；經驗性用於多重抗藥風險敗血症、培養回來降階；只有 IV／SC。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：抗生素什麼時候用",
+    url: "上群/2026-12-08_專題-抗生素使用時機.html",
+    section: "table", sectionName: "院內常用抗生素速查",
+    keywords: "Amoxicillin-clavulanate Cephalexin Cefovecin Convenia Enrofloxacin Marbofloxacin Doxycycline Metronidazole Clindamycin TMS Amikacin Meropenem",
+    snippet: "常用抗生素的途徑、抗菌譜與注意事項速查。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：抗生素什麼時候用",
+    url: "上群/2026-12-08_專題-抗生素使用時機.html",
+    section: "takeaway", sectionName: "以後看到這樣",
+    keywords: "抗生素 checklist",
+    snippet: "四個問題、術前 Cefazolin 原則、住院與傷口、CRP、Meropenem 保留。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：Lasix、肺水腫與胸水 X 光",
+    url: "上群/2026-12-08_專題-Lasix肺水腫與胸水X光.html",
+    section: "overview", sectionName: "Lasix 治什麼",
+    keywords: "Lasix Furosemide 心因性肺水腫 胸水 左心衰竭 貓 胸水 心衰竭",
+    snippet: "Lasix 治心因性肺水腫；胸水靠穿刺、Lasix 減緩再累積；貓左心衰竭常有胸水。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：Lasix、肺水腫與胸水 X 光",
+    url: "上群/2026-12-08_專題-Lasix肺水腫與胸水X光.html",
+    section: "lasix", sectionName: "Lasix 怎麼作用、怎麼給",
+    keywords: "Furosemide 劑量 2 mg/kg IV CRI 1 mg/kg/h ACVIM MMVD PGE2 靜脈擴張 NSAIDs Torsemide 低血鉀 脫水 腎前性氮血症",
+    snippet: "犬急性 2 mg/kg IV 可每小時重複、反應差 CRI 1 mg/kg/h；貓較敏感；副作用脫水、低血鉀。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：Lasix、肺水腫與胸水 X 光",
+    url: "上群/2026-12-08_專題-Lasix肺水腫與胸水X光.html",
+    section: "when", sectionName: "什麼喘該打、什麼不該",
+    keywords: "喘 呼吸困難 POCUS B-lines LA:Ao 非心因性肺水腫 肺炎 心包積液 上呼吸道阻塞 貓氣喘 胸腔穿刺",
+    snippet: "心因性肺水腫才打；大量胸水先抽；肺炎、上呼吸道阻塞、非心因性水腫、心包積液、貓氣喘不打；先穩定再照 X 光。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：Lasix、肺水腫與胸水 X 光",
+    url: "上群/2026-12-08_專題-Lasix肺水腫與胸水X光.html",
+    section: "edema", sectionName: "X 光：肺水腫",
+    keywords: "肺水腫 間質型 肺泡型 air bronchogram 空氣支氣管徵 肺門周圍 perihilar 後背側 caudodorsal VHS VLAS 左心房擴大 肺靜脈擴張",
+    snippet: "犬心因性水腫在肺門周圍與後背側、貓片狀；心因性看左心房擴大（VLAS ≥2.5）與肺靜脈擴張。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：Lasix、肺水腫與胸水 X 光",
+    url: "上群/2026-12-08_專題-Lasix肺水腫與胸水X光.html",
+    section: "effusion", sectionName: "X 光：胸水",
+    keywords: "胸水 pleural effusion 胸膜裂線 fissure lines 肋膈角 VD DV 姿勢 縱膈開窗",
+    snippet: "胸膜裂線、肺葉離開胸壁、肋膈角變圓；DV 心臟被蓋住、VD 看得到；抽完再照。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：Lasix、肺水腫與胸水 X 光",
+    url: "上群/2026-12-08_專題-Lasix肺水腫與胸水X光.html",
+    section: "fluid", sectionName: "胸水抽出來之後",
+    keywords: "漏出液 修飾性漏出液 滲出液 乳糜胸 三酸甘油酯 血胸 FIP 膿胸 TP 有核細胞",
+    snippet: "依 TP 與細胞數分類；心衰竭常為修飾性漏出液或乳糜（貓），乳糜胸的貓要做心臟超音波。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：Lasix、肺水腫與胸水 X 光",
+    url: "上群/2026-12-08_專題-Lasix肺水腫與胸水X光.html",
+    section: "monitor", sectionName: "打完之後怎麼追",
+    keywords: "呼吸速率 睡眠呼吸速率 SRR BUN Creatinine 鉀 X 光追蹤",
+    snippet: "每 30–60 分鐘記錄呼吸；追腎指數與鉀；回家睡眠呼吸速率持續 >30 次要回診。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：Lasix、肺水腫與胸水 X 光",
+    url: "上群/2026-12-08_專題-Lasix肺水腫與胸水X光.html",
+    section: "takeaway", sectionName: "以後看到這樣",
+    keywords: "喘 Lasix 肺水腫 胸水 checklist",
+    snippet: "先穩定、POCUS；心因性肺水腫打 Lasix；胸水先抽；其他原因的喘不要反射性打 Lasix。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "臨床小問答",
+    url: "上群/臨床小問答.html",
+    section: "gi", sectionName: "消化：Buscopan、Berberine、Famotidine",
+    keywords: "Buscopan Hyoscine butylbromide 丁溴東莨菪鹼 抗膽鹼 解痙 Berberine 小檗鹼 黃連素 止瀉 Famotidine H2 制酸 PPI ACVIM 胃腸保護劑 貓 溶血 hemolysis IV 推注 心律不整",
+    snippet: "Buscopan 解痙（腸阻塞與 ileus 禁用）、Berberine 減少分泌型腹瀉、Famotidine H2 制酸（弱於 PPI、會耐受、IV 要慢）；貓 IV 溶血只有零星報告、研究未證實。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "臨床小問答",
+    url: "上群/臨床小問答.html",
+    section: "neuro", sectionName: "神經、骨科與復健：Pentosan、玻尿酸與雷射",
+    keywords: "Pentosan polysulfate Cartrophen DMOAD 玻尿酸 hyaluronic acid 關節內注射 皮下注射 SC 骨關節炎 OA 雷射 PBM Adequan",
+    snippet: "Pentosan 為皮下注射 DMOAD（凝血異常與手術前後勿用），玻尿酸主要打關節內；雷射處理疼痛發炎；證據有限，不能取代止痛藥與減重。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "臨床小問答",
+    url: "上群/臨床小問答.html",
+    section: "drug", sectionName: "藥物與工具：Acetylcysteine",
+    keywords: "Acetylcysteine NAC 乙醯半胱胺酸 麩胱甘肽 glutathione Acetaminophen 普拿疼 NAPQI 變性血紅素血症 貓 噴霧 化痰 雙硫鍵 支氣管收縮",
+    snippet: "NAC 補充麩胱甘肽中和 NAPQI（乙醯胺酚中毒）；噴霧時 -SH 切斷黏液雙硫鍵化痰，可能誘發支氣管收縮。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：犬貓淋巴瘤 CHOP 化療",
+    url: "上群/2026-12-08_專題-淋巴瘤CHOP化療.html",
+    section: "overview", sectionName: "CHOP 的全貌",
+    keywords: "CHOP 淋巴瘤 lymphoma Cyclophosphamide Doxorubicin Vincristine Prednisolone 完全緩解 CR 存活期 化療",
+    snippet: "四個機轉不同、毒性不重疊的藥輪流打，目標是緩解與有品質的存活，不是治癒；B 細胞中位存活期約 12–14 個月、T 細胞約 6–7 個月。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：犬貓淋巴瘤 CHOP 化療",
+    url: "上群/2026-12-08_專題-淋巴瘤CHOP化療.html",
+    section: "before", sectionName: "開始前：診斷與分期",
+    keywords: "FNA 免疫分型 flow cytometry PARR B細胞 T細胞 WHO 分期 分亞期 substage 高血鈣 MDR1 ABCB1 心臟超音波 先給類固醇",
+    snippet: "確診與分型前不給類固醇；WHO 分期 I–V 與分亞期 a/b；游離鈣、胸 X 光、腹部超音波、MDR1、心臟評估。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：犬貓淋巴瘤 CHOP 化療",
+    url: "上群/2026-12-08_專題-淋巴瘤CHOP化療.html",
+    section: "drugs", sectionName: "四個藥逐一看",
+    keywords: "Vincristine 0.5–0.7 mg/m2 Cyclophosphamide 250 mg/m2 Furosemide Doxorubicin 30 mg/m2 1 mg/kg Prednisolone L-Asparaginase 發泡性 vesicant 外滲 BSA",
+    snippet: "各藥劑量途徑、主要毒性與給藥要點；Vincristine 與 Doxorubicin 只能 IV、外滲壞死。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：犬貓淋巴瘤 CHOP 化療",
+    url: "上群/2026-12-08_專題-淋巴瘤CHOP化療.html",
+    section: "protocol", sectionName: "犬 CHOP 方案",
+    keywords: "UW-Madison CHOP-19 UW-25 週次 維持期 maintenance",
+    snippet: "4 週一循環共 4 循環，第 5、10、15 週休息；第 19 週完全緩解就停藥，不做維持。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：犬貓淋巴瘤 CHOP 化療",
+    url: "上群/2026-12-08_專題-淋巴瘤CHOP化療.html",
+    section: "visit", sectionName: "每次化療回診怎麼做",
+    keywords: "CBC ANC 嗜中性球 血小板 門檻 暫緩化療 febrile neutropenia nadir 衛教 排泄物 手套 禁食",
+    snippet: "ANC >1500 照打、750–1500 暫緩回家、<750 或 PLT <50000 暫緩複驗、發燒＋低 ANC 住院；nadir 7–10 天。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：犬貓淋巴瘤 CHOP 化療",
+    url: "上群/2026-12-08_專題-淋巴瘤CHOP化療.html",
+    section: "adverse", sectionName: "副作用與處理",
+    keywords: "嘔吐 腹瀉 Smectite Loperamide 嗜中性球低下 出血性膀胱炎 acrolein Chlorambucil 心毒性 累積劑量 Dexrazoxane 便秘 外滲 掉毛",
+    snippet: "各副作用的主要兇手與處理；出血性膀胱炎停 Cyclophosphamide 改 Chlorambucil；Doxorubicin 累積劑量上限約 180 mg/m²。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：犬貓淋巴瘤 CHOP 化療",
+    url: "上群/2026-12-08_專題-淋巴瘤CHOP化療.html",
+    section: "after", sectionName: "做完之後：追蹤與維持",
+    keywords: "節拍化療 metronomic Cyclophosphamide 低劑量 血管新生 Treg 維持 追蹤 淋巴結",
+    snippet: "完全緩解後停藥每月追蹤；節拍化療在犬淋巴瘤證據不多，多作緩和選項。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：犬貓淋巴瘤 CHOP 化療",
+    url: "上群/2026-12-08_專題-淋巴瘤CHOP化療.html",
+    section: "rescue", sectionName: "復發後的救援",
+    keywords: "復發 relapse 再誘導 re-induction 救援 rescue LOPP Lomustine CCNU Rabacfosadine Tanovea DMAC L-Asparaginase Verdinexor Laverdia",
+    snippet: "停藥後才復發用原方案再誘導；治療中復發換救援方案（LOPP 反應率約 52–61%、Lomustine 約 30%）。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：犬貓淋巴瘤 CHOP 化療",
+    url: "上群/2026-12-08_專題-淋巴瘤CHOP化療.html",
+    section: "cat", sectionName: "貓哪裡不一樣",
+    keywords: "貓 淋巴瘤 COP 腸道小細胞 Chlorambucil 縱膈 FeLV 鼻腔 放射治療 腎臟 Cytarabine Doxorubicin 腎毒性 Prednisone 禁用 Cisplatin 5-FU",
+    snippet: "先分型：腸道小細胞用 Chlorambucil＋Prednisolone；COP 不劣於 CHOP；Doxorubicin 1 mg/kg、注意腎毒性。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：犬貓淋巴瘤 CHOP 化療",
+    url: "上群/2026-12-08_專題-淋巴瘤CHOP化療.html",
+    section: "case", sectionName: "控巴實際走過的療程",
+    keywords: "控巴 大細胞淋巴瘤 stage IV 血小板低下 血便 肺炎 出血性膀胱炎 節拍化療 病例",
+    snippet: "院內病例對照：療程多次延後（血便、肺炎），後改節拍化療長期控制近 3 年；列出待確認事項。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：犬貓淋巴瘤 CHOP 化療",
+    url: "上群/2026-12-08_專題-淋巴瘤CHOP化療.html",
+    section: "takeaway", sectionName: "以後看到這樣",
+    keywords: "淋巴瘤 化療 checklist 流程",
+    snippet: "確診分型前不給類固醇；每次化療重算 BSA、量淋巴結、看 CBC 門檻；貓先分型；復發依時間點選再誘導或救援。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：犬貓 IBD 診斷與治療",
+    url: "上群/2026-12-08_專題-犬貓IBD診斷與治療.html",
+    section: "claims", sectionName: "討論的三個說法",
+    keywords: "IBD 發炎性腸病 免疫 感染 Metronidazole Doxycycline Doxy MMP 免疫抑制 抗生素 Tylosin",
+    snippet: "IBD 是對正常菌與食物抗原的免疫失調，不是單純感染；飲食試驗是被漏掉的一步；Doxy 抗發炎作用屬皮膚科，無 IBD 證據。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：犬貓 IBD 診斷與治療",
+    url: "上群/2026-12-08_專題-犬貓IBD診斷與治療.html",
+    section: "what", sectionName: "IBD 是什麼、怎麼分類",
+    keywords: "慢性腸病 CIE chronic inflammatory enteropathy FRE ARE IRE NRE PLE 蛋白質流失性腸病 dysbiosis 菌相失衡",
+    snippet: "依治療反應分 FRE（50–65%）、ARE（爭議中）、IRE、NRE；PLE 屬嚴重群。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：犬貓 IBD 診斷與治療",
+    url: "上群/2026-12-08_專題-犬貓IBD診斷與治療.html",
+    section: "dx", sectionName: "診斷：排除→試驗→切片",
+    keywords: "IBD 診斷 小腸 大腸 腹瀉 Giardia Fenbendazole cobalamin B12 folate TLI EPI cortisol Addison 超音波 內視鏡 切片 小細胞淋巴瘤 PARR IHC 肉芽腫性結腸炎 Boxer",
+    snippet: "排除寄生蟲、腸外疾病、測 B12、超音波 → 嚴格飲食試驗 → 無效或有警訊切片；貓要以 IHC／PARR 區分小細胞淋巴瘤。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：犬貓 IBD 診斷與治療",
+    url: "上群/2026-12-08_專題-犬貓IBD診斷與治療.html",
+    section: "tx", sectionName: "治療：每類藥的位置",
+    keywords: "Prednisolone Budesonide Cyclosporine Azathioprine Chlorambucil Tylosin Metronidazole 益生菌 FMT 糞便移植 Cobalamin Clopidogrel",
+    snippet: "飲食第一線；IRE 用 prednisolone，不足加其他免疫抑制劑（貓禁 Azathioprine）；抗生素不建議常規使用；B12 低要補。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：犬貓 IBD 診斷與治療",
+    url: "上群/2026-12-08_專題-犬貓IBD診斷與治療.html",
+    section: "doxy", sectionName: "免疫抑制 vs 免疫調節：Doxy",
+    keywords: "Doxycycline Doxy Tetracycline Niacinamide 免疫調節 免疫抑制 MMP 基質金屬蛋白酶 嗜中性球 DLE 盤狀紅斑性狼瘡 角膜融解 melting ulcer 牙周 食道狹窄 Cyclosporine",
+    snippet: "Doxy 是免疫調節不是免疫抑制：抑制 MMP 與嗜中性球，用在 DLE 等皮膚病、角膜融解、牙周；對淋巴球作用弱、無 IBD 證據、仍會打亂菌相。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：犬貓 IBD 診斷與治療",
+    url: "上群/2026-12-08_專題-犬貓IBD診斷與治療.html",
+    section: "metro", sectionName: "Metronidazole：本來要做什麼、為什麼不該吃一年",
+    keywords: "Metronidazole 厭氧菌 原蟲 Giardia 前驅藥 膿瘍 肝性腦病 HE Helicobacter 急性腹瀉 ENOVAT 長期 神經毒性 眼球震顫 運動失調 前庭 菌相 Pilla 抗藥性",
+    snippet: "只殺厭氧菌與原蟲：Giardia、厭氧菌感染、肝性腦病、Helicobacter；ENOVAT 2024 輕中度急性腹瀉不建議抗生素；IBD 長期吃停藥就復發，注意神經毒性與菌相破壞。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：犬貓 IBD 診斷與治療",
+    url: "上群/2026-12-08_專題-犬貓IBD診斷與治療.html",
+    section: "takeaway", sectionName: "以後看到這樣",
+    keywords: "慢性腹瀉 IBD 流程 checklist",
+    snippet: "慢性腸道症狀 ≥3 週：排除→飲食試驗→切片→免疫抑制；看到長期抗生素先問有沒有診斷。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "急診呼吸窘迫犬：為什麼先打 Dexa",
+    url: "上群/2026-12-08_急診呼吸窘迫犬-為什麼先打Dexa.html",
+    section: "case", sectionName: "這隻狗當下怎麼想",
+    keywords: "倒打噴嚏 reverse sneezing 發紺 cyanosis 上呼吸道阻塞 upper airway obstruction BOAS 氣管塌陷 喉麻痺 喉水腫 氧氣房 鎮靜 Butorphanol Acepromazine 降溫 插管 CHF 喘鳴 stridor",
+    snippet: "舌頭發紫就不是單純倒打噴嚏；上呼吸道阻塞會惡性循環，氧氣、鎮靜、Dexa、降溫各打斷一環；先用呼吸型態與聽診排除心臟。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "急診呼吸窘迫犬：為什麼先打 Dexa",
+    url: "上群/2026-12-08_急診呼吸窘迫犬-為什麼先打Dexa.html",
+    section: "why", sectionName: "為什麼是 Dexa",
+    keywords: "Dexamethasone Dexa Dex SP sodium phosphate 效價 長效 保鈉 prednisolone 類固醇 糖皮質素",
+    snippet: "Dex SP 可 IV、效價約 prednisolone 6–7 倍、幾乎不保鈉、長效 36–72 h；消炎需數小時才見效。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "急診呼吸窘迫犬：為什麼先打 Dexa",
+    url: "上群/2026-12-08_急診呼吸窘迫犬-為什麼先打Dexa.html",
+    section: "uses", sectionName: "Dexa 用在哪些情境",
+    keywords: "Dexamethasone 適應症 喉水腫 Addison 腎上腺皮質功能低下 ACTH 刺激試驗 貓氣喘 過敏性休克 anaphylaxis IMHA ITP 腦水腫 MUO LDDST",
+    snippet: "上呼吸道水腫、Addisonian 危象（不干擾 cortisol 檢驗）、貓氣喘、過敏輔助（Epinephrine 先）、免疫介導疾病、腦水腫、LDDST。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "急診呼吸窘迫犬：為什麼先打 Dexa",
+    url: "上群/2026-12-08_急診呼吸窘迫犬-為什麼先打Dexa.html",
+    section: "caution", sectionName: "打之前先停一下",
+    keywords: "類固醇 禁忌 注意 CHF 貓 淋巴瘤 採樣 NSAIDs 潰瘍 糖尿病 黴菌感染 角膜潰瘍 懷孕 頭部外傷 脊髓損傷",
+    snippet: "貓易誘發 CHF、淋巴瘤先採樣、不併用 NSAIDs；頭部外傷與脊髓損傷不建議常規給類固醇。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "急診呼吸窘迫犬：為什麼先打 Dexa",
+    url: "上群/2026-12-08_急診呼吸窘迫犬-為什麼先打Dexa.html",
+    section: "takeaway", sectionName: "以後看到這樣",
+    keywords: "呼吸窘迫 急診 流程 發紺 給氧 Dexa checklist",
+    snippet: "給氧少碰 → 聽吸氣或呼氣 → 上呼吸道就氧氣＋鎮靜＋Dexa＋降溫，不行插管；打 Dexa 前確認心臟、NSAIDs、淋巴結採樣。"
   },
   {
     subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "Hana：PCV 判讀與 DPO 決策",
@@ -10793,6 +11717,195 @@ const SEARCH_INDEX = [
     section: "quiz", sectionName: "練習題",
     keywords: "練習題 余品奐 被動免疫失敗 FPT 初乳 新生兒敗血症 sepsis score ceftiofur flunixin 新生兒下痢 鹼缺乏 base deficit 碳酸氫鈉 輸液 維持量 瘤胃酸中毒 transfaunation 腸毒血症 enterotoxemia Clostridium perfringens 產氣莢膜梭菌 低血鈣 calcium borogluconate 低血鎂 grass tetany 草痙攣 口服輸液 PPN 腸外營養 refeeding 尿檢 USG 反常性酸尿 酮體 BHB 潛血 肌紅素",
     snippet: "先自己寫，再點開核對。計算題請寫出算式。"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 12, weekTitle: "乳牛疾病",
+    url: "大四上/反芻動物疾病學/week12_乳牛疾病.html",
+    section: "abstract", sectionName: "大方向與重點摘要",
+    keywords: "大方向與重點摘要 許凱程 Big Four 四大疾病 乳房炎 跛行 蹄葉炎 繁殖障礙 BCS 代謝疾病 乳熱 milk fever 低血鈣 陰離子鹽 青草痙攣 grass tetany 低血鎂 能量負平衡 NEB NEFA 酮症 ketosis BHB 脂肪肝 fat cow syndrome 瘤胃酸中毒 SARA 皺胃左方移位 LDA 胎衣滯留 retained placenta 木桶理論 barrel theory 齒輪理論 wheel theory VFA 丙酸",
+    snippet: "這一講的大方向 這是什麼 許凱程老師對乳牛場「最該擔心的病」的總整理： 四大疾病（Big Four）＝乳房炎、跛行、繁殖障礙、代謝疾病 ，加上 三大傳染病＝結核…"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 12, weekTitle: "乳牛疾病",
+    url: "大四上/反芻動物疾病學/week12_乳牛疾病.html",
+    section: "big4", sectionName: "四大疾病與三大傳染病",
+    keywords: "四大疾病與三大傳染病 四大疾病與三大傳染病 The Big Four 許凱程 Big Four 四大疾病 乳房炎 跛行 蹄葉炎 繁殖障礙 BCS 代謝疾病 乳熱 milk fever 低血鈣 陰離子鹽 青草痙攣 grass tetany 低血鎂 能量負平衡 NEB NEFA 酮症 ketosis BHB 脂肪肝 fat cow syndrome 瘤胃酸中毒 SARA 皺胃左方移位 LDA 胎衣滯留 retained placenta 木桶理論 barrel theory 齒輪理論 wheel theory VFA 丙酸",
+    snippet: "乳牛場最該關心的： Big Four ＋ 三個重要傳染病 。"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 12, weekTitle: "乳牛疾病",
+    url: "大四上/反芻動物疾病學/week12_乳牛疾病.html",
+    section: "mastitis", sectionName: "乳房炎（摘要）",
+    keywords: "乳房炎（摘要） 乳房炎 Mastitis（摘要） 許凱程 Big Four 四大疾病 乳房炎 跛行 蹄葉炎 繁殖障礙 BCS 代謝疾病 乳熱 milk fever 低血鈣 陰離子鹽 青草痙攣 grass tetany 低血鎂 能量負平衡 NEB NEFA 酮症 ketosis BHB 脂肪肝 fat cow syndrome 瘤胃酸中毒 SARA 皺胃左方移位 LDA 胎衣滯留 retained placenta 木桶理論 barrel theory 齒輪理論 wheel theory VFA 丙酸",
+    snippet: "完整內容在 week08 ；這裡是許凱程老師版本的重點，期中考過「10 種菌分 C 或 E」。"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 12, weekTitle: "乳牛疾病",
+    url: "大四上/反芻動物疾病學/week12_乳牛疾病.html",
+    section: "lameness", sectionName: "跛行與蹄葉炎",
+    keywords: "跛行與蹄葉炎 跛行與蹄葉炎 Lameness and Laminitis 許凱程 Big Four 四大疾病 乳房炎 跛行 蹄葉炎 繁殖障礙 BCS 代謝疾病 乳熱 milk fever 低血鈣 陰離子鹽 青草痙攣 grass tetany 低血鎂 能量負平衡 NEB NEFA 酮症 ketosis BHB 脂肪肝 fat cow syndrome 瘤胃酸中毒 SARA 皺胃左方移位 LDA 胎衣滯留 retained placenta 木桶理論 barrel theory 齒輪理論 wheel theory VFA 丙酸",
+    snippet: "乳牛跛行 90% 以上 發生在 蹄 （p.7）。 因解剖原因，最常見於 後肢 ，尤其是 外側蹄（lateral claw） 。補充：後肢外側蹄承重較多、生長較快…"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 12, weekTitle: "乳牛疾病",
+    url: "大四上/反芻動物疾病學/week12_乳牛疾病.html",
+    section: "fertility", sectionName: "繁殖障礙",
+    keywords: "繁殖障礙 繁殖障礙 Infertility 許凱程 Big Four 四大疾病 乳房炎 跛行 蹄葉炎 繁殖障礙 BCS 代謝疾病 乳熱 milk fever 低血鈣 陰離子鹽 青草痙攣 grass tetany 低血鎂 能量負平衡 NEB NEFA 酮症 ketosis BHB 脂肪肝 fat cow syndrome 瘤胃酸中毒 SARA 皺胃左方移位 LDA 胎衣滯留 retained placenta 木桶理論 barrel theory 齒輪理論 wheel theory VFA 丙酸",
+    snippet: "體態 講義（p.10） 太胖或太瘦 繁殖效率降低 一半 太胖 產後較多 胎衣滯留、子宮炎、卵巢囊腫 太瘦 恢復正常發情週期的時間延長（正常產後 30–40 天 …"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 12, weekTitle: "乳牛疾病",
+    url: "大四上/反芻動物疾病學/week12_乳牛疾病.html",
+    section: "metabolic", sectionName: "代謝疾病清單",
+    keywords: "代謝疾病清單 代謝疾病清單 Metabolic Disorders 許凱程 Big Four 四大疾病 乳房炎 跛行 蹄葉炎 繁殖障礙 BCS 代謝疾病 乳熱 milk fever 低血鈣 陰離子鹽 青草痙攣 grass tetany 低血鎂 能量負平衡 NEB NEFA 酮症 ketosis BHB 脂肪肝 fat cow syndrome 瘤胃酸中毒 SARA 皺胃左方移位 LDA 胎衣滯留 retained placenta 木桶理論 barrel theory 齒輪理論 wheel theory VFA 丙酸",
+    snippet: "產後 第一個月 最常見的 12 種。2022 期中考「列出 5 項」就從這裡挑。"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 12, weekTitle: "乳牛疾病",
+    url: "大四上/反芻動物疾病學/week12_乳牛疾病.html",
+    section: "milkfever", sectionName: "乳熱",
+    keywords: "乳熱 乳熱 Milk Fever（產後低血鈣） 許凱程 Big Four 四大疾病 乳房炎 跛行 蹄葉炎 繁殖障礙 BCS 代謝疾病 乳熱 milk fever 低血鈣 陰離子鹽 青草痙攣 grass tetany 低血鎂 能量負平衡 NEB NEFA 酮症 ketosis BHB 脂肪肝 fat cow syndrome 瘤胃酸中毒 SARA 皺胃左方移位 LDA 胎衣滯留 retained placenta 木桶理論 barrel theory 齒輪理論 wheel theory VFA 丙酸",
+    snippet: "項目 講義（p.14–15） 原因 泌乳開始 時鈣需求大增，飼料不平衡使牛無法滿足 其他因素 維生素（尤其 維生素 D ）不足、荷爾蒙反應差（尤其 副甲狀腺 ）…"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 12, weekTitle: "乳牛疾病",
+    url: "大四上/反芻動物疾病學/week12_乳牛疾病.html",
+    section: "tetany", sectionName: "青草痙攣",
+    keywords: "青草痙攣 青草痙攣 Grass Tetany（低血鎂強直） 許凱程 Big Four 四大疾病 乳房炎 跛行 蹄葉炎 繁殖障礙 BCS 代謝疾病 乳熱 milk fever 低血鈣 陰離子鹽 青草痙攣 grass tetany 低血鎂 能量負平衡 NEB NEFA 酮症 ketosis BHB 脂肪肝 fat cow syndrome 瘤胃酸中毒 SARA 皺胃左方移位 LDA 胎衣滯留 retained placenta 木桶理論 barrel theory 齒輪理論 wheel theory VFA 丙酸",
+    snippet: "項目 講義（p.16–18） 分型 單純型 ：缺鎂； 複雜型 ： 鉀 是干擾 瘤胃吸收鎂 最重要的因素 好發 高泌乳 、在 茂盛牧草 上放牧的牛 鉀的切點 鉀攝…"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 12, weekTitle: "乳牛疾病",
+    url: "大四上/反芻動物疾病學/week12_乳牛疾病.html",
+    section: "neb", sectionName: "NEB 生化機轉",
+    keywords: "NEB 生化機轉 能量負平衡的生化機轉 NEB Biochemistry 反芻獸的葡萄糖從哪來 脂肪動員與酮體生成 NEFA 的三個去向與脂肪肝 許凱程 Big Four 四大疾病 乳房炎 跛行 蹄葉炎 繁殖障礙 BCS 代謝疾病 乳熱 milk fever 低血鈣 陰離子鹽 青草痙攣 grass tetany 低血鎂 能量負平衡 NEB NEFA 酮症 ketosis BHB 脂肪肝 fat cow syndrome 瘤胃酸中毒 SARA 皺胃左方移位 LDA 胎衣滯留 retained placenta 木桶理論 barrel theory 齒輪理論 wheel theory VFA 丙酸",
+    snippet: "期中考 105 年 20%、2022 年附圖題： NEB → NEFA → 酮症與脂肪肝 。一定要能畫出來。"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 12, weekTitle: "乳牛疾病",
+    url: "大四上/反芻動物疾病學/week12_乳牛疾病.html",
+    section: "ketosis", sectionName: "酮症與脂肪肝",
+    keywords: "酮症與脂肪肝 酮症與脂肪肝 Ketosis & Fatty Liver（Fat Cow Syndrome） 酮症 Ketosis 脂肪肝／過肥牛症候群 Fatty Liver / Fat Cow Syndrome 許凱程 Big Four 四大疾病 乳房炎 跛行 蹄葉炎 繁殖障礙 BCS 代謝疾病 乳熱 milk fever 低血鈣 陰離子鹽 青草痙攣 grass tetany 低血鎂 能量負平衡 NEB NEFA 酮症 ketosis BHB 脂肪肝 fat cow syndrome 瘤胃酸中毒 SARA 皺胃左方移位 LDA 胎衣滯留 retained placenta 木桶理論 barrel theory 齒輪理論 wheel theory VFA 丙酸",
+    snippet: "酮症 Ketosis 必考 脂質動員的結果 ：牛處於能量負平衡的代謝症候群；名稱來自脂肪酸代謝的水溶性副產物 酮體 （p.25）。 酮體（特別是 丙酮 ）會揮發…"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 12, weekTitle: "乳牛疾病",
+    url: "大四上/反芻動物疾病學/week12_乳牛疾病.html",
+    section: "acidosis", sectionName: "瘤胃酸中毒",
+    keywords: "瘤胃酸中毒 瘤胃酸中毒 Ruminal Acidosis（許凱程版本） 許凱程 Big Four 四大疾病 乳房炎 跛行 蹄葉炎 繁殖障礙 BCS 代謝疾病 乳熱 milk fever 低血鈣 陰離子鹽 青草痙攣 grass tetany 低血鎂 能量負平衡 NEB NEFA 酮症 ketosis BHB 脂肪肝 fat cow syndrome 瘤胃酸中毒 SARA 皺胃左方移位 LDA 胎衣滯留 retained placenta 木桶理論 barrel theory 齒輪理論 wheel theory VFA 丙酸",
+    snippet: "SARA 與急性瘤胃酸中毒（ARA）在乳牛場 非常常見 （p.29）。 高風險： 泌乳早期 牛、 穀物攝取高 的牛。 理想瘤胃 pH 6.0–6.4 ； 急性酸…"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 12, weekTitle: "乳牛疾病",
+    url: "大四上/反芻動物疾病學/week12_乳牛疾病.html",
+    section: "da", sectionName: "皺胃移位",
+    keywords: "皺胃移位 皺胃移位 Displaced Abomasum 許凱程 Big Four 四大疾病 乳房炎 跛行 蹄葉炎 繁殖障礙 BCS 代謝疾病 乳熱 milk fever 低血鈣 陰離子鹽 青草痙攣 grass tetany 低血鎂 能量負平衡 NEB NEFA 酮症 ketosis BHB 脂肪肝 fat cow syndrome 瘤胃酸中毒 SARA 皺胃左方移位 LDA 胎衣滯留 retained placenta 木桶理論 barrel theory 齒輪理論 wheel theory VFA 丙酸",
+    snippet: "幾乎只發生在乳牛 。皺胃充滿氣體、液體或兩者 → 移到不正常位置；通常往 左上 ，停在 瘤胃與左腹壁之間 → 皺胃左方移位（LDA） （p.32）。 LDA 通…"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 12, weekTitle: "乳牛疾病",
+    url: "大四上/反芻動物疾病學/week12_乳牛疾病.html",
+    section: "rp", sectionName: "胎衣滯留",
+    keywords: "胎衣滯留 胎衣滯留 Retained Placenta 許凱程 Big Four 四大疾病 乳房炎 跛行 蹄葉炎 繁殖障礙 BCS 代謝疾病 乳熱 milk fever 低血鈣 陰離子鹽 青草痙攣 grass tetany 低血鎂 能量負平衡 NEB NEFA 酮症 ketosis BHB 脂肪肝 fat cow syndrome 瘤胃酸中毒 SARA 皺胃左方移位 LDA 胎衣滯留 retained placenta 木桶理論 barrel theory 齒輪理論 wheel theory VFA 丙酸",
+    snippet: "項目 講義（p.34–35） 正常 產後 8–12 小時 排出 目標 管理良好可控制在 < 10% 後果 影響之後的繁殖力；子宮復舊慢、子宮腔內有 死亡胎盤組織…"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 12, weekTitle: "乳牛疾病",
+    url: "大四上/反芻動物疾病學/week12_乳牛疾病.html",
+    section: "theory", sectionName: "木桶與齒輪理論",
+    keywords: "木桶與齒輪理論 營養觀念：木桶理論與齒輪理論 木桶理論 Barrel Theory 齒輪理論 Wheel Theory VFA 的來源與用途 許凱程 Big Four 四大疾病 乳房炎 跛行 蹄葉炎 繁殖障礙 BCS 代謝疾病 乳熱 milk fever 低血鈣 陰離子鹽 青草痙攣 grass tetany 低血鎂 能量負平衡 NEB NEFA 酮症 ketosis BHB 脂肪肝 fat cow syndrome 瘤胃酸中毒 SARA 皺胃左方移位 LDA 胎衣滯留 retained placenta 木桶理論 barrel theory 齒輪理論 wheel theory VFA 丙酸",
+    snippet: "講義附錄（p.38–43）：預防代謝病的營養思考方式。"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 12, weekTitle: "乳牛疾病",
+    url: "大四上/反芻動物疾病學/week12_乳牛疾病.html",
+    section: "guokao", sectionName: "相關國考題",
+    keywords: "相關國考題 相關國考題（普通疾病學、實驗診斷學、藥理學、病理學） 許凱程 Big Four 四大疾病 乳房炎 跛行 蹄葉炎 繁殖障礙 BCS 代謝疾病 乳熱 milk fever 低血鈣 陰離子鹽 青草痙攣 grass tetany 低血鎂 能量負平衡 NEB NEFA 酮症 ketosis BHB 脂肪肝 fat cow syndrome 瘤胃酸中毒 SARA 皺胃左方移位 LDA 胎衣滯留 retained placenta 木桶理論 barrel theory 齒輪理論 wheel theory VFA 丙酸",
+    snippet: "取自本站六科國考題庫（97–115 年）中與本講義主題相關、且講義或本站筆記能解釋的題目。詳解為本站整理， 非官方 。"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 12, weekTitle: "乳牛疾病",
+    url: "大四上/反芻動物疾病學/week12_乳牛疾病.html",
+    section: "exam", sectionName: "考試方向",
+    keywords: "考試方向 考試方向（推測） 許凱程 Big Four 四大疾病 乳房炎 跛行 蹄葉炎 繁殖障礙 BCS 代謝疾病 乳熱 milk fever 低血鈣 陰離子鹽 青草痙攣 grass tetany 低血鎂 能量負平衡 NEB NEFA 酮症 ketosis BHB 脂肪肝 fat cow syndrome 瘤胃酸中毒 SARA 皺胃左方移位 LDA 胎衣滯留 retained placenta 木桶理論 barrel theory 齒輪理論 wheel theory VFA 丙酸",
+    snippet: "許凱程老師考古率高；以下是期中考古與本講義直接對應的題型。"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 12, weekTitle: "乳牛疾病",
+    url: "大四上/反芻動物疾病學/week12_乳牛疾病.html",
+    section: "quiz", sectionName: "練習題",
+    keywords: "練習題 許凱程 Big Four 四大疾病 乳房炎 跛行 蹄葉炎 繁殖障礙 BCS 代謝疾病 乳熱 milk fever 低血鈣 陰離子鹽 青草痙攣 grass tetany 低血鎂 能量負平衡 NEB NEFA 酮症 ketosis BHB 脂肪肝 fat cow syndrome 瘤胃酸中毒 SARA 皺胃左方移位 LDA 胎衣滯留 retained placenta 木桶理論 barrel theory 齒輪理論 wheel theory VFA 丙酸",
+    snippet: "先自己寫，再點開核對。"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 13, weekTitle: "牛雌性生殖道疾病",
+    url: "大四上/反芻動物疾病學/week13_牛雌性生殖道疾病.html",
+    section: "abstract", sectionName: "大方向與重點摘要",
+    keywords: "大方向與重點摘要 許凱程 freemartin 異性雙胎 中性女牛 AMH 抗穆勒氏管激素 陰道長度 卵巢囊腫 COD 濾泡囊腫 follicular cyst 黃體囊腫 luteal cyst 慕雄狂 hCG GnRH PGF2α 難產 dystocia 產後併發症 感測器 子宮脫 uterine prolapse 陰道脫 vaginal prolapse 流產 abortion Neospora 新孢子蟲 木乃伊胎 mummified fetus BVD 布氏桿菌",
+    snippet: "這一講的大方向 這是什麼 母牛生殖道的非傳染性與傳染性問題總覽： 先天異常（freemartin）→ 卵巢疾病（囊腫）→ 難產 → 產後併發症 → 生殖道脫出 …"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 13, weekTitle: "牛雌性生殖道疾病",
+    url: "大四上/反芻動物疾病學/week13_牛雌性生殖道疾病.html",
+    section: "freemartin", sectionName: "Freemartin",
+    keywords: "Freemartin 異性雙胎不孕 Freemartinism 機轉 診斷 許凱程 freemartin 異性雙胎 中性女牛 AMH 抗穆勒氏管激素 陰道長度 卵巢囊腫 COD 濾泡囊腫 follicular cyst 黃體囊腫 luteal cyst 慕雄狂 hCG GnRH PGF2α 難產 dystocia 產後併發症 感測器 子宮脫 uterine prolapse 陰道脫 vaginal prolapse 流產 abortion Neospora 新孢子蟲 木乃伊胎 mummified fetus BVD 布氏桿菌",
+    snippet: "和公犢一起出生的母犢，九成以上不孕。關鍵是「兩個胎兒共用血液」。"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 13, weekTitle: "牛雌性生殖道疾病",
+    url: "大四上/反芻動物疾病學/week13_牛雌性生殖道疾病.html",
+    section: "cyst", sectionName: "卵巢囊腫",
+    keywords: "卵巢囊腫 卵巢囊腫 Cystic Ovary Disease (COD) 兩型比較 許凱程 freemartin 異性雙胎 中性女牛 AMH 抗穆勒氏管激素 陰道長度 卵巢囊腫 COD 濾泡囊腫 follicular cyst 黃體囊腫 luteal cyst 慕雄狂 hCG GnRH PGF2α 難產 dystocia 產後併發症 感測器 子宮脫 uterine prolapse 陰道脫 vaginal prolapse 流產 abortion Neospora 新孢子蟲 木乃伊胎 mummified fetus BVD 布氏桿菌",
+    snippet: "高產乳牛＋能量負平衡＋緊迫 → 卵泡長大卻排不了卵。兩型的差別在 LH 夠不夠 。"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 13, weekTitle: "牛雌性生殖道疾病",
+    url: "大四上/反芻動物疾病學/week13_牛雌性生殖道疾病.html",
+    section: "dystocia", sectionName: "難產",
+    keywords: "難產 難產 Dystocia 許凱程 freemartin 異性雙胎 中性女牛 AMH 抗穆勒氏管激素 陰道長度 卵巢囊腫 COD 濾泡囊腫 follicular cyst 黃體囊腫 luteal cyst 慕雄狂 hCG GnRH PGF2α 難產 dystocia 產後併發症 感測器 子宮脫 uterine prolapse 陰道脫 vaginal prolapse 流產 abortion Neospora 新孢子蟲 木乃伊胎 mummified fetus BVD 布氏桿菌",
+    snippet: "難產 最多發生在初產的 2 歲女牛 （primiparous 2-yr-old heifers）（p.10）。 後果： 胎衣滯留、子宮感染、產犢間隔延長 → 牛…"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 13, weekTitle: "牛雌性生殖道疾病",
+    url: "大四上/反芻動物疾病學/week13_牛雌性生殖道疾病.html",
+    section: "postpartum", sectionName: "產後併發症",
+    keywords: "產後併發症 產後併發症 Postpartum Complications 以感測器偵測代謝病 許凱程 freemartin 異性雙胎 中性女牛 AMH 抗穆勒氏管激素 陰道長度 卵巢囊腫 COD 濾泡囊腫 follicular cyst 黃體囊腫 luteal cyst 慕雄狂 hCG GnRH PGF2α 難產 dystocia 產後併發症 感測器 子宮脫 uterine prolapse 陰道脫 vaginal prolapse 流產 abortion Neospora 新孢子蟲 木乃伊胎 mummified fetus BVD 布氏桿菌",
+    snippet: "產後疾病是一張網：一個病開頭，其他病接著來。"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 13, weekTitle: "牛雌性生殖道疾病",
+    url: "大四上/反芻動物疾病學/week13_牛雌性生殖道疾病.html",
+    section: "prolapse", sectionName: "子宮脫與陰道脫",
+    keywords: "子宮脫與陰道脫 生殖道脫出 Prolapses of the Female Reproductive Tract 許凱程 freemartin 異性雙胎 中性女牛 AMH 抗穆勒氏管激素 陰道長度 卵巢囊腫 COD 濾泡囊腫 follicular cyst 黃體囊腫 luteal cyst 慕雄狂 hCG GnRH PGF2α 難產 dystocia 產後併發症 感測器 子宮脫 uterine prolapse 陰道脫 vaginal prolapse 流產 abortion Neospora 新孢子蟲 木乃伊胎 mummified fetus BVD 布氏桿菌",
+    snippet: "子宮脫 Uterine prolapse 陰道脫 Vaginal prolapse 好發族群（p.16–17） 經產 乳牛 乾乳牛 （懷孕末期） 原因 子宮無力…"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 13, weekTitle: "牛雌性生殖道疾病",
+    url: "大四上/反芻動物疾病學/week13_牛雌性生殖道疾病.html",
+    section: "abortion", sectionName: "流產與木乃伊胎",
+    keywords: "流產與木乃伊胎 流產與早產 Abortion and Premature Parturition 流產原因 木乃伊胎 Mummified Fetus 許凱程 freemartin 異性雙胎 中性女牛 AMH 抗穆勒氏管激素 陰道長度 卵巢囊腫 COD 濾泡囊腫 follicular cyst 黃體囊腫 luteal cyst 慕雄狂 hCG GnRH PGF2α 難產 dystocia 產後併發症 感測器 子宮脫 uterine prolapse 陰道脫 vaginal prolapse 流產 abortion Neospora 新孢子蟲 木乃伊胎 mummified fetus BVD 布氏桿菌",
+    snippet: "流產原因 必考 類別（p.18） 病原或原因 本站相關筆記 細菌 Brucella abortus 、 Leptospira hardjo 、弧菌症（vibri…"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 13, weekTitle: "牛雌性生殖道疾病",
+    url: "大四上/反芻動物疾病學/week13_牛雌性生殖道疾病.html",
+    section: "guokao", sectionName: "相關國考題",
+    keywords: "相關國考題 相關國考題（普通疾病學、病理學、藥理學） 許凱程 freemartin 異性雙胎 中性女牛 AMH 抗穆勒氏管激素 陰道長度 卵巢囊腫 COD 濾泡囊腫 follicular cyst 黃體囊腫 luteal cyst 慕雄狂 hCG GnRH PGF2α 難產 dystocia 產後併發症 感測器 子宮脫 uterine prolapse 陰道脫 vaginal prolapse 流產 abortion Neospora 新孢子蟲 木乃伊胎 mummified fetus BVD 布氏桿菌",
+    snippet: "取自本站六科國考題庫中與本講義主題相關的題目；詳解為本站整理， 非官方 。"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 13, weekTitle: "牛雌性生殖道疾病",
+    url: "大四上/反芻動物疾病學/week13_牛雌性生殖道疾病.html",
+    section: "exam", sectionName: "考試方向",
+    keywords: "考試方向 考試方向（推測） 許凱程 freemartin 異性雙胎 中性女牛 AMH 抗穆勒氏管激素 陰道長度 卵巢囊腫 COD 濾泡囊腫 follicular cyst 黃體囊腫 luteal cyst 慕雄狂 hCG GnRH PGF2α 難產 dystocia 產後併發症 感測器 子宮脫 uterine prolapse 陰道脫 vaginal prolapse 流產 abortion Neospora 新孢子蟲 木乃伊胎 mummified fetus BVD 布氏桿菌",
+    snippet: "簡答或填空 ：freemartin 的融合天數（28–30）、雙胎胎盤融合比例（> 90%）、睪丸與卵巢發育天數（45、50–60）、AMH、陰道長度（5–8 …"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 13, weekTitle: "牛雌性生殖道疾病",
+    url: "大四上/反芻動物疾病學/week13_牛雌性生殖道疾病.html",
+    section: "quiz", sectionName: "練習題",
+    keywords: "練習題 許凱程 freemartin 異性雙胎 中性女牛 AMH 抗穆勒氏管激素 陰道長度 卵巢囊腫 COD 濾泡囊腫 follicular cyst 黃體囊腫 luteal cyst 慕雄狂 hCG GnRH PGF2α 難產 dystocia 產後併發症 感測器 子宮脫 uterine prolapse 陰道脫 vaginal prolapse 流產 abortion Neospora 新孢子蟲 木乃伊胎 mummified fetus BVD 布氏桿菌",
+    snippet: "先自己寫，再點開核對。"
   },
   {
     subject: "獸醫臨床及影像診斷學", semester: "大四上", week: 5, weekTitle: "神經影像課前預習",
@@ -15151,7 +16264,7 @@ const SEARCH_INDEX = [
   {
     subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：TPLO 規劃數值解讀",
     url: "上群/2026-11-11_專題-TPLO規劃數值解讀.html",
-    section: "abstract", sectionName: "一句話與數值總表",
+    section: "abstract", sectionName: "重點與數值總表",
     keywords: "TPLO TPA D1 D2 SAW 鋸片 Rotation 旋轉距離 骨板 2.7 broad 規劃",
     snippet: "TPLO 規劃片數值一覽：TPA 30.5° 轉到 5°、鋸片 21 mm、轉 9.3 mm。"
   },
@@ -15214,7 +16327,7 @@ const SEARCH_INDEX = [
   {
     subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：簡短神經學檢查與病灶定位",
     url: "上群/2026-11-11_專題-簡短神經學檢查與病灶定位.html",
-    section: "abstract", sectionName: "一句話與檢查流程",
+    section: "abstract", sectionName: "重點與檢查流程",
     keywords: "神經學檢查 病灶定位 UMN LMN 五步驟 意識 姿勢反應 脊髓反射 痛覺",
     snippet: "神經學檢查五步驟與定位的核心問題。"
   },

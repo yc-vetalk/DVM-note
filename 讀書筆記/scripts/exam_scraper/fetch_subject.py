@@ -7,7 +7,7 @@ md 規則：含圖題（題幹有「如圖」等字，或選項缺漏，或該�
 """
 import json, os, re, sys, subprocess, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import paths, parse as P, answers as A, pymupdf
+import paths, parse as P, parse6 as P6, answers as A, pymupdf
 y0, y1, subjects = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3:]
 BASE = 'https://wwwq.moex.gov.tw/exam/'
 rows = json.load(open(os.path.join(HERE, 'workdir/rows_all.json')))
@@ -62,11 +62,14 @@ for subj in subjects:
                 try: ans, note = A.get(apdf)
                 except Exception as e: print(code, 'answers ERR', e)
         if mlink: fetch(mlink, os.path.join(rdir, code + '_更正.pdf'))
-        qs = P.parse(pdf); doc = pymupdf.open(pdf)
+        qs = P.parse(pdf)
+        if len(qs) < 40:   # 97–99 年舊版（題號與「<正確答案>」標記獨立成行），改用 parse6（整份依閱讀順序解析，題目跨頁不會斷）
+            qs = P6.parse(pdf)
+        doc = pymupdf.open(pdf)
         pages = [re.sub(r'\s', '', p.get_text()) for p in doc]
         imgpg = [len(p.get_images()) > 0 for p in doc]
         yr = int(m.group(1)); batch = {'一': '1', '二': '2'}.get(m.group(2), m.group(2))
-        t = f"# 民國 {yr} 年第{m.group(2)}次專技高考・獸醫師・{subj}\n\n- 考試：{exam}\n- 題數：{len(qs)}（單選）\n- 官方答案：{'有' if ans else '尚未取得'}\n"
+        t = f"# 民國 {yr} 年第{m.group(2)}次專技高考・獸醫師・{subj}\n\n- 考試：{exam}\n- 題數：{len(qs)}（單選）\n- 官方答案：{'有' if ans or any(q.get('ans') for q in qs) else '尚未取得'}\n"
         note = (note or '').replace('備註:', '').strip()
         if note and '無更正' not in note: t += f"- 答案更正備註：{note}\n"
         if mlink and os.path.exists(os.path.join(rdir, code + '_更正.pdf')):
@@ -87,6 +90,7 @@ for subj in subjects:
             if ans or a:
                 t += f"\n**官方答案：{'一律給分' if a == '#' else a}**\n" if a else "\n**官方答案：尚未取得**\n"
             else: t += "\n**官方答案：尚未取得**\n"
+            if q.get('note'): t += f"\n> 📝 原卷更正註記：{q['note']}\n"
             if flags:
                 nfig += 1
                 t += f"\n> ⚠ 本題含圖或圖表（{'、'.join(flags)}），請對照原卷第 {pg or '?'} 頁（`{paths.raw_pdf_hint(code, subj)}`）\n"

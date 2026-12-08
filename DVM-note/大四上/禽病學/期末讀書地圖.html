@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>禽病學：期末讀書地圖 - yc._vetalk</title>
+<link rel="stylesheet" href="../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/ah.css?v=5">
+<style>
+.pdf-link{color:inherit;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}
+.pdf-link:hover{color:var(--accent)}
+.exam-card .figure img{max-width:460px}
+.exam-card .quiz-type{white-space:nowrap}
+:root{--pdfw:46vw}
+#pdfPanel{position:fixed;top:0;right:0;bottom:0;width:var(--pdfw);z-index:900;display:none;flex-direction:column;background:var(--bg,#fff);border-left:1px solid var(--line,#ddd);box-shadow:-6px 0 18px rgba(0,0,0,.08)}
+body.pdf-open #pdfPanel{display:flex}
+body.pdf-open{padding-right:var(--pdfw)}
+#pdfPanel .pdfbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line,#ddd);font-size:.85rem;background:var(--bg-soft,#f7f4ef)}
+#pdfPanel .pdfbar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdfPanel .pdfbar button,#pdfPanel .pdfbar a{font:inherit;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:var(--fg,#333);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none}
+#pdfPanel iframe{flex:1;width:100%;border:0;background:#525659}
+#pdfDrag{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2}
+#pdfDrag::after{content:"";position:absolute;left:4px;top:50%;width:2px;height:48px;margin-top:-24px;border-radius:2px;background:var(--line,#bbb)}
+body.pdf-dragging iframe{pointer-events:none}
+body.pdf-dragging{user-select:none;cursor:col-resize}
+@media (max-width:900px){:root{--pdfw:100vw}body.pdf-open{padding-right:0}}
+</style>
+
+<style>/* 統整表格很寬：這頁放寬內文欄 */
+@media (min-width:1040px){.pagewrap{max-width:none}.pagebody{max-width:none}}
+.pagebody .table-wrap table th,.pagebody .table-wrap table td{padding:.5rem .6rem}
+</style>
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../../index.html">
+    <h1>yc._vetalk</h1>
+    <div class="subtitle">DVM Course Notes · 大一～大四</div>
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../../" data-current="大四"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../../index.html">網頁筆記首頁</a><span class="sep">›</span><a href="index.html">禽病學</a><span class="sep">›</span><span class="current">期末讀書地圖</span>
+    </div>
+    <div class="page-head">
+      <h1 class="page-title">禽病學期末讀書地圖 Study Map</h1>
+      <p class="page-subtitle">21 份講義怎麼開始讀、彼此怎麼連起來：一個骨架、九個群組、六條故事線，加上讀書順序與自我測驗模式</p>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">科目</div><div class="meta-value">禽病學（大四上・期末）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">本站第 13–33 份筆記與<a href="期末統整.html">期末統整</a>；讀書方法為整理者建議</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-09</div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">讀書指引（互動地圖）</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 大方向</a>
+    <a onclick="showSection('map')" id="nav-map"><span class="nav-icon">🗺️</span> 讀書地圖</a>
+    <div class="section-label" style="margin-top:8px;">怎麼讀</div>
+    <a onclick="showSection('order')" id="nav-order"><span class="nav-icon">🧭</span> 讀書順序</a>
+    <a onclick="showSection('method')" id="nav-method"><span class="nav-icon">📖</span> 每一份怎麼讀</a>
+    <a onclick="showSection('final')" id="nav-final"><span class="nav-icon">🏁</span> 考前怎麼收尾</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>大方向：這 21 份在講什麼</h2></div>
+      <p class="section-desc">先不要一份一份讀。先知道整個期末範圍的形狀，再把每份講義放進對的格子裡。</p>
+      <div class="overview">
+        <div class="overview__title">KEY POINTS</div>
+        <dl>
+          <dt>期末範圍的四層</dt>
+          <dd><ol>
+            <li><strong>地基（4 份）</strong>：家禽生產、免疫系統、疫苗接種、抗體判讀。每個病最後一格「怎麼防」都會回到這四份。</li>
+            <li><strong>誘因</strong>：免疫抑制（IBD、CIA、MD、黃麴毒素）、環境（墊料、通風）、緊迫（運輸）。期末很多細菌病是「<strong>細菌一直都在，誘因出現才發病</strong>」。</li>
+            <li><strong>疾病（17 份）</strong>：依「<strong>你在雞身上看到什麼</strong>」分成呼吸道與頭臉、敗血症與漿膜炎、腸道、腳皮膚麻痺、慢性與血液、水禽、營養代謝七群。</li>
+            <li><strong>處置</strong>：疫苗、藥物、管理。群體醫學的答案常常不是藥，而是<strong>種雞、孵化場、環境</strong>。</li>
+          </ol></dd>
+          <dt>一個骨架：每個病都問同樣 6 題</dt>
+          <dd><strong>病原 → 誰、幾歲 → 怎麼傳 → 看到什麼 → 怎麼確認 → 怎麼防</strong>。這也是<a href="期末統整.html#section-master">期末統整總表</a>的欄位。讀任何一份講義，都是在把這 6 格填滿；考試的選擇題幾乎都是在某一格裡出選項。</dd>
+          <dt>三個貫穿全部的觀念</dt>
+          <dd><ol>
+            <li><strong>問題在「群」不在「隻」</strong>：控制點在上游。垂直傳播的病（雛白痢、家禽傷寒、MG、MS、水禽小病毒）一定要回到種雞場與種蛋。</li>
+            <li><strong>細菌存在 ≠ 發病</strong>：葡萄球菌、大腸桿菌、梭菌都是常在菌，要找「誰打開了門」：病毒先破壞纖毛（aMPV、MG）、球蟲傷了腸黏膜、免疫抑制、傷口、緊迫。</li>
+            <li><strong>鑑別靠成對記</strong>：很多病長得像，但總有一個關鍵差別（化膿 vs 不化膿、雞 vs 鴨、肝有沒有壞死）。地圖上的虛線就是這些配對。</li>
+          </ol></dd>
+          <dt>這頁怎麼用</dt>
+          <dd>先看<a href="#section-map">讀書地圖</a>有個整體印象 → 照<a href="#section-order">讀書順序</a>一群一群讀 → 每讀完一群，回地圖開「自我測驗模式」點卡片回想 6 格。</dd>
+        </dl>
+      </div>
+      <div class="alert alert-warn"><div class="alert-label">補充說明</div>
+        <p>地圖上的卡片內容都取自本站各份筆記（講義內容）；分群方式、故事線、讀書順序與方法是整理者的建議，不是老師的分類。考試範圍與重點以老師上課為準。腺病毒、禽腦脊髓炎（AE）沒有期末講義，地圖上沒有。</p>
+      </div>
+      <footer class="note-footer">本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-map">
+      <div class="section-head"><div class="section-num">2</div><h2>讀書地圖</h2></div>
+      <p class="section-desc">像白板一樣：卡片是病，顏色框是群組，線是關係。點一張卡片看它的 6 格與它連到誰；點上方的故事線，看一整條因果鏈。</p>
+      <div class="map-legend">
+        <span><svg width="34" height="10"><line x1="2" y1="5" x2="26" y2="5" class="lg-cause"/><path d="M26 1 L33 5 L26 9 Z" class="lg-arrow"/></svg>因果／誘因</span>
+        <span><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" class="lg-diff"/></svg>鑑別配對</span>
+        <span><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" class="lg-share"/></svg>共同特徵</span>
+      </div>
+      <div class="map-bar">
+        <div class="map-chains" id="mapChains"><span class="map-bar__label">故事線</span></div>
+        <div class="map-tools">
+          <label class="map-quiz"><input type="checkbox" id="mapQuiz"> 自我測驗模式</label>
+          <button type="button" id="mapZoomOut" aria-label="縮小">－</button>
+          <button type="button" id="mapZoomFit">適合寬度</button>
+          <button type="button" id="mapZoomIn" aria-label="放大">＋</button>
+        </div>
+      </div>
+      <div class="map-layout">
+        <div class="map-wrap" id="mapWrap"><div class="map-sizer" id="mapSizer"><div class="map-board" id="mapBoard"><svg class="map-svg" id="mapSvg"></svg></div></div></div>
+        <aside class="map-detail" id="mapDetail"></aside>
+      </div>
+      <p style="font-size:.9em; color:var(--fg-muted);">手機上可以左右、上下滑動白板；點白板空白處取消選取。</p>
+      <footer class="note-footer">資料來源：本課程第 13–33 份講義筆記；分群與連線為整理者歸納。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-order">
+      <div class="section-head"><div class="section-num">3</div><h2>讀書順序：七個區塊</h2></div>
+      <p class="section-desc">不照講義編號，照「先地基、再誘因、再依症狀分群」。每一區塊讀完，前一區塊的東西會被用到，記得更牢。</p>
+      <div class="table-wrap">
+        <table style="min-width:860px;">
+          <thead><tr><th style="width:15%;">區塊</th><th style="width:27%;">讀哪幾份</th><th style="width:30%;">為什麼放這裡</th><th>讀完要能說出</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. 地基</strong></td><td><a href="week15_家禽生產.html">15 家禽生產</a>、<a href="week16_禽類免疫系統.html">16 免疫系統</a>、<a href="week17_疫苗與疫苗接種.html">17 疫苗</a>、<a href="week18_雞血清抗體力價判讀.html">18 抗體判讀</a></td><td>後面每個病的「怎麼防」「怎麼篩檢」都在用這四份的概念</td><td>種雞金字塔、母源抗體何時歸零、各接種途徑優缺點、59 隻與 CV 的意思</td></tr>
+            <tr><td><strong>2. 誘因與環境</strong></td><td><a href="week13_黴菌感染症.html">13 黴菌</a>、<a href="week14_非傳染性疾病.html">14 非傳染性</a></td><td>短；黃麴毒素是免疫抑制、墊料與通風是球蟲、麴菌、腹水症的根</td><td>麴菌 vs 念珠菌（吸入 vs 內源）、黃麴毒素誰最敏感、三個營養病的關鍵病變</td></tr>
+            <tr><td><strong>3. 呼吸道與頭臉</strong></td><td><a href="week19_禽間質肺病毒感染症.html">19 aMPV</a>、<a href="week28_傳染性鼻炎.html">28 傳染性鼻炎</a>、<a href="week31_黴漿菌症.html">31 黴漿菌</a>、<a href="week20_禽痘.html">20 禽痘</a></td><td>「臉腫」「呼吸道」一起讀，鑑別自然出來；aMPV 與 MG 都會把門打開給大腸桿菌</td><td>臉腫四兄弟怎麼分；MG vs MS；哪些疫苗是活毒、怎麼打</td></tr>
+            <tr><td><strong>4. 敗血症與漿膜炎</strong></td><td><a href="week29_大腸桿菌症.html">29 大腸桿菌</a>、<a href="week26_家禽霍亂.html">26 家禽霍亂</a>、<a href="week27_傳染性漿膜炎.html">27 傳染性漿膜炎</a>、<a href="week24_沙門氏菌感染症.html">24 沙門氏菌</a></td><td>四個革蘭氏陰性菌，最適合用一張比較表讀：會不會動、長不長 MacConkey、經不經卵</td><td>兩端濃染兩個、不經卵兩個（霍亂、鼻炎）、不建議抗生素三個</td></tr>
+            <tr><td><strong>5. 腸道與原蟲</strong></td><td><a href="week32_原蟲感染症.html">32 原蟲</a>（球蟲、黑頭病、白冠病）、<a href="week30_梭菌感染症.html">30 梭菌</a></td><td>球蟲是腸道的總開關，先讀球蟲，梭菌的 NE、UE 就有理由</td><td>七種球蟲的位置、NE vs UE、三個原蟲各靠什麼傳</td></tr>
+            <tr><td><strong>6. 慢性、皮膚與人畜共通</strong></td><td><a href="week23_葡萄球菌感染症.html">23 葡萄球菌</a>、<a href="week25_家禽結核病.html">25 結核</a>、<a href="week33_禽披衣菌病.html">33 披衣菌</a></td><td>三份都短；葡萄球菌和 GD、MS 對照，結核和披衣菌是人畜共通</td><td>跛腳化膿 vs 不化膿；結核結節分布；披衣菌誰最常感染、怎麼預防</td></tr>
+            <tr><td><strong>7. 水禽</strong></td><td><a href="week21_水禽疾病一.html">21 水禽疾病一</a>、<a href="week22_水禽疾病二.html">22 水禽疾病二</a></td><td>最獨立的一塊；讀完順便回顧鴨也會得的 RA、家禽霍亂、肉毒</td><td>五個水禽病毒的年齡、招牌病變、有沒有疫苗、包涵體</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:.9em; color:var(--fg-muted);">補充：區塊 3–6 的順序可以依你考試日期調整，但建議 1、2 先讀。時間不夠時，每區塊先只讀各份筆記第 1 節「大方向與重點摘要」，把 21 份的骨架都過一次，再回頭補細節。</p>
+      <footer class="note-footer">本節為整理者建議的讀書順序，不是老師的上課順序。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-method">
+      <div class="section-head"><div class="section-num">4</div><h2>每一份怎麼讀：五個步驟</h2></div>
+      <p class="section-desc">目標不是「看過」，而是闔上筆記還能把 6 格說出來。</p>
+      <div class="flow">
+        <div class="flow-node"><strong>1. 看地圖</strong><br>這個病在哪一群、連到誰</div><div class="flow-arrow">→</div>
+        <div class="flow-node"><strong>2. 讀大方向</strong><br>筆記第 1 節，5 分鐘</div><div class="flow-arrow">→</div>
+        <div class="flow-node"><strong>3. 闔上填 6 格</strong><br>想不起來的格子打問號</div><div class="flow-arrow">→</div>
+        <div class="flow-node"><strong>4. 讀細節</strong><br>只補有問號的格子</div><div class="flow-arrow">→</div>
+        <div class="flow-node"><strong>5. 做練習題</strong><br>錯的那格隔天再測</div>
+      </div>
+      <h3>為什麼這樣讀<span class="lv lv-know">理解</span></h3>
+      <ul>
+        <li><strong>先回想再讀</strong>（第 3 步）：自己先試著寫出來，比重讀三遍記得牢；想不起來的地方，就是第 4 步要專心讀的地方。</li>
+        <li><strong>用病例句子記</strong>，不要背清單：「4–6 週肉雞頭腫 → aMPV 開門、大腸桿菌進來」「夏天小雞喀血 → 白冠病」「火雞硫磺黃色便＋肝菊花 → 黑頭病」。考題的情境題就是這種句子。</li>
+        <li><strong>新的病一定要找一個舊的病比</strong>：讀傳染性漿膜炎時想家禽霍亂（都兩端濃染），讀 MS 時想葡萄球菌（跛腳）。地圖上的虛線就是建議的配對。</li>
+        <li><strong>數字只記會出選項的</strong>：年齡、潛伏期、死亡率、血清型、疫苗週齡。整理好的在<a href="期末統整.html#section-numbers">數字速背</a>。</li>
+      </ul>
+      <h3>每天的節奏（建議）<span class="lv lv-skim">看過</span></h3>
+      <ul>
+        <li>開始前 10 分鐘：用地圖的<strong>自我測驗模式</strong>，點昨天讀過的卡片，回想 6 格。</li>
+        <li>主要時間：讀今天的區塊（上面五步）。</li>
+        <li>結束前 10 分鐘：點今天區塊的故事線，用自己的話把整條鏈講一遍。</li>
+      </ul>
+      <footer class="note-footer">本節為整理者建議的讀書方法。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-final">
+      <div class="section-head"><div class="section-num">5</div><h2>考前怎麼收尾</h2></div>
+      <p class="section-desc">最後幾天不要再讀新東西，換成「跨病」的角度把 21 份重新洗一次。</p>
+      <div class="table-wrap">
+        <table style="min-width:700px;">
+          <thead><tr><th style="width:26%;">用什麼</th><th>怎麼用</th></tr></thead>
+          <tbody>
+            <tr><td><a href="期末統整.html#section-master">期末統整：一頁總表</a></td><td>遮住一欄（例如「怎麼傳」），從上往下念每個病的答案</td></tr>
+            <tr><td><a href="期末統整.html#section-sets">集合題：哪些會</a></td><td>「經卵傳播」「人畜共通」「兩端濃染」這類題最容易漏一個，逐列念</td></tr>
+            <tr><td><a href="期末統整.html#section-lookup">症狀反查</a></td><td>只看左欄，自己說出右欄的病與鑑別</td></tr>
+            <tr><td><a href="期末統整.html#section-numbers">數字速背</a></td><td>考前一天最後看</td></tr>
+            <tr><td>本頁地圖・自我測驗模式</td><td>隨機點卡片，6 格說不完整的，回原筆記補</td></tr>
+            <tr><td>各份筆記的練習題</td><td>只重做之前錯過的題</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="note-footer">本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+  </main>
+</div>
+
+<style>
+.map-legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.85em;color:var(--fg-muted);margin:.4rem 0 .6rem}
+.map-legend span{display:inline-flex;align-items:center;gap:6px}
+.lg-cause{stroke:var(--accent);stroke-width:2}.lg-arrow{fill:var(--accent)}
+.lg-diff{stroke:var(--fg-muted);stroke-width:2;stroke-dasharray:6 4}
+.lg-share{stroke:var(--fg-muted);stroke-width:2;stroke-dasharray:2 4}
+.map-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:8px}
+.map-chains,.map-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.map-bar__label{font-size:.8em;color:var(--fg-muted);margin-right:2px}
+.map-bar button{font:inherit;font-size:.85em;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:3px 11px;cursor:pointer}
+.map-bar button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.map-quiz{font-size:.85em;display:inline-flex;align-items:center;gap:4px;margin-right:6px;cursor:pointer}
+.map-layout{display:grid;grid-template-columns:1fr;gap:12px}
+.map-layout>*{min-width:0}
+#section-map{min-width:0;max-width:100%}
+@media (min-width:1180px){.map-layout{grid-template-columns:minmax(0,1fr) 320px}.map-detail{position:sticky;top:80px;max-height:calc(100vh - 100px);overflow:auto}}
+.map-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;height:min(76vh,760px);background-color:var(--bg-soft);background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px;-webkit-overflow-scrolling:touch}
+.map-sizer{position:relative}
+.map-board{position:absolute;left:0;top:0;transform-origin:0 0}
+.map-svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.mframe{position:absolute;border-radius:16px;border:1.5px dashed;opacity:.95}
+.mframe span{position:absolute;left:12px;top:7px;font-size:13px;font-weight:700;letter-spacing:.02em}
+.mf-slate{background:var(--slate-100);border-color:var(--slate-700)}.mf-slate span{color:var(--slate-700)}
+.mf-rust{background:var(--rust-100);border-color:var(--rust-700)}.mf-rust span{color:var(--rust-700)}
+.mf-green{background:var(--green-100);border-color:var(--green-700)}.mf-green span{color:var(--green-700)}
+.mf-amber{background:var(--amber-100);border-color:var(--amber-700)}.mf-amber span{color:var(--amber-700)}
+.mf-gold{background:var(--gold-100);border-color:var(--gold)}.mf-gold span{color:var(--gold)}
+.mcard{position:absolute;width:176px;height:74px;box-sizing:border-box;text-align:left;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-left:5px solid var(--fg-muted);border-radius:10px;padding:7px 10px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.06);transition:opacity .15s,box-shadow .15s,transform .15s;z-index:2}
+.mcard:hover{box-shadow:0 3px 10px rgba(0,0,0,.14);transform:translateY(-1px)}
+.mcard .t{display:block;font-size:13.5px;font-weight:700;line-height:1.3}
+.mcard .s{display:block;font-size:12px;color:var(--fg-muted);margin-top:3px;line-height:1.35}
+.mc-slate{border-left-color:var(--slate-700)}.mc-rust{border-left-color:var(--rust-700)}.mc-green{border-left-color:var(--green-700)}.mc-amber{border-left-color:var(--amber-700)}.mc-gold{border-left-color:var(--gold)}
+.mcard.sel{outline:2.5px solid var(--accent);outline-offset:1px}
+.map-board.focus .mcard:not(.hl){opacity:.25}
+.map-board.quiz .mcard .s{visibility:hidden}
+.medge{stroke:var(--fg-muted);stroke-width:1.4;opacity:.28;fill:none}
+.medge.diff{stroke-dasharray:6 5}.medge.share{stroke-dasharray:2 5}
+.medge.cause{stroke:var(--accent)}
+.medge.hl{opacity:1;stroke-width:2.4}
+.map-board.focus .medge:not(.hl){opacity:.06}
+.mlabel{font-size:12px;fill:var(--fg);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;display:none;font-weight:600}
+.mlabel.hl{display:block}
+.map-detail{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg);font-size:.92em}
+.map-detail h4{margin:.1rem 0 .2rem;font-size:1.05em}
+.map-detail .grp{font-size:.8em;color:var(--fg-muted);margin-bottom:.5rem}
+.map-detail dl{margin:.3rem 0}.map-detail dt{font-weight:700;font-size:.85em;color:var(--fg-muted);margin-top:.45rem}.map-detail dd{margin:.1rem 0 0}
+.map-detail details{margin:.35rem 0;border-bottom:1px dashed var(--line);padding-bottom:.3rem}
+.map-detail summary{cursor:pointer;font-weight:700;font-size:.9em}
+.map-detail ul{padding-left:1.1rem;margin:.3rem 0}
+.map-detail .open{display:inline-block;margin-top:.6rem;font-weight:700}
+</style>
+<script>
+const MAP_CL={"base": {"n": "地基：總論 4 份", "col": "slate"}, "cause": {"n": "誘因：雞為什麼會生病", "col": "gold"}, "resp": {"n": "呼吸道與頭臉", "col": "green"}, "sepsis": {"n": "敗血症與漿膜炎", "col": "rust"}, "gut": {"n": "腸道", "col": "amber"}, "limb": {"n": "腳、皮膚、麻痺", "col": "slate"}, "chronic": {"n": "慢性消瘦與血液", "col": "rust"}, "duck": {"n": "水禽病毒", "col": "green"}, "nutri": {"n": "營養與代謝", "col": "amber"}};
+const MAP_N=[{"id": "prod", "t": "家禽生產", "s": "種雞金字塔、孵化", "c": "base", "x": 40, "y": 60, "href": "week15_家禽生產.html", "d": [["重點", "白肉雞育種金字塔：GP 原種 → PS 種雞 → 孵化場 → 肉雞場；種雞出問題一路放大到下游"], ["孵化", "21 天、37.8 °C；單向流程 儲蛋 → 孵化 → 發生 → 出雛"], ["跟疾病的關係", "<strong>垂直傳播的病都要在種雞場、孵化場控制</strong>：雛白痢、家禽傷寒、MG、MS、水禽小病毒；大腸桿菌靠種蛋衛生"]]}, {"id": "immu", "t": "禽類免疫系統", "s": "華氏囊、母源抗體", "c": "base", "x": 236, "y": 60, "href": "week16_禽類免疫系統.html", "d": [["重點", "初級：骨髓、華氏囊、胸腺；雞沒有淋巴結；IgY ≈ IgG；異嗜球 ≈ 嗜中性球"], ["母源抗體", "IgY 在卵黃；3–4 週齡幾乎歸零；下降與主動免疫上升之間有保護缺口"], ["跟疾病的關係", "華氏囊被破壞（IBD）→ 免疫抑制 → 一堆繼發細菌病；太早打活毒會被母源抗體中和"]]}, {"id": "vacc", "t": "疫苗與接種", "s": "途徑、活毒 vs 死毒", "c": "base", "x": 40, "y": 160, "href": "week17_疫苗與疫苗接種.html", "d": [["重點", "點眼最有效 &gt; 噴霧 &gt; 飲水（IBD 例外）；翼膜＝禽痘；拌料＝球蟲疫苗"], ["活毒 vs 死毒", "活毒 → 細胞免疫、會在雞群循環；死毒 → 抗體；死毒與最後一次活毒隔 4–6 週"], ["跟疾病的關係", "細菌苗多半只保護<strong>同血清型</strong>（霍亂、鼻炎、漿膜炎、大腸桿菌）"]]}, {"id": "sero", "t": "抗體力價判讀", "s": "樣本數、CV、能否診斷", "c": "base", "x": 236, "y": 160, "href": "week18_雞血清抗體力價判讀.html", "d": [["重點", "盛行率 5%、95% 信心約 59 隻；CV &lt; 35%；VI ＝ Mean／CV"], ["能不能診斷", "1 週齡的抗體是母源抗體，不能診斷；沒打疫苗卻在 5 週齡有抗體才有意義"], ["跟疾病的關係", "沙門氏菌、MG、MS 的<strong>種雞血清篩檢</strong>就是用這套邏輯"]]}, {"id": "immsup", "t": "免疫抑制", "s": "IBD、CIA、MD、黃麴毒素", "c": "cause", "x": 560, "y": 470, "href": "期末統整.html#section-sets", "d": [["是什麼", "期中的 IBD、CIA、MD，加上期末的黃麴毒素，都會讓雞的防線出缺口"], ["會引出", "葡萄球菌、壞疽性皮膚炎、大腸桿菌、球蟲、潰瘍性腸炎、披衣菌發病"], ["記法", "看到「細菌病反覆發生」，先問：這群雞有沒有免疫抑制？"]]}, {"id": "env", "t": "環境與管理", "s": "墊料、通風、密度", "c": "cause", "x": 756, "y": 470, "href": "期末統整.html#section-sets", "d": [["是什麼", "墊料潮濕或發霉、通風不良、擁擠、飲水汙染"], ["會引出", "球蟲（潮濕墊料）、麴菌病（發霉墊料）、腹水症（缺氧、CO₂）、大腸桿菌（灰塵、糞便）、壞疽性皮膚炎（擁擠）"], ["記法", "群體醫學的控制點常在環境，不在藥"]]}, {"id": "stress", "t": "緊迫", "s": "運輸、擁擠、天氣", "c": "cause", "x": 952, "y": 470, "href": "week33_禽披衣菌病.html#section-trans", "d": [["是什麼", "運輸、擁擠、繁殖、寒冷潮濕、飲食改變"], ["會引出", "披衣菌由潛伏變發病（講義紅字：運輸）；大腸桿菌、梭菌等條件性病原"], ["記法", "「看起來健康的帶原者」＋緊迫 ＝ 爆發"]]}, {"id": "afla", "t": "黃麴毒素中毒", "s": "鴨火雞最敏感", "c": "cause", "x": 756, "y": 570, "href": "week14_非傳染性疾病.html#section-afla", "d": [["病原", "A. flavus 等；B1 毒性與致癌性最強；經肝代謝才有毒"], ["誰、幾歲", "鴨、火雞最敏感，雞最耐受；30–35 °C、濕度 90–95%"], ["看到什麼", "肝黃或黃綠、萎縮、結節；<strong>免疫抑制 → 疫苗效果差</strong>"], ["怎麼確認", "飼料 HPLC"], ["怎麼防", "無解毒劑；移除汙染飼料、注意儲存"]]}, {"id": "ampv", "t": "禽間質肺病毒 aMPV", "s": "腫頭症候群 SHS", "c": "resp", "x": 480, "y": 60, "href": "week19_禽間質肺病毒感染症.html", "d": [["病原", "Pneumoviridae；不凝集紅血球；台灣 B 型"], ["誰、幾歲", "火雞 &gt; 雞；肉雞 4–6 週 SHS"], ["怎麼傳", "水平、空氣；無垂直"], ["看到什麼", "破壞纖毛 → 繼發細菌；<strong>頭、眼周、肉垂皮下黃色膠樣水腫</strong>"], ["怎麼確認", "RT-PCR；TOC 看纖毛停止"], ["怎麼防", "活毒保護呼吸道、死毒保護生殖道，間隔 ≥ 6 週"]]}, {"id": "ic", "t": "傳染性鼻炎 IC", "s": "臉腫、雞唯一宿主", "c": "resp", "x": 676, "y": 60, "href": "week28_傳染性鼻炎.html", "d": [["病原", "Av. paragallinarum；需 NAD（V 因子）；台灣 C 型"], ["誰、幾歲", "雞唯一自然宿主；產蛋母雞最重；秋冬"], ["怎麼傳", "慢性帶原雞、空氣；<strong>不經蛋</strong>"], ["看到什麼", "流鼻涕、臉腫、肉垂水腫；發病高、死亡低"], ["怎麼確認", "深入鼻竇採樣；衛星現象"], ["怎麼防", "不活化疫苗 10–20 週兩次 SC／IM；erythromycin、oxytetracycline"]]}, {"id": "mg", "t": "黴漿菌 MG", "s": "CRD、火雞鼻竇炎", "c": "resp", "x": 872, "y": 60, "href": "week31_黴漿菌症.html", "d": [["病原", "無細胞壁、煎蛋樣菌落"], ["誰、幾歲", "雞、火雞（火雞重）；冬天；肉雞 4 週後"], ["怎麼傳", "水平＋<strong>介卵</strong>；康復雞帶菌"], ["看到什麼", "慢性呼吸器病；＋E. coli → CCRD；乾酪樣氣囊炎"], ["怎麼確認", "培養、PCR；SPA、ELISA"], ["怎麼防", "無黴漿菌種禽；藥只能壓不能清；活菌 F、6/85、TS-11"]]}, {"id": "pox", "t": "禽痘", "s": "皮膚型、白喉型", "c": "resp", "x": 480, "y": 160, "href": "week20_禽痘.html", "d": [["病原", "Avipoxvirus，dsDNA"], ["誰、幾歲", "雞、火雞；蚊蟲多的季節"], ["怎麼傳", "<strong>蚊蟲</strong>、傷口"], ["看到什麼", "無毛皮膚痂皮；口喉黃白偽膜<strong>不易剝落</strong>"], ["怎麼確認", "嗜酸性細胞質內包涵體；CAM 痘斑"], ["怎麼防", "翼膜接種，7–10 天看 take"]]}, {"id": "asp", "t": "麴菌病", "s": "肺氣囊白色結節", "c": "resp", "x": 676, "y": 160, "href": "week13_黴菌感染症.html", "d": [["病原", "Aspergillus fumigatus"], ["誰、幾歲", "火雞、鴨、鵪鶉較敏感；幼禽急性"], ["怎麼傳", "<strong>吸入</strong>發霉墊料、飼料的孢子"], ["看到什麼", "氣囊、胸膜、肺白色粟粒狀結節"], ["怎麼確認", "要有病變＋培養或 PAS／GMS"], ["怎麼防", "無有效治療；墊料乾燥"]]}, {"id": "chl", "t": "披衣菌（鸚鵡熱）", "s": "人畜共通、運輸誘發", "c": "resp", "x": 872, "y": 160, "href": "week33_禽披衣菌病.html", "d": [["病原", "Chlamydia psittaci；絕對細胞內寄生；紫外線 3 分鐘死"], ["誰、幾歲", "鴿最常感染；火雞、鴨 &gt; 雞；多不顯性"], ["怎麼傳", "糞口、吸入；人吸入或接觸病鴿"], ["看到什麼", "結膜炎、呼吸道；肝脾腫大；火雞心包炎"], ["怎麼確認", "雞胚、小鼠、細胞培養；PCR"], ["怎麼防", "無疫苗；運輸前後 0.5% 氯四環素 45 天（飼料）"]]}, {"id": "ecoli", "t": "大腸桿菌症", "s": "最常見的繼發菌", "c": "sepsis", "x": 1120, "y": 60, "href": "week29_大腸桿菌症.html", "d": [["病原", "APEC；會動；EMB 金屬光澤"], ["誰、幾歲", "宿主易感性比毒力重要；幼禽、胚胎最敏感"], ["怎麼傳", "糞便、灰塵；<strong>種蛋糞便汙染</strong>"], ["看到什麼", "臍炎、纖維素性心包炎、氣囊病、輸卵管炎、Hjarre&#39;s 肉芽腫"], ["怎麼確認", "病變處純菌；死後採骨髓"], ["怎麼防", "<strong>不建議抗生素</strong>；蛋 2 小時內燻蒸；無黴漿菌、通風"]]}, {"id": "fc", "t": "家禽霍亂 FC", "s": "急性出血性敗血症", "c": "sepsis", "x": 1316, "y": 60, "href": "week26_家禽霍亂.html", "d": [["病原", "P. multocida；兩端濃染；不長 MacConkey；台灣 1:A"], ["誰、幾歲", "火雞 &gt; 水禽 &gt; 雞；雞以產蛋群為主"], ["怎麼傳", "帶原禽鼻腔；口鼻眼分泌物；<strong>不經卵</strong>"], ["看到什麼", "死前數小時才發病；心冠狀溝出血點、肝白色壞死點；鴨腸環狀帶出血"], ["怎麼確認", "肝、心血抹片；分離"], ["怎麼防", "疫苗 1、3、4 型（水禽鋁膠）；通常對 penicillin 敏感"]]}, {"id": "ra", "t": "傳染性漿膜炎 RA", "s": "新鴨病", "c": "sepsis", "x": 1120, "y": 160, "href": "week27_傳染性漿膜炎.html", "d": [["病原", "Riemerella anatipestifer；兩端濃染；21 型，台灣 1、2、6、10"], ["誰、幾歲", "4 週內鴨鵝"], ["怎麼傳", "呼吸道、腳底傷口"], ["看到什麼", "斜頸、頭頸震顫、綠色下痢；心外膜、肝包膜纖維素"], ["怎麼確認", "血液瓊脂＋gentamicin、CO₂；PCR 645 bp"], ["怎麼防", "疫苗 1、2、5 型；1 日齡活菌苗保護到 42 日齡"]]}, {"id": "sal", "t": "沙門氏菌", "s": "雛白痢、傷寒、副傷寒", "c": "sepsis", "x": 1316, "y": 160, "href": "week24_沙門氏菌感染症.html", "d": [["病原", "Pullorum、Gallinarum 無運動性；副傷寒會動"], ["誰、幾歲", "雛白痢 2–3 週雛雞；傷寒打成禽；鴨對雛白痢有抵抗力"], ["怎麼傳", "<strong>經卵巢垂直傳播</strong>；副傷寒多蛋殼汙染"], ["看到什麼", "白色下痢、死亡近 100%；傷寒肝青銅色；副傷寒是食物中毒問題"], ["怎麼確認", "全血凝集（火雞鴨不可用）→ 試管凝集"], ["怎麼防", "Salmonella-free 種雞；<strong>不建議抗生素</strong>"]]}, {"id": "cocc", "t": "雞球蟲症", "s": "腸道的總開關", "c": "gut", "x": 40, "y": 440, "href": "week32_原蟲感染症.html#section-coc", "d": [["病原", "Eimeria 7 種；雞球蟲只感染雞；tenella 盲腸"], ["誰、幾歲", "平飼 3–6 週"], ["怎麼傳", "吃入芽孢化卵囊；<strong>無中間宿主</strong>"], ["看到什麼", "tenella 鮮血便、盲腸血塊；necatrix salt and pepper"], ["怎麼確認", "血便初期找裂殖體，卵囊一週後"], ["怎麼防", "墊料濕度；穿梭、輪換用藥（飼料）；早熟株疫苗"]]}, {"id": "ne", "t": "壞死性腸炎 NE", "s": "Turkish towel", "c": "gut", "x": 236, "y": 440, "href": "week30_梭菌感染症.html#section-ne", "d": [["病原", "C. perfringens A、C、G"], ["誰、幾歲", "2–5 週白肉雞"], ["怎麼傳", "梭菌到處都有；誘因才發病（球蟲、高纖）"], ["看到什麼", "空迴腸偽膜（Turkish towel）"], ["怎麼確認", "病變；細菌存在 ≠ 發病"], ["怎麼防", "控制球蟲；penicillin、bacitracin"]]}, {"id": "ue", "t": "潰瘍性腸炎 UE", "s": "鵪鶉病", "c": "gut", "x": 40, "y": 540, "href": "week30_梭菌感染症.html#section-ue", "d": [["病原", "C. colinum"], ["誰、幾歲", "鵪鶉最敏感；雞 4–12 週"], ["怎麼傳", "慢性帶原；跟隨球蟲、CIA、IBD"], ["看到什麼", "十二指腸潰瘍穿孔、肝淡黃壞死"], ["怎麼確認", "病變＋分離"], ["怎麼防", "streptomycin、furazolidone（藥敏）"]]}, {"id": "bh", "t": "黑頭病", "s": "火雞、盲腸蟲卵", "c": "gut", "x": 236, "y": 540, "href": "week32_原蟲感染症.html#section-bh", "d": [["病原", "Histomonas meleagridis"], ["誰、幾歲", "火雞最重；雞輕或帶原"], ["怎麼傳", "<strong>盲腸蟲卵</strong>、蚯蚓"], ["看到什麼", "硫磺黃色便；盲腸乾酪栓＋肝臟菊花狀壞死"], ["怎麼確認", "肉眼病變、組織"], ["怎麼防", "無疫苗；控制盲腸蟲、不與火雞混養"]]}, {"id": "cand", "t": "念珠菌病", "s": "嗉囊偽膜", "c": "gut", "x": 138, "y": 640, "href": "week13_黴菌感染症.html#section-canagent", "d": [["病原", "Candida albicans；內源伺機"], ["誰、幾歲", "幼禽；長期抗菌劑、球蟲治療後"], ["看到什麼", "嗉囊黏膜增厚、易剝落偽膜"], ["怎麼確認", "直接鏡檢、PAS"], ["怎麼防", "爆發時飲水加 2000 倍硫酸銅"]]}, {"id": "staph", "t": "葡萄球菌症", "s": "傷口進來、關節化膿", "c": "limb", "x": 1200, "y": 440, "href": "week23_葡萄球菌感染症.html", "d": [["病原", "S. aureus；凝固酶陽性＝致病"], ["誰、幾歲", "任何年齡；屏障缺口才入侵"], ["怎麼傳", "傷口、斷喙、注射、肚臍"], ["看到什麼", "骨髓炎、化膿性關節炎、臍炎、壞疽性皮膚炎"], ["怎麼確認", "β 溶血、凝固酶"], ["怎麼防", "預防受傷；抗藥常見，先藥敏"]]}, {"id": "ms", "t": "黴漿菌 MS", "s": "跗關節、足墊", "c": "limb", "x": 1396, "y": 440, "href": "week31_黴漿菌症.html#section-ms", "d": [["病原", "Mycoplasma synoviae"], ["誰、幾歲", "雞 4–16 週、火雞 10–24 週"], ["怎麼傳", "比 MG 快；介蛋 4–6 週最高"], ["看到什麼", "跗關節、足墊腫，<strong>不化膿</strong>；蛋殼尖端異常"], ["怎麼確認", "同 MG"], ["怎麼防", "台灣無核准疫苗"]]}, {"id": "gd", "t": "壞疽性皮膚炎 GD", "s": "免疫抑制後", "c": "limb", "x": 1200, "y": 540, "href": "week30_梭菌感染症.html#section-gd", "d": [["病原", "C. septicum、C. perfringens A、S. aureus"], ["誰、幾歲", "免疫抑制後、擁擠"], ["看到什麼", "胸腹翅腿皮下暗沉潮濕壞死、急性死亡"], ["怎麼防", "改善免疫抑制與環境，否則反覆"]]}, {"id": "bot", "t": "肉毒中毒", "s": "弛緩性麻痺、無病變", "c": "limb", "x": 1396, "y": 540, "href": "week30_梭菌感染症.html#section-bot", "d": [["病原", "C. botulinum 外毒素；家禽多 C 型"], ["誰、幾歲", "溫暖月份；水禽"], ["怎麼傳", "腐屍－蛆循環"], ["看到什麼", "腳 → 翅 → 頸 → 眼瞼麻痺；<strong>剖檢無病變</strong>"], ["怎麼確認", "血清毒素（首選）"], ["怎麼防", "講義：很難確定治療是否有效"]]}, {"id": "tb", "t": "家禽結核病", "s": "吃得下卻變瘦", "c": "chronic", "x": 40, "y": 860, "href": "week25_家禽結核病.html", "d": [["病原", "M. avium；抗酸染色；培養 7 天到 3 週"], ["誰、幾歲", "所有鳥類；慢性 → 肉雞少見"], ["怎麼傳", "排泄物 → 經口；環境存活數年"], ["看到什麼", "肝脾腸骨髓堅硬黃白結節"], ["怎麼確認", "結節抹片抗酸染色"], ["怎麼防", "環境清潔；人畜共通"]]}, {"id": "leuco", "t": "住血原蟲白冠病", "s": "夏天貧血喀血", "c": "chronic", "x": 236, "y": 860, "href": "week32_原蟲感染症.html#section-leuco", "d": [["病原", "Leucocytozoon caulleryi 最強"], ["誰、幾歲", "台灣春末夏初至秋；小雞 50–80%；土雞抵抗力強"], ["怎麼傳", "<strong>糠蚊（庫蠓）</strong>、蚋"], ["看到什麼", "貧血、喀血、全身出血斑、綠色稀糞"], ["怎麼確認", "末梢血液抹片配子體"], ["怎麼防", "無疫苗；控制病媒；clopidol 等飼料添加、停藥期"]]}, {"id": "dvh", "t": "鴨病毒性肝炎 DVH", "s": "角弓反張、肝出血", "c": "duck", "x": 480, "y": 860, "href": "week21_水禽疾病一.html#section-dvhvirus", "d": [["病原", "DHAV（Picornaviridae）"], ["誰、幾歲", "6 週內雛鴨；1 週內死亡 95%"], ["怎麼傳", "水平；無介蛋"], ["看到什麼", "突然側臥、角弓反張；肝腫大出血"], ["怎麼確認", "剖檢 10–20 隻；雞胚尿囊腔、肝綠化"], ["怎麼防", "卵黃抗體；減毒活毒"]]}, {"id": "dve", "t": "鴨瘟 DVE", "s": "成鴨、環狀帶出血", "c": "duck", "x": 676, "y": 860, "href": "week21_水禽疾病一.html#section-dvevirus", "d": [["病原", "Anatid herpesvirus 1"], ["誰、幾歲", "成鴨死亡可達 90%"], ["看到什麼", "小腸 4 個環狀帶出血、食道泄殖腔偽膜、陰莖脫垂"], ["怎麼確認", "嗜酸性核內包涵體"], ["怎麼防", "台灣禁用疫苗；隔離野生水禽"]]}, {"id": "parvo", "t": "水禽小病毒", "s": "腸纖維性圓柱、短嘴", "c": "duck", "x": 872, "y": 860, "href": "week22_水禽疾病二.html#section-parvovirus", "d": [["病原", "GPV、MDPV"], ["誰、幾歲", "5 週內幼鵝幼鴨"], ["怎麼傳", "<strong>垂直傳播</strong>"], ["看到什麼", "腸纖維性圓柱；耐過鴨短嘴、舌外露"], ["怎麼確認", "嗜鹼性核內包涵體"], ["怎麼防", "種禽 GPV 活毒＋DPV 死毒"]]}, {"id": "hneg", "t": "鵝出血性腎炎腸炎 HNEG", "s": "痛風、無包涵體", "c": "duck", "x": 578, "y": 960, "href": "week22_水禽疾病二.html#section-hneg", "d": [["病原", "鵝多瘤病毒"], ["誰、幾歲", "鵝 4–10 週、冬天"], ["看到什麼", "腎腫大蒼白、內臟痛風、血便"], ["怎麼確認", "PCR；無包涵體"], ["怎麼防", "國內無疫苗"]]}, {"id": "tmuv", "t": "坦布蘇病毒 TMUV", "s": "產蛋鴨、蚊媒", "c": "duck", "x": 774, "y": 960, "href": "week22_水禽疾病二.html#section-tmuv", "d": [["病原", "Flavivirus"], ["誰、幾歲", "產蛋鴨"], ["怎麼傳", "蚊媒"], ["看到什麼", "產蛋驟降、卵泡出血破裂、神經症狀"], ["怎麼防", "無疫苗；防蚊"]]}, {"id": "rick", "t": "佝僂病", "s": "肋骨串珠", "c": "nutri", "x": 1120, "y": 860, "href": "week14_非傳染性疾病.html#section-rickets", "d": [["原因", "維生素 D3、鈣、磷缺乏或不平衡"], ["看到什麼", "肋骨串珠、胸骨彎、生長板增厚"], ["怎麼分", "鈣／D3 缺：副甲狀腺增生；磷缺：血管侵入軟骨"]]}, {"id": "vite", "t": "維生素 E／硒缺乏", "s": "腦軟化、白肌病", "c": "nutri", "x": 1316, "y": 860, "href": "week14_非傳染性疾病.html#section-vite", "d": [["原因", "飼料不足、吸收不良"], ["誰、幾歲", "腦軟化 &lt; 5 週（尤其 2–3 週）"], ["看到什麼", "小腦水腫出血；肌肉灰白條紋；啄殼失敗"]]}, {"id": "asc", "t": "腹水症", "s": "上市前肉雞", "c": "nutri", "x": 1218, "y": 960, "href": "week14_非傳染性疾病.html#section-ascites", "d": [["原因", "右心衰竭；缺氧、CO₂ 過高、通風不良"], ["誰、幾歲", "5–6 週白肉雞"], ["看到什麼", "淡黃腹水、右心室擴張、猝死"], ["怎麼防", "降密度、通風"]]}];
+const MAP_E=[["afla", "immsup", "cause", "造成免疫抑制"], ["immsup", "staph", "cause", "誘因"], ["immsup", "gd", "cause", "誘因"], ["immsup", "ecoli", "cause", "誘因"], ["immsup", "cocc", "cause", "誘因（IBD、CIA）"], ["immsup", "ue", "cause", "跟隨 CIA、IBD"], ["ampv", "ecoli", "cause", "破壞纖毛 → 腫頭症候群"], ["mg", "ecoli", "cause", "12–16 天後 → CCRD"], ["cocc", "ne", "cause", "腸黏膜損傷"], ["cocc", "ue", "cause", "常跟隨球蟲"], ["cocc", "cand", "cause", "球蟲治療後"], ["env", "cocc", "cause", "墊料潮濕"], ["env", "asp", "cause", "發霉墊料"], ["env", "asc", "cause", "通風不良、缺氧"], ["stress", "chl", "cause", "運輸誘發"], ["prod", "sal", "cause", "經卵 → 管種雞"], ["prod", "mg", "cause", "介卵 → 無黴漿菌種禽"], ["prod", "parvo", "cause", "垂直傳播 → 管種蛋"], ["prod", "ecoli", "cause", "種蛋糞便汙染"], ["immu", "sero", "cause", "母源抗體 3–4 週歸零"], ["immu", "vacc", "cause", "母源抗體干擾活毒"], ["sero", "sal", "cause", "種雞血清篩檢"], ["staph", "ms", "diff", "跛腳：化膿 vs 不化膿"], ["fc", "dve", "diff", "鴨腸環狀帶出血：細菌 vs 疱疹"], ["ecoli", "ra", "diff", "纖維素性漿膜炎：雞 vs 鴨"], ["tb", "asp", "diff", "結節：腸肝骨髓 vs 肺氣囊"], ["bh", "cocc", "diff", "盲腸：乾酪栓＋肝 vs 血塊"], ["ic", "ampv", "diff", "臉腫：鼻炎 vs 腫頭症候群"], ["ne", "ue", "diff", "空迴腸偽膜 vs 十二指腸潰瘍"], ["dvh", "dve", "diff", "雛鴨肝炎 vs 成鴨鴨瘟"], ["parvo", "hneg", "diff", "包涵體 有 vs 無"], ["gd", "staph", "share", "同為皮膚壞死（S. aureus）"], ["mg", "ms", "share", "同屬黴漿菌、介卵"], ["fc", "ra", "share", "兩端濃染、不長 MacConkey"], ["chl", "tb", "share", "人畜共通"], ["leuco", "pox", "share", "蟲媒（蠓 vs 蚊）"], ["leuco", "tmuv", "share", "蟲媒"]];
+const MAP_CH=[["immsup", "免疫抑制鏈", "afla immsup staph gd ecoli cocc ue"], ["resp", "呼吸道複合鏈", "ampv mg ecoli ic"], ["gut", "腸道鏈", "env cocc ne ue cand bh"], ["vert", "種雞與垂直傳播", "prod immu sero sal mg parvo ecoli"], ["diff", "鑑別對照", "__diff__"], ["vector", "蟲媒與人畜共通", "leuco pox tmuv chl tb"]];
+
+(function(){
+  const CW=176, CH=74, PAD=18, TOPPAD=34;
+  const board=document.getElementById('mapBoard'), svg=document.getElementById('mapSvg'),
+        sizer=document.getElementById('mapSizer'), wrap=document.getElementById('mapWrap'),
+        detail=document.getElementById('mapDetail'), quiz=document.getElementById('mapQuiz');
+  const byId={}; MAP_N.forEach(n=>byId[n.id]=n);
+  let W=0,H=0;
+  MAP_N.forEach(n=>{W=Math.max(W,n.x+CW+40);H=Math.max(H,n.y+CH+40);});
+  board.style.width=W+'px'; board.style.height=H+'px';
+  svg.setAttribute('width',W); svg.setAttribute('height',H);
+  const NS='http://www.w3.org/2000/svg';
+  // frames
+  Object.keys(MAP_CL).forEach(k=>{
+    const ns=MAP_N.filter(n=>n.c===k); if(!ns.length) return;
+    const x0=Math.min(...ns.map(n=>n.x))-PAD, y0=Math.min(...ns.map(n=>n.y))-TOPPAD,
+          x1=Math.max(...ns.map(n=>n.x+CW))+PAD, y1=Math.max(...ns.map(n=>n.y+CH))+PAD;
+    const f=document.createElement('div'); f.className='mframe mf-'+MAP_CL[k].col;
+    Object.assign(f.style,{left:x0+'px',top:y0+'px',width:(x1-x0)+'px',height:(y1-y0)+'px'});
+    f.innerHTML='<span>'+MAP_CL[k].n+'</span>'; board.insertBefore(f,svg);
+  });
+  // edges
+  const defs=document.createElementNS(NS,'defs');
+  defs.innerHTML='<marker id="mArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--accent)"/></marker>';
+  svg.appendChild(defs);
+  function clip(cx,cy,dx,dy){const s=Math.min((CW/2+4)/Math.abs(dx||1e-9),(CH/2+4)/Math.abs(dy||1e-9));return [cx+dx*s,cy+dy*s];}
+  const edgeEls=[];
+  MAP_E.forEach(([a,b,type,label])=>{
+    const A=byId[a],B=byId[b];
+    const ax=A.x+CW/2,ay=A.y+CH/2,bx=B.x+CW/2,by=B.y+CH/2,dx=bx-ax,dy=by-ay;
+    const p1=clip(ax,ay,dx,dy), p2=clip(bx,by,-dx,-dy);
+    const ln=document.createElementNS(NS,'line');
+    ln.setAttribute('x1',p1[0]);ln.setAttribute('y1',p1[1]);ln.setAttribute('x2',p2[0]);ln.setAttribute('y2',p2[1]);
+    ln.setAttribute('class','medge '+type);
+    if(type==='cause') ln.setAttribute('marker-end','url(#mArrow)');
+    const tx=document.createElementNS(NS,'text');
+    tx.setAttribute('x',(p1[0]+p2[0])/2);tx.setAttribute('y',(p1[1]+p2[1])/2-4);
+    tx.setAttribute('text-anchor','middle');tx.setAttribute('class','mlabel');tx.textContent=label;
+    svg.appendChild(ln); edgeEls.push({a,b,type,label,ln,tx});
+  });
+  edgeEls.forEach(e=>svg.appendChild(e.tx)); // labels above lines
+  // cards
+  const cardEls={};
+  MAP_N.forEach(n=>{
+    const c=document.createElement('button'); c.type='button';
+    c.className='mcard mc-'+MAP_CL[n.c].col; c.style.left=n.x+'px'; c.style.top=n.y+'px';
+    c.innerHTML='<span class="t">'+n.t+'</span><span class="s">'+n.s+'</span>';
+    c.addEventListener('click',ev=>{ev.stopPropagation();select(n.id);});
+    board.appendChild(c); cardEls[n.id]=c;
+  });
+  // chains
+  const chainBox=document.getElementById('mapChains'); const chainBtns={};
+  const all=document.createElement('button'); all.type='button'; all.textContent='全部'; all.className='on';
+  all.onclick=()=>clear(); chainBox.appendChild(all);
+  MAP_CH.forEach(([id,name])=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>chain(id);chainBox.appendChild(b);chainBtns[id]=b;});
+  function reset(){
+    board.classList.remove('focus');
+    Object.values(cardEls).forEach(c=>c.classList.remove('hl','sel'));
+    edgeEls.forEach(e=>{e.ln.classList.remove('hl');e.tx.classList.remove('hl');});
+    all.classList.remove('on'); Object.values(chainBtns).forEach(b=>b.classList.remove('on'));
+  }
+  function clear(){reset();all.classList.add('on');showIntro();}
+  function chain(id){
+    reset(); chainBtns[id].classList.add('on'); board.classList.add('focus');
+    const spec=MAP_CH.find(c=>c[0]===id)[2];
+    let set;
+    if(spec==='__diff__'){set=new Set();edgeEls.forEach(e=>{if(e.type==='diff'){set.add(e.a);set.add(e.b);}});}
+    else set=new Set(spec.split(' '));
+    set.forEach(i=>cardEls[i].classList.add('hl'));
+    const lines=[];
+    edgeEls.forEach(e=>{if(set.has(e.a)&&set.has(e.b)&&(spec!=='__diff__'||e.type==='diff')){e.ln.classList.add('hl');e.tx.classList.add('hl');lines.push(e);}});
+    detail.innerHTML='<h4>'+chainBtns[id].textContent+'</h4><div class="grp">點卡片看各病的 6 格</div><ul>'+
+      lines.map(e=>'<li><strong>'+byId[e.a].t+'</strong>'+(e.type==='cause'?' → ':' ↔ ')+'<strong>'+byId[e.b].t+'</strong>：'+e.label+'</li>').join('')+'</ul>';
+  }
+  function select(id){
+    reset(); board.classList.add('focus');
+    const n=byId[id]; cardEls[id].classList.add('hl','sel');
+    const rel=[];
+    edgeEls.forEach(e=>{if(e.a===id||e.b===id){e.ln.classList.add('hl');e.tx.classList.add('hl');cardEls[e.a].classList.add('hl');cardEls[e.b].classList.add('hl');rel.push(e);}});
+    const q=quiz.checked;
+    const fields=n.d.map(([k,v])=>q?'<details><summary>'+k+'？</summary>'+v+'</details>':'<dt>'+k+'</dt><dd>'+v+'</dd>').join('');
+    detail.innerHTML='<h4>'+n.t+'</h4><div class="grp">'+MAP_CL[n.c].n+(q?'・自我測驗：先自己想，再點開':'')+'</div>'+
+      (q?fields:'<dl>'+fields+'</dl>')+
+      (rel.length?'<div class="grp" style="margin-top:.7rem">連到</div><ul>'+rel.map(e=>{const o=e.a===id?e.b:e.a;const arrow=e.type==='cause'?(e.a===id?'→ ':'← '):'↔ ';return '<li>'+arrow+'<a href="#" data-go="'+o+'">'+byId[o].t+'</a>：'+e.label+'</li>';}).join('')+'</ul>':'')+
+      '<a class="open" href="'+n.href+'">開啟筆記 →</a>';
+    detail.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();select(a.dataset.go);}));
+    if(window.innerWidth<1180) detail.scrollIntoView({block:'nearest',behavior:'smooth'});
+  }
+  function showIntro(){
+    detail.innerHTML='<h4>怎麼用這張地圖</h4><ul>'+
+      '<li><strong>點卡片</strong>：看這個病的 6 格（病原、誰幾歲、怎麼傳、看到什麼、怎麼確認、怎麼防）和它連到誰。</li>'+
+      '<li><strong>點故事線</strong>：只亮一條因果鏈或一組鑑別。</li>'+
+      '<li><strong>自我測驗模式</strong>：卡片副標題藏起來，6 格改成點開才看。</li>'+
+      '<li>實線箭頭＝誘因或因果；虛線＝要鑑別的配對；點線＝共同特徵。</li></ul>';
+  }
+  board.addEventListener('click',()=>clear());
+  quiz.addEventListener('change',()=>{board.classList.toggle('quiz',quiz.checked);const s=board.querySelector('.mcard.sel');if(s){const id=Object.keys(cardEls).find(k=>cardEls[k]===s);select(id);}});
+  // zoom
+  let scale=1;
+  function setScale(v){scale=Math.max(.4,Math.min(1.4,v));board.style.transform='scale('+scale+')';sizer.style.width=(W*scale)+'px';sizer.style.height=(H*scale)+'px';}
+  function fit(){setScale(Math.min(1,(wrap.clientWidth-4)/W));}
+  document.getElementById('mapZoomIn').onclick=()=>setScale(scale+.15);
+  document.getElementById('mapZoomOut').onclick=()=>setScale(scale-.15);
+  document.getElementById('mapZoomFit').onclick=fit;
+  fit(); if(scale<.55) setScale(.55);
+  showIntro();
+})();
+</script>
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  abstract: '大方向：這 21 份在講什麼',
+  map: '讀書地圖',
+  order: '讀書順序',
+  method: '每一份怎麼讀',
+  final: '考前怎麼收尾',
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+</script>
+<div id="pdfPanel" aria-label="講義 PDF">
+  <div id="pdfDrag" title="拖曳調整寬度"></div>
+  <div class="pdfbar">
+    <strong id="pdfTitle">講義</strong>
+    <button type="button" id="pdfPrev" title="上一頁">‹</button>
+    <button type="button" id="pdfNext" title="下一頁">›</button>
+    <a id="pdfNewTab" href="#" target="_blank" rel="noopener" title="在新分頁開啟">↗</a>
+    <button type="button" id="pdfClose" title="關閉">✕</button>
+  </div>
+  <iframe id="pdfFrame" title="講義 PDF"></iframe>
+</div>
+<script>
+(function () {
+  var panel = document.getElementById('pdfPanel'), frame = document.getElementById('pdfFrame');
+  var cur = { file: '', page: 1 };
+  function show(file, page) {
+    cur.file = file; cur.page = page;
+    var url = file + '#page=' + page;
+    // 同一份 PDF 只改 #page 時 Safari 不會跳頁，先清空再載入
+    if (frame.dataset.file === file) { frame.src = 'about:blank'; setTimeout(function () { frame.src = url; }, 30); }
+    else { frame.src = url; frame.dataset.file = file; }
+    document.getElementById('pdfTitle').textContent = '講義 p.' + page;
+    document.getElementById('pdfNewTab').href = url;
+    document.body.classList.add('pdf-open');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.pdf-link, a.pdf-open-link');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    var m = a.getAttribute('href').match(/^(.*?)(?:#page=(\d+))?$/);
+    show(m[1], parseInt(m[2] || '1', 10));
+  });
+  document.getElementById('pdfClose').onclick = function () { document.body.classList.remove('pdf-open'); };
+  document.getElementById('pdfPrev').onclick = function () { if (cur.page > 1) show(cur.file, cur.page - 1); };
+  document.getElementById('pdfNext').onclick = function () { show(cur.file, cur.page + 1); };
+  var drag = document.getElementById('pdfDrag');
+  drag.addEventListener('mousedown', function (e) {
+    e.preventDefault(); document.body.classList.add('pdf-dragging');
+    function mv(ev) { var w = Math.min(Math.max(window.innerWidth - ev.clientX, 320), window.innerWidth - 360); document.documentElement.style.setProperty('--pdfw', w + 'px'); }
+    function up() { document.body.classList.remove('pdf-dragging'); removeEventListener('mousemove', mv); removeEventListener('mouseup', up);
+      try { localStorage.setItem('pdfw', getComputedStyle(document.documentElement).getPropertyValue('--pdfw')); } catch (_) {} }
+    addEventListener('mousemove', mv); addEventListener('mouseup', up);
+  });
+  try { var w = localStorage.getItem('pdfw'); if (w) document.documentElement.style.setProperty('--pdfw', w); } catch (_) {}
+})();
+</script>
+
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+
+</body>
+</html>

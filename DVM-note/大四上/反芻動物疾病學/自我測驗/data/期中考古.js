@@ -616,16 +616,16 @@ SWINE_QUIZ["期中考古"] = {
     {
      "id": "q5_7",
      "t": "mc",
-     "q": "（2022 填空）瘤胃的理想 pH 與急性酸中毒 pH，依許凱程共筆的數字是？",
+     "q": "（2022 填空）瘤胃的理想 pH 與急性酸中毒 pH，依許凱程講義的數字是？",
      "o": [
       "正常 7.0–7.4；急性 &lt; 6",
       "正常 8.0–8.5；急性 &lt; 7",
-      "正常約 6–6.4；急性過酸 &lt; 5",
+      "理想 6.0–6.4；急性 ≤ 5.0",
       "正常 4.0–5.0；急性 &lt; 3"
      ],
      "a": 2,
-     "e": "本站講義寫理想 6.5–6.8；<strong>出題老師是許凱程，以他的數字為準</strong>；沒有官方答案，作答以上課為準。",
-     "p": "許凱程 2022（待確認）"
+     "e": "出處是許凱程期末講義〈Diseases of Dairy Cattle〉p.29 原句：optimal ruminal pH 6.0–6.4、acute acidosis ≤ 5.0。李國華臨床檢查講義的 6.5–6.8 是另一位老師的數字。",
+     "p": "許凱程 2022；講義 p.29"
     }
    ]
   },
@@ -720,7 +720,7 @@ SWINE_QUIZ["期中考古"] = {
       "Obturator、Sciatic、Peroneal"
      ],
      "a": 3,
-     "e": "神經名＝麻痹名。105 版解答寫 Tibial、Peroneal、Sciatic（tibial 是 sciatic 的分支）。",
+     "e": "神經名＝麻痹名。期末講義〈Locomotor disorders〉p.29 紅字標的就是這三條；105 版解答寫 Tibial、Peroneal、Sciatic（tibial 是 sciatic 的分支）。",
      "p": "許凱程 105、108"
     }
    ]

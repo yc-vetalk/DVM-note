@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>反芻動物疾病學：乳牛疾病 - yc._vetalk</title>
+<link rel="stylesheet" href="../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/ah.css?v=5">
+<style>
+.pdf-link{color:inherit;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}
+.pdf-link:hover{color:var(--accent)}
+.exam-card .figure img{max-width:460px}
+.exam-card .quiz-type{white-space:nowrap}
+:root{--pdfw:46vw}
+#pdfPanel{position:fixed;top:0;right:0;bottom:0;width:var(--pdfw);z-index:900;display:none;flex-direction:column;background:var(--bg,#fff);border-left:1px solid var(--line,#ddd);box-shadow:-6px 0 18px rgba(0,0,0,.08)}
+body.pdf-open #pdfPanel{display:flex}
+body.pdf-open{padding-right:var(--pdfw)}
+#pdfPanel .pdfbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line,#ddd);font-size:.85rem;background:var(--bg-soft,#f7f4ef)}
+#pdfPanel .pdfbar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdfPanel .pdfbar button,#pdfPanel .pdfbar a{font:inherit;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:var(--fg,#333);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none}
+#pdfPanel iframe{flex:1;width:100%;border:0;background:#525659}
+#pdfDrag{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2}
+#pdfDrag::after{content:"";position:absolute;left:4px;top:50%;width:2px;height:48px;margin-top:-24px;border-radius:2px;background:var(--line,#bbb)}
+body.pdf-dragging iframe{pointer-events:none}
+body.pdf-dragging{user-select:none;cursor:col-resize}
+@media (max-width:900px){:root{--pdfw:100vw}body.pdf-open{padding-right:0}}
+</style>
+
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../../index.html">
+    <h1>yc._vetalk</h1>
+    <div class="subtitle">DVM Course Notes · 大一～大四</div>
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../../" data-current="大四"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../../index.html">網頁筆記首頁</a><span class="sep">›</span><a href="index.html">反芻動物疾病學</a><span class="sep">›</span><span class="current">乳牛疾病</span>
+    </div>
+    <div class="page-head">
+      <h1 class="page-title">乳牛疾病 Diseases of Dairy Cattle</h1>
+      <p class="page-subtitle">四大疾病（乳房炎、跛行、繁殖、代謝）＋三大傳染病；產後第一個月的代謝病：乳熱、青草痙攣、能量負平衡 → NEFA → 酮症與脂肪肝、瘤胃酸中毒、皺胃左方移位、胎衣滯留；木桶理論與齒輪理論</p>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">科目</div><div class="meta-value">反芻動物疾病學（大四上・第12講・期末範圍）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">《反芻動物疾病學》課程講義〈Diseases of Dairy Cattle〉p.1–43（許凱程 Kevin Kai-Chen Hsu）；國考題取自本站六科題庫</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-09</div></div>
+      <div class="meta-item"><div class="meta-label">講義 PDF</div><div class="meta-value"><a class="pdf-open-link" href="pdf/乳牛疾病.pdf#page=1">在右側開啟講義</a></div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">完整筆記（期末考導向）</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 大方向與重點摘要</a>
+    <div class="section-label" style="margin-top:8px;">四大疾病</div>
+    <a onclick="showSection('big4')" id="nav-big4"><span class="nav-icon">🐄</span> 四大疾病與三大傳染病</a>
+    <a onclick="showSection('mastitis')" id="nav-mastitis"><span class="nav-icon">🥛</span> 乳房炎（摘要）</a>
+    <a onclick="showSection('lameness')" id="nav-lameness"><span class="nav-icon">🦶</span> 跛行與蹄葉炎</a>
+    <a onclick="showSection('fertility')" id="nav-fertility"><span class="nav-icon">💞</span> 繁殖障礙</a>
+    <div class="section-label" style="margin-top:8px;">代謝疾病</div>
+    <a onclick="showSection('metabolic')" id="nav-metabolic"><span class="nav-icon">📋</span> 代謝疾病清單</a>
+    <a onclick="showSection('milkfever')" id="nav-milkfever"><span class="nav-icon">🦴</span> 乳熱</a>
+    <a onclick="showSection('tetany')" id="nav-tetany"><span class="nav-icon">⚡</span> 青草痙攣</a>
+    <a onclick="showSection('neb')" id="nav-neb"><span class="nav-icon">⚗️</span> NEB 生化機轉</a>
+    <a onclick="showSection('ketosis')" id="nav-ketosis"><span class="nav-icon">🍬</span> 酮症與脂肪肝</a>
+    <a onclick="showSection('acidosis')" id="nav-acidosis"><span class="nav-icon">🧪</span> 瘤胃酸中毒</a>
+    <a onclick="showSection('da')" id="nav-da"><span class="nav-icon">↔️</span> 皺胃移位</a>
+    <a onclick="showSection('rp')" id="nav-rp"><span class="nav-icon">🩸</span> 胎衣滯留</a>
+    <a onclick="showSection('theory')" id="nav-theory"><span class="nav-icon">🛢️</span> 木桶與齒輪理論</a>
+    <div class="section-label" style="margin-top:8px;">整理</div>
+    <a onclick="showSection('guokao')" id="nav-guokao"><span class="nav-icon">📚</span> 相關國考題</a>
+    <a onclick="showSection('exam')" id="nav-exam"><span class="nav-icon">📝</span> 考試方向</a>
+    <a onclick="showSection('quiz')" id="nav-quiz"><span class="nav-icon">✏️</span> 練習題</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <!-- ABSTRACT -->
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>大方向與重點摘要</h2></div>
+      <div class="overview">
+        <div class="overview__title">這一講的大方向</div>
+        <dl>
+          <dt>這是什麼</dt>
+          <dd>許凱程老師對乳牛場「最該擔心的病」的總整理：<strong>四大疾病（Big Four）＝乳房炎、跛行、繁殖障礙、代謝疾病</strong>，加上<strong>三大傳染病＝結核病、副結核病（Johne's）、牛流行熱</strong>。後半段聚焦產後第一個月的代謝病，核心是<strong>能量負平衡（NEB）→ NEFA → 酮症與脂肪肝</strong>。</dd>
+          <dt>為什麼重要</dt>
+          <dd>這份講義就是許凱程老師<strong>期中考古的出題來源</strong>：2022 年考了「列 5 項 metabolic disorders」「Big 4＋三大傳染病」「10 種乳房炎菌分傳染性或環境性」「NEB 致病機轉（圖）」「瘤胃理想 pH 與急性酸中毒 pH」；105 年考了「NEB → NEFA → 代謝疾病機轉（20%）」。老師考古率高（見<a href="期中考古.html#section-xu-ans">期中考古・許凱程</a>）。</dd>
+          <dt>這章要抓的重點</dt>
+          <dd>
+            <ol>
+              <li><a href="#section-big4">四大疾病與三大傳染病</a>：USDA 2007 前三名＝臨床型乳房炎 16.5%、跛行 14.0%、不孕 12.9%。</li>
+              <li><a href="#section-lameness">跛行</a>：<strong>≥ 90%</strong> 在蹄；<strong>後肢外側蹄</strong>最多；水泥地造成機械性蹄葉炎；每年修蹄 <strong>1–2 次</strong>；精粗比太低 → 蹄葉炎。</li>
+              <li><a href="#section-fertility">繁殖障礙</a>：太胖或太瘦；巔峰泌乳 BCS 不低於 <strong>2.5</strong>，乾乳時 <strong>3.5</strong> 並維持整個乾乳期。</li>
+              <li><a href="#section-metabolic">代謝疾病清單</a>：產後第一個月最常見 12 種；酮症↔BHB、脂肪肝↔NEFA、酸中毒↔有機酸與低 pH、乳熱↔低血鈣。</li>
+              <li><a href="#section-milkfever">乳熱</a>：泌乳開始的大量鈣需求；分娩前 24 小時到產後 <strong>72 小時</strong>；發生率約 <strong>8%</strong>；預防：產前一個月調鈣磷比、<strong>產前低鉀</strong>、<strong>陰離子鹽</strong>。</li>
+              <li><a href="#section-tetany">青草痙攣</a>：單純型＝缺鎂；複雜型＝<strong>鉀</strong>干擾瘤胃吸收鎂（鉀 &gt; 3.5% DM）；急救 <strong>IV 鎂＋鈣</strong>，80% 一次治療恢復。</li>
+              <li><a href="#section-neb">NEB 生化</a>：反芻獸<strong>不從腸道吸收葡萄糖</strong>，靠<strong>丙酸</strong>糖質新生；脂肪分解 → NEFA → 肝臟；丙酸不夠 → 乙醯 CoA 堆積 → <strong>丙酮、乙醯乙酸、BHB</strong>；NEFA 超過肝臟處理能力 → TAG 堆積 → <strong>脂肪肝</strong>。</li>
+              <li><a href="#section-ketosis">酮症與脂肪肝</a>：酮症約影響 <strong>15%</strong> 產後牛；呼氣有甜味；丁酸是酮體來源；脂肪肝確診靠<strong>肝臟切片</strong>。</li>
+              <li><a href="#section-acidosis">瘤胃酸中毒</a>：理想 pH <strong>6.0–6.4</strong>，急性 <strong>≤ 5.0</strong>；牛群篩檢用<strong>個別牛乳脂</strong>；最好的診斷是測瘤胃 pH。</li>
+              <li><a href="#section-da">皺胃移位</a>：幾乎只見於乳牛；<strong>LDA</strong> 在泌乳前 <strong>6 週</strong>；乳量降 <strong>30–50%</strong>；病因＝皺胃運動低下＋產氣。</li>
+              <li><a href="#section-rp">胎衣滯留</a>：應在產後 <strong>8–12 小時</strong>排出；控制在 <strong>&lt; 10%</strong>；危險因子：子宮感染、<strong>雙胞胎</strong>、低血鈣、熱緊迫、難產、皮質類固醇引產。</li>
+            </ol>
+          </dd>
+          <dt>容易混淆</dt>
+          <dd><strong>瘤胃理想 pH</strong>：這份講義寫 <strong>6.0–6.4</strong>；期中範圍的臨床檢查講義（李國華）寫 6.5–6.8，國考專題整理過各來源差異。<strong>許凱程老師出題時以本講義為準</strong>（2022 期中考填空題就是這一句）。<strong>酮症 vs 脂肪肝</strong>：酮症看 BHB，脂肪肝看 NEFA 與肝切片；過肥牛症候群可視為酮症的一型。<strong>乳熱的鉀</strong>：產前鉀高 → 乳熱；放牧鉀高 → 青草痙攣（低血鎂）。</dd>
+          <dt>考試可能怎麼問<br><span style="font-weight:400; font-size:.85em;">（推測）</span></dt>
+          <dd>Big 4 與三大傳染病（英文填空）；列出 5 項代謝疾病；乳房炎菌分 C／E；NEB → NEFA → 酮症與脂肪肝的機轉（畫圖）；理想瘤胃 pH 與急性 pH；乳熱發生時間與預防；青草痙攣的鉀；LDA 發生時間與病因；胎衣滯留定義與危險因子。</dd>
+        </dl>
+        <div class="lv-legend"><span><span class="lv lv-must">必考</span>要能寫出來</span><span><span class="lv lv-know">理解</span>懂原理，不必逐字背</span><span><span class="lv lv-skim">看過</span>知道有這件事就好</span></div>
+      </div>
+      <div class="alert alert-warn">
+        <div class="alert-label">補充說明</div>
+        <p>內容以老師講義為主體（英文講義，中文為整理）。標「補充」的段落是講義以外的延伸；「推測」是出題方向推測。第 15 節國考題取自本站六科題庫（普通疾病學、實驗診斷學、藥理學、病理學），詳解依講義與一般教科書寫成，<strong>非官方詳解</strong>。講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=37">p.37</a> 重複 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=2">p.2</a>。圖片為老師講義截圖。</p>
+      </div>
+      <div class="flow">
+        <div class="flow-node">分娩、開始泌乳<br>DMI 下降</div><div class="flow-arrow">→</div>
+        <div class="flow-node">能量負平衡（NEB）<br>鈣、鎂需求暴增</div><div class="flow-arrow">→</div>
+        <div class="flow-node">NEFA ↑、BHB ↑、血鈣 ↓</div><div class="flow-arrow">→</div>
+        <div class="flow-node">酮症、脂肪肝、乳熱<br>→ LDA、胎衣滯留、子宮炎</div>
+      </div>
+      <footer class="note-footer">資料來源：《反芻動物疾病學》課程講義〈Diseases of Dairy Cattle〉<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=2">p.2</a>、<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=12">p.12–13</a>；「考試可能怎麼問」為個人推測。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- BIG4 -->
+    <div class="section" id="section-big4">
+      <div class="section-head"><div class="section-num">2</div><h2>四大疾病與三大傳染病 The Big Four</h2></div>
+      <p class="section-desc">乳牛場最該關心的：<strong>Big Four</strong>＋<strong>三個重要傳染病</strong>。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>分類（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=2">p.2</a>）</th><th>內容</th><th>本站筆記</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="4"><strong>The Big FOUR</strong></td><td><strong>乳房炎</strong> mastitis</td><td><a href="week08_乳房炎與預防管理.html">week08</a>、本頁第 3 節</td></tr>
+            <tr><td><strong>跛行</strong> lameness</td><td>第 4 節</td></tr>
+            <tr><td><strong>繁殖</strong> fertility</td><td>第 5 節、<a href="week13_牛雌性生殖道疾病.html">week13</a></td></tr>
+            <tr><td><strong>代謝疾病</strong> metabolic diseases</td><td>第 6–13 節</td></tr>
+            <tr><td rowspan="3"><strong>三大傳染病</strong></td><td><strong>結核病</strong> Tuberculosis</td><td><a href="week04_牛傳染病_其他疾病.html">week04（三）</a></td></tr>
+            <tr><td><strong>副結核病</strong> Johne's disease</td><td>本學期講義未涵蓋</td></tr>
+            <tr><td><strong>牛流行熱</strong> Bovine Ephemeral Fever</td><td><a href="week04_牛傳染病_其他疾病.html">week04（三）</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>USDA 2007 年調查，生產者認為最重要的三項（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=3">p.3</a>）：① <strong>臨床型乳房炎 16.5%</strong>、② <strong>跛行 14.0%</strong>、③ <strong>不孕 12.9%</strong>。</li>
+        <li>這三項造成<strong>大多數永久淘汰</strong>，以及<strong>三分之一的乳牛死亡</strong>。</li>
+      </ul>
+      <div class="figure"><img src="img/week12_乳牛疾病/dairy_p003.jpg" alt="USDA 2007 乳牛群受各種疾病影響的比例（圓餅圖）：臨床型乳房炎、跛行、不孕居前三。" loading="lazy"><div class="figure-caption">USDA 2007 乳牛群受各種疾病影響的比例（圓餅圖）：臨床型乳房炎、跛行、不孕居前三。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=3">p.3</a></div></div>
+      <footer class="note-footer">資料來源：《反芻動物疾病學》課程講義〈Diseases of Dairy Cattle〉<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=2">p.2–3</a>、<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=37">p.37</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- MASTITIS -->
+    <div class="section" id="section-mastitis">
+      <div class="section-head"><div class="section-num">3</div><h2>乳房炎 Mastitis（摘要）</h2></div>
+      <p class="section-desc">完整內容在 <a href="week08_乳房炎與預防管理.html">week08</a>；這裡是許凱程老師版本的重點，期中考過「10 種菌分 C 或 E」。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>傳染性 Contagious（C）</th><th>環境性 Environmental（E）</th></tr></thead>
+          <tbody>
+            <tr><td>傳播（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=4">p.4</a>）</td><td>牛傳牛，主要在<strong>擠乳時</strong>；菌住在皮膚上、機械性傳遞</td><td>主要經<strong>污染的墊料</strong></td></tr>
+            <tr><td>病原（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=5">p.5</a>）</td><td><em>Streptococcus agalactiae</em>、<em>Staphylococcus aureus</em>、<em>Corynebacterium bovis</em>、<em>Mycoplasma</em> spp.</td><td>大腸菌群（<em>E. coli</em>、<em>Klebsiella pneumoniae</em>）、<em>Streptococcus dysgalactiae</em>、<em>S. uberis</em>、<em>S. bovis</em>、<em>Pseudomonas</em>、<em>Proteus</em></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="figure"><img src="img/week12_乳牛疾病/dairy_p005.jpg" alt="傳染性與環境性病原清單；右為乳頭管與病原入侵示意。" loading="lazy"><div class="figure-caption">傳染性與環境性病原清單；右為乳頭管與病原入侵示意。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=5">p.5</a></div></div>
+      <ul>
+        <li><strong>兩個高風險期</strong>：<strong>剛乾乳後</strong>與<strong>分娩前</strong>（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=4">p.4</a>）。</li>
+        <li>臨床：乳汁性狀與顏色異常（小凝塊）；患區乳房熱、腫、硬、痛、變色；治療＝<strong>乳房內注入抗生素（intramammary）</strong>（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=6">p.6</a>）。</li>
+      </ul>
+      <div class="alert alert-warn"><div class="alert-label">注意：<em>S. dysgalactiae</em> 的分類</div><p>本講義（2026）把 <em>S. dysgalactiae</em> 放在<strong>環境性</strong>，和多數教科書、本站乳房炎頁一致；但學長姐 2021 年的許凱程投影片版本放在<strong>傳染性</strong>（期中考古頁第 10 節已列為不一致處；補充：部分文獻認為它兩種傳播方式都有）。<strong>考試照本講義：E</strong>。</p></div>
+      <footer class="note-footer">資料來源：《反芻動物疾病學》課程講義〈Diseases of Dairy Cattle〉<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=4">p.4–6</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- LAMENESS -->
+    <div class="section" id="section-lameness">
+      <div class="section-head"><div class="section-num">4</div><h2>跛行與蹄葉炎 Lameness and Laminitis</h2></div>
+      <ul>
+        <li>乳牛跛行 <strong>90% 以上</strong>發生在<strong>蹄</strong>（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=7">p.7</a>）。</li>
+        <li>因解剖原因，最常見於<strong>後肢</strong>，尤其是<strong>外側蹄（lateral claw）</strong>。補充：後肢外側蹄承重較多、生長較快，容易蹄底潰瘍。</li>
+        <li>拴在<strong>水泥等硬地面</strong>會加重過度承重 → 足以造成<strong>機械性蹄葉炎</strong>。</li>
+        <li>多數乳牛每年<strong>修蹄 1–2 次</strong>有益，個別牛可能需要更多。</li>
+        <li>代謝或全身性疾病會使蹄葉炎與蹄病的嚴重度與發生率急遽上升（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=8">p.8</a>）。</li>
+        <li><strong>蹄葉炎是鼓脹與消化不良（不吃）的後遺症</strong>，發生在<strong>精粗比太低（精料太多）</strong>時；造成跛行、站立時持續不適、生產表現差。瘤胃酸中毒與蹄葉炎的關係見 <a href="week09_非傳染性腸胃道疾病.html#section-lactic">week09</a>。</li>
+      </ul>
+      <div class="figure"><img src="img/week12_乳牛疾病/dairy_p009.jpg" alt="蹄葉炎的蹄底病變：蹄底出血（Figure 4-25 等）、需修掉表層角質才會發現的蹄底潰瘍。" loading="lazy"><div class="figure-caption">蹄葉炎的蹄底病變：蹄底出血（Figure 4-25 等）、需修掉表層角質才會發現的蹄底潰瘍。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=9">p.9</a></div></div>
+      <footer class="note-footer">資料來源：《反芻動物疾病學》課程講義〈Diseases of Dairy Cattle〉<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=7">p.7–9</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- FERTILITY -->
+    <div class="section" id="section-fertility">
+      <div class="section-head"><div class="section-num">5</div><h2>繁殖障礙 Infertility</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>體態</th><th>講義（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=10">p.10</a>）</th></tr></thead>
+          <tbody>
+            <tr><td>太胖或太瘦</td><td>繁殖效率降低<strong>一半</strong></td></tr>
+            <tr><td><strong>太胖</strong></td><td>產後較多<strong>胎衣滯留、子宮炎、卵巢囊腫</strong></td></tr>
+            <tr><td><strong>太瘦</strong></td><td>恢復正常發情週期的時間延長（正常產後 <strong>30–40 天</strong>）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="alert alert-success"><div class="alert-label">重點：BCS 控制（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=10">p.10</a>）</div><p>泌乳牛在<strong>泌乳巔峰</strong>時 BCS <strong>不低於 2.5</strong>；<strong>乾乳時 3.5</strong>，並在整個乾乳期維持。</p></div>
+      <ul>
+        <li>繁殖問題的原因（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=11">p.11</a>）：<strong>疾病、飼料不足、跛行、配種時機錯誤、沒發現發情</strong>。</li>
+        <li>BCS 評分方法見 <a href="week02_臨床檢查.html#section-bcs">臨床檢查頁</a>；生殖道疾病見 <a href="week13_牛雌性生殖道疾病.html">week13</a>。</li>
+      </ul>
+      <footer class="note-footer">資料來源：《反芻動物疾病學》課程講義〈Diseases of Dairy Cattle〉<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=10">p.10–11</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- METABOLIC -->
+    <div class="section" id="section-metabolic">
+      <div class="section-head"><div class="section-num">6</div><h2>代謝疾病清單 Metabolic Disorders</h2></div>
+      <p class="section-desc">產後<strong>第一個月</strong>最常見的 12 種。2022 期中考「列出 5 項」就從這裡挑。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>疾病（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=12">p.12</a>）</th><th>#</th><th>疾病</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>亞急性與急性瘤胃酸中毒（SARA、ARA）</td><td>7</td><td>倒牛 downer cow</td></tr>
+            <tr><td>2</td><td>蹄葉炎 laminitis</td><td>8</td><td>胎衣滯留 retained placenta</td></tr>
+            <tr><td>3</td><td>酮症 ketosis</td><td>9</td><td>肝膿瘍 liver abscesses</td></tr>
+            <tr><td>4</td><td>脂肪肝 fatty liver</td><td>10</td><td>子宮炎 metritis</td></tr>
+            <tr><td>5</td><td>皺胃左方移位 LDA</td><td>11</td><td>乳房炎 mastitis</td></tr>
+            <tr><td>6</td><td>乳熱 milk fever</td><td>12</td><td>鼓脹 bloat</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>疾病</th><th>對應的生化指標（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=13">p.13</a>）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>酮症</strong></td><td>血中<strong>酮體上升</strong>（β-羥丁酸 BHBA）</td></tr>
+            <tr><td><strong>脂肪肝</strong></td><td><strong>非酯化脂肪酸（NEFA）</strong>上升並堆積在肝臟</td></tr>
+            <tr><td><strong>酸中毒</strong></td><td>瘤胃內<strong>有機酸</strong>（乙酸、<strong>丙酸</strong>、丁酸）產生增加、瘤胃 pH 低</td></tr>
+            <tr><td><strong>乳熱</strong></td><td><strong>血鈣下降</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="note-footer">資料來源：《反芻動物疾病學》課程講義〈Diseases of Dairy Cattle〉<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=12">p.12–13</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- MILKFEVER -->
+    <div class="section" id="section-milkfever">
+      <div class="section-head"><div class="section-num">7</div><h2>乳熱 Milk Fever（產後低血鈣）</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:18%;">項目</th><th>講義（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=14">p.14–15</a>）</th></tr></thead>
+          <tbody>
+            <tr><td>原因</td><td><strong>泌乳開始</strong>時鈣需求大增，飼料不平衡使牛無法滿足</td></tr>
+            <tr><td>其他因素</td><td>維生素（尤其<strong>維生素 D</strong>）不足、荷爾蒙反應差（尤其<strong>副甲狀腺</strong>）、<strong>年齡</strong>（多見於老牛，通常第一胎之後）</td></tr>
+            <tr><td>時間</td><td><strong>分娩前 24 小時到產後 72 小時</strong></td></tr>
+            <tr><td>發生率</td><td>成母牛群每年約 <strong>8%</strong></td></tr>
+            <tr><td>續發問題</td><td><strong>難產</strong>（子宮與腹部、骨盆肌肉無力）、<strong>子宮脫</strong>、<strong>胎衣滯留</strong>、<strong>子宮感染</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="alert alert-success"><div class="alert-label">重點：預防（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=15">p.15</a>）</div><ul style="margin:6px 0 0; padding-left:1.2em;"><li>確保飼料<strong>鈣磷比</strong>正常，時間在<strong>分娩前一個月</strong>。</li><li><strong>產前鉀要低</strong>：牧草鉀高「不論鈣攝取多少」都會增加乳熱風險。</li><li>補充<strong>陰離子鹽</strong>（anionic salt）降低低血鈣風險。</li></ul></div>
+      <p style="font-size:.9em; color:var(--fg-muted);">機轉（為什麼鉀高、陰離子鹽有用）與 DCAD 計算見 <a href="week01_轉換期低血鈣與DCAD.html#section-dcad">轉換期頁 DCAD 節</a>；治療劑量見第 15 節國考題 114-2 #72 的解析。</p>
+      <footer class="note-footer">資料來源：《反芻動物疾病學》課程講義〈Diseases of Dairy Cattle〉<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=14">p.14–15</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- TETANY -->
+    <div class="section" id="section-tetany">
+      <div class="section-head"><div class="section-num">8</div><h2>青草痙攣 Grass Tetany（低血鎂強直）</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:18%;">項目</th><th>講義（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=16">p.16–18</a>）</th></tr></thead>
+          <tbody>
+            <tr><td>分型</td><td><strong>單純型</strong>：缺鎂；<strong>複雜型</strong>：<strong>鉀</strong>是干擾<strong>瘤胃吸收鎂</strong>最重要的因素</td></tr>
+            <tr><td>好發</td><td><strong>高泌乳</strong>、在<strong>茂盛牧草</strong>上放牧的牛</td></tr>
+            <tr><td>鉀的切點</td><td>鉀攝取 <strong>&gt; 3.5%（乾物質基礎）</strong>會降低鎂吸收；常見於鉀含量天然高或施鉀肥土壤上快速生長的牧草</td></tr>
+            <tr><td>施肥</td><td><strong>大量氮肥或鉀肥</strong>會減少植物從土壤得到的鎂，使牧草鎂含量下降</td></tr>
+            <tr><td>症狀</td><td>第一個徵兆可能是<strong>牛死在草地上</strong>：口鼻有泡沫、地面被腳划過的痕跡（死前<strong>划水樣動作 paddling</strong>）；典型：<strong>不安、離群、過度敏感（具攻擊性）、運動失調、強直</strong>（倒下時腳與頸僵直）、<strong>痙攣</strong>、死亡</td></tr>
+            <tr><td>治療</td><td><strong>醫療急症</strong>；鎂必須 <strong>IV</strong>；<strong>同時給鈣</strong>有助控制心臟異常（低鈣可誘發心室顫動）；<strong>80%</strong> 一次治療就恢復</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:.9em; color:var(--fg-muted);">小反芻獸的低血鎂（苜蓿高鉀、高乳量、急救 4–5% 氯化鎂＋20% 葡萄糖酸硼鈣 IV、口服 MgO）與文獻補充見 <a href="week11_代謝疾病.html#section-tetany">week11</a>。</p>
+      <footer class="note-footer">資料來源：《反芻動物疾病學》課程講義〈Diseases of Dairy Cattle〉<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=16">p.16–18</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- NEB -->
+    <div class="section" id="section-neb">
+      <div class="section-head"><div class="section-num">9</div><h2>能量負平衡的生化機轉 NEB Biochemistry</h2></div>
+      <p class="section-desc">期中考 105 年 20%、2022 年附圖題：<strong>NEB → NEFA → 酮症與脂肪肝</strong>。一定要能畫出來。</p>
+      <h3>反芻獸的葡萄糖從哪來<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>反芻獸<strong>不從腸道吸收現成的葡萄糖</strong>；主要來源是 <strong>VFA（主要是丙酸）的糖質新生</strong>，在<strong>肝臟</strong>進行（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=20">p.20</a>）。</li>
+        <li>VFA 由瘤胃細菌發酵產生 → 吸收入血 → 到肝臟。</li>
+      </ul>
+      <h3>脂肪動員與酮體生成<span class="lv lv-must">必考</span></h3>
+      <div class="flow">
+        <div class="flow-node">分娩後泌乳需求 &gt; 攝取<br>＝<strong>NEB</strong></div><div class="flow-arrow">→</div>
+        <div class="flow-node">脂肪組織<strong>脂解</strong> &gt; 脂質生成<br>三酸甘油酯 → <strong>NEFA</strong>＋甘油</div><div class="flow-arrow">→</div>
+        <div class="flow-node">NEFA 進肝臟<br>分解成<strong>乙醯（acetate／acetyl CoA）</strong></div><div class="flow-arrow">→</div>
+        <div class="flow-node"><strong>丙酸不夠</strong> → 乙醯堆積<br>→ <strong>丙酮、乙醯乙酸、BHB</strong></div>
+      </div>
+      <ul>
+        <li>NEFA 到肝臟被分解成乙醯，產生能量；乙醯要完全氧化成 CO₂ 與水需要<strong>丙酸</strong>（補充：丙酸提供草醯乙酸，讓乙醯 CoA 進入克氏循環）。<strong>丙酸不夠</strong> → 乙醯在肝臟堆積、互相結合成<strong>酮體</strong>，釋放入血 → 酮症症狀（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=20">p.20</a>）。</li>
+        <li><strong>三酸甘油酯</strong>＝三個脂肪酸＋甘油骨架；<strong>脂解（lipolysis）</strong>切掉甘油、放出脂肪酸；<strong>脂質生成（lipogenesis）</strong>反之。分娩前後與 NEB 時<strong>脂解速率 &gt; 脂質生成</strong>（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=21">p.21</a>）。</li>
+        <li>肝臟產生的酮體只能被<strong>心臟、骨骼肌、腎臟、泌乳乳腺、腸道</strong>利用（有把酮體轉回乙醯乙醯 CoA 的酵素）（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=22">p.22</a>）。</li>
+      </ul>
+      <div class="figure"><img src="img/week12_乳牛疾病/dairy_p022.jpg" alt="NEFA 進入肝臟後的去向（Figure 1）：氧化（克氏循環）、生成酮體（BHB）、酯化成三酸甘油酯（脂肪肝）或以 V" loading="lazy"><div class="figure-caption">NEFA 進入肝臟後的去向（Figure 1）：氧化（克氏循環）、生成酮體（BHB）、酯化成三酸甘油酯（脂肪肝）或以 VLDL 輸出；酮體與 NEFA 也被肌肉與乳腺（乳脂）利用。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=22">p.22</a></div></div>
+      <h3>NEFA 的三個去向與脂肪肝<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>去向（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=23">p.23</a>）</th><th>結果</th></tr></thead>
+          <tbody>
+            <tr><td><strong>乳腺</strong></td><td>當能量來源、併入<strong>乳脂</strong>（補充：所以 NEB 早期乳脂率偏高）</td></tr>
+            <tr><td><strong>肝臟</strong>：產生能量</td><td>完全氧化，或不完全氧化 → <strong>酮體</strong></td></tr>
+            <tr><td><strong>肝臟</strong>：合成<strong>三酸甘油酯（TAG）</strong></td><td>以 <strong>VLDL</strong> 釋放入血，或<strong>儲存在肝臟</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="alert alert-success"><div class="alert-label">重點：脂肪肝怎麼來的（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=23">p.23</a>）</div><p>脂肪組織動員的脂肪酸 &gt; 肝臟<strong>輸出（VLDL）或燃燒</strong>的能力 → <strong>TAG 在肝臟堆積 → 脂肪肝</strong>。補充：反芻獸肝臟合成與輸出 VLDL 的能力天生很低，所以特別容易脂肪肝。</p></div>
+      <div class="figure"><img src="img/week12_乳牛疾病/dairy_p024.jpg" alt="脂肪組織與肝細胞：荷爾蒙敏感脂解酶受 glucagon、皮質類固醇、ACTH、兒茶酚胺刺激，受胰島素抑制；NEFA 進肝" loading="lazy"><div class="figure-caption">脂肪組織與肝細胞：荷爾蒙敏感脂解酶受 glucagon、皮質類固醇、ACTH、兒茶酚胺刺激，受胰島素抑制；NEFA 進肝細胞後酯化成 TAG（儲存或以 VLDL 輸出）或在粒線體 β-氧化成乙醯 CoA → 克氏循環或酮體。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=24">p.24</a></div></div>
+      <details class="alert alert-warn study-note" style="font-size:.9em;line-height:1.65;margin:1rem 0"><summary style="cursor:pointer;font-weight:700;color:var(--amber-700)">讀書補充Note - 期中考畫 NEB 機轉圖時要放的元素</summary>
+        <h4>1. 依講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=22">p.22</a>、<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=24">p.24</a> 的圖，至少要有（整理）</h4>
+        <ol>
+          <li><strong>起點</strong>：分娩 → 泌乳能量需求 ↑、DMI ↓ → NEB。</li>
+          <li><strong>脂肪組織</strong>：TAG →（荷爾蒙敏感脂解酶）→ NEFA＋甘油；胰島素抑制、glucagon／皮質類固醇／兒茶酚胺促進。</li>
+          <li><strong>血液</strong>：NEFA ↑（可驗）。</li>
+          <li><strong>肝臟三條路</strong>：β-氧化 → 乙醯 CoA →（有丙酸／草醯乙酸）克氏循環產能；（丙酸不足）→ 酮體（丙酮、乙醯乙酸、BHB）；酯化 → TAG → VLDL 輸出或堆積（脂肪肝）。</li>
+          <li><strong>周邊</strong>：乳腺用 NEFA 做乳脂；心、肌、腎、乳腺、腸用酮體。</li>
+          <li><strong>結果</strong>：酮症（BHB ↑）、脂肪肝（NEFA ↑、肝切片）；再延伸到免疫抑制、LDA、胎衣滯留（見 <a href="week13_牛雌性生殖道疾病.html#section-postpartum">week13 產後併發症關係圖</a>）。</li>
+        </ol>
+        <h4>2. 期中考古答案要點</h4>
+        <ol>
+          <li>學長姐版本的答案要點見 <a href="期中考古.html#section-xu-ans">期中考古・許凱程答案要點</a>。</li>
+        </ol>
+      </details>
+      <footer class="note-footer">資料來源：《反芻動物疾病學》課程講義〈Diseases of Dairy Cattle〉<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=19">p.19–24</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- KETOSIS -->
+    <div class="section" id="section-ketosis">
+      <div class="section-head"><div class="section-num">10</div><h2>酮症與脂肪肝 Ketosis &amp; Fatty Liver（Fat Cow Syndrome）</h2></div>
+      <h3>酮症 Ketosis<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>脂質動員的結果</strong>：牛處於能量負平衡的代謝症候群；名稱來自脂肪酸代謝的水溶性副產物<strong>酮體</strong>（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=25">p.25</a>）。</li>
+        <li>酮體（特別是<strong>丙酮</strong>）會揮發 → 呼氣、乳汁、尿液有<strong>甜味（sweetish）</strong>。</li>
+        <li>症狀：沉鬱、<strong>凝視表情</strong>、體重快速下降、<strong>乳量下降</strong>、<strong>便秘、糞便覆黏液</strong>、運動失調、部分麻痺；少數牛<strong>非常興奮</strong>（補充：神經型）。</li>
+        <li>一般牛群約影響 <strong>15%</strong> 產後早期乳牛（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=26">p.26</a>）。</li>
+        <li>瘤胃發酵產生的 VFA（乙酸、丙酸、丁酸）提供反芻獸 <strong>40–70%</strong> 的能量需求；其中<strong>丙酸</strong>對預防酮症最重要，高能量飼料促進丙酸生成；<strong>丁酸增加不好</strong>，因為丁酸是酮體的潛在來源。</li>
+      </ul>
+      <h3>脂肪肝／過肥牛症候群 Fatty Liver / Fat Cow Syndrome<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>過肥牛症候群可視為<strong>酮症的一種</strong>（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=27">p.27</a>）。</li>
+        <li>啟動：分娩時<strong>生長激素：胰島素比值高</strong> → 刺激脂肪組織動員 NEFA 供泌乳。</li>
+        <li>脂肪組織<strong>停止脂質生成</strong>，對脂解訊號（如 <strong>epinephrine</strong>）更敏感；產生<strong>胰島素阻抗</strong>，能量全部用於產乳。</li>
+        <li>緊迫與營養管理不良 → 自願 DMI 下降、產後 NEFA 大增 → NEFA 主要被肝臟吸收（三個去向見上一節）。</li>
+        <li><strong>確診：肝臟切片</strong>；血中 <strong>BHB 與 NEFA</strong> 可看出脂肪動員的程度（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=28">p.28</a>）。</li>
+      </ul>
+      <div class="figure"><img src="img/week12_乳牛疾病/dairy_p028.jpg" alt="剖檢的脂肪肝：肝臟腫大、顏色變黃、邊緣變圓鈍。" loading="lazy"><div class="figure-caption">剖檢的脂肪肝：肝臟腫大、顏色變黃、邊緣變圓鈍。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=28">p.28</a></div></div>
+      <p style="font-size:.9em; color:var(--fg-muted);">補充：酮症治療常見為 50% 葡萄糖 IV、口服丙二醇（propylene glycol，PO）、糖皮質類固醇（促進糖質新生）；這些講義沒有寫，但國考常考（第 15 節）。</p>
+      <footer class="note-footer">資料來源：《反芻動物疾病學》課程講義〈Diseases of Dairy Cattle〉<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=25">p.25–28</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- ACIDOSIS -->
+    <div class="section" id="section-acidosis">
+      <div class="section-head"><div class="section-num">11</div><h2>瘤胃酸中毒 Ruminal Acidosis（許凱程版本）</h2></div>
+      <ul>
+        <li>SARA 與急性瘤胃酸中毒（ARA）在乳牛場<strong>非常常見</strong>（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=29">p.29</a>）。</li>
+        <li>高風險：<strong>泌乳早期</strong>牛、<strong>穀物攝取高</strong>的牛。</li>
+        <li><strong>理想瘤胃 pH 6.0–6.4</strong>；<strong>急性酸中毒 pH ≤ 5.0</strong>。</li>
+        <li>症狀：<strong>乳脂低</strong>、食慾與採食量低、下痢、呼吸加速、流涎、沉鬱、嗜睡、跛行、可能死亡。</li>
+        <li>牛群篩檢：<strong>乳脂測試</strong>；<strong>總乳（bulk）乳脂不準</strong>，要做<strong>個別牛乳脂</strong>（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=30">p.30</a>）。</li>
+        <li><strong>亞臨床酸中毒最好的診斷是測瘤胃 pH</strong>：胃管或瘤胃穿刺採樣。</li>
+        <li>預防：① 增加飼料中<strong>粗料比例</strong>；② 減少<strong>澱粉</strong>（玉米、小麥、大麥）。</li>
+      </ul>
+      <div class="alert alert-warn"><div class="alert-label">注意：pH 數字與期中考古</div><p>2022 期中考填空「Optimal ruminal pH should range between ＿＿. Acute acidosis ... (≤ ＿＿)」就是講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=29">p.29</a> 這一句，答案<strong>6.0–6.4 與 5.0</strong>。期中考古頁原本標「⚠ 待確認」（學長姐共筆 6–6.4 vs 臨床檢查講義 6.5–6.8），現在可依本講義確認。機轉與 pH 切點各來源比較見 <a href="week09_非傳染性腸胃道疾病.html#section-sara">week09 SARA</a> 與 <a href="../../國考/專題/瘤胃pH與酸中毒.html">國考專題</a>。</p></div>
+      <footer class="note-footer">資料來源：《反芻動物疾病學》課程講義〈Diseases of Dairy Cattle〉<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=29">p.29–30</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- DA -->
+    <div class="section" id="section-da">
+      <div class="section-head"><div class="section-num">12</div><h2>皺胃移位 Displaced Abomasum</h2></div>
+      <ul>
+        <li><strong>幾乎只發生在乳牛</strong>。皺胃充滿氣體、液體或兩者 → 移到不正常位置；通常往<strong>左上</strong>，停在<strong>瘤胃與左腹壁之間</strong> → <strong>皺胃左方移位（LDA）</strong>（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=32">p.32</a>）。</li>
+        <li>LDA 通常在<strong>泌乳前 6 週</strong>。</li>
+        <li><strong>乾乳末期與產後高精料</strong>增加發生率。</li>
+        <li>症狀<strong>類似酮症</strong>：不吃或間歇性吃、排便少、乳量降 <strong>30–50%</strong> →「<strong>off feed and down on milk</strong>」。</li>
+        <li>較少見的往右側（RDA）。ping 位置與 RDA 扭轉見 <a href="week09_非傳染性腸胃道疾病.html#section-pe">week09</a>。</li>
+      </ul>
+      <div class="figure"><img src="img/week12_乳牛疾病/dairy_p031.jpg" alt="皺胃移位章節首頁的牛體模型（左右兩側觀；講義未加文字說明）。" loading="lazy"><div class="figure-caption">皺胃移位章節首頁的牛體模型（左右兩側觀；講義未加文字說明）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=31">p.31</a></div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>病因（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=33">p.33</a>）：多因子，主因＝<strong>皺胃運動低下＋產氣</strong></th></tr></thead>
+          <tbody>
+            <tr><td>皺胃運動低下：<strong>低血鈣</strong>；乳房炎／子宮炎 → <strong>內毒素血症</strong>＋瘤胃充盈下降；<strong>高精料低粗料</strong>（VFA ↑）</td></tr>
+            <tr><td>上述飼料也使<strong>產氣增加</strong></td></tr>
+            <tr><td>分娩前器官與胎兒位置改變</td></tr>
+            <tr><td>遺傳傾向：<strong>體深的牛</strong>（deep-bodied cows）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="note-footer">資料來源：《反芻動物疾病學》課程講義〈Diseases of Dairy Cattle〉<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=31">p.31–33</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- RP -->
+    <div class="section" id="section-rp">
+      <div class="section-head"><div class="section-num">13</div><h2>胎衣滯留 Retained Placenta</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:18%;">項目</th><th>講義（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=34">p.34–35</a>）</th></tr></thead>
+          <tbody>
+            <tr><td>正常</td><td>產後 <strong>8–12 小時</strong>排出</td></tr>
+            <tr><td>目標</td><td>管理良好可控制在 <strong>&lt; 10%</strong></td></tr>
+            <tr><td>後果</td><td>影響之後的繁殖力；子宮復舊慢、子宮腔內有<strong>死亡胎盤組織與血液</strong>（細菌的豐富培養基）→ 很容易<strong>子宮炎</strong></td></tr>
+            <tr><td>原因</td><td><strong>子宮感染</strong>（有無流產或死產）、<strong>雙胞胎（主要原因）</strong>、<strong>低血鈣</strong>、<strong>熱緊迫</strong>、<strong>難產</strong>、<strong>化學引產（尤其皮質類固醇）</strong>、其他產前後代謝症候群</td></tr>
+            <tr><td>預防</td><td>分娩前、中、後維持健康適當體態：<strong>45–60 天乾乳期</strong>的均衡乾乳飼料、每天運動、乾淨乾燥舒適的產房、分娩衛生</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="note-footer">資料來源：《反芻動物疾病學》課程講義〈Diseases of Dairy Cattle〉<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=34">p.34–35</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- THEORY -->
+    <div class="section" id="section-theory">
+      <div class="section-head"><div class="section-num">14</div><h2>營養觀念：木桶理論與齒輪理論</h2></div>
+      <p class="section-desc">講義附錄（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=38">p.38–43</a>）：預防代謝病的營養思考方式。</p>
+      <h3>木桶理論 Barrel Theory<span class="lv lv-know">理解</span></h3>
+      <ul>
+        <li>木桶代表動物的營養狀態；每塊木板是一種營養素（水、能量、蛋白、ADF、NDF、有效纖維、礦物質、維生素…）。產量受<strong>最短的那塊木板</strong>限制（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=39">p.39–40</a>）。</li>
+        <li><strong>足夠的蛋白質與能量是健康瘤胃的關鍵</strong>；圖例中最短的是蛋白質，補足蛋白與能量之後，<strong>磷</strong>可能變成限制因子。</li>
+        <li>例：牧草只提供 <strong>10 MJ ME/kg DM</strong>，不補能量，牛永遠無法發揮最大產能（圖中能量需求 200 MJ ME/天，牧草只提供 13 kg × 12 ＝ 156 MJ，缺 44 MJ）。</li>
+      </ul>
+      <div class="figure"><img src="img/week12_乳牛疾病/dairy_p038.jpg" alt="木桶理論：最短的木板（蛋白質）決定產量；右為「找出營養缺口」：能量需求 200 MJ ME/天、牧草提供 156 MJ，" loading="lazy"><div class="figure-caption">木桶理論：最短的木板（蛋白質）決定產量；右為「找出營養缺口」：能量需求 200 MJ ME/天、牧草提供 156 MJ，能量缺 44 MJ。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=38">p.38</a></div></div>
+      <h3>齒輪理論 Wheel Theory<span class="lv lv-know">理解</span></h3>
+      <ul>
+        <li><strong>瘤胃內碳水化合物與蛋白質的釋放要同步</strong>（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=41">p.41</a>）：可發酵碳水化合物（大齒輪）＋可降解蛋白（小齒輪）→ 微生物蛋白。</li>
+        <li>圖中數字：<strong>VFA 提供 60–70% 能量需求</strong>；<strong>微生物蛋白提供 50–80% 可吸收蛋白需求</strong>（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=41">p.41</a>）。補充：<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=26">p.26</a> 寫 VFA 提供 40–70%，兩頁數字範圍不同。</li>
+        <li>蛋白 → 胜肽與胺基酸 → 微生物細胞 → 微生物蛋白（過多 → 氨）；纖維、澱粉、糖 → 單糖 → VFA（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=43">p.43</a>，Nocek &amp; Russell 1988）。蛋白質代謝細節見 <a href="../../國考/專題/瘤胃蛋白質與氮代謝.html">國考專題</a>。</li>
+      </ul>
+      <div class="figure"><img src="img/week12_乳牛疾病/dairy_p041.jpg" alt="齒輪理論：瘤胃內碳水化合物與蛋白質釋放要同步；VFA 提供 60–70% 能量需求、微生物蛋白提供 50–80% 可吸收" loading="lazy"><div class="figure-caption">齒輪理論：瘤胃內碳水化合物與蛋白質釋放要同步；VFA 提供 60–70% 能量需求、微生物蛋白提供 50–80% 可吸收蛋白需求。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=41">p.41</a></div></div>
+      <h3>VFA 的來源與用途<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>VFA（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=42">p.42</a>）</th><th>主要來源</th><th>重要性</th></tr></thead>
+          <tbody>
+            <tr><td><strong>乙酸</strong> Acetate</td><td>主要來自<strong>纖維素</strong></td><td><strong>乳脂合成</strong></td></tr>
+            <tr><td><strong>丙酸</strong> Propionate</td><td>主要來自<strong>澱粉</strong></td><td><strong>產生葡萄糖</strong>（糖質新生）</td></tr>
+            <tr><td><strong>丁酸</strong> Butyrate</td><td>主要由<strong>乙酸</strong>衍生</td><td>以<strong>酮體</strong>形式作為能量來源</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="figure"><img src="img/week12_乳牛疾病/dairy_p042.jpg" alt="瘤胃碳水化合物發酵路徑：纖維素、半纖維素、澱粉、糖、果膠 → 葡萄糖 → 丙酮酸 → 乙酸、丙酸、丁酸、乳酸、甲酸、甲烷" loading="lazy"><div class="figure-caption">瘤胃碳水化合物發酵路徑：纖維素、半纖維素、澱粉、糖、果膠 → 葡萄糖 → 丙酮酸 → 乙酸、丙酸、丁酸、乳酸、甲酸、甲烷。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=42">p.42</a></div></div>
+      <p style="font-size:.9em; color:var(--fg-muted);">VFA 詳細整理見 <a href="week01_乳牛營養與飼養管理.html#section-vfa">乳牛營養頁 VFA 節</a>。</p>
+      <footer class="note-footer">資料來源：《反芻動物疾病學》課程講義〈Diseases of Dairy Cattle〉<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=38">p.38–43</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- GUOKAO -->
+    <div class="section" id="section-guokao">
+      <div class="section-head"><div class="section-num">15</div><h2>相關國考題（普通疾病學、實驗診斷學、藥理學、病理學）</h2></div>
+      <p class="section-desc">取自本站六科國考題庫（97–115 年）中與本講義主題相關、且講義或本站筆記能解釋的題目。詳解為本站整理，<strong>非官方</strong>。</p>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">國考 普通疾病 114-2 #14</span>
+        <div class="quiz-q">有關乳牛發生乳熱症之敘述，下列何者最適當？</div>
+        <ul class="quiz-options"><li>(A) 母牛最常發生於分娩前</li><li>(B) 本症常發生在 3～5 產次且低泌乳量之牛隻</li><li>(C) 大多發生在分娩後 48 小時內</li><li>(D) 病牛常見精神正常，前軀正常但後軀無力而無法站立</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">官方答案：(C)</div><p class="quiz-explain">講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=14">p.14</a>：分娩前 24 小時到產後 72 小時，絕大多數在產後早期。(A) 錯，主要在產後。(B) 錯，好發於老牛與<strong>高</strong>泌乳量（鈣需求大）。(D) 描述較像倒牛或神經麻痺；乳熱多有意識沉鬱（補充）。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">國考 普通疾病 102-1 #47</span>
+        <div class="quiz-q">乳牛分娩後容易發生低血鈣症，其原因多與乾乳期飼糧有關，下列那一種飼糧中的離子與低血鈣症關係最密切？</div>
+        <ul class="quiz-options"><li>(A) 鎂</li><li>(B) 鉀</li><li>(C) 鋁</li><li>(D) 磷</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">官方答案：(B)</div><p class="quiz-explain">講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=15">p.15</a>：產前牧草鉀高「不論鈣攝取多少」都會增加乳熱。機轉：高鉀 → 高 DCAD → 輕度代謝性鹼中毒 → 組織對副甲狀腺素反應下降（<a href="week01_轉換期低血鈣與DCAD.html#section-dcad">week01 DCAD</a>）。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">國考 普通疾病 112-2 #78</span>
+        <div class="quiz-q">有關於母牛發生產後低血鈣症，下列何項敘述最為正確？</div>
+        <ul class="quiz-options"><li>(A) 正常牛血鈣濃度平均約為 6.3 mg/dL</li><li>(B) 分娩後兩天完全不榨乳可作為預防或治療</li><li>(C) 乾乳期給低鈣飼糧可作為預防方法</li><li>(D) 產前 3 週餵食高陽離子飼糧可作為預防方法</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">官方答案：(C)</div><p class="quiz-explain">乾乳期低鈣使副甲狀腺提早「啟動」，分娩時動員骨鈣較快（補充）。(A) 正常約 8.5–10 mg/dL，6.3 已是低血鈣。(B) 完全不擠乳會增加乳房炎風險，不是建議做法。(D) 應為<strong>陰</strong>離子（講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=15">p.15</a> 陰離子鹽）。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">國考 實驗診斷 108-1 #32</span>
+        <div class="quiz-q">關於牛的乳熱，下列敘述何者正確？</div>
+        <ul class="quiz-options"><li>(A) 血液相呈現低血鈣、高血磷</li><li>(B) 因攝入的磷量不足造成維生素 D 活性不足</li><li>(C) 血液相呈現高血鈣、高血磷</li><li>(D) 血液相呈現低血鈣、低血磷</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">官方答案：(D)</div><p class="quiz-explain">乳熱典型為低血鈣合併低血磷（補充：副甲狀腺素上升使磷由尿排出，加上採食減少）。講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=13">p.13</a> 只寫血鈣下降。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">國考 普通疾病 114-2 #72</span>
+        <div class="quiz-q">治療一頭體重約 500 公斤的乳牛發生產後低血鈣的乳熱症狀時，靜脈輸液應含多少公克的鈣？</div>
+        <ul class="quiz-options"><li>(A) 2～6</li><li>(B) 80～120</li><li>(C) 8～13</li><li>(D) 30～36</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">官方答案：(C)</div><p class="quiz-explain">講義沒有劑量。教科書常用每 100 kg 體重約 2 g 鈣（113-2 #15 即考此數字），500 kg ≈ 10 g，落在 8–13 g。換算：23% 葡萄糖酸鈣每 500 mL 約含 10.7 g 鈣（補充），IV 緩慢給予並監測心臟。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">國考 普通疾病 103-1 #4</span>
+        <div class="quiz-q">牛採食土壤中含有下列何種礦物質過高之牧草時，容易引起牛隻的青草痙攣症？</div>
+        <ul class="quiz-options"><li>(A) 鈉</li><li>(B) 鎂</li><li>(C) 鉀</li><li>(D) 銅</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">官方答案：(C)</div><p class="quiz-explain">講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=16">p.16</a>：鉀是干擾瘤胃吸收鎂最重要的因素（&gt; 3.5% DM）。藥理 100-2 #47、109-2 #48 問「缺乏何者」答案是鎂；112-2 #16 問「氮過高妨害何種離子吸收」答案也是鎂（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=17">p.17</a> 氮肥、鉀肥降低牧草鎂）。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">國考 普通疾病 101-2 #49</span>
+        <div class="quiz-q">乳牛分娩前可以檢測血清中何種物質以預測該牛分娩後酮病（ketosis）的發生？</div>
+        <ul class="quiz-options"><li>(A) 葡萄糖</li><li>(B) 三酸甘油脂</li><li>(C) 膽固醇</li><li>(D) 非脂化游離脂肪酸</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">官方答案：(D)</div><p class="quiz-explain">講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=23">p.23</a>：NEB 時脂肪動員使 NEFA 上升，是酮體與脂肪肝的上游。補充：產前看 NEFA、產後看 BHB 是常用的監測方式。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">國考 普通疾病 104-2 #12</span>
+        <div class="quiz-q">牛酮病時會有那些變化？①血糖下降 ②尿中酮體升高 ③肝臟肝醣上升 ④血糖上升 ⑤肝臟肝醣下降</div>
+        <ul class="quiz-options"><li>(A) ①②③</li><li>(B) ②③④</li><li>(C) ③④⑤</li><li>(D) ①②⑤</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">官方答案：(D)</div><p class="quiz-explain">能量不足 → 低血糖、肝醣耗竭、脂肪動員 → 酮體上升（講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=20">p.20</a>、<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=25">p.25</a>）。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">國考 普通疾病 115-2 #15</span>
+        <div class="quiz-q">乳牛發生酮病時，臨床上可經口給予何種物質，以增加肝臟葡萄糖前驅物產生熱能？</div>
+        <ul class="quiz-options"><li>(A) 乙二醇</li><li>(B) 丙二醇</li><li>(C) 丁二醇</li><li>(D) 戊二醇</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">官方答案：(B)</div><p class="quiz-explain">丙二醇 PO 在瘤胃／肝臟轉為丙酸路徑的糖質新生前驅物，呼應講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=26">p.26</a>「丙酸對預防酮症最重要」。(A) 乙二醇是防凍劑，有毒（補充）。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">國考 普通疾病 108-1 #6</span>
+        <div class="quiz-q">妊娠期過度肥胖牛在分娩後最易發生下列何種疾病？</div>
+        <ul class="quiz-options"><li>(A) 低血鎂症</li><li>(B) 低血磷症</li><li>(C) 脂肪肝症候群</li><li>(D) 白肌病</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">官方答案：(C)</div><p class="quiz-explain">講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=27">p.27</a>：過肥牛症候群／脂肪肝；<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=10">p.10</a> 也寫太胖的牛產後問題多（胎衣滯留、子宮炎、卵巢囊腫）。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">國考 病理 115-2 #50</span>
+        <div class="quiz-q">關於牛第四胃異位，何者錯誤？</div>
+        <ul class="quiz-options"><li>(A) 可能與過食精料或產後 6 週內泌乳期低血鈣有關</li><li>(B) 常會導致繼發性代謝性酸血症</li><li>(C) 臨床上可能會出現酮尿症</li><li>(D) 異位發生機率左側較右側多</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">官方答案：(B)</div><p class="quiz-explain">皺胃異位造成 HCl 滯留與逆流 → <strong>低氯低鉀代謝性鹼中毒</strong>（<a href="week09_非傳染性腸胃道疾病.html#section-hardware">week09</a> 的機轉），不是酸血症。(A)(D) 對應講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=32">p.32–33</a>；(C) 症狀類似酮症、常併發酮症。普通疾病 114-2 #6「LDA 常伴有低血氯」答案 (A) 也是同一機轉。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">國考 普通疾病 102-1 #11</span>
+        <div class="quiz-q">下列何者為牛皺胃左側異位（LDA）之最有效治療方法？</div>
+        <ul class="quiz-options"><li>(A) 口服 monensin 以減少 β-hydroxybutyrate 之量</li><li>(B) 口服 propylene glycol</li><li>(C) 牛體回轉法（rolling the cow）</li><li>(D) 外科手術整復固定法</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">官方答案：(D)</div><p class="quiz-explain">講義沒寫治療。補充：滾牛法復發率高；手術（右腰旁窩大網膜固定、左側皺胃固定等）最確實。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">國考 普通疾病 111-2 #77</span>
+        <div class="quiz-q">下列何項前置因子最容易使乳牛發生產後胎衣滯留？</div>
+        <ul class="quiz-options"><li>(A) 母牛有蹄病</li><li>(B) 分娩前體重過重的經產牛</li><li>(C) 懷雙胞胎分娩的牛隻</li><li>(D) 分娩前體重過輕的女牛</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">官方答案：(C)</div><p class="quiz-explain">講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=35">p.35</a>：twinning（a big one）。過胖（B）也是危險因子（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=10">p.10</a>），但講義特別強調雙胞胎。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">國考 普通疾病 115-2 #73</span>
+        <div class="quiz-q">關於胎衣滯留（retained placenta／fetal membrane）的敘述，下列何者最不適當？</div>
+        <ul class="quiz-options"><li>(A) 犬、貓不可能有胎衣滯留的問題</li><li>(B) 牛胎衣滯留處置時可以給予催產素（oxytocin）輔助子宮收縮</li><li>(C) 牛胎衣滯留較常出現在非懷孕子宮角（non-gravid uterine horn）</li><li>(D) 牛胎衣滯留的定義為分娩結束後 12～24 小時內胎衣沒有完全排出</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">官方答案：(A)</div><p class="quiz-explain">犬貓也會胎衣滯留（補充）。(D) 定義與講義「應在 8–12 小時排出」一致（超過 12–24 小時即為滯留）。(C) 為官方認可的敘述（補充，講義未提）。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">國考 普通疾病 111-2 #25</span>
+        <div class="quiz-q">蹄底潰瘍指的是蹄底部角質缺損露出真皮層，接著可能會有細菌二次感染而引起化膿性蹄葉炎，母牛最好發於那個部位？</div>
+        <ul class="quiz-options"><li>(A) 前肢內側蹄</li><li>(B) 前肢外側蹄</li><li>(C) 後肢內側蹄</li><li>(D) 後肢外側蹄</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">官方答案：(D)</div><p class="quiz-explain">講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=7">p.7</a>：pelvic limbs, particularly the lateral claw。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">國考 普通疾病 105-2 #13</span>
+        <div class="quiz-q">乳牛若食入大量可以高度醱酵、富有碳水化合物的飼料，瘤胃內下列何種物質會因產生過多而誘發瘤胃過酸症？</div>
+        <ul class="quiz-options"><li>(A) 碳酸</li><li>(B) 磷酸</li><li>(C) 乳酸</li><li>(D) 丙酸</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">官方答案：(C)</div><p class="quiz-explain">急性瘤胃酸中毒是乳酸（<em>S. bovis</em>，week09 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=10">p.10</a>）。注意本講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=13">p.13</a> 寫酸中毒與「乙酸、丙酸、丁酸」增加有關——那是 SARA 的 VFA 累積；急性型的主角是乳酸。</p></details>
+      </div>
+      <p style="font-size:.9em; color:var(--fg-muted);">其他相關題（題號供查詢）：酮症治療 103-1 #40、112-2 #17、102-1 #4、114-2 #13（糖皮質類固醇＝糖質新生）；過肥牛 98-2 #18、110-2 #8、113-2 #10；蹄葉炎 97-1 #16、105-1 #17（台灣以食因性為主）、106-2 #14；乳熱 99-1 #15、101-2 #48（血鈣 &lt; 7 mg/dL 出現症狀）、113-2 #15；胎衣滯留 97-2 #33、109-1 #37、107-1 #13。可在 <a href="../../國考/練習/index.html">國考練習系統</a>搜尋。</p>
+      <footer class="note-footer">資料來源：考選部專技高考獸醫普通疾病學、實驗診斷學、病理學歷屆試題（本站題庫）；詳解為本站整理。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- EXAM -->
+    <div class="section" id="section-exam">
+      <div class="section-head"><div class="section-num">16</div><h2>考試方向（推測）</h2></div>
+      <p class="section-desc">許凱程老師考古率高；以下是期中考古與本講義直接對應的題型。</p>
+      <ul>
+        <li><strong>英文填空</strong>（2022 題型）：Big FOUR 與三大傳染病；5 項 metabolic disorders；10 種乳房炎菌填 C 或 E；optimal ruminal pH 6.0–6.4、acute ≤ 5.0；frothy／free-gas bloat 與區分（插胃管，week09）。</li>
+        <li><strong>申論</strong>（105 年 20%）：NEB → NEFA → 代謝疾病的致病機轉，畫圖說明（第 9 節 Note 的元素清單）。</li>
+        <li><strong>簡答</strong>：乳熱發生時間、發生率、預防三點；青草痙攣的鉀與治療；LDA 時間、症狀、病因；胎衣滯留定義、原因、預防；BCS 2.5 與 3.5。</li>
+      </ul>
+      <footer class="note-footer">本節為個人推測，不代表實際考題。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="section" id="section-quiz">
+      <div class="section-head"><div class="section-num">17</div><h2>練習題</h2></div>
+      <p class="section-desc">先自己寫，再點開核對。</p>
+      <div class="quiz-item"><span class="quiz-type quiz-type-saq">簡答題（英文填空）</span>
+        <div class="quiz-q">Q1. The Big FOUR in dairy cattle: ＿＿, ＿＿, ＿＿, ＿＿. Three important infections: ＿＿, ＿＿, ＿＿.</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">mastitis; lameness; fertility; metabolic diseases。Tuberculosis; Johne's; Bovine Ephemeral Fever（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=2">p.2</a>）。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-saq">簡答題（英文填空）</span>
+        <div class="quiz-q">Q2. 將下列乳房炎病原標 C（contagious）或 E（environmental）：<em>S. agalactiae</em>、<em>E. coli</em>、<em>S. aureus</em>、<em>S. uberis</em>、<em>Mycoplasma</em>、<em>Klebsiella</em>、<em>C. bovis</em>、<em>S. dysgalactiae</em>、<em>Pseudomonas</em>、<em>Proteus</em>。</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">C：<em>S. agalactiae</em>、<em>S. aureus</em>、<em>Mycoplasma</em>、<em>C. bovis</em>。E：<em>E. coli</em>、<em>S. uberis</em>、<em>Klebsiella</em>、<em>S. dysgalactiae</em>（依本講義）、<em>Pseudomonas</em>、<em>Proteus</em>（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=5">p.5</a>）。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-saq">簡答題</span>
+        <div class="quiz-q">Q3. 列出 5 項產後第一個月常見的代謝疾病，並寫出酮症、脂肪肝、酸中毒、乳熱各自對應的生化指標。</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">12 項任選 5：SARA／ARA、蹄葉炎、酮症、脂肪肝、LDA、乳熱、倒牛、胎衣滯留、肝膿瘍、子宮炎、乳房炎、鼓脹（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=12">p.12</a>）。酮症＝BHBA ↑；脂肪肝＝NEFA ↑並堆積於肝；酸中毒＝瘤胃有機酸 ↑、pH ↓；乳熱＝血鈣 ↓（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=13">p.13</a>）。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q4. 依許凱程講義，理想瘤胃 pH 與急性酸中毒的 pH 是？</div>
+        <ul class="quiz-options"><li>(A) 6.5–6.8；&lt; 5.5</li><li>(B) 6.0–6.4；≤ 5.0</li><li>(C) 7.0–7.4；&lt; 6.0</li><li>(D) 5.5–6.0；≤ 4.5</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain"><a class="pdf-link" href="pdf/乳牛疾病.pdf#page=29">p.29</a>。(A) 是臨床檢查講義（李國華）的理想 pH 與 Nocek 圖的急性切點，混用會錯。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q5. 反芻獸發生酮症的關鍵原因是肝臟缺乏哪一種 VFA 來完全氧化 NEFA 產生的乙醯？</div>
+        <ul class="quiz-options"><li>(A) 乙酸</li><li>(B) 丙酸</li><li>(C) 丁酸</li><li>(D) 乳酸</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain"><a class="pdf-link" href="pdf/乳牛疾病.pdf#page=20">p.20</a>、<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=26">p.26</a>：丙酸不夠 → 乙醯堆積 → 酮體；丁酸反而是酮體來源。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-tf">是非題</span>
+        <div class="quiz-q">Q6. 脂肪肝的形成，是因為脂肪組織動員的脂肪酸超過肝臟以 VLDL 輸出或燃燒的能力，三酸甘油酯堆積在肝臟；確診靠肝臟切片。</div>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：對</div><p class="quiz-explain"><a class="pdf-link" href="pdf/乳牛疾病.pdf#page=23">p.23</a>、<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=28">p.28</a>。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q7. 關於乳熱，下列何者「不」符合講義？</div>
+        <ul class="quiz-options"><li>(A) 好發於分娩前 24 小時到產後 72 小時</li><li>(B) 成母牛群年發生率約 8%</li><li>(C) 頭胎牛最常見</li><li>(D) 產前飼料鉀要低、可補陰離子鹽</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain"><a class="pdf-link" href="pdf/乳牛疾病.pdf#page=14">p.14</a>：多見於老牛，通常在第一胎之後。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q8. 一群高泌乳牛在施過鉀肥的嫩草地放牧，有一頭被發現死在草地，口鼻有泡沫、周圍地面有划動痕跡。最可能的原因與急救？</div>
+        <ul class="quiz-options"><li>(A) 乳熱；口服鈣</li><li>(B) 青草痙攣（低血鎂）；IV 鎂並同時給鈣</li><li>(C) 酮症；口服丙二醇</li><li>(D) 瘤胃鼓脹；套管針</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain"><a class="pdf-link" href="pdf/乳牛疾病.pdf#page=16">p.16–18</a>：鉀干擾鎂吸收；急症要 IV 鎂，同時給鈣控制心臟異常；80% 一次治療恢復。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q9. 乳牛皺胃左方移位通常發生在？其乳量約下降多少？</div>
+        <ul class="quiz-options"><li>(A) 乾乳期；10%</li><li>(B) 泌乳前 6 週；30–50%</li><li>(C) 泌乳中期；70–90%</li><li>(D) 產前 2 週；不影響乳量</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain"><a class="pdf-link" href="pdf/乳牛疾病.pdf#page=32">p.32</a>。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-saq">簡答題</span>
+        <div class="quiz-q">Q10. 寫出 LDA 的病因（皺胃運動低下的原因至少三項，另寫兩項其他因素）。</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">運動低下：低血鈣；乳房炎或子宮炎的內毒素血症與瘤胃充盈下降；高精料低粗料（VFA ↑，同時產氣增加）。其他：分娩前器官與胎兒位置改變；遺傳（體深的牛）（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=33">p.33</a>）。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q11. 胎衣正常應在產後多久排出？講義認為管理良好時發生率應控制在多少？</div>
+        <ul class="quiz-options"><li>(A) 1–2 小時；&lt; 1%</li><li>(B) 8–12 小時；&lt; 10%</li><li>(C) 24–48 小時；&lt; 20%</li><li>(D) 72 小時；&lt; 30%</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain"><a class="pdf-link" href="pdf/乳牛疾病.pdf#page=34">p.34</a>。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q12. 依講義，判斷牛群是否有亞臨床瘤胃酸中毒，下列何者最好？</div>
+        <ul class="quiz-options"><li>(A) 總乳乳脂（bulk tank）</li><li>(B) 個別牛乳脂</li><li>(C) 測瘤胃液 pH</li><li>(D) 糞便 pH</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain"><a class="pdf-link" href="pdf/乳牛疾病.pdf#page=30">p.30</a>：最好的是測瘤胃 pH（胃管或瘤胃穿刺）；乳脂篩檢要用個別牛，總乳不準。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q13. 下列 VFA 與用途的配對何者正確？</div>
+        <ul class="quiz-options"><li>(A) 乙酸：產生葡萄糖</li><li>(B) 丙酸：乳脂合成</li><li>(C) 丁酸：主要由乙酸衍生，以酮體形式供能</li><li>(D) 丙酸：主要來自纖維素</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain"><a class="pdf-link" href="pdf/乳牛疾病.pdf#page=42">p.42</a>：乙酸（纖維素）→ 乳脂；丙酸（澱粉）→ 葡萄糖；丁酸（由乙酸衍生）→ 酮體供能。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-vignette">臨床情境題</span>
+        <div class="quiz-q">Q14.【臨床情境】一頭 BCS 4.5 的經產荷蘭牛，產下雙胞胎後 2 天，胎衣仍掛在陰門外；產後第 10 天食慾時好時壞、乳量比預期少 40%、排便少、呼氣有甜味。請問：(1) 胎衣滯留的危險因子？(2) 第 10 天最可能的兩個問題？要驗什麼？(3) 用 NEB 機轉解釋她為什麼高風險。(4) 若左側最後幾根肋骨區聽到 ping，診斷與酸鹼預期？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain"><strong>(1)</strong> 雙胞胎（主要）、過胖（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=10">p.10</a>、<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=35">p.35</a>）；也要考慮低血鈣、難產。<br><strong>(2)</strong> 酮症（甜味、乳量降、便秘）與 LDA（off feed and down on milk，症狀類似酮症）（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=25">p.25</a>、<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=32">p.32</a>）；驗血或乳中 BHB、NEFA，叩診聽 ping。<br><strong>(3)</strong> 過胖 → 產後 DMI 更低、脂肪動員更多 → NEFA 大量進肝 → 丙酸不足時生成酮體、超過 VLDL 輸出能力時堆積成脂肪肝（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=20">p.20–23</a>、<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=27">p.27</a>）。<br><strong>(4)</strong> LDA（week09 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=3">p.3</a>）；皺胃 HCl 滯留 → 低氯低鉀代謝性鹼中毒（國考 115-2 #50、114-2 #6）。</p></details>
+      </div>
+      <footer class="note-footer">練習題依本講義內容自擬，非考古題。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  abstract: '大方向與重點摘要',
+  big4: '四大疾病與三大傳染病',
+  mastitis: '乳房炎（摘要）',
+  lameness: '跛行與蹄葉炎',
+  fertility: '繁殖障礙',
+  metabolic: '代謝疾病清單',
+  milkfever: '乳熱',
+  tetany: '青草痙攣',
+  neb: 'NEB 生化機轉',
+  ketosis: '酮症與脂肪肝',
+  acidosis: '瘤胃酸中毒',
+  da: '皺胃移位',
+  rp: '胎衣滯留',
+  theory: '木桶與齒輪理論',
+  guokao: '相關國考題',
+  exam: '考試方向',
+  quiz: '練習題',
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+</script>
+<div id="pdfPanel" aria-label="講義 PDF">
+  <div id="pdfDrag" title="拖曳調整寬度"></div>
+  <div class="pdfbar">
+    <strong id="pdfTitle">講義</strong>
+    <button type="button" id="pdfPrev" title="上一頁">‹</button>
+    <button type="button" id="pdfNext" title="下一頁">›</button>
+    <a id="pdfNewTab" href="#" target="_blank" rel="noopener" title="在新分頁開啟">↗</a>
+    <button type="button" id="pdfClose" title="關閉">✕</button>
+  </div>
+  <iframe id="pdfFrame" title="講義 PDF"></iframe>
+</div>
+<script>
+(function () {
+  var panel = document.getElementById('pdfPanel'), frame = document.getElementById('pdfFrame');
+  var cur = { file: '', page: 1 };
+  function show(file, page) {
+    cur.file = file; cur.page = page;
+    var url = file + '#page=' + page;
+    // 同一份 PDF 只改 #page 時 Safari 不會跳頁，先清空再載入
+    if (frame.dataset.file === file) { frame.src = 'about:blank'; setTimeout(function () { frame.src = url; }, 30); }
+    else { frame.src = url; frame.dataset.file = file; }
+    document.getElementById('pdfTitle').textContent = '講義 p.' + page;
+    document.getElementById('pdfNewTab').href = url;
+    document.body.classList.add('pdf-open');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.pdf-link, a.pdf-open-link');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    var m = a.getAttribute('href').match(/^(.*?)(?:#page=(\d+))?$/);
+    show(m[1], parseInt(m[2] || '1', 10));
+  });
+  document.getElementById('pdfClose').onclick = function () { document.body.classList.remove('pdf-open'); };
+  document.getElementById('pdfPrev').onclick = function () { if (cur.page > 1) show(cur.file, cur.page - 1); };
+  document.getElementById('pdfNext').onclick = function () { show(cur.file, cur.page + 1); };
+  var drag = document.getElementById('pdfDrag');
+  drag.addEventListener('mousedown', function (e) {
+    e.preventDefault(); document.body.classList.add('pdf-dragging');
+    function mv(ev) { var w = Math.min(Math.max(window.innerWidth - ev.clientX, 320), window.innerWidth - 360); document.documentElement.style.setProperty('--pdfw', w + 'px'); }
+    function up() { document.body.classList.remove('pdf-dragging'); removeEventListener('mousemove', mv); removeEventListener('mouseup', up);
+      try { localStorage.setItem('pdfw', getComputedStyle(document.documentElement).getPropertyValue('--pdfw')); } catch (_) {} }
+    addEventListener('mousemove', mv); addEventListener('mouseup', up);
+  });
+  try { var w = localStorage.getItem('pdfw'); if (w) document.documentElement.style.setProperty('--pdfw', w); } catch (_) {}
+})();
+</script>
+
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+
+</body>
+</html>

@@ -69,7 +69,7 @@ GROUPS = [
  ('mc', "下列何者<strong>不是</strong>瘤胃過酸除蹄葉炎與肝膿瘍外的常見影響？", ["乳脂肪含量升高","乳量下降","食慾不振、下痢","呼吸心跳加快、脫水"], 0, "瘤胃過酸 → 乳脂率<strong>下降</strong>。", "許凱程 105"),
  ('mc', "急性鼓脹中，泡沫性（frothy）與游離氣體性（free-gas）能立即區分的操作是？", ["插胃管","直腸檢查","叩診","抽血"], 0, "free-gas 插胃管後氣體噴出、立即減輕；frothy 沒辦法。", "許凱程 105、2021、2022"),
  ('mc', "游離氣體性鼓脹（free-gas bloat）的主要原因是？", ["grain overload（精料過多）；或食道阻塞、低血鈣、迷走神經性消化不良等造成無法噯氣","吃太多青綠豆科牧草","瘤胃缺乏纖維","插胃管引起"], 0, "泡沫性則與豆科青草、泡沫穩定有關。小牛喝奶沒沿食道溝走、跑到瘤胃也會。", "許凱程 105、2021"),
- ('mc', "（2022 填空）瘤胃的理想 pH 與急性酸中毒 pH，依許凱程共筆的數字是？", ["正常約 6–6.4；急性過酸 &lt; 5","正常 7.0–7.4；急性 &lt; 6","正常 4.0–5.0；急性 &lt; 3","正常 8.0–8.5；急性 &lt; 7"], 0, "本站講義寫理想 6.5–6.8；<strong>出題老師是許凱程，以他的數字為準</strong>；沒有官方答案，作答以上課為準。", "許凱程 2022（待確認）"),
+ ('mc', "（2022 填空）瘤胃的理想 pH 與急性酸中毒 pH，依許凱程講義的數字是？", ["理想 6.0–6.4；急性 ≤ 5.0","正常 7.0–7.4；急性 &lt; 6","正常 4.0–5.0；急性 &lt; 3","正常 8.0–8.5；急性 &lt; 7"], 0, "出處是許凱程期末講義〈Diseases of Dairy Cattle〉p.29 原句：optimal ruminal pH 6.0–6.4、acute acidosis ≤ 5.0。李國華臨床檢查講義的 6.5–6.8 是另一位老師的數字。", "許凱程 2022；講義 p.29"),
 ]),
 ("許凱程・乳房炎與髖關節脫臼", "108 新題：乳房炎環境型 vs 接觸型細菌；2021、2022 都考", [
  ('tf', "<em>Streptococcus agalactiae</em> 屬於接觸型（contagious）乳房炎病原。", True, "接觸型：<em>S. agalactiae</em>、<em>S. aureus</em>、<em>C. bovis</em>、<em>Mycoplasma</em>。", "許凱程 108、2021、2022"),
@@ -80,7 +80,7 @@ GROUPS = [
  ('tf', "<em>Klebsiella pneumoniae</em> 與 <em>Pseudomonas</em> 屬於接觸型乳房炎病原。", False, "屬<strong>環境型</strong>；另有 <em>Proteus</em>。", "許凱程 108、2021、2022"),
  ('mc', "牛髖關節脫臼最常發生（約 80%）的方向是？", ["cranio-dorsal","cranio-ventral","caudo-ventral","caudo-dorsal"], 0, "三方向：cranio-dorsal（最常）、cranio-ventral、caudo-ventral。", "許凱程 105、108"),
  ('mc', "哪一型髖關節脫臼可在直腸檢查時，於閉鎖孔（obturator foramen）處發現？", ["caudo-ventral","cranio-dorsal","cranio-ventral","沒有一型"], 0, "最容易診斷。", "許凱程 105、108"),
- ('mc', "產後後肢麻痹主要影響的三條周邊神經是？", ["Obturator、Sciatic、Peroneal","Femoral、Radial、Ulnar","Median、Ulnar、Radial","Vagus、Facial、Trigeminal"], 0, "神經名＝麻痹名。105 版解答寫 Tibial、Peroneal、Sciatic（tibial 是 sciatic 的分支）。", "許凱程 105、108"),
+ ('mc', "產後後肢麻痹主要影響的三條周邊神經是？", ["Obturator、Sciatic、Peroneal","Femoral、Radial、Ulnar","Median、Ulnar、Radial","Vagus、Facial、Trigeminal"], 0, "神經名＝麻痹名。期末講義〈Locomotor disorders〉p.29 紅字標的就是這三條；105 版解答寫 Tibial、Peroneal、Sciatic（tibial 是 sciatic 的分支）。", "許凱程 105、108"),
 ]),
 ("余品奐・頭頸腫脹與新生小羊", "每年換題，要真的懂；頭頸腫脹鑑別 105、106、2022 都考", [
  ('mc', "小羊 4–9 月齡頸部腫脹，屬於正常的免疫發育現象，是？", ["Thymus（milk goiter）","Thyroid（甲狀腺腫）","Wattle cyst","Salivary gland abscess"], 0, "正常現象，會自行消退；甲狀腺腫只向左右腫，milk goiter 是多發性。", "余品奐 105、106、2022"),

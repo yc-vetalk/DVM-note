@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>住院醫師筆記：專題 - Dopamine、Dobutamine 與泡藥計算 - yc._vetalk</title>
+<link rel="stylesheet" href="../assets/nav.css">
+<link rel="stylesheet" href="../assets/ah.css?v=5">
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../index.html">
+    <h1>yc._vetalk</h1>
+    <div class="subtitle">DVM Course Notes · 大一～大四</div>
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../" data-current="上群"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../index.html">網頁筆記首頁</a><span class="sep">›</span><a href="index.html">住院醫師筆記</a><span class="sep">›</span><span class="current">專題：Dopamine、Dobutamine 與泡藥計算</span>
+    </div>
+    <div class="page-head">
+      <h1 class="page-title">專題：Dopamine 還是 Dobutamine？——升壓強心藥與 CRI 泡藥計算</h1>
+      <p class="page-subtitle">低血壓時先分清楚是哪裡出問題；Dopamine、Dobutamine 作用在哪些受體、什麼時候用哪個；「Dopamine 泡 1＝2」是什麼意思、怎麼算，附可以直接輸入的計算機。</p>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">科別</div><div class="meta-value">急診與重症</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">藥理學〈腎上腺素性藥物〉；小動物重症與麻醉教科書常用劑量（見第 8 節）</div></div>
+      <div class="meta-item"><div class="meta-label">紀錄日期</div><div class="meta-value">2026-12-08</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <a class="active" onclick="showSection('overview')" id="nav-overview"><span class="nav-icon">⭐</span> 低血壓先問哪裡壞</a>
+    <a onclick="showSection('dopamine')" id="nav-dopamine"><span class="nav-icon">💉</span> Dopamine</a>
+    <a onclick="showSection('dobutamine')" id="nav-dobutamine"><span class="nav-icon">❤️</span> Dobutamine</a>
+    <a onclick="showSection('compare')" id="nav-compare"><span class="nav-icon">⚖️</span> 怎麼選</a>
+    <a onclick="showSection('math')" id="nav-math"><span class="nav-icon">🧮</span> 「1＝2」怎麼算</a>
+    <a onclick="showSection('calc')" id="nav-calc"><span class="nav-icon">🎚️</span> 泡藥計算機</a>
+    <a onclick="showSection('practice')" id="nav-practice"><span class="nav-icon">🩺</span> 給藥與監測</a>
+    <a onclick="showSection('takeaway')" id="nav-takeaway"><span class="nav-icon">💡</span> 以後看到這樣</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <div class="section" id="section-overview">
+      <div class="section-head"><div class="section-num">1</div><h2>低血壓先問：哪裡壞了</h2></div>
+      <div class="overview">
+        <div class="overview__title overview__title--kp">KEY POINTS</div>
+        <p><strong>Dobutamine 是「讓心臟用力收縮」</strong>的強心藥；<strong>Dopamine 隨劑量變身</strong>，中劑量強心、高劑量收縮血管。兩個都不是補水：<strong>血容量不夠時先補液</strong>，打這些藥只會讓心跳更快、血管更縮。</p>
+      </div>
+      <p>血壓 ≈ 心輸出量 × 血管阻力；心輸出量 ≈ 心搏量 × 心跳。所以低血壓只有三種原因：</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:24%">哪裡壞</th><th style="width:34%">常見情境</th><th>先做什麼</th></tr></thead>
+        <tbody>
+          <tr><td><strong>水不夠</strong>（前負荷不足）</td><td>脫水、出血、嘔吐腹瀉、麻醉前沒補液</td><td><strong>補液</strong>（晶體液 bolus、輸血）</td></tr>
+          <tr><td><strong>幫浦沒力</strong>（收縮力差）</td><td>擴張性心肌病、敗血症心肌抑制、麻醉藥壓抑心肌</td><td><strong>強心藥：Dobutamine</strong>（或中劑量 Dopamine）</td></tr>
+          <tr><td><strong>水管太鬆</strong>（血管擴張）</td><td>敗血性休克、過敏性休克、吸入麻醉太深、Acepromazine</td><td>減少麻醉深度；<strong>升壓藥</strong>：Norepinephrine、高劑量 Dopamine、Ephedrine、Vasopressin</td></tr>
+        </tbody>
+      </table></div>
+      <p>麻醉中最常見：吸入麻醉讓血管擴張又壓抑心肌，所以常先「降低麻醉濃度 → 補液 bolus → 還是低才上藥」。平均動脈壓（Mean Arterial Pressure, MAP）常用 &lt; 60–65 mmHg 當處理門檻。</p>
+      <p style="font-size:.9em">課程連結：藥理學〈<a href="../大三/獸醫藥理學/腎上腺素性藥物.html#section-receptors">腎上腺素受體地圖</a>〉〈<a href="../大三/獸醫藥理學/腎上腺素性藥物.html#section-catecholamines">內生性兒茶酚胺</a>〉。</p>
+    </div>
+
+    <div class="section" id="section-dopamine">
+      <div class="section-head"><div class="section-num">2</div><h2>Dopamine：劑量決定它是什麼藥</h2></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:24%">劑量（μg/kg/min，IV CRI）</th><th style="width:22%">主要受體</th><th>效果</th></tr></thead>
+        <tbody>
+          <tr><td>低：約 1–3</td><td>D1（多巴胺受體）</td><td>腎、腸繫膜血管擴張。以前叫「腎臟劑量」，但<strong>沒有證據能保護腎臟或改善急性腎損傷</strong>，現在不建議為了腎臟而打</td></tr>
+          <tr><td>中：約 5–10</td><td>β1</td><td>心收縮力↑、心跳↑ → 心輸出量↑、血壓↑</td></tr>
+          <tr><td>高：約 &gt; 10</td><td>α1</td><td>全身血管收縮 → 血壓↑，但組織灌流可能變差、心律不整風險↑</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li>劑量切點是大約的，個體差異大，要看實際反應（血壓、心跳）調整。</li>
+        <li>它也會刺激正腎上腺素釋放，所以效果混合，心跳加快和心律不整比 Dobutamine 明顯。</li>
+        <li>半衰期只有幾分鐘：要用<strong>微量輸液幫浦 CRI</strong>，停了很快就沒效果。</li>
+      </ul>
+    </div>
+
+    <div class="section" id="section-dobutamine">
+      <div class="section-head"><div class="section-num">3</div><h2>Dobutamine：純粹讓心臟更用力</h2></div>
+      <ul>
+        <li><strong>主要作用在 β1</strong>（弱 β2、α1 互相抵消）：<strong>收縮力增加明顯，心跳增加較少</strong>，血管阻力大致不變或稍降。</li>
+        <li><strong>劑量</strong>：犬常用 2–15 μg/kg/min IV CRI；<strong>貓較低（約 1–5 μg/kg/min），劑量高可能誘發癲癇</strong>。</li>
+        <li><strong>適合</strong>：心收縮力差造成的低血壓或低灌流——擴張性心肌病（Dilated Cardiomyopathy, DCM）心衰竭急性期、心因性休克、敗血症心肌抑制、麻醉中心收縮被壓抑。</li>
+        <li><strong>不適合</strong>：單純血管擴張造成的低血壓（它不太會收縮血管）；肥厚性心肌病、主動脈狹窄這類心室出口阻塞的病（越用力越堵）。</li>
+        <li>連續使用約 2–3 天後 β 受體下調，效果變差，所以是<strong>短期</strong>撐過危機用。</li>
+      </ul>
+    </div>
+
+    <div class="section" id="section-compare">
+      <div class="section-head"><div class="section-num">4</div><h2>怎麼選</h2></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:20%">藥物</th><th style="width:22%">主要作用</th><th>最適合</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Dobutamine</strong></td><td>強心（β1）</td><td>心臟沒力：DCM、心因性休克、麻醉中心收縮差</td></tr>
+          <tr><td><strong>Dopamine</strong></td><td>中劑量強心、高劑量升壓</td><td>麻醉中補液後仍低血壓的通用選擇；不確定是心臟還是血管時</td></tr>
+          <tr><td>Norepinephrine</td><td>升壓（α1 為主，帶一點 β1）</td><td><strong>敗血性休克</strong>的首選升壓藥（人醫與許多獸醫重症單位）</td></tr>
+          <tr><td>Ephedrine</td><td>間接＋直接 α、β</td><td>麻醉中短暫低血壓：<strong>單次 IV bolus</strong>，不用泡 CRI</td></tr>
+          <tr><td>Vasopressin</td><td>V1 受體血管收縮</td><td>兒茶酚胺效果不夠的休克；CPR</td></tr>
+          <tr><td>Epinephrine</td><td>α＋β 都強</td><td>過敏性休克、CPR</td></tr>
+        </tbody>
+      </table></div>
+      <div class="alert alert-warn"><div class="alert-label">注意</div><p>所有升壓強心藥的前提：<strong>血容量要先補足</strong>。在血容量不足時收縮血管，血壓數字看起來好了，腎臟和腸道的灌流反而更差。</p></div>
+    </div>
+
+    <div class="section" id="section-math">
+      <div class="section-head"><div class="section-num">5</div><h2>「Dopamine 泡 1＝2」怎麼算</h2></div>
+      <h3>1. 「1＝2」的意思</h3>
+      <p><strong>把藥泡成「輸液幫浦每小時 1 mL ＝ 2 μg/kg/min」的濃度</strong>。好處是調劑量時不用每次重算：想要 5 μg/kg/min，就開 2.5 mL/h；想要 10，就開 5 mL/h。</p>
+      <h3>2. 公式（推一次就懂）</h3>
+      <ol>
+        <li>目標：1 mL/h 要送進 <strong>D</strong> μg/kg/min（「1＝2」的 D＝2）。</li>
+        <li>這隻動物每小時需要的藥量 ＝ D × 體重 × 60（分鐘）μg。</li>
+        <li>這些藥要裝在 1 mL 裡 → <strong>濃度 ＝ D × 體重 × 60 μg/mL</strong>。</li>
+        <li>要泡 V mL 的針筒或輸液袋 → <strong>需要藥量 ＝ D × 體重 × 60 × V ÷ 1000 mg</strong>。</li>
+        <li>抽藥體積 ＝ 需要藥量 ÷ 藥瓶濃度；剩下用生理食鹽水（或 5% 葡萄糖水）補到 V mL。</li>
+      </ol>
+      <h3>3. 速記：「6 的法則」推廣版</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:30%">要泡的總體積</th><th>藥量（mg）＝</th><th style="width:30%">結果</th></tr></thead>
+        <tbody>
+          <tr><td>100 mL</td><td><strong>6 × 體重 × D</strong></td><td>1 mL/h ＝ D μg/kg/min</td></tr>
+          <tr><td>50 mL（針筒）</td><td><strong>3 × 體重 × D</strong></td><td>1 mL/h ＝ D μg/kg/min</td></tr>
+        </tbody>
+      </table></div>
+      <h3>4. 例題</h3>
+      <div class="card">
+        <p><strong>10 kg 的狗，Dopamine 要泡「1＝2」，用 50 mL 針筒；藥瓶 200 mg／5 mL（40 mg/mL）。</strong></p>
+        <ol>
+          <li>藥量 ＝ 3 × 10 × 2 ＝ <strong>60 mg</strong>（驗算：2 × 10 × 60 × 50 ÷ 1000 ＝ 60）。</li>
+          <li>抽藥 ＝ 60 ÷ 40 ＝ <strong>1.5 mL</strong>。</li>
+          <li>生理食鹽水 ＝ 50 − 1.5 ＝ <strong>48.5 mL</strong>。</li>
+          <li>要 5 μg/kg/min → 開 <strong>2.5 mL/h</strong>；要 10 → 開 <strong>5 mL/h</strong>。</li>
+        </ol>
+      </div>
+      <div class="alert alert-info"><div class="alert-label">補充</div><p>小型犬、貓用「1＝2」時速率可能太小（例如 1 kg 的貓 2 μg/kg/min 就是 1 mL/h，幫浦精度與管路死腔會造成誤差），或大狗速率太大造成液體過量。這時改泡「1＝1」或「1＝5」，讓常用速率落在幫浦好控制的範圍。</p></div>
+    </div>
+
+    <div class="section" id="section-calc">
+      <div class="section-head"><div class="section-num">6</div><h2>泡藥計算機</h2></div>
+      <p class="section-desc">輸入後自動計算。藥瓶濃度請以院內實際藥瓶為準（Dopamine 常見 40 mg/mL；Dobutamine 常見 12.5 mg/mL）。結果僅供核對，給藥前請兩人複核。</p>
+      <div class="cri-wrap">
+        <div class="cri-ctrl">
+          <label>藥物
+            <select id="cDrug">
+              <option value="40">Dopamine（40 mg/mL）</option>
+              <option value="12.5">Dobutamine（12.5 mg/mL）</option>
+              <option value="custom">自訂濃度</option>
+            </select></label>
+          <label>藥瓶濃度（mg/mL）<input type="number" id="cStock" value="40" step="0.1" min="0.1"></label>
+          <label>體重（kg）<input type="number" id="cBw" value="10" step="0.1" min="0.1"></label>
+          <label>1 mL/h ＝ 幾 μg/kg/min（「1＝D」的 D）<input type="number" id="cD" value="2" step="0.5" min="0.1"></label>
+          <label>總體積（mL）<input type="number" id="cV" value="50" step="1" min="1"></label>
+        </div>
+        <div class="cri-out" id="cOut"></div>
+      </div>
+      <h3>速率對照表</h3>
+      <div class="table-wrap"><table id="cTable"></table></div>
+    </div>
+
+    <div class="section" id="section-practice">
+      <div class="section-head"><div class="section-num">7</div><h2>給藥與監測</h2></div>
+      <ol>
+        <li><strong>用微量輸液幫浦</strong>，走獨立管路或靠近留置針的三通；<strong>不要從這條管路推其他藥或沖管</strong>（會把管內的藥一次推進去，等於打了一個 bolus）。</li>
+        <li><strong>稀釋液</strong>：生理食鹽水或 5% 葡萄糖水；<strong>不要和碳酸氫鈉混</strong>（鹼性會讓兒茶酚胺失效）。泡好的藥標示藥名、濃度（例如「1＝2」）、時間。</li>
+        <li><strong>從低劑量開始，每 5–10 分鐘依血壓調整</strong>；目標 MAP 通常 ≥ 60–65 mmHg。</li>
+        <li><strong>監測</strong>：連續血壓、心電圖（心搏過速、心室早期收縮）、尿量、乳酸、黏膜顏色與微血管回填時間。</li>
+        <li><strong>外滲</strong>：Dopamine 漏到血管外可能造成組織壞死，留置針要確認通暢。</li>
+        <li><strong>停藥</strong>：慢慢減量，不要突然關掉（半衰期很短，血壓可能馬上掉）。</li>
+      </ol>
+    </div>
+
+    <div class="section" id="section-takeaway">
+      <div class="section-head"><div class="section-num">8</div><h2>以後看到這樣</h2></div>
+      <div class="alert alert-warn"><div class="alert-label">重點</div>
+        <ol>
+          <li>低血壓：<strong>水不夠 → 補液；幫浦沒力 → Dobutamine；水管太鬆 → 升壓藥</strong></li>
+          <li>Dopamine：低劑量沒有護腎證據；中劑量強心、高劑量縮血管</li>
+          <li>Dobutamine：強心為主、貓劑量低（高劑量可能癲癇）、阻塞性心臟病不用</li>
+          <li>「1＝D」：藥量（mg）＝ 3 × 體重 × D（泡 50 mL）或 6 × 體重 × D（泡 100 mL）</li>
+          <li>CRI 管路不推藥、不沖管；兩人複核濃度</li>
+        </ol>
+      </div>
+      <h3>資料來源</h3>
+      <ul style="font-size:.9em">
+        <li>藥理學〈<a href="../大三/獸醫藥理學/腎上腺素性藥物.html">腎上腺素性藥物</a>〉：Dopamine 劑量依賴受體、Dobutamine β1 為主、短期使用（NTU 講義；VPT10）</li>
+        <li>劑量範圍：小動物重症與麻醉教科書及 Plumb's 常見值（本次未逐一核對原文頁碼，使用前以院內處方集為準）</li>
+        <li>「6 的法則」為人醫重症常用的 CRI 速算法，本頁推廣到任意「1＝D」並附推導</li>
+      </ul>
+      <footer class="note-footer">本頁為個人臨床學習筆記整理，僅供學習與院內討論使用，不作為正式診斷或治療依據；劑量與泡法以院內處方集與主治醫師指示為準，計算結果給藥前務必兩人複核。</footer>
+    </div>
+
+  </main>
+</div>
+
+<style>
+.cri-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;margin:12px 0}
+@media (max-width:760px){.cri-wrap{grid-template-columns:1fr}}
+.cri-ctrl label{display:block;margin:0 0 10px;font-size:.92em}
+.cri-ctrl input,.cri-ctrl select{display:block;width:100%;margin-top:4px;padding:6px 8px;border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--bg);color:var(--fg);font:inherit}
+.cri-out{border:1px solid var(--line-soft);border-radius:var(--radius);padding:12px 14px;line-height:1.8;background:var(--bg-soft)}
+.cri-out b{color:var(--accent-deep)}
+.cri-out .warn{color:#c0392b;font-weight:700}
+</style>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function f(x,d){return (Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toString()}
+  function calc(){
+    var stock=+$('cStock').value, bw=+$('cBw').value, D=+$('cD').value, V=+$('cV').value;
+    if(!(stock>0&&bw>0&&D>0&&V>0)){$('cOut').innerHTML='請輸入大於 0 的數字';$('cTable').innerHTML='';return}
+    var conc=D*bw*60;              // μg/mL
+    var mg=conc*V/1000, mL=mg/stock, dil=V-mL;
+    var h='濃度：<b>'+f(conc,1)+' μg/mL</b>（'+f(conc/1000,3)+' mg/mL）<br>'+
+      '需要藥量：<b>'+f(mg,2)+' mg</b><br>'+
+      '抽藥：<b>'+f(mL,2)+' mL</b><br>'+
+      '稀釋液：<b>'+f(dil,2)+' mL</b>（補到 '+V+' mL）<br>'+
+      '結果：幫浦 <b>1 mL/h ＝ '+D+' μg/kg/min</b>';
+    if(dil<0) h+='<br><span class="warn">藥量超過總體積：請加大總體積或改用較小的 D</span>';
+    $('cOut').innerHTML=h;
+    var doses=[1,2,3,5,7.5,10,15], rows='<thead><tr><th>目標劑量（μg/kg/min）</th><th>幫浦速率（mL/h）</th></tr></thead><tbody>';
+    doses.forEach(function(d){rows+='<tr><td>'+d+'</td><td>'+f(d/D,2)+'</td></tr>'});
+    $('cTable').innerHTML=rows+'</tbody>';
+  }
+  $('cDrug').addEventListener('change',function(){ if(this.value!=='custom'){$('cStock').value=this.value} calc(); });
+  ['cStock','cBw','cD','cV'].forEach(function(i){$(i).addEventListener('input',calc)});
+  calc();
+})();
+</script>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  try { localStorage.setItem('theme', isDark ? 'light' : 'dark'); } catch (e) {}
+}
+(function(){ try { const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } } catch (e) {} })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  "overview": "1 低血壓先問哪裡壞",
+  "dopamine": "2 Dopamine",
+  "dobutamine": "3 Dobutamine",
+  "compare": "4 怎麼選",
+  "math": "5 「1＝2」怎麼算",
+  "calc": "6 泡藥計算機",
+  "practice": "7 給藥與監測",
+  "takeaway": "8 以後看到這樣",
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+</script>
+
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+
+</body>
+</html>

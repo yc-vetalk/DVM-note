@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>禽病學：期末統整 - yc._vetalk</title>
+<link rel="stylesheet" href="../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/ah.css?v=5">
+<style>
+.pdf-link{color:inherit;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}
+.pdf-link:hover{color:var(--accent)}
+.exam-card .figure img{max-width:460px}
+.exam-card .quiz-type{white-space:nowrap}
+:root{--pdfw:46vw}
+#pdfPanel{position:fixed;top:0;right:0;bottom:0;width:var(--pdfw);z-index:900;display:none;flex-direction:column;background:var(--bg,#fff);border-left:1px solid var(--line,#ddd);box-shadow:-6px 0 18px rgba(0,0,0,.08)}
+body.pdf-open #pdfPanel{display:flex}
+body.pdf-open{padding-right:var(--pdfw)}
+#pdfPanel .pdfbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line,#ddd);font-size:.85rem;background:var(--bg-soft,#f7f4ef)}
+#pdfPanel .pdfbar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdfPanel .pdfbar button,#pdfPanel .pdfbar a{font:inherit;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:var(--fg,#333);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none}
+#pdfPanel iframe{flex:1;width:100%;border:0;background:#525659}
+#pdfDrag{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2}
+#pdfDrag::after{content:"";position:absolute;left:4px;top:50%;width:2px;height:48px;margin-top:-24px;border-radius:2px;background:var(--line,#bbb)}
+body.pdf-dragging iframe{pointer-events:none}
+body.pdf-dragging{user-select:none;cursor:col-resize}
+@media (max-width:900px){:root{--pdfw:100vw}body.pdf-open{padding-right:0}}
+</style>
+
+<style>/* 統整表格很寬：這頁放寬內文欄 */
+@media (min-width:1040px){.pagewrap{max-width:none}.pagebody{max-width:none}}
+.pagebody .table-wrap table th,.pagebody .table-wrap table td{padding:.5rem .6rem}
+</style>
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../../index.html">
+    <h1>yc._vetalk</h1>
+    <div class="subtitle">DVM Course Notes · 大一～大四</div>
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../../" data-current="大四"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../../index.html">網頁筆記首頁</a><span class="sep">›</span><a href="index.html">禽病學</a><span class="sep">›</span><span class="current">期末統整</span>
+    </div>
+    <div class="page-head">
+      <h1 class="page-title">禽病學期末統整 Final Summary</h1>
+      <p class="page-subtitle">期末範圍 21 份講義：病毒、細菌、黴菌、非傳染性疾病、原蟲、披衣菌，加上生產、免疫、疫苗、抗體判讀總論，一頁看完；每格都連回原筆記</p>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">科目</div><div class="meta-value">禽病學（大四上・期末統整）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">本學期禽病學講義（吳乃慧、王金和老師）；整理自本站第 13–33 份筆記，沒有講義以外的內容</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-09</div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">跨筆記統整（無講義以外內容）</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 怎麼用這頁</a>
+    <div class="section-label" style="margin-top:8px;">總表</div>
+    <a onclick="showSection('master')" id="nav-master"><span class="nav-icon">📋</span> 一頁總表</a>
+    <a onclick="showSection('general')" id="nav-general"><span class="nav-icon">🐣</span> 生產與免疫總論</a>
+    <a onclick="showSection('vaccine')" id="nav-vaccine"><span class="nav-icon">💉</span> 疫苗時間表</a>
+    <a onclick="showSection('diagnosis')" id="nav-diagnosis"><span class="nav-icon">🧪</span> 診斷方法</a>
+    <div class="section-label" style="margin-top:8px;">查詢與速背</div>
+    <a onclick="showSection('lookup')" id="nav-lookup"><span class="nav-icon">🔎</span> 症狀反查</a>
+    <a onclick="showSection('sets')" id="nav-sets"><span class="nav-icon">🧩</span> 集合題：哪些會</a>
+    <a onclick="showSection('treat')" id="nav-treat"><span class="nav-icon">💊</span> 治療與處置</a>
+    <a onclick="showSection('numbers')" id="nav-numbers"><span class="nav-icon">🔢</span> 數字速背</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <!-- ABSTRACT -->
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>怎麼用這頁</h2></div>
+      <div class="overview">
+        <div class="overview__title">期末統整的大方向</div>
+        <dl>
+          <dt>收了哪些</dt>
+          <dd>21 份講義，分五塊：
+            <ol>
+              <li><strong>總論</strong>（第 15–18 份）：家禽生產、禽類免疫系統、疫苗與疫苗接種、雞血清抗體力價判讀。</li>
+              <li><strong>病毒病</strong>（第 19–22 份）：禽間質肺病毒（avian metapneumovirus, aMPV）、禽痘（Avian pox）、鴨病毒性肝炎（Duck viral hepatitis, DVH）、鴨病毒性腸炎（Duck viral enteritis, DVE，鴨瘟）、水禽小病毒、鵝出血性腎炎腸炎（Hemorrhagic nephritis enteritis of geese, HNEG）、坦布蘇病毒（Tembusu virus, TMUV）。</li>
+              <li><strong>細菌病</strong>（第 23–31 份）：葡萄球菌、沙門氏菌（雛白痢、家禽傷寒、副傷寒）、家禽結核病、家禽霍亂（Fowl cholera, FC）、傳染性漿膜炎（雷氏桿菌）、傳染性鼻炎（Infectious coryza, IC）、大腸桿菌症、梭菌四病、黴漿菌（MG、MS）。</li>
+              <li><strong>黴菌與非傳染性</strong>（第 13–14 份）：麴菌病、念珠菌病、黃麴毒素中毒、佝僂病、維生素 E／硒缺乏、腹水症。</li>
+              <li><strong>原蟲與披衣菌</strong>（第 32–33 份）：雞球蟲症（Coccidiosis）、黑頭病（Histomoniasis）、住血原蟲白冠病（Leucocytozoonosis）、家禽披衣菌症（Avian chlamydiosis，鸚鵡熱）。</li>
+            </ol>
+          </dd>
+          <dt>各節用途</dt>
+          <dd>
+            <ol>
+              <li><a href="#section-master">總表</a>：每個病一列，病原、宿主、臨床、診斷、疫苗、防治都在同一列。</li>
+              <li><a href="#section-general">生產與免疫總論</a>：育種金字塔、孵化、免疫器官、母源抗體、接種途徑、抗體判讀。</li>
+              <li><a href="#section-vaccine">疫苗時間表</a>：哪個病打誰、幾週齡打、什麼型別；另列沒有疫苗、不建議用抗生素的病。</li>
+              <li><a href="#section-diagnosis">診斷方法</a>：雞胚與細胞分離、採樣部位、染色與鑑定試驗。</li>
+              <li><a href="#section-lookup">症狀反查</a>：看到某個症狀或病變，該想到哪個病。</li>
+              <li><a href="#section-sets">集合題</a>：「下列哪些會垂直傳播／人畜共通／不長 MacConkey……」這類題目，一次列齊。</li>
+              <li><a href="#section-treat">治療與處置</a>：講義有寫的藥物、途徑、停藥期，以及「不建議用抗生素」的病。</li>
+              <li><a href="#section-numbers">數字速背</a>：潛伏期、好發年齡、死亡率、血清型、疫苗時間等數字。</li>
+            </ol>
+          </dd>
+          <dt>範圍提醒</dt>
+          <dd>課表上的<strong>腺病毒</strong>與<strong>禽腦脊髓炎（Avian encephalomyelitis, AE）</strong>目前沒有期末講義，所以不在表內，拿到講義後再補。期中範圍（第 1–12 份）請看<a href="期中統整.html">期中統整</a>。</dd>
+        </dl>
+        <div class="lv-legend"><span><span class="lv lv-must">必考</span>要能寫出來</span><span><span class="lv lv-know">理解</span>懂原理，不必逐字背</span><span><span class="lv lv-skim">看過</span>知道有這件事就好</span></div>
+      </div>
+      <div class="alert alert-warn">
+        <div class="alert-label">注意</div>
+        <p>這頁只重排本學期講義已經寫過的內容，<strong>沒有新增講義以外的知識</strong>；考試範圍與數字以老師上課為準。表格很寬，手機請左右滑動；第一欄的病名可以點進該病的完整筆記。</p>
+      </div>
+      <footer class="note-footer">本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- MASTER -->
+    <div class="section" id="section-master">
+      <div class="section-head"><div class="section-num">2</div><h2>一頁總表：病原、臨床、診斷、疫苗、防治</h2></div>
+      <p class="section-desc">每個病一列。看欄位橫著比，就是鑑別；看一列直著讀，就是這個病的全貌。</p>
+
+      <h3>雞的呼吸道與皮膚病毒<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table style="min-width:1000px;font-size:.86em;">
+          <thead><tr><th style="width:9%;">病</th><th style="width:14%;">病原</th><th style="width:13%;">宿主與年齡</th><th style="width:20%;">臨床與病變</th><th style="width:17%;">診斷</th><th style="width:14%;">疫苗</th><th style="width:13%;">防治</th></tr></thead>
+          <tbody>
+            <tr><td><a href="week19_禽間質肺病毒感染症.html"><strong>禽間質肺病毒 aMPV</strong></a><br>火雞 TRT、雞 ART、肉雞 SHS</td><td>Pneumoviridae（2016 起）、Metapneumovirus；(−)ssRNA 約 15 kb；<strong>不凝集紅血球</strong>；依 G、F 蛋白分 <strong>A、B、C、D</strong> 四亞型，<strong>台灣 B 型</strong></td><td>雞、火雞為天然宿主（<strong>火雞 &gt; 雞</strong>）；<strong>4–6 週齡</strong>對 SHS 最敏感；肉種雞 30–52 週；潛伏期 3–5 天；水平、空氣傳播，<strong>無垂直傳播</strong></td><td>感染上呼吸道與生殖道纖毛上皮 → 纖毛停擺 → 二次細菌感染；<strong>SHS：頭、頸、肉垂皮下黃色膠樣水腫</strong>、眼周水腫、少數斜頸；TRT：咳嗽、鼻竇腫、產蛋與蛋殼品質下降、墜卵性腹膜炎；單獨感染死亡率 &lt; 2%，混合感染可達 20–25%</td><td>RT-PCR；分離難（病毒只在感染初期）：<strong>氣管環器官培養（TOC）看纖毛停止</strong>、雞胚卵黃囊 4–5 代、Vero；檢體鼻分泌物、鼻竇、氣管、肺；VN、ELISA（陽轉慢）</td><td><strong>活毒保護呼吸道、死毒保護生殖道</strong>；兩者間隔至少 6 週（例 8 週活毒、18 週死毒）；A、B 交叉保護好</td><td>無有效治療，避免二次細菌感染；通風、防 IB、ND</td></tr>
+            <tr><td><a href="week20_禽痘.html"><strong>禽痘 Avian pox</strong></a></td><td>Poxviridae、Avipoxvirus；有封套、磚形 300 × 200 nm；線狀 <strong>dsDNA</strong> 約 300 kbp；野外株有 REV 插入</td><td>雞、火雞高感受性；任何日齡；常見 1 月齡前後至初產；<strong>夏季蚊蟲多時</strong>，台灣全年；白喉型多在冬季</td><td>潛伏期 4–10 天；<strong>皮膚型（dry pox）</strong>：無毛部丘疹 → 水泡 → 膿疱 → 痂皮，3–4 週恢復；<strong>白喉型（wet pox）</strong>：口腔、喉、氣管黃白色偽膜<strong>不易剝落</strong>，可窒息；幼雞死亡可達 50%；產蛋下降 1–2 個月</td><td>PCR；9–11 日齡雞胚 <strong>CAM</strong> 痘斑（pock）；<strong>嗜酸性細胞質內包涵體（Bollinger bodies）</strong>；血清學很少用（ELISA 無商品）；鑑別 ILT、維生素 A 缺乏</td><td><strong>翼膜穿刺</strong>（或蛋內）；<strong>7–10 天看 take</strong>；評估效力看發痘率，不看抗體</td><td>驅蚊；同群少數發病時其他雞要接種</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>水禽病毒<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table style="min-width:1000px;font-size:.86em;">
+          <thead><tr><th style="width:9%;">病</th><th style="width:14%;">病原</th><th style="width:13%;">宿主與年齡</th><th style="width:20%;">臨床與病變</th><th style="width:17%;">診斷</th><th style="width:14%;">疫苗</th><th style="width:13%;">防治</th></tr></thead>
+          <tbody>
+            <tr><td><a href="week21_水禽疾病一.html#section-dvhvirus"><strong>鴨病毒性肝炎 DVH</strong></a></td><td>I 型＝DHAV（<strong>Picornaviridae、Avihepatovirus</strong>；(+)ssRNA、無封套）：DHAV-1（傳統）、DHAV-2（台灣新型）、DHAV-3；II、III 型＝鴨星狀病毒；抵抗力強</td><td><strong>只感染 6 週齡內</strong>（常 &lt; 3 週）；潛伏期 <strong>24 小時</strong>；自然感染只在鴨</td><td><strong>1 週內死亡率 95%</strong>、3 週內 50%、4 週以上很少死；突然側臥、划水樣掙扎、<strong>角弓反張</strong>；<strong>肝腫大、出血斑點</strong>；病程 4 天內</td><td>高死亡＋角弓反張＋肝出血可初診；分離：1–7 日齡雛鴨、10–14 日齡鴨胚、8–10 日齡雞胚尿囊腔（胚胎肝綠色化）；肝 FA、RT-PCR；<strong>剖檢 10–20 隻</strong></td><td><strong>卵黃抗體</strong>或高度免疫血清（被動 2–3 週）；減毒活毒：種鴨 4–6 週＋產蛋前，每 6 個月補強；雛鴨 1 日齡口服、噴霧、腳蹼注射</td><td>乾淨種鴨場、統進統出；<strong>無介蛋傳播</strong>；耐過鴨糞便排毒 8 週以上、魚池魚可帶毒</td></tr>
+            <tr><td><a href="week21_水禽疾病一.html#section-dvevirus"><strong>鴨病毒性腸炎 DVE（鴨瘟）</strong></a></td><td>Anatid herpesvirus 1（<strong>Alphaherpesvirinae</strong>）；無血球凝集；親網狀內皮</td><td>鴨（主要）、鵝、天鵝；所有年齡，戶外成鴨先發病；潛伏期家鴨 3–7 天</td><td><strong>成禽死亡可達 90%</strong>；產蛋降 20–40%、畏光、水樣下痢、<strong>陰莖脫垂</strong>；雛鴨喙藍色；全身出血、<strong>小腸 4 個環狀帶出血</strong>（鵝為鈕扣狀）、食道與泄殖腔黃色偽膜潰瘍；<strong>嗜酸性核內包涵體</strong></td><td>鴨胚纖維母細胞 2–4 天 CPE；1 日齡雛鴨 IM；9–14 日齡鴨胚 CAM（較不敏感）；肝、脾、腎；EM、IFA、PCR</td><td>雞胚馴化活毒；<strong>台灣禁止進口與使用</strong></td><td>生物安全、隔離野生水禽；水是重要媒介；<strong>三叉神經節潛伏</strong>；台灣目前無法證明存在</td></tr>
+            <tr><td><a href="week22_水禽疾病二.html#section-parvovirus"><strong>水禽小病毒</strong></a><br>Derzsy's disease、鵝病毒性腸炎</td><td>GPV、MDPV（相似 80%）；<strong>無封套 ssDNA</strong>、20–22 nm；台灣有 GPV、MDPV、rMDPV；鵝鴨株可交叉保護</td><td>5 週齡內幼鵝幼鴨，死亡 45–100%；成禽不發病；鵝 1 週內 100%；鴨 3–4 日齡 90%</td><td>步行困難、水樣下痢；<strong>纖維素性壞死性腸炎（腸腔纖維性圓柱）</strong>；<strong>心肌與小腸腺窩嗜鹼性核內包涵體</strong>；<strong>耐過鴨短嘴、舌頭外露</strong></td><td>10–15 日齡鵝或鴨胚；EM；IFA、VN、ELISA；PCR-RFLP</td><td>種禽 28 日齡後 IM，產蛋前 2–4 週第二次；台灣 <strong>GPV 活毒＋DPV 死毒</strong>，間隔 ≥ 3 週，產蛋前 1 個月完成</td><td><strong>垂直傳播</strong>（大部分雛鵝爆發）：不由疫區引種、不同來源種蛋不同孵化器、耐過禽不當種禽</td></tr>
+            <tr><td><a href="week22_水禽疾病二.html#section-hneg"><strong>鵝出血性腎炎腸炎 HNEG</strong></a></td><td>鵝出血性多瘤病毒 GHPV（Gammapolyomavirus）；無封套、<strong>環狀 dsDNA</strong></td><td>鵝 3–20 週，<strong>4–10 週</strong>好發、冬天；番鴨可感染無症狀；台灣 2015 確認</td><td>急性：神經症狀、皮下出血、血便（易誤診為鵝病毒性腸炎）；慢性：<strong>內臟與關節痛風</strong>；腎腫大蒼白、間質性腎炎；<strong>無包涵體</strong></td><td>PCR 最常用；原位雜交；無包涵體可與小病毒區別</td><td><strong>國內無疫苗</strong></td><td>無治療；統進統出、勿混養鴨鵝、減緊迫</td></tr>
+            <tr><td><a href="week22_水禽疾病二.html#section-tmuv"><strong>坦布蘇病毒 TMUV</strong></a></td><td>Flaviviridae、Flavivirus；有封套 (+)ssRNA</td><td>產蛋鴨（台灣 2019 首例，29 週北京鴨）</td><td>產蛋率大降甚至停產；發病率可達 100%、死亡淘汰 5–15%；高熱、綠色下痢、神經症狀；<strong>卵巢卵泡出血、變性、破裂</strong></td><td>講義未列</td><td><strong>無疫苗</strong></td><td>防蚊、定期消毒、隔離病禽</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>黴菌與非傳染性疾病<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table style="min-width:1000px;font-size:.86em;">
+          <thead><tr><th style="width:11%;">病</th><th style="width:18%;">原因</th><th style="width:16%;">好發</th><th style="width:27%;">臨床與病變</th><th style="width:28%;">診斷與防治</th></tr></thead>
+          <tbody>
+            <tr><td><a href="week13_黴菌感染症.html#section-aspagent"><strong>麴菌病 Aspergillosis</strong></a></td><td><strong>Aspergillus fumigatus</strong>；外源：吸入潮濕發霉墊料、飼料中的孢子</td><td>火雞、鴨、鵪鶉較雞敏感；幼禽急性、成禽慢性；雛雞潛伏期 2–5 天</td><td>呼吸困難；<strong>氣囊、胸膜、肺</strong>白色粟粒狀結節、<strong>肉芽腫性肺炎</strong>、氣囊增厚；可到眼、腦</td><td>臨床＋病變為主，培養或組織病理（PAS、GMS）確診；<strong>只有培養陽性、沒有病變不能診斷</strong>；<strong>無有效治療</strong>；墊料乾燥，好發季節墊料先用 nystatin 和硫酸銅處理</td></tr>
+            <tr><td><a href="week13_黴菌感染症.html#section-canagent"><strong>念珠菌病 Candidiasis</strong></a></td><td><strong>Candida albicans</strong>；內源、伺機（消化道正常菌叢）</td><td>幼禽；宿主虛弱、<strong>長期抗菌劑</strong>、球蟲治療後</td><td><strong>嗉囊</strong>黏膜增厚、灰白色突起、易剝落壞死偽膜；口腔、食道；菌絲＋酵母（偽菌絲）</td><td>直接鏡檢、PAS、GMS；含碘消毒劑；<strong>爆發時飲水加 2000 倍稀釋硫酸銅</strong></td></tr>
+            <tr><td><a href="week14_非傳染性疾病.html#section-afla"><strong>黃麴毒素中毒 Aflatoxicosis</strong></a></td><td>A. flavus（B 群）、A. parasiticus 與 P. puberulum（B＋G 群）；<strong>原形無害、經肝代謝才有毒</strong>；<strong>B1 毒性與致癌性最強</strong></td><td><strong>鴨、火雞最敏感，雞最耐受</strong>；30–35 °C、濕度 90–95%</td><td>肝腎蒼白腫大，肝變黃或黃綠、萎縮、結節；脂肪變性、膽管增生；<strong>免疫抑制</strong>（疫苗效果差）</td><td>飼料 HPLC；<strong>無解毒劑</strong>，盡快移除汙染飼料；重新評估疫苗計畫</td></tr>
+            <tr><td><a href="week14_非傳染性疾病.html#section-rickets"><strong>佝僂病 Rickets</strong></a></td><td>維生素 D3、鈣、磷缺乏或不平衡；光照不足、消化道病</td><td>幼禽</td><td>軟骨、胸骨彎曲、<strong>肋骨串珠</strong>、生長板增厚；鈣／D3 缺乏：副甲狀腺增生、幾乎無血管侵入；磷缺乏：副甲狀腺小、血管侵入軟骨</td><td>矯正飼料與光照（補充：講義未寫治療）</td></tr>
+            <tr><td><a href="week14_非傳染性疾病.html#section-vite"><strong>維生素 E／硒缺乏</strong></a></td><td>飼料不足、採食下降、吸收不良、需要量增加</td><td>腦軟化症 &lt; 5 週齡（尤其 2–3 週）；肌病在小雞、小鴨</td><td><strong>腦軟化症</strong>：小腦水腫、出血、液化壞死；<strong>營養性肌病、白肌病</strong>：肌肉灰白壞死條紋，啄殼肌病變 → 孵化失敗</td><td>補足維生素 E／硒（補充：講義未寫治療）</td></tr>
+            <tr><td><a href="week14_非傳染性疾病.html#section-ascites"><strong>腹水症 Ascites syndrome</strong></a><br>肺高壓症候群</td><td>右心室衰竭；缺氧、CO2 過高、通風不良、基因、性別</td><td><strong>上市前白肉雞 5–6 週</strong></td><td>淡黃色腹水、右心室擴張；可能猝死</td><td>降低飼養密度、通風、控制溫濕度</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>細菌病（一）：敗血症與呼吸道<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table style="min-width:1000px;font-size:.86em;">
+          <thead><tr><th style="width:9%;">病</th><th style="width:14%;">病原</th><th style="width:13%;">宿主與年齡</th><th style="width:20%;">臨床與病變</th><th style="width:17%;">診斷</th><th style="width:14%;">疫苗</th><th style="width:13%;">防治</th></tr></thead>
+          <tbody>
+            <tr><td><a href="week26_家禽霍亂.html"><strong>家禽霍亂 Fowl cholera (FC)</strong></a></td><td><em>Pasteurella multocida</em>；革蘭氏陰性、無運動性、<strong>兩端濃染</strong>；<strong>不長 MacConkey</strong>；莢膜 A、B、D、E、F（A 最常見）、菌體 1–16；<strong>台灣 1:A</strong>；毒力：莢膜、LPS</td><td>所有鳥類；<strong>火雞 &gt; 水禽 &gt; 雞</strong>；雞以<strong>成雞產蛋群</strong>為主，16 週下少見；帶原禽鼻腔為來源；<strong>不經卵</strong></td><td>潛伏期 1–4 天；急性：死前數小時才發病、雞冠肉垂發紺、白水便 → 綠黏液便；廣泛出血、<strong>心冠狀溝出血點</strong>、纖維素性肺炎、肝多發壞死、<strong>鴨腸環狀帶出血</strong>；慢性：肉垂、鼻竇、足翼關節腫、斜頸</td><td>肝與心血抹片革蘭氏染色；分離（血液瓊脂長、MacConkey 不長）、PCR；ELISA 用來評估疫苗</td><td>血清型 <strong>1、3、4</strong>；水禽用<strong>鋁膠</strong>；種鴨蛋鴨 6–8 週＋8–10 週；台灣 <strong>PlpE 次單位疫苗</strong>；美國活菌台灣不能用</td><td>生物安全擋帶原者；<strong>通常對 penicillin 敏感</strong>（革蘭氏陰性少見），仍要藥敏</td></tr>
+            <tr><td><a href="week27_傳染性漿膜炎.html"><strong>傳染性漿膜炎</strong></a><br>新鴨病、雷氏桿菌症</td><td><em>Riemerella anatipestifer</em>（RA）；革蘭氏陰性、無運動性、兩端濃染；喜 CO<sub>2</sub>；不長 MacConkey；oxidase、catalase 陽性；<strong>21 型，台灣 1、2、6、10</strong>，幾乎無交叉保護</td><td>水禽為主、火雞；<strong>4 週內鴨鵝</strong>（1–8 週高度感受），5 週內發病 1–2 天死；種鴨少見；呼吸道、腳底傷口；潛伏期 2–5 天；四季都有</td><td>眼鼻分泌物、<strong>綠色下痢、共濟失調、斜頸、頭頸震顫</strong>；<strong>心外膜、肝包膜、氣囊纖維素性漿膜炎</strong>、脾腫大；慢性下背部壞死性皮膚炎</td><td>分離（血液瓊脂＋gentamicin、10% CO<sub>2</sub>）；PCR 16S rRNA 645 bp；凝集分血清型</td><td><strong>1、2、5 型</strong>活菌與死菌；種鴨活菌苗 → 雛鴨 2–3 週；<strong>1 日齡噴霧或飲水保護到 42 日齡</strong></td><td>生物安全、減緊迫；<strong>藥敏選藥</strong></td></tr>
+            <tr><td><a href="week28_傳染性鼻炎.html"><strong>傳染性鼻炎 Infectious coryza (IC)</strong></a></td><td><em>Avibacterium paragallinarum</em>（舊 <em>Haemophilus</em>）；革蘭氏陰性；需 <strong>NAD（V 因子）</strong>、NaCl、CO<sub>2</sub>；Page <strong>A、B、C</strong>，<strong>台灣 C</strong>；毒力：HA（黏附素）、莢膜</td><td><strong>雞是唯一自然宿主</strong>；各年齡，<strong>產蛋母雞最重</strong>；秋冬；慢性帶原雞；新進雞 1–6 週內被傳；<strong>不經蛋</strong>；潛伏期 1–2 天</td><td>流鼻涕、<strong>臉部紅腫</strong>、肉垂水腫、結膜炎、產蛋下降；<strong>發病率高、死亡率低</strong>；鼻腔、眶下竇急性卡他性炎；病程 2–3 週</td><td>棉棒深入<strong>鼻竇</strong>採樣；與葡萄球菌交叉劃線、燭罐 → <strong>衛星現象</strong>；鑑別 CRD、慢性霍亂、禽痘、ORT、腫頭症候群</td><td><strong>不活化</strong>（鋁膠或油劑）10<sup>8</sup> CFU/mL；限同血清型；<strong>10–20 週兩次、間隔 4 週，SC 或 IM</strong></td><td>不買來源不明雞、不混養、空欄 2–3 週；erythromycin、oxytetracycline，做藥敏</td></tr>
+            <tr><td><a href="week29_大腸桿菌症.html"><strong>大腸桿菌症 Colibacillosis</strong></a><br>APEC</td><td><em>E. coli</em>；革蘭氏陰性、<strong>周鞭毛會動</strong>；MacConkey 粉紅、<strong>EMB 金屬光澤</strong>；常見 O1、O2、O35、O78</td><td><strong>宿主易感性比細菌毒力重要</strong>：屏障破壞、免疫抑制、過量暴露、緊迫；幼禽與胚胎最敏感；<strong>種蛋糞便汙染</strong>是場間最重要來源</td><td>局部：<strong>臍炎／卵黃囊</strong>、蜂窩性組織炎、腫頭症候群、輸卵管炎／腹膜炎；全身：敗血症（<strong>纖維素性心包炎</strong>）、<strong>氣囊病（CRD，MG 後 12–16 天易感）</strong>、腦膜炎、全眼球炎、骨關節炎、<strong>Hjarre's disease（肉芽腫）</strong></td><td>病變處分離純菌，避免糞便汙染；死後菌擴散快 → 採<strong>骨髓</strong>；indole 陽性、H<sub>2</sub>S 陰性</td><td>不活化 <strong>O2:K1、O78:K80</strong>（同血清群、種雞給移行抗體）；活菌 <strong>BT-7（&gt; 14 日齡）</strong></td><td><strong>不建議抗生素</strong>（抗藥普遍）；勤收蛋、<strong>產下 2 小時內燻蒸</strong>；飲水加氯、密閉乳頭；無黴漿菌、通風</td></tr>
+            <tr><td><a href="week31_黴漿菌症.html#section-mg"><strong>敗血性雞黴漿菌 MG</strong></a><br>CRD、火雞鼻竇炎</td><td><em>Mycoplasma gallisepticum</em>；<strong>無細胞壁</strong>、煎蛋樣菌落、生長慢</td><td>雞、火雞（<strong>火雞比雞重</strong>）；冬天；肉雞 4 週後；潛伏期 6–21 天；<strong>水平＋介卵</strong>；康復雞帶菌</td><td>雞<strong>慢性呼吸器病（CRD）</strong>：囉音、咳嗽、鼻涕、結膜炎；＋<em>E. coli</em> → CCRD；火雞<strong>傳染性鼻竇炎</strong>；乾酪樣氣囊炎、肝包膜炎、心包炎、輸卵管炎</td><td>分離（黴漿菌培養基、7 日齡雞胚卵黃囊）、PCR；<strong>SPA</strong>、HI、<strong>ELISA（敏感與特異性較佳）</strong>；種雞群定期血清檢查</td><td>死菌（不降水平傳播）；活菌 <strong>F</strong>（點眼點鼻噴霧，毒力最強）、<strong>6/85</strong>（噴霧）、<strong>TS-11</strong></td><td>無黴漿菌種禽、all in all out；tiamulin、tylosin、tilmicosin <strong>只能壓、無法清除</strong>，停藥常復發</td></tr>
+            <tr><td><a href="week31_黴漿菌症.html#section-ms"><strong>滑膜炎黴漿菌 MS</strong></a><br>傳染性滑膜炎</td><td><em>Mycoplasma synoviae</em>；無細胞壁</td><td>雞 4–16 週、火雞 10–24 週急性；冬季；<strong>比 MG 傳得快（常 100%）</strong>；介蛋傳播在感染後 <strong>4–6 週最高</strong></td><td>常為亞臨床上呼吸道；合併 ND、IB → 氣囊病；<strong>跗關節、足墊</strong>腫、灰黃色黏稠分泌物（<strong>不化膿</strong>）；蛋殼尖端異常</td><td>同 MG（培養、PCR、血清學）</td><td>MS-H，<strong>台灣尚未核准</strong></td><td>多種藥物敏感，可降低介蛋傳播，但治療種雞效果不佳</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>細菌病（二）：沙門氏菌、葡萄球菌、結核、梭菌<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table style="min-width:1000px;font-size:.86em;">
+          <thead><tr><th style="width:9%;">病</th><th style="width:14%;">病原</th><th style="width:13%;">宿主與年齡</th><th style="width:20%;">臨床與病變</th><th style="width:17%;">診斷</th><th style="width:14%;">疫苗</th><th style="width:13%;">防治</th></tr></thead>
+          <tbody>
+            <tr><td><a href="week24_沙門氏菌感染症.html#section-pullorum"><strong>雛白痢 Pullorum disease</strong></a></td><td><em>S.</em> Pullorum；革蘭氏陰性桿菌；<strong>無運動性</strong>；宿主特異；葡萄糖產氣、ornithine 陽性</td><td><strong>2–3 週內雛雞</strong>、雛火雞；<strong>鴨有抵抗力</strong>；<strong>經卵巢垂直傳播</strong>為主；成雞帶菌</td><td><strong>白色下痢</strong>（尿酸鹽）、保溫燈下聚集、跛行、失明；死亡率約 <strong>100%</strong>；卵黃吸收不良、多器官白色壞死點到灰白結節；成雞卵巢炎</td><td>分離、PCR；<strong>全血凝集</strong>（現場、<strong>不可用於火雞與鴨</strong>）→ 平板凝集初篩 → <strong>試管凝集</strong>確認；MacConkey 無色、XLD</td><td><strong>不靠疫苗</strong>（國考：目前不用疫苗預防的家禽細菌病）</td><td><strong>Salmonella-free 種雞</strong>、血清篩選淘汰；<strong>不建議抗生素</strong>；蛋的消毒</td></tr>
+            <tr><td><a href="week24_沙門氏菌感染症.html#section-typhoid"><strong>家禽傷寒 Fowl typhoid</strong></a></td><td><em>S.</em> Gallinarum；無運動性；宿主特異；不產氣、maltose 與 dulcitol 陽性、ornithine 陰性</td><td><strong>主要成禽</strong>；經卵巢垂直傳播；直接或間接接觸</td><td>較急性<strong>敗血症</strong>；雞冠肉垂蒼白、<strong>貧血</strong>；<strong>肝腫大易碎、膽汁染色（青銅色）</strong></td><td>同雛白痢</td><td>同雛白痢</td><td>同雛白痢</td></tr>
+            <tr><td><a href="week24_沙門氏菌感染症.html#section-paratyphoid"><strong>副傷寒 Paratyphoid</strong></a></td><td>Typhimurium、Enteritidis、Kentucky、Heidelberg 等；<strong>有周鞭毛、會動</strong>；非宿主特異</td><td>症狀多在幼禽，死亡限頭幾週；主要經<strong>蛋殼糞便汙染</strong>，但 <strong>Enteritidis、Arizonae 可經卵巢</strong></td><td>多無明顯症狀；<em>S.</em> Arizonae：雛火雞敗血症、神經症狀、<strong>眼炎</strong>；主要問題是<strong>公共衛生</strong>（屠體與蛋汙染 → 食物中毒）</td><td>分離鑑定、PCR</td><td><strong>活菌苗</strong>（蛋雞、種雞；1 日齡可用、<strong>飲水</strong>）</td><td><strong>不建議抗生素</strong>；生物安全、清潔消毒（環境、蛋）</td></tr>
+            <tr><td><a href="week23_葡萄球菌感染症.html"><strong>葡萄球菌症 Staphylococcosis</strong></a></td><td><em>S. aureus</em>（<strong>凝固酶陽性＝致病</strong>）；革蘭氏陽性球菌</td><td>皮膚黏膜正常菌叢，<strong>屏障缺口才入侵</strong>：傷口、斷喙剪趾、疫苗注射、肚臍、免疫抑制（IBD、CIA、MD）</td><td>潛伏期 48–72 小時；跛腳、垂翼；<strong>骨髓炎、關節炎（脛跗關節近端、股骨近端）</strong>、臍炎、敗血症（綠肝）、壞疽性皮膚炎、趾瘤症；罹病與死亡率通常低</td><td>血液瓊脂 β 溶血；<strong>凝固酶、甘露醇</strong>；鑑別 <em>E. coli</em>、<em>P. multocida</em>、<em>S.</em> Gallinarum、MS、里奧病毒</td><td>講義未列</td><td>預防受傷、好墊料、孵化場衛生；<strong>抗藥性常見，先做藥敏</strong>；約 50% 菌株產腸毒素</td></tr>
+            <tr><td><a href="week25_家禽結核病.html"><strong>家禽結核病 Avian tuberculosis</strong></a></td><td><em>Mycobacterium avium</em>；細胞壁富含分枝桿菌酸 → <strong>抗酸性染色</strong>；含蛋培養基 <strong>7 天到 3 週</strong>；39–45 °C</td><td><strong>所有鳥類</strong>；家禽、籠飼鳥；<strong>慢性 → 商用肉雞少見</strong>；排泄物 → <strong>經口</strong>；環境存活數年</td><td>無特徵；<strong>食慾正常但漸進消瘦</strong>、胸骨突出；<strong>肝、脾、小腸、骨髓堅硬黃白色結節</strong>；肝脾破裂出血；中心凝固性壞死肉芽腫、巨細胞</td><td>肉眼病變、<strong>結節抹片抗酸染色</strong>、培養、PCR</td><td>講義未列</td><td>環境消毒清潔、生物安全；<strong>人畜共通</strong>；5% 石炭酸、日曬可殺滅</td></tr>
+            <tr><td><a href="week30_梭菌感染症.html#section-ue"><strong>潰瘍性腸炎 Ulcerative enteritis (UE)</strong></a><br>鵪鶉病</td><td><em>Clostridium colinum</em>；梭菌共同點：革蘭氏陽性、產芽孢、厭氧</td><td><strong>鵪鶉最敏感</strong>（數天內可 100%）；雞 4–12 週；常跟隨球蟲、CIA、IBD；慢性帶原</td><td><strong>十二指腸深潰瘍、穿孔腹膜炎</strong>、<strong>肝淺黃色壞死斑</strong>、脾腫大；雞死亡率很少 &gt; 10%</td><td>病變＋分離</td><td>講義未列</td><td>streptomycin、furazolidone 有效，需藥敏</td></tr>
+            <tr><td><a href="week30_梭菌感染症.html#section-ne"><strong>壞死性腸炎 Necrotic enteritis (NE)</strong></a></td><td><em>C. perfringens</em> type <strong>A（α）、C（β）、G（NetB）</strong></td><td><strong>2–5 週白肉雞</strong>、7–12 週火雞；<strong>與球蟲有關</strong>、高纖飼料</td><td>急性腸毒血症；<strong>空腸、迴腸</strong>充氣易碎、棕色臭液、<strong>黏附性偽膜（Turkish towel）</strong></td><td>病變；細菌存在不代表發病</td><td>講義未列</td><td>penicillin、bacitracin 反應良好；<strong>更好的是控制球蟲等誘因</strong></td></tr>
+            <tr><td><a href="week30_梭菌感染症.html#section-bot"><strong>肉毒中毒 Botulism</strong></a><br>limberneck</td><td><em>C. botulinum</em> <strong>外毒素</strong>；家禽多 <strong>C 型</strong></td><td>溫暖月份；<strong>腐屍－蛆循環</strong>、低水位池塘；水禽（Western duck sickness）</td><td><strong>腳 → 翅 → 頸 → 眼瞼</strong>的<strong>弛緩性麻痺</strong>，死於心肺衰竭；<strong>無肉眼與組織病變</strong></td><td>驗毒素：<strong>血清（首選）</strong>、嗉囊、腸內容；鑑別 MD、藥物化學中毒</td><td>講義未列</td><td>腐屍－蛆循環是來源；講義寫很難確定特定治療是否有效</td></tr>
+            <tr><td><a href="week30_梭菌感染症.html#section-gd"><strong>壞疽性皮膚炎 Gangrenous dermatitis (GD)</strong></a></td><td><em>C. septicum</em>、<em>C. perfringens</em> type A、<em>S. aureus</em> 單獨或合併</td><td><strong>免疫抑制後</strong>、環境差、擁擠</td><td>急性死亡；胸、腹、翅、腿皮膚與皮下壞死、暗沉潮濕</td><td>病變＋分離</td><td>講義未列</td><td>改善免疫抑制與環境，否則會反覆</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>原蟲與披衣菌<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table style="min-width:1000px;font-size:.86em;">
+          <thead><tr><th style="width:9%;">病</th><th style="width:14%;">病原</th><th style="width:13%;">宿主與年齡</th><th style="width:20%;">臨床與病變</th><th style="width:17%;">診斷</th><th style="width:14%;">疫苗</th><th style="width:13%;">防治</th></tr></thead>
+          <tbody>
+            <tr><td><a href="week32_原蟲感染症.html#section-coc"><strong>雞球蟲症 Coccidiosis</strong></a></td><td><em>Eimeria</em> spp.（7 種）；<strong>雞球蟲只感染雞</strong>；常混合感染；<strong>tenella 盲腸、acervulina 十二指腸、maxima／necatrix 小腸中段、brunetti 直腸</strong></td><td>平飼、<strong>3–6 週齡</strong>；糞口、<strong>吃入芽孢化卵囊</strong>、<strong>無中間宿主</strong>；黑甲蟲等機械散播；誘因：墊料潮濕、IBD、CIA</td><td>不顯性到死亡；<em>E. tenella</em> <strong>鮮血便</strong>、盲腸腫大血塊；<em>E. necatrix</em> 黏血便、ballooning、<strong>salt and pepper</strong>；貧血雞冠蒼白；常併發梭菌（NE、UE）</td><td>糞便與腸黏膜鏡檢（<strong>浮游法</strong>較高）；<strong>血便時先看裂殖體，卵囊一週後才出現</strong>；PCR（ITS1）</td><td>控制劑量活蟲或<strong>早熟株</strong>；含 tenella、acervulina、necatrix、maxima 4 價；移行抗體無效、<strong>種間無交叉保護</strong></td><td>墊料濕度；抗球蟲藥飼料添加：<strong>穿梭</strong>（同批換藥）、<strong>輪換</strong>（6 個月換）</td></tr>
+            <tr><td><a href="week32_原蟲感染症.html#section-bh"><strong>黑頭病 Blackhead disease</strong></a><br>組織滴蟲症</td><td><em>Histomonas meleagridis</em>；體外只活幾分鐘</td><td><strong>火雞</strong>最重（12 週下死亡率高）；雞較輕或無症狀；鴨帶原；吃入帶原蟲的<strong>盲腸蟲（<em>Heterakis gallinarum</em>）卵</strong>或蚯蚓</td><td>雙翼下垂；<strong>硫磺黃色便</strong>或血便；<strong>盲腸增厚、乾酪栓</strong>；<strong>肝臟菊花狀（火山口）壞死</strong></td><td>肉眼病變；組織切片見蟲體</td><td><strong>無</strong>（主動免疫差）</td><td><strong>控制盲腸蟲</strong>；不與火雞混養；日曬乾燥；去除蚯蚓無效；高汙染場 carbarsone、dimetridazole</td></tr>
+            <tr><td><a href="week32_原蟲感染症.html#section-leuco"><strong>住血原蟲白冠病 Leucocytozoonosis</strong></a></td><td><em>Leucocytozoon caulleryi</em>（最強）、<em>L. sabrazesi</em>（山坡河川、慢性）、<em>L. andrewsi</em>（弱）</td><td><strong>台灣春末夏初至秋季</strong>；<strong>必經吸血昆蟲</strong>：<em>L. caulleryi</em> 糠蚊（<em>Culicoides</em>）；小雞最重；<strong>土雞抵抗力強</strong></td><td><strong>夏天貧血、喀血死亡</strong>；感染後 12–14 天最重；全身出血斑；綠色稀糞；小雞死亡 50–80%；<strong>二代裂殖體</strong>放出裂殖子 → 出血</td><td><strong>末梢血液抹片</strong>找配子體（耐過後 3–5 天最易）；組織見裂殖體</td><td><strong>無</strong></td><td>控制病媒（國考 115-2）；飼料添加藥物與停藥期（見<a href="#section-treat">治療</a>）</td></tr>
+            <tr><td><a href="week33_禽披衣菌病.html"><strong>家禽披衣菌症 Avian chlamydiosis</strong></a><br>鸚鵡病、鸚鵡熱</td><td><em>Chlamydia psittaci</em>；<strong>絕對細胞內寄生</strong>；糞便墊料存活 30 天、<strong>紫外線 3 分鐘死亡</strong>；基因型 A 鸚鵡、B 鴿、C 水禽、D 火雞</td><td><strong>鴿子最常感染</strong>；<strong>火雞、鴨比雞易感</strong>；大多<strong>不顯性</strong>；緊迫（<strong>運輸</strong>）誘發；糞口與吸入；火雞、雞、鴨可垂直傳播</td><td>症狀無特異：發燒、下痢、<strong>結膜炎</strong>、呼吸道、產蛋降；纖維素性胸膜炎、<strong>肝腫大</strong>、<strong>鸚鵡脾腫大</strong>、<strong>火雞心包炎與心肌炎</strong>；<strong>人畜共通</strong></td><td>塗片特異性差；<strong>雞胚、小白鼠、細胞培養</strong>（可能盲目繼代）；PCR、血清學</td><td><strong>無</strong></td><td>避免野鳥、齧齒類；飼料添加四環素；<strong>運輸前後 0.5% 氯四環素 45 天</strong>；檢疫</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="note-footer">資料來源：本課程第 13–14、19–33 份講義筆記。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- GENERAL -->
+    <div class="section" id="section-general">
+      <div class="section-head"><div class="section-num">3</div><h2>生產與免疫總論：生產系統、免疫器官、疫苗接種、抗體判讀</h2></div>
+      <p class="section-desc">第 15–18 份講義（王金和老師）。這四份是所有疫苗題、血清題的底子。</p>
+
+      <h3>家禽生產<span class="lv lv-know">理解</span></h3>
+      <div class="table-wrap">
+        <table style="min-width:900px;">
+          <thead><tr><th style="width:18%;">主題</th><th>重點</th></tr></thead>
+          <tbody>
+            <tr><td><a href="week15_家禽生產.html#section-kinds"><strong>家禽 vs 鳥</strong></a></td><td>Poultry＝群體醫療（雞、火雞、鵪鶉、鴨、鵝）；Avian＝個體醫療（鴿、鴕鳥、鸚鵡）；農委會的家禽定義包括鴕鳥</td></tr>
+            <tr><td><a href="week15_家禽生產.html#section-broiler"><strong>白肉雞育種金字塔</strong></a></td><td>Pedigree／GGP（國外育種公司）→ <strong>GP 原種雞場（祖代）</strong>→ <strong>PS 種雞場（父母代）</strong>→ 孵化場 → 白肉雞場；A、B 公系（產肉性狀，PS 只用公雞）、C、D 母系（產蛋性狀，PS 只用母雞）；種雞場出問題會一路放大到下游</td></tr>
+            <tr><td><strong>遺傳率</strong></td><td>高（0.4–0.6）：生長、飼料效率、產肉、存活率；低：產蛋數、蛋大小、孵化率、受精率</td></tr>
+            <tr><td><a href="week15_家禽生產.html#section-breederfarm"><strong>種雞場分飼</strong></a></td><td>公母混養平飼但分開餵：公雞吃吊盤（母雞勾不到）、母雞料槽加隔板（公雞頭大進不去）</td></tr>
+            <tr><td><a href="week15_家禽生產.html#section-colored"><strong>有色肉雞</strong></a></td><td>沒有育種計畫；紅羽 54%、黑羽 37%；種雞會抱蛋 → 籠飼、人工授精</td></tr>
+            <tr><td><a href="week15_家禽生產.html#section-layer"><strong>蛋雞</strong></a></td><td>種雞全部進口（Hy-Line 約 60%）；產蛋前每週增加光照；<strong>性連遺傳鑑別雌雄</strong>（速羽母、遲羽公；公雞 ZZ、母雞 ZW）；強迫換羽</td></tr>
+            <tr><td><a href="week15_家禽生產.html#section-hatchery"><strong>孵化</strong></a></td><td>單向流程：儲蛋室 → 孵化室 → 發生室 → 出雛室；<strong>21 天、37.8 °C</strong>；濕度 1–7 天 60–65%、8–18 天 50–55%、19–21 天 65–70%</td></tr>
+            <tr><td><a href="week15_家禽生產.html#section-waterfowl"><strong>水禽</strong></a></td><td>菜鴨是蛋用（年產 300 蛋以上）；<strong>土番鴨＝公番鴨 × 母菜鴨</strong>，不同屬、無生殖能力；鵝無嗉囊、盲腸大可後腸發酵</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>禽類免疫系統<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table style="min-width:900px;">
+          <thead><tr><th style="width:18%;">主題</th><th>重點</th></tr></thead>
+          <tbody>
+            <tr><td><a href="week16_禽類免疫系統.html#section-organs"><strong>免疫器官</strong></a></td><td>初級：<strong>紅骨髓、華氏囊、胸腺</strong>；次級：脾、<strong>哈氏腺</strong>、CALT、BALT、GALT；<strong>雞沒有淋巴結</strong></td></tr>
+            <tr><td><a href="week16_禽類免疫系統.html#section-bursa"><strong>華氏囊</strong></a></td><td>胚胎第 5 天開始發育、14–15 天濾泡活躍；4 週齡約體重 0.42%、10 週齡 0.3%；10 週後萎縮、<strong>23 週齡消失</strong></td></tr>
+            <tr><td><a href="week16_禽類免疫系統.html#section-cells"><strong>血球</strong></a></td><td><strong>異嗜球（heterophil）＝哺乳類嗜中性球</strong>；緊迫時 H/L ratio 上升</td></tr>
+            <tr><td><a href="week16_禽類免疫系統.html#section-antibody"><strong>抗體</strong></a></td><td><strong>IgY（175 kDa）≈ 哺乳類 IgG</strong>；初次與二次免疫反應</td></tr>
+            <tr><td><a href="week16_禽類免疫系統.html#section-maternal"><strong>母源抗體</strong></a></td><td>IgY 在<strong>卵黃</strong>（濃度常高於母雞）→ 胚胎第 7 天開始吸收，孵出前 3 天到孵出後 2 天最多；IgM、IgA 在<strong>蛋白</strong> → 羊水 → 腸道；<strong>3–4 週齡幾乎歸零</strong>；母源抗體下降與主動免疫上升之間是<strong>保護缺口</strong>；太早打活毒會被母源抗體中和</td></tr>
+            <tr><td><a href="week16_禽類免疫系統.html#section-history"><strong>雞對免疫學的貢獻</strong></a></td><td>巴斯德家禽霍亂第一個減毒活疫苗；B／T 細胞；干擾素在雞胚 CAM 發現；第一個抗癌症疫苗（MD）；第一個胚內疫苗</td></tr>
+            <tr><td><a href="week16_禽類免疫系統.html#section-assay"><strong>抗體檢測</strong></a></td><td>AGP、VN、IFA、HI、<strong>ELISA（最常用）</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>疫苗與接種<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table style="min-width:900px;">
+          <thead><tr><th style="width:16%;">途徑</th><th style="width:28%;">代表疫苗／用途</th><th>重點</th></tr></thead>
+          <tbody>
+            <tr><td><strong>點眼、點鼻</strong></td><td>ND、IB 等活毒</td><td><strong>最有效</strong>；要等眨眼或吸入後才放雞</td></tr>
+            <tr><td><strong>噴霧</strong></td><td>孵化場 1 日齡 IB、ND</td><td>蒸餾或去離子水；<strong>小雞 &gt; 100 µ、大雞約 50 µ</strong>；5 µ 會深入氣囊造成嚴重反應與大腸桿菌敗血症；晚上做</td></tr>
+            <tr><td><strong>飲水</strong></td><td><strong>IBD（效果反而最好，經直腸到華氏囊）</strong>、AE</td><td>方便但變數大；乾淨冷水、<strong>1/400 脫脂奶</strong>先加 20–30 分鐘中和氯與金屬離子；前 2 天停消毒劑；先停水 1–2 小時</td></tr>
+            <tr><td><strong>注射（IM、SC）</strong></td><td>死毒疫苗、MD、部分 CAV、Reo</td><td>費工；12.5 mm、19 G；每 500 隻換針</td></tr>
+            <tr><td><strong>翼膜（wing web）</strong></td><td>禽痘</td><td>局部微腫＝take</td></tr>
+            <tr><td><strong>拌料</strong></td><td>球蟲疫苗</td><td>ND 耐熱疫苗拌料效果不穩</td></tr>
+            <tr><td><strong>in ovo</strong></td><td>（美國 90% 以上孵化場）</td><td>第 18 天移入發生器時，打入羊水或胚胎皮下；<strong>台灣沒有</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>效果排序</strong>：點眼 &gt; 噴霧 &gt; 飲水（IBD 例外）；「最有效」與「最方便」剛好相反。</li>
+        <li><strong>活毒 vs 死毒</strong>：死毒＝外源抗原 → MHC II → Th（CD4）；活毒＝內源抗原 → MHC I → Tc（CD8）；活毒會在雞群循環（IBD、ND、IB、AE 循環好，MD 差）。</li>
+        <li><strong>母源抗體干擾</strong>：IBD &gt; ND &gt; IB &gt; ILT；半衰期約 4 天；IB 較不受干擾。</li>
+        <li><strong>病毒間干擾與注意</strong>：RNA 病毒疫苗接種後 7–8 天干擾最強，間隔 &gt; 1 週；<strong>不可自行混合疫苗</strong>；<strong>0.2 ppm 銅或 5 ppm 氯</strong>就會不活化病毒；死毒與最後一次活毒隔 4–6 週；接種後輕微反應代表疫苗 take 了。</li>
+        <li>詳見<a href="week17_疫苗與疫苗接種.html">疫苗與疫苗接種</a>。</li>
+      </ul>
+
+      <h3>雞血清抗體力價判讀<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table style="min-width:900px;">
+          <thead><tr><th style="width:18%;">主題</th><th>重點</th></tr></thead>
+          <tbody>
+            <tr><td><a href="week18_雞血清抗體力價判讀.html#section-why"><strong>何時測</strong></a></td><td>蛋雞與肉雞 3–4 天齡測母源抗體、免疫前後；種雞每 4–8 週；先建立基本資料再例行檢驗</td></tr>
+            <tr><td><a href="week18_雞血清抗體力價判讀.html#section-sample"><strong>樣本數</strong></a></td><td>OIE：n ＝ ln α ／ ln(1 − p)，<strong>盛行率 5%、95% 信心約 59 隻</strong>；考慮敏感度：n ＝ ln α ／ ln(1 − p × Se)；估計比例：n ＝ 1.96² pq ／ d²</td></tr>
+            <tr><td><a href="week18_雞血清抗體力價判讀.html#section-stats"><strong>平均與變異</strong></a></td><td>ND HI 取 2ⁿ 的 n 計算；ELISA 用幾何平均；<strong>CV ＝ SD ／ mean，&lt; 35%</strong> 表示雞隻反應相似；老師指出「CV 大＝強毒感染」有問題（強毒傳播力強，大家都高，CV 反而小）</td></tr>
+            <tr><td><a href="week18_雞血清抗體力價判讀.html#section-standard"><strong>判定標準</strong></a></td><td>種雞 <strong>ELISA 3000× 以上</strong>可耐過強毒；ND HI 種雞 <strong>4–9 安全、10 感染、3 危險</strong>；免疫指數 <strong>VI ＝ Mean ／ CV</strong></td></tr>
+            <tr><td><a href="week18_雞血清抗體力價判讀.html#section-dx"><strong>能不能診斷</strong></a></td><td><strong>不能</strong>：1 週內死亡但 ND HI 1024、產蛋下降 AI HI 陽性、1 週齡有各種抗體（母源抗體）；<strong>可以</strong>：沒打疫苗卻在 5 週齡有抗體（IBD、Reo）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="note-footer">資料來源：本課程第 15–18 份講義筆記。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- VACCINE -->
+    <div class="section" id="section-vaccine">
+      <div class="section-head"><div class="section-num">4</div><h2>疫苗與預防：打誰、什麼時候、什麼型別</h2></div>
+      <p class="section-desc">期末的病裡，很多是「打種禽、靠移行抗體」或「根本沒有疫苗」，這兩類最容易考；細菌苗多半只保護同血清型。</p>
+      <h3>各病疫苗時間、型別、途徑<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table style="min-width:1000px;font-size:.88em;">
+          <thead><tr><th style="width:12%;">病</th><th style="width:22%;">型別</th><th style="width:32%;">時間與途徑</th><th style="width:34%;">重點與注意</th></tr></thead>
+          <tbody>
+            <tr><td><a href="week19_禽間質肺病毒感染症.html#section-control"><strong>aMPV</strong></a></td><td>活毒＋死毒</td><td>活毒保護呼吸道、死毒保護生殖道；<strong>至少間隔 6 週並在產蛋前完成</strong>（例 8 週齡活毒、18 週齡死毒）</td><td>蛋雞、種雞產蛋期間不用活毒；同一棟一天內接種完（避免 rolling reaction）；3 週齡內母源抗體影響全身但不影響局部免疫；A、B 交叉保護好</td></tr>
+            <tr><td><a href="week20_禽痘.html#section-vaccine"><strong>禽痘</strong></a></td><td>活毒：禽痘、鴿痘、火雞痘、鵪鶉痘來源</td><td><strong>翼膜穿刺</strong>（或蛋內）。蛋、種雞：4 週齡及產蛋前 1–2 月；台灣 <strong>1–14 日齡「小雞痘」</strong>（高度減毒或鴿痘）、<strong>8–12 週「大雞痘」</strong>。肉雞：流行地區 1–14 日齡一次</td><td><strong>7–10 天看 take</strong>；靠細胞免疫，<strong>評估看發痘率不看抗體</strong>；蚊蟲季節前提早接種</td></tr>
+            <tr><td><a href="week21_水禽疾病一.html#section-dvhdx"><strong>DVH</strong></a></td><td>減毒活毒；卵黃抗體或高度免疫血清（被動）；無市售死毒</td><td>種鴨：<strong>4–6 週齡一次、產蛋前再一次，之後每 6 個月補強</strong>；雛鴨：1 日齡口服、噴霧、腳蹼注射，有移行抗體延至 10–14 日齡</td><td>被動免疫約 2–3 週，台灣種鴨場用來度過前 3 週；減毒疫苗曾有毒力回歸、需 2–3 次</td></tr>
+            <tr><td><a href="week21_水禽疾病一.html#section-dvesign"><strong>DVE</strong></a></td><td>雞胚馴化活毒</td><td>2 週齡以上皮下或肌肉注射</td><td><strong>我國禁止進口與使用</strong></td></tr>
+            <tr><td><a href="week22_水禽疾病二.html#section-parvocontrol"><strong>水禽小病毒</strong></a></td><td>台灣：GPV 活毒＋DPV 死毒</td><td>初產種鴨、種鵝 <strong>28 日齡後 IM</strong>，產蛋前 2–4 週第二次，間隔 3–4 週以上，每年補強；台灣兩種疫苗至少間隔 3 週、產蛋前一個月完成</td><td>活毒接種後排毒 3 週；移行抗體至少 35 天；鵝鴨株疫苗可交叉保護</td></tr>
+            <tr><td><a href="week26_家禽霍亂.html#section-control"><strong>家禽霍亂</strong></a></td><td>死菌（油質、鋁膠）；台灣 PlpE 次單位</td><td>種鴨、蛋鴨 <strong>6–8 週齡注射一次、8–10 週齡補強</strong>（講義未寫部位）</td><td>血清型常為 <strong>1、3、4</strong>；水禽用<strong>鋁膠</strong>（油質副作用強）；美國活菌 CU、M-9、PM-1 台灣不能用</td></tr>
+            <tr><td><a href="week27_傳染性漿膜炎.html#section-control"><strong>傳染性漿膜炎</strong></a></td><td>活菌、死菌（1、2、5 型）</td><td>種鴨接種 → 雛鴨移行抗體 2–3 週；<strong>1 日齡噴霧或飲水</strong>活菌苗保護到 <strong>42 日齡</strong></td><td>21 型、幾乎無交叉保護；台灣常見的 6、10 型不在疫苗內 → 效果有限</td></tr>
+            <tr><td><a href="week28_傳染性鼻炎.html#section-control"><strong>傳染性鼻炎</strong></a></td><td>不活化（鋁膠或油劑），10<sup>8</sup> CFU/mL</td><td><strong>10–20 週齡兩次、間隔 4 週，SC 或 IM</strong></td><td>保護限同血清型（台灣 C 型）</td></tr>
+            <tr><td><a href="week29_大腸桿菌症.html#section-control"><strong>大腸桿菌症</strong></a></td><td>不活化 O2:K1、O78:K80；活菌 BT-7</td><td>不活化打種雞給移行抗體；<strong>BT-7 用於 &gt; 14 日齡</strong></td><td>只對同源血清群有保護</td></tr>
+            <tr><td><a href="week31_黴漿菌症.html#section-mgcontrol"><strong>MG</strong></a></td><td>死菌；活菌 F、6/85、TS-11</td><td><strong>F：點眼、點鼻、噴霧</strong>；<strong>6/85：噴霧</strong></td><td>死菌不降產蛋雞水平傳播；活菌主要防產蛋下降；致病力 <strong>F &gt; 6/85、TS-11</strong>；野外株強時先用 F 再換</td></tr>
+            <tr><td><a href="week24_沙門氏菌感染症.html#section-paratyphoid"><strong>副傷寒</strong></a></td><td>活菌苗</td><td>蛋雞、種雞；<strong>1 日齡可用、飲水</strong>；數小時內建立免疫</td><td>雛白痢、家禽傷寒<strong>不靠疫苗</strong>，靠種雞篩檢</td></tr>
+            <tr><td><a href="week32_原蟲感染症.html#section-coccontrol"><strong>雞球蟲</strong></a></td><td>控制劑量未減毒活蟲；<strong>早熟株（precocious strain）</strong></td><td>小量卵囊餵小雞（第 17 份講義：拌料）</td><td>需含 tenella、acervulina、necatrix、maxima 4 種；<strong>種間無交叉保護</strong>；移行抗體無效；蛋雞平飼期用藥即可、不需免疫</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>沒有疫苗的病怎麼防<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table style="min-width:900px;">
+          <thead><tr><th style="width:18%;">病</th><th>防治方式</th></tr></thead>
+          <tbody>
+            <tr><td><strong>HNEG</strong></td><td>國內無疫苗；統進統出、勿混養鴨鵝、減少緊迫</td></tr>
+            <tr><td><strong>坦布蘇</strong></td><td>無疫苗；病媒蚊防治、定期消毒、隔離病禽</td></tr>
+            <tr><td><strong>DVE</strong></td><td>台灣禁用疫苗；生物安全、隔離野生水禽</td></tr>
+            <tr><td><strong>麴菌病</strong></td><td>無治療；墊料乾燥、孵化設施消毒、好發季節墊料用 nystatin＋硫酸銅處理</td></tr>
+            <tr><td><strong>黃麴毒素中毒</strong></td><td>無解毒劑；移除汙染飼料、注意儲存溫濕度</td></tr>
+            <tr><td><strong>雛白痢、家禽傷寒</strong></td><td>不靠疫苗；<strong>Salmonella-free 種雞</strong>、血清篩選淘汰帶菌雞、蛋的消毒</td></tr>
+            <tr><td><strong>MS</strong></td><td>台灣<strong>無核准疫苗</strong>（MS-H 未批准）；無黴漿菌種禽、生物安全</td></tr>
+            <tr><td><strong>黑頭病</strong></td><td>無疫苗（主動免疫差）；控制盲腸蟲、不與火雞混養、日曬乾燥</td></tr>
+            <tr><td><strong>白冠病</strong></td><td>無疫苗；<strong>控制庫蠓、蚋</strong>；合法飼料添加藥物</td></tr>
+            <tr><td><strong>披衣菌</strong></td><td>無疫苗；避免野鳥與齧齒類、四環素類預防、檢疫</td></tr>
+            <tr><td><strong>葡萄球菌、結核、梭菌四病</strong></td><td>講義未列疫苗；靠管理誘因（傷口、免疫抑制、球蟲、腐屍、環境）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="note-footer">資料來源：本課程第 17、19–33 份講義筆記。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- DIAGNOSIS -->
+    <div class="section" id="section-diagnosis">
+      <div class="section-head"><div class="section-num">5</div><h2>診斷：分離、採樣、組織學</h2></div>
+      <p class="section-desc">病毒看雞胚接種部位與包涵體；細菌看染色、培養基與鑑定試驗；原蟲與披衣菌各有固定的檢查法。</p>
+      <h3>病毒分離怎麼做<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table style="min-width:900px;">
+          <thead><tr><th style="width:13%;">病</th><th>分離方法</th><th>陽性表現或備註</th></tr></thead>
+          <tbody>
+            <tr><td><strong>aMPV</strong></td><td><strong>氣管環器官培養（TOC）</strong>；雞胚卵黃囊；可馴化於 Vero</td><td>TOC 纖毛停止，初代要 7 天以上；卵黃囊 4–5 代才一致死亡；病毒只在感染初期存在</td></tr>
+            <tr><td><strong>禽痘</strong></td><td>9–11 日齡雞胚 <strong>CAM</strong>（dropped CAM）；QT35／LMH 細胞</td><td>5–7 天 CAM 上痘斑（pock）</td></tr>
+            <tr><td><strong>DVH</strong></td><td>肝乳劑接種 1–7 日齡雛鴨、10–14 日齡鴨胚、8–10 日齡雞胚<strong>尿囊腔</strong>、鴨胚肝細胞</td><td>2–6 天死亡；胚胎矮小、水腫、皮下出血、<strong>肝綠色化</strong>；鴨胚比雞胚敏感</td></tr>
+            <tr><td><strong>DVE</strong></td><td>鴨胚纖維母細胞；1 日齡雛鴨 IM；9–14 日齡鴨胚 CAM</td><td>細胞 2–4 天 CPE；雛鴨 3–12 天死；鴨胚較不敏感；病材肝、脾、腎</td></tr>
+            <tr><td><strong>水禽小病毒</strong></td><td>10–15 日齡鵝或鴨胚</td><td>另可 EM（腸內容負染）、IFA、VN、ELISA、PCR-RFLP</td></tr>
+            <tr><td><strong>HNEG</strong></td><td>初代鵝腎細胞或鵝胚 CAM（少用）</td><td><strong>PCR 最常用</strong>；原位雜交</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>包涵體與組織學<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table style="min-width:900px;">
+          <thead><tr><th style="width:18%;">病</th><th style="width:28%;">包涵體</th><th>其他組織學</th></tr></thead>
+          <tbody>
+            <tr><td><strong>禽痘</strong></td><td><strong>嗜酸性細胞質內</strong>（Bollinger bodies）</td><td>上皮增生、水腫樣變性；水泡期大空泡</td></tr>
+            <tr><td><strong>ILT（鑑別用）</strong></td><td>嗜酸性<strong>核內</strong></td><td>偽膜易脫落</td></tr>
+            <tr><td><strong>維生素 A 缺乏（鑑別用）</strong></td><td>無</td><td>黏液腺單層柱狀上皮化生為複層扁平上皮</td></tr>
+            <tr><td><strong>DVE</strong></td><td><strong>嗜酸性核內</strong>（肝細胞、膽囊、食道腸道上皮、脾網狀內皮）</td><td>出血、壞死</td></tr>
+            <tr><td><strong>水禽小病毒</strong></td><td><strong>嗜鹼性核內</strong>（心肌、小腸腺窩上皮）</td><td>絨毛萎縮、腺窩囊狀擴張</td></tr>
+            <tr><td><strong>HNEG</strong></td><td><strong>無</strong></td><td>卡他性－出血性壞死性腸炎；間質性腎炎、腎小管帶狀出血性壞死</td></tr>
+            <tr><td><strong>DVH</strong></td><td>講義未提</td><td>急性：大量肝細胞壞死與出血；慢性：膽管增生、肝實質再生</td></tr>
+            <tr><td><strong>麴菌病</strong></td><td>—</td><td>肉芽腫；PAS、GMS 染菌絲</td></tr>
+            <tr><td><strong>黃麴毒素</strong></td><td>—</td><td>肝脂肪變性、膽管增生</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>細菌、原蟲、披衣菌怎麼驗<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table style="min-width:1000px;font-size:.88em;">
+          <thead><tr><th style="width:13%;">病</th><th style="width:30%;">染色與培養</th><th style="width:27%;">鑑定與血清學</th><th>採樣與注意</th></tr></thead>
+          <tbody>
+            <tr><td><strong>葡萄球菌</strong></td><td>革蘭氏陽性球菌；血液瓊脂 18–24 小時 1–3 mm、<strong>β 溶血</strong></td><td><strong>凝固酶</strong>（陽性＝致病）、甘露醇</td><td>病灶組織；分離到不等於致病，要看凝固酶</td></tr>
+            <tr><td><strong>沙門氏菌</strong></td><td>革蘭氏陰性桿菌；<strong>MacConkey 無色</strong>、XLD</td><td><strong>全血凝集</strong>（現場，不可用於火雞、鴨）→ 平板凝集初篩 → <strong>試管凝集</strong>（37 °C 過夜，顆粒沉積＋上清透明＝陽性）；Kauffmann–White O、H 分型</td><td>種雞群血清篩檢、淘汰帶菌雞</td></tr>
+            <tr><td><strong>結核</strong></td><td><strong>抗酸性染色</strong>（石炭酸複紅）；含蛋培養基 <strong>7 天到 3 週</strong>、39–45 °C、5–10% CO<sub>2</sub></td><td>PCR</td><td>結節抹片最快</td></tr>
+            <tr><td><strong>家禽霍亂</strong></td><td><strong>兩端濃染</strong>；血液瓊脂長、<strong>MacConkey 不長</strong></td><td>莢膜型（間接血球凝集，A–F）、菌體型（Heddleston 瓊脂擴散，1–16）；indole、ornithine 陽性；ELISA 評估疫苗</td><td><strong>肝與心血抹片</strong>；做藥敏與分型</td></tr>
+            <tr><td><strong>傳染性漿膜炎</strong></td><td>兩端濃染；血液瓊脂＋<strong>gentamicin</strong>、<strong>10% CO<sub>2</sub></strong>；MacConkey 不長</td><td>oxidase、catalase 陽性；不發酵醣類、明膠液化陽性；<strong>PCR 16S rRNA 645 bp</strong>；凝集分血清型</td><td>固體培養基只存活 3–4 天</td></tr>
+            <tr><td><strong>傳染性鼻炎</strong></td><td>需 <strong>NAD（V 因子）</strong>；與葡萄球菌交叉劃線、燭罐 37 °C → <strong>衛星現象</strong></td><td>Page A、B、C（平板凝集，後改 HI）</td><td>棉棒<strong>深入鼻竇</strong>採樣才是純菌</td></tr>
+            <tr><td><strong>大腸桿菌</strong></td><td>MacConkey <strong>粉紅</strong>、<strong>EMB 暗綠金屬光澤</strong>、Tergitol-7 黃</td><td>indole 陽性、H<sub>2</sub>S 陰性、urease 陰性；O、K、H、F 分型</td><td>病變處純菌；避免糞便汙染；死後採<strong>骨髓</strong></td></tr>
+            <tr><td><strong>肉毒中毒</strong></td><td>培養細菌幫助不大</td><td>驗<strong>毒素</strong></td><td><strong>血清（首選）</strong>、嗉囊、腸內容；無病變</td></tr>
+            <tr><td><strong>MG、MS</strong></td><td>黴漿菌培養基（37 °C 3–5 天、煎蛋樣）；7 日齡雞胚卵黃囊</td><td><strong>SPA</strong>（56 °C 30 分鐘、0.02 mL；雞 2 分鐘、火雞 3 分鐘內凝集＝陽性）、HI、<strong>ELISA 較佳</strong>；PCR</td><td>種雞每 2 週、火雞每 3 週血清檢查</td></tr>
+            <tr><td><strong>披衣菌</strong></td><td>絕對細胞內寄生：<strong>雞胚、小白鼠、細胞培養</strong>；可能需<strong>盲目繼代</strong></td><td>PCR、DNA microarray、血清學</td><td>發熱期的痰或血液；<strong>塗片特異性差</strong></td></tr>
+            <tr><td><strong>雞球蟲</strong></td><td>糞便與腸黏膜鏡檢：直接法或<strong>浮游法</strong>（Bass 法，比重 1.050 → 1.250 氯化鈣）</td><td>PCR（ITS1，7 種分種）</td><td><strong>血便初期看裂殖體</strong>（逗號形裂殖子），卵囊一週後才出現</td></tr>
+            <tr><td><strong>白冠病</strong></td><td><strong>末梢血液抹片</strong>找配子體（紡錘形或圓形）</td><td>組織切片見大型裂殖體</td><td>耐過後 3–5 天最易檢出</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>血清學能不能用<span class="lv lv-know">理解</span></h3>
+      <ul>
+        <li><strong>禽痘</strong>：血清學非常少用，中和抗體力價低，最敏感的 ELISA 沒有商品化。</li>
+        <li><strong>aMPV</strong>：VN、ELISA 可用，但陽轉慢；<strong>不凝集紅血球，不能用 HA／HI</strong>。</li>
+        <li><strong>水禽小病毒</strong>：IFA、VN、ELISA。</li>
+        <li><strong>1 週齡雛禽的抗體是母源抗體</strong>，不能拿來診斷（見<a href="#section-general">總論</a>）。</li>
+        <li><strong>沙門氏菌（雛白痢、家禽傷寒）、MG、MS</strong>：血清學是<strong>種雞群篩檢</strong>的主力；全血凝集不能用於火雞與鴨。</li>
+        <li><strong>家禽霍亂</strong>：ELISA 用來<strong>評估疫苗</strong>，不是診斷首選（首選分離）。</li>
+      </ul>
+      <footer class="note-footer">資料來源：本課程第 13–14、18–33 份講義筆記。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- LOOKUP -->
+    <div class="section" id="section-lookup">
+      <div class="section-head"><div class="section-num">6</div><h2>症狀反查：看到這個，想到哪個病</h2></div>
+      <p class="section-desc">從「看到什麼」倒著查。</p>
+      <div class="table-wrap">
+        <table style="min-width:900px;">
+          <thead><tr><th style="width:32%;">看到的症狀或病變</th><th style="width:18%;">先想到</th><th>要再鑑別或確認</th></tr></thead>
+          <tbody>
+            <tr><td>肉雞 4–6 週<strong>頭、眼周、肉垂皮下黃色膠樣水腫</strong></td><td>腫頭症候群（aMPV＋細菌）</td><td>病毒只在初期，送氣管、鼻竇做 RT-PCR；頭腫是繼發細菌造成</td></tr>
+            <tr><td>無毛皮膚丘疹 → 痂皮</td><td>禽痘皮膚型</td><td>蚊蟲季節；翼膜接種 take</td></tr>
+            <tr><td>口腔、喉頭、氣管<strong>黃白色偽膜、不易剝落</strong></td><td>禽痘白喉型</td><td>ILT 偽膜易脫落、核內包涵體；維生素 A 缺乏無包涵體</td></tr>
+            <tr><td>6 週內雛鴨突然死亡、<strong>角弓反張、肝腫大出血</strong></td><td>DVH</td><td>不是每隻都有肝病變，剖檢 10–20 隻</td></tr>
+            <tr><td>成鴨大量死亡、<strong>腸環狀帶出血</strong>、食道泄殖腔偽膜、陰莖脫垂</td><td>DVE（鴨瘟）</td><td>嗜酸性核內包涵體；鴨的家禽霍亂也有環狀帶出血</td></tr>
+            <tr><td>5 週內幼鵝幼鴨下痢死亡、<strong>小腸纖維性圓柱</strong></td><td>水禽小病毒</td><td>嗜鹼性核內包涵體；查孵化場與種蛋來源（垂直傳播）</td></tr>
+            <tr><td>鴨群<strong>短嘴、舌頭外露</strong>、發育遲滯</td><td>鴨小病毒耐過的後遺症</td><td>幼齡時曾感染</td></tr>
+            <tr><td>4–10 週鵝、冬天、<strong>痛風、腎腫大蒼白</strong>、血便</td><td>HNEG</td><td>無包涵體（和小病毒區別）；PCR</td></tr>
+            <tr><td>產蛋鴨<strong>產蛋驟降、卵巢卵泡出血破裂</strong>、神經症狀</td><td>坦布蘇</td><td>蚊媒；無疫苗</td></tr>
+            <tr><td>雛禽呼吸困難、<strong>肺與氣囊白色粟粒狀結節</strong></td><td>麴菌病</td><td>發霉墊料；有病變才算（只有培養陽性不算）</td></tr>
+            <tr><td><strong>嗉囊</strong>黏膜增厚、灰白突起、易剝落偽膜</td><td>念珠菌病</td><td>近期長期使用抗菌劑或球蟲治療</td></tr>
+            <tr><td>群體生長差、免疫失敗、<strong>肝黃色萎縮</strong>、鴨最嚴重</td><td>黃麴毒素中毒</td><td>飼料 HPLC</td></tr>
+            <tr><td>幼禽骨軟、<strong>肋骨串珠</strong>、胸骨彎</td><td>佝僂病</td><td>鈣／D3 vs 磷缺乏看副甲狀腺與血管侵入</td></tr>
+            <tr><td>2–3 週齡雛雞神經症狀、<strong>小腦水腫出血</strong></td><td>腦軟化症（維生素 E／硒缺乏）</td><td>白肌病：肌肉灰白條紋、啄殼失敗</td></tr>
+            <tr><td>上市前白肉雞<strong>腹水、右心室擴張</strong>、猝死</td><td>腹水症</td><td>通風、缺氧、CO2 過高</td></tr>
+            <tr><td>2–3 週內雛雞<strong>白色下痢</strong>、保溫燈下聚集、死亡近 100%、多器官白色結節</td><td>雛白痢</td><td>種雞經卵傳播；全血或試管凝集篩種雞</td></tr>
+            <tr><td>成雞急性死亡、貧血、<strong>肝腫大易碎、青銅色</strong></td><td>家禽傷寒</td><td><em>S.</em> Gallinarum；種雞篩檢</td></tr>
+            <tr><td>雛火雞神經症狀、<strong>眼炎</strong></td><td>副傷寒 <em>S.</em> Arizonae</td><td>可經卵巢</td></tr>
+            <tr><td>跛腳、<strong>跗關節化膿</strong>、骨髓黃色乾酪、斷喙或注射後</td><td>葡萄球菌</td><td>MS 滑膜炎<strong>不化膿</strong>；里奧病毒是腓腸肌腱</td></tr>
+            <tr><td>跗關節、足墊腫，灰黃黏稠分泌物、蛋殼尖端異常</td><td>MS</td><td>不化膿；介蛋 4–6 週最高</td></tr>
+            <tr><td>產蛋雞群突然大量死亡、<strong>雞冠肉垂發紺</strong>、心冠狀溝出血點、肝白色壞死點</td><td>家禽霍亂（急性）</td><td>肝、心血抹片兩端濃染；鴨也有腸環狀帶出血（和鴨瘟鑑別）</td></tr>
+            <tr><td>肉垂腫大、關節腫、斜頸的慢性病雞</td><td>家禽霍亂（慢性）</td><td>傳染性鼻炎、CRD</td></tr>
+            <tr><td>4 週內小鴨<strong>斜頸、頭頸震顫、綠色下痢</strong>，心外膜、肝包膜纖維素</td><td>傳染性漿膜炎（RA）</td><td>雞有同樣漿膜炎先想大腸桿菌</td></tr>
+            <tr><td>產蛋母雞<strong>臉腫、流鼻涕</strong>、傳播快、死亡低、秋冬</td><td>傳染性鼻炎</td><td>鼻竇採樣、衛星現象；鑑別腫頭症候群、慢性霍亂、CRD、禽痘</td></tr>
+            <tr><td>雞<strong>纖維素性心包炎、肝包膜炎、氣囊炎</strong></td><td>大腸桿菌症（常合併 MG）</td><td>病變處純菌、骨髓；鴨要想 RA</td></tr>
+            <tr><td>雛雞<strong>臍炎</strong>、卵黃吸收不良</td><td>大腸桿菌（種蛋糞便汙染）</td><td>葡萄球菌也會臍炎；雛白痢也有卵黃吸收不良</td></tr>
+            <tr><td>成雞全身<strong>肉芽腫</strong>，國考情境</td><td>Hjarre's disease（<em>E. coli</em>）</td><td>不是結核</td></tr>
+            <tr><td>雞慢性囉音、咳嗽、氣囊乾酪樣；火雞<strong>眶下竇腫</strong></td><td>MG（CRD、傳染性鼻竇炎）</td><td>＋<em>E. coli</em> → CCRD；SPA、ELISA</td></tr>
+            <tr><td>老雞<strong>吃得下卻越來越瘦</strong>、肝脾腸骨髓<strong>堅硬黃白結節</strong></td><td>家禽結核病</td><td>結節抹片抗酸染色；麴菌病結節在肺氣囊</td></tr>
+            <tr><td>鵪鶉大量死亡、<strong>十二指腸潰瘍穿孔</strong>、肝淡黃壞死</td><td>潰瘍性腸炎</td><td>NE 病變在空迴腸</td></tr>
+            <tr><td>2–5 週肉雞急性死亡、<strong>空迴腸偽膜（Turkish towel）</strong></td><td>壞死性腸炎</td><td>先查球蟲、高纖飼料</td></tr>
+            <tr><td>夏天水禽<strong>由腳往頭的弛緩性麻痺</strong>、剖檢無病變</td><td>肉毒中毒</td><td>驗血清毒素；查腐屍與蛆</td></tr>
+            <tr><td>胸腹翅腿<strong>皮下暗沉潮濕壞死</strong>、急性死亡</td><td>壞疽性皮膚炎</td><td>先找免疫抑制（IBD、CIA、MD）</td></tr>
+            <tr><td>平飼 3–6 週雞、墊料潮濕後<strong>鮮血便</strong>、盲腸血塊</td><td>雞球蟲 <em>E. tenella</em></td><td>刮黏膜找裂殖體；小腸中段黏血便、salt and pepper 是 <em>E. necatrix</em></td></tr>
+            <tr><td>火雞<strong>硫磺黃色便</strong>、盲腸乾酪栓、<strong>肝臟菊花狀壞死</strong></td><td>黑頭病</td><td>查盲腸蟲；球蟲不會有肝壞死</td></tr>
+            <tr><td>台灣夏天小雞<strong>貧血、喀血</strong>、雞冠蒼白、綠色稀糞、全身出血斑</td><td>住血原蟲白冠病</td><td>末梢血液抹片配子體；土雞較少發病</td></tr>
+            <tr><td>運輸後鴿、鴨、火雞<strong>結膜炎</strong>、呼吸症狀、肝脾腫大，<strong>人員也發燒乾咳</strong></td><td>披衣菌（鸚鵡熱）</td><td>火雞心包炎；雞胚、細胞培養、PCR</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="note-footer">本節為跨筆記整理；各項細節見對應份的筆記。</footer>
+    </div>
+
+    <!-- SETS -->
+    <div class="section" id="section-sets">
+      <div class="section-head"><div class="section-num">7</div><h2>集合題：哪些會、哪些不會</h2></div>
+      <p class="section-desc">「下列何者會經卵傳播」「何者為人畜共通」這類題，把期末 21 份講義裡符合的病一次列出。只列筆記有寫的，沒寫的不要自己推。</p>
+      <div class="table-wrap">
+        <table style="min-width:900px;font-size:.9em;">
+          <thead><tr><th style="width:22%;">問法</th><th style="width:40%;">會（符合）</th><th>不會或要小心</th></tr></thead>
+          <tbody>
+            <tr><td><strong>垂直（經卵）傳播</strong></td><td><strong>雛白痢、家禽傷寒</strong>（經卵巢）；副傷寒的 <strong>Enteritidis、Arizonae</strong>；<strong>MG、MS</strong>（介卵）；<strong>水禽小病毒</strong>；披衣菌（火雞、雞、鴨）；大腸桿菌（蛋殼汙染穿透）</td><td><strong>家禽霍亂不經卵</strong>；<strong>傳染性鼻炎不經蛋</strong>；DVH 無介蛋傳播；aMPV 無垂直傳播；其他副傷寒主要是蛋殼糞便汙染</td></tr>
+            <tr><td><strong>人畜共通／公共衛生</strong></td><td><strong>家禽結核</strong>、<strong>披衣菌（鸚鵡熱）</strong>；副傷寒（屠體、蛋 → 食物中毒）；葡萄球菌腸毒素（約 50% 菌株）</td><td>APEC 對人風險低（要注意的是 STEC O157:H7）；雞球蟲只感染雞</td></tr>
+            <tr><td><strong>兩端濃染</strong></td><td><strong>家禽霍亂、傳染性漿膜炎（RA）</strong></td><td>—</td></tr>
+            <tr><td><strong>不長 MacConkey</strong></td><td><strong>家禽霍亂、RA</strong></td><td>沙門氏菌長（<strong>無色</strong>）、大腸桿菌長（<strong>粉紅</strong>）</td></tr>
+            <tr><td><strong>無運動性</strong></td><td>雛白痢、家禽傷寒、家禽霍亂、RA、傳染性鼻炎、結核</td><td><strong>有運動性</strong>：副傷寒、大腸桿菌（周鞭毛）</td></tr>
+            <tr><td><strong>革蘭氏陽性</strong></td><td>葡萄球菌、梭菌（產芽孢、厭氧）；結核（但革蘭氏染不上，用抗酸）</td><td>其他細菌病都是革蘭氏陰性；黴漿菌<strong>無細胞壁</strong></td></tr>
+            <tr><td><strong>培養要特殊條件</strong></td><td>傳染性鼻炎（NAD、CO<sub>2</sub>）；RA（CO<sub>2</sub>、gentamicin）；結核（含蛋、7 天到 3 週）；黴漿菌（專用培養基、3–5 天）；披衣菌（只能活細胞、雞胚、小鼠）</td><td>葡萄球菌、大腸桿菌、沙門氏菌一般培養基即可</td></tr>
+            <tr><td><strong>纖維素性漿膜炎（心包、肝包膜、氣囊）</strong></td><td>大腸桿菌（雞）、RA（鴨）、MG、披衣菌（胸膜炎；火雞心包炎）、家禽霍亂（纖維素性肺炎）</td><td>雞先想 <em>E. coli</em>＋MG，鴨先想 RA</td></tr>
+            <tr><td><strong>關節腫、跛腳</strong></td><td>葡萄球菌（化膿）、MS（不化膿）、大腸桿菌骨關節炎、慢性家禽霍亂、雛白痢（跗關節）</td><td>里奧病毒（期中，腓腸肌腱）</td></tr>
+            <tr><td><strong>臉腫、肉垂腫</strong></td><td>傳染性鼻炎、腫頭症候群（aMPV＋<em>E. coli</em>）、慢性家禽霍亂、MG（火雞鼻竇炎）</td><td>白喉型禽痘要鑑別</td></tr>
+            <tr><td><strong>神經症狀</strong></td><td>RA（斜頸震顫）、肉毒（弛緩性麻痺）、慢性家禽霍亂（斜頸）、副傷寒 Arizonae、DVH（角弓反張）、坦布蘇、HNEG、腦軟化症</td><td>—</td></tr>
+            <tr><td><strong>綠色便</strong></td><td>家禽霍亂（白水便後綠黏液便）、RA、白冠病、坦布蘇</td><td>球蟲是血便；黑頭病是硫磺黃色</td></tr>
+            <tr><td><strong>肝臟壞死或結節</strong></td><td>家禽霍亂（多發白色壞死點）、潰瘍性腸炎（淡黃壞死斑）、黑頭病（菊花狀）、結核（堅硬結節）、雛白痢（白色壞死點）、白冠病（出血斑與白點）；家禽傷寒（腫大易碎、青銅色）</td><td>球蟲<strong>不會</strong>造成肝壞死</td></tr>
+            <tr><td><strong>肉芽腫、結節</strong></td><td>結核、Hjarre's（<em>E. coli</em>）、麴菌病（肺氣囊）、雛白痢（灰白結節）</td><td>—</td></tr>
+            <tr><td><strong>盲腸病變</strong></td><td>球蟲 <em>E. tenella</em>（出血血塊）、黑頭病（增厚乾酪栓）</td><td>—</td></tr>
+            <tr><td><strong>火雞比雞嚴重</strong></td><td>家禽霍亂（火雞 &gt; 水禽 &gt; 雞）、MG、黑頭病、披衣菌（火雞、鴨 &gt; 雞）、aMPV、黃麴毒素（鴨、火雞最敏感）</td><td>—</td></tr>
+            <tr><td><strong>只有雞（或雞是唯一自然宿主）</strong></td><td>傳染性鼻炎（雞唯一自然宿主）、雞球蟲（只感染雞）</td><td>—</td></tr>
+            <tr><td><strong>和球蟲綁在一起</strong></td><td>壞死性腸炎、潰瘍性腸炎（梭菌）；念珠菌病（球蟲治療後）</td><td>球蟲的誘因：IBD、CIA</td></tr>
+            <tr><td><strong>免疫抑制當誘因</strong></td><td>葡萄球菌、壞疽性皮膚炎、潰瘍性腸炎、大腸桿菌、球蟲、披衣菌</td><td>免疫抑制病：IBD、CIA、MD、黃麴毒素</td></tr>
+            <tr><td><strong>帶原者是主要來源</strong></td><td>家禽霍亂（鼻腔）、傳染性鼻炎（慢性帶原雞）、RA（成鴨）、MG、雛白痢（成雞）、披衣菌（不顯性鳥）、UE</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="note-footer">本節為跨筆記整理，只收各份筆記中有寫的內容。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- TREAT -->
+    <div class="section" id="section-treat">
+      <div class="section-head"><div class="section-num">8</div><h2>治療與處置：講義寫了哪些藥</h2></div>
+      <p class="section-desc">期末講義對細菌病多半只列「敏感的藥名＋要做藥敏」，很少寫劑量與途徑；有寫途徑的都標出來，沒寫的照實標「講義未寫」。</p>
+      <div class="alert alert-warn"><div class="alert-label">注意</div>
+        <p>實際用藥要依藥敏結果、產品標示與停藥期；台灣家禽用藥受法規限制，講義列出的藥不等於現在合法可用。</p>
+      </div>
+      <h3>不建議用抗生素的病<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table style="min-width:800px;">
+          <thead><tr><th style="width:20%;">病</th><th>為什麼</th><th style="width:34%;">改用什麼</th></tr></thead>
+          <tbody>
+            <tr><td><strong>雛白痢、家禽傷寒</strong></td><td>菌躲在巨噬細胞內、用藥後仍排菌、殺死益生菌</td><td>Salmonella-free 種雞、篩檢淘汰、蛋的消毒</td></tr>
+            <tr><td><strong>副傷寒</strong></td><td>同上</td><td>生物安全、清潔消毒；活菌苗（飲水）</td></tr>
+            <tr><td><strong>大腸桿菌症</strong></td><td>抗藥性普遍（尤其 tetracyclines）</td><td>種蛋衛生、飲水加氯、無黴漿菌、通風；疫苗</td></tr>
+            <tr><td><strong>黴漿菌</strong></td><td>藥物可壓，但<strong>無法清除</strong>、停藥常復發</td><td>無黴漿菌種禽、all in all out</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>講義列出的藥物<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table style="min-width:1000px;font-size:.9em;">
+          <thead><tr><th style="width:14%;">病</th><th style="width:34%;">藥物</th><th style="width:18%;">途徑</th><th>重點</th></tr></thead>
+          <tbody>
+            <tr><td><a href="week23_葡萄球菌感染症.html#section-dx"><strong>葡萄球菌</strong></a></td><td>講義未列藥名</td><td>講義未寫</td><td>抗藥性常見，<strong>一定要藥敏</strong></td></tr>
+            <tr><td><a href="week26_家禽霍亂.html#section-control"><strong>家禽霍亂</strong></a></td><td><strong>penicillin</strong>；也對 tetracycline、polymyxin、chloramphenicol、novobiocin、neomycin、gentamicin、sulfonamides 敏感</td><td>講義未寫</td><td>革蘭氏陰性卻對 penicillin 敏感（少見）；效果不佳時要分型</td></tr>
+            <tr><td><a href="week27_傳染性漿膜炎.html#section-control"><strong>RA</strong></a></td><td>依藥敏（講義引 ceftiofur 文獻）</td><td>講義未寫</td><td>紙錠擴散法選藥</td></tr>
+            <tr><td><a href="week28_傳染性鼻炎.html#section-control"><strong>傳染性鼻炎</strong></a></td><td><strong>erythromycin、oxytetracycline</strong></td><td>講義未寫</td><td>做藥敏</td></tr>
+            <tr><td><a href="week30_梭菌感染症.html#section-ue"><strong>潰瘍性腸炎</strong></a></td><td><strong>streptomycin、furazolidone</strong>；持續爆發時 monensin、salinomycin（抗球蟲）＋tylosin</td><td>講義未寫（抗球蟲藥通常拌料，補充）</td><td>需藥敏</td></tr>
+            <tr><td><a href="week30_梭菌感染症.html#section-ne"><strong>壞死性腸炎</strong></a></td><td><strong>penicillin、bacitracin</strong></td><td>講義未寫</td><td>更好的是控制球蟲等誘因</td></tr>
+            <tr><td><a href="week31_黴漿菌症.html#section-mgcontrol"><strong>MG</strong></a></td><td><strong>tiamulin、salinomycin、tylosin、tilmicosin</strong></td><td>講義未寫（多為飲水或拌料，補充）</td><td><strong>不用作用在細胞壁的藥</strong>（無細胞壁）；交叉抗藥；停藥復發</td></tr>
+            <tr><td><a href="week31_黴漿菌症.html#section-ms"><strong>MS</strong></a></td><td>chlortetracycline、danofloxacin、enrofloxacin、lincomycin、oxytetracycline、spectinomycin、spiramycin、tetracycline、tiamulin、tilmicosin、tylosin</td><td>講義未寫</td><td>可降低介蛋傳播；治療種雞效果不佳</td></tr>
+            <tr><td><a href="week32_原蟲感染症.html#section-coccontrol"><strong>雞球蟲</strong></a></td><td>ionophores、quinoline（芽孢子、滋養體）；nicarbazin、diclazuril、robenidine、zoalene（裂殖體）；sulfonamide（裂殖體＋有性期）</td><td><strong>飼料添加（PO）</strong></td><td><strong>穿梭</strong>：同批不同雞齡換藥（小雞 nicarbazin、大雞 ionophores）；<strong>輪換</strong>：同場 6 個月換</td></tr>
+            <tr><td><a href="week32_原蟲感染症.html#section-bhlesion"><strong>黑頭病</strong></a></td><td>carbarsone、dimetridazole（高汙染場）</td><td>講義未寫</td><td>根本是控制盲腸蟲</td></tr>
+            <tr><td><a href="week32_原蟲感染症.html#section-leucotx"><strong>白冠病</strong></a></td><td><strong>pyrimethamine 1 ppm</strong>、sulfadimethoxine 10 ppm、<strong>clopidol 125 ppm</strong>、Ektecin；預防：<strong>Amprolium 100＋Ethopabate 5＋Sulphaquinoxaline 60 ppm</strong></td><td><strong>飼料添加（PO）</strong></td><td>pyrimethamine <strong>需獸醫師處方、用後蛋不可食</strong>；clopidol <strong>停藥 5 天</strong>；三合一預防 <strong>停藥 10 天</strong>；無疫苗</td></tr>
+            <tr><td><a href="week33_禽披衣菌病.html#section-dxctrl"><strong>披衣菌</strong></a></td><td><strong>四環素</strong>預防；運輸前後 <strong>0.5% 氯四環素 45 天</strong></td><td><strong>飼料添加（PO）</strong>（0.5% 那一行講義未寫飼料或飲水）</td><td>0.5% ＝ 每公斤飼料 5 g；45 天是為了涵蓋多次細胞內發育週期（補充）</td></tr>
+            <tr><td><a href="week13_黴菌感染症.html"><strong>麴菌病、念珠菌病</strong></a></td><td>麴菌：墊料先用 nystatin、硫酸銅處理；念珠菌：含碘消毒劑、<strong>硫酸銅 2000 倍稀釋</strong></td><td>麴菌：墊料處理；念珠菌：<strong>飲水</strong></td><td>麴菌病無有效治療</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="alert alert-info"><div class="alert-label">參數怎麼看</div>
+        <p><strong>ppm ＝ mg/kg 飼料</strong>：clopidol 125 ppm ＝ 每公噸飼料 125 g。<strong>%</strong> 換成 ppm 乘 10,000：0.5% ＝ 5,000 ppm。<strong>停藥期</strong>是最後一次給藥到可以屠宰或蛋上市的最短天數。</p>
+      </div>
+      <footer class="note-footer">資料來源：本課程第 13、23–33 份講義筆記。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- NUMBERS -->
+    <div class="section" id="section-numbers">
+      <div class="section-head"><div class="section-num">9</div><h2>數字速背</h2></div>
+      <p class="section-desc">期末最常被拿來出選項的數字，按類型放在一起。</p>
+      <h3>潛伏期與病程<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table style="min-width:700px;">
+          <thead><tr><th style="width:30%;">病</th><th>數字</th></tr></thead>
+          <tbody>
+            <tr><td>DVH</td><td>潛伏期 <strong>24 小時</strong>；病程 4 天內</td></tr>
+            <tr><td>傳染性鼻炎</td><td>潛伏期 <strong>1–2 天</strong>；病程 2–3 週；病變 20 小時可見、7–10 天最明顯、14–21 天恢復</td></tr>
+            <tr><td>家禽霍亂</td><td>潛伏期 <strong>1–4 天</strong></td></tr>
+            <tr><td>葡萄球菌</td><td>潛伏期 <strong>48–72 小時</strong></td></tr>
+            <tr><td>RA</td><td>潛伏期 <strong>2–5 天</strong>；5 週內發病 1–2 天死</td></tr>
+            <tr><td>aMPV</td><td>潛伏期 3–5 天</td></tr>
+            <tr><td>DVE</td><td>潛伏期家鴨 3–7 天</td></tr>
+            <tr><td>禽痘</td><td>潛伏期 4–10 天；皮膚型 3–4 週恢復；接種後 <strong>7–10 天看 take</strong></td></tr>
+            <tr><td>MG</td><td>潛伏期 <strong>6–21 天</strong>；MG 感染後 <strong>12–16 天</strong>對 <em>E. coli</em> 易感性上升（持續 ≥ 30 天）</td></tr>
+            <tr><td>黑頭病</td><td>感染後 <strong>7–11 天</strong>發病</td></tr>
+            <tr><td>白冠病</td><td>感染後 <strong>12–14 天</strong>最嚴重；配子體耐過後 3–5 天最易檢出；<em>L. sabrazesi</em> 在紅血球 2–3 個月、最長 9 個月以上</td></tr>
+            <tr><td>球蟲</td><td><em>E. tenella</em> 生活史 <strong>7 天</strong>；盲腸內容物 6–7 天變乾硬；輕症上皮 10 天再生；卵囊在血便約一週後才出現；prepatent 最短 <em>E. praecox</em> 83 小時、最長 <em>E. necatrix</em> 138 小時</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>好發年齡<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table style="min-width:700px;">
+          <thead><tr><th style="width:30%;">年齡</th><th>病</th></tr></thead>
+          <tbody>
+            <tr><td>2–3 週內</td><td>雛白痢（高峰孵出後 2–3 週）；腦軟化症（&lt; 5 週，尤其 2–3 週）</td></tr>
+            <tr><td>4 週內（1–8 週高度感受）</td><td>RA（鴨鵝）</td></tr>
+            <tr><td>5 週內</td><td>水禽小病毒；6 週內 DVH</td></tr>
+            <tr><td>2–5 週</td><td>壞死性腸炎（白肉雞）；火雞 7–12 週</td></tr>
+            <tr><td>3–6 週</td><td>雞球蟲</td></tr>
+            <tr><td>4–6 週</td><td>腫頭症候群（aMPV）</td></tr>
+            <tr><td>4–12 週</td><td>潰瘍性腸炎（雞）</td></tr>
+            <tr><td>4–16 週（雞）、10–24 週（火雞）</td><td>MS 急性</td></tr>
+            <tr><td>4 週後</td><td>MG（肉雞）</td></tr>
+            <tr><td>4–10 週、冬天</td><td>HNEG（鵝）</td></tr>
+            <tr><td>5–6 週上市前</td><td>腹水症</td></tr>
+            <tr><td>成禽</td><td>家禽傷寒；家禽霍亂（產蛋雞群，16 週下少見）；DVE（戶外成鴨先發病）；傳染性鼻炎產蛋母雞最重</td></tr>
+            <tr><td>火雞 12 週下</td><td>黑頭病死亡率較高</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>死亡率<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table style="min-width:700px;">
+          <thead><tr><th style="width:30%;">病</th><th>數字</th></tr></thead>
+          <tbody>
+            <tr><td>雛白痢</td><td>約 <strong>100%</strong></td></tr>
+            <tr><td>DVH</td><td>1 週內 <strong>95%</strong>、3 週內 50%、4 週以上很少死</td></tr>
+            <tr><td>DVE</td><td>成禽可達 <strong>90%</strong></td></tr>
+            <tr><td>水禽小病毒</td><td>45–100%（鵝 1 週內 100%、鴨 3–4 日齡 90%）</td></tr>
+            <tr><td>白冠病</td><td>小雞 <strong>50–80%</strong>、中雞 10–30%、大雞 5–10%、土雞極低</td></tr>
+            <tr><td>潰瘍性腸炎</td><td>鵪鶉數天內可 <strong>100%</strong>；雞很少 &gt; 10%</td></tr>
+            <tr><td>禽痘</td><td>幼雞可達 50%</td></tr>
+            <tr><td>aMPV</td><td>單獨 &lt; 2%，混合感染 20–25%</td></tr>
+            <tr><td>坦布蘇</td><td>發病率可達 100%、死亡淘汰 5–15%</td></tr>
+            <tr><td>傳染性鼻炎、葡萄球菌</td><td>發病高（鼻炎）但<strong>死亡率低</strong>；葡萄球菌罹病與死亡率通常低</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>血清型、疫苗與其他<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table style="min-width:700px;">
+          <thead><tr><th style="width:30%;">項目</th><th>數字</th></tr></thead>
+          <tbody>
+            <tr><td>家禽霍亂</td><td>莢膜 <strong>5 型</strong>（A、B、D、E、F）、菌體 <strong>16 型</strong>；台灣 <strong>1:A</strong>；疫苗血清型 <strong>1、3、4</strong>；種鴨蛋鴨 6–8 週＋8–10 週</td></tr>
+            <tr><td>RA</td><td><strong>21 型</strong>；台灣 <strong>1、2、6、10</strong>；疫苗 <strong>1、2、5</strong>；移行抗體 2–3 週；1 日齡活菌苗保護到 <strong>42 日齡</strong>；PCR <strong>645 bp</strong></td></tr>
+            <tr><td>傳染性鼻炎</td><td>Page A、B、C，台灣 <strong>C</strong>；疫苗 10<sup>8</sup> CFU/mL；<strong>10–20 週兩次、間隔 4 週</strong></td></tr>
+            <tr><td>大腸桿菌</td><td>O1、O2、O35、O78；疫苗 O2:K1、O78:K80；BT-7 <strong>&gt; 14 日齡</strong>；蛋產下 <strong>2 小時內</strong>燻蒸；正常雞 10–15% 帶病原血清型</td></tr>
+            <tr><td>MG、MS</td><td>SPA 56 °C 30 分鐘、0.02 mL、雞 2 分鐘／火雞 3 分鐘；種雞每 2 週、火雞每 3 週檢查；MS 介蛋 <strong>4–6 週</strong>最高</td></tr>
+            <tr><td>結核</td><td>培養 <strong>7 天到 3 週</strong>；39–45 °C、5–10% CO<sub>2</sub></td></tr>
+            <tr><td>披衣菌</td><td>糞便墊料 <strong>30 天</strong>、紫外線 <strong>3 分鐘</strong>；鴿抗體 <strong>43.4%</strong>、鴿舍 <strong>97.7%</strong>、分離 5.1%；<strong>0.5% 氯四環素 45 天</strong></td></tr>
+            <tr><td>雞球蟲</td><td>7 種（已描述 9 種）；芽孢化 <strong>25–30 °C</strong>、潮濕、氧氣；輪換 <strong>6 個月</strong>；<em>E. maxima</em>、<em>E. praecox</em> 感染後 3–4 天免疫；疫苗 4 價</td></tr>
+            <tr><td>白冠病藥物</td><td>pyrimethamine 1 ppm；sulfadimethoxine 10 ppm；clopidol 125 ppm（停藥 5 天）；Amprolium 100＋Ethopabate 5＋Sulphaquinoxaline 60 ppm（停藥 10 天）</td></tr>
+            <tr><td>沙門氏菌</td><td>家禽多為 <strong>B、C、D 群</strong>；試管凝集 37 °C 過夜</td></tr>
+            <tr><td>梭菌</td><td>NE 毒素型 A、C、G；肉毒家禽多 C 型</td></tr>
+            <tr><td>總論</td><td>孵化 <strong>21 天、37.8 °C</strong>；母源抗體 3–4 週歸零、半衰期約 4 天；華氏囊 23 週齡消失；抗體樣本數 <strong>59 隻</strong>（盛行率 5%、95% 信心）；CV &lt; 35%；ND HI 種雞 4–9 安全</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="note-footer">資料來源：本課程第 13–33 份講義筆記。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  abstract: '怎麼用這頁',
+  master: '一頁總表',
+  general: '生產與免疫總論',
+  vaccine: '疫苗時間表',
+  diagnosis: '診斷方法',
+  lookup: '症狀反查',
+  sets: '集合題：哪些會',
+  treat: '治療與處置',
+  numbers: '數字速背',
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+</script>
+<div id="pdfPanel" aria-label="講義 PDF">
+  <div id="pdfDrag" title="拖曳調整寬度"></div>
+  <div class="pdfbar">
+    <strong id="pdfTitle">講義</strong>
+    <button type="button" id="pdfPrev" title="上一頁">‹</button>
+    <button type="button" id="pdfNext" title="下一頁">›</button>
+    <a id="pdfNewTab" href="#" target="_blank" rel="noopener" title="在新分頁開啟">↗</a>
+    <button type="button" id="pdfClose" title="關閉">✕</button>
+  </div>
+  <iframe id="pdfFrame" title="講義 PDF"></iframe>
+</div>
+<script>
+(function () {
+  var panel = document.getElementById('pdfPanel'), frame = document.getElementById('pdfFrame');
+  var cur = { file: '', page: 1 };
+  function show(file, page) {
+    cur.file = file; cur.page = page;
+    var url = file + '#page=' + page;
+    // 同一份 PDF 只改 #page 時 Safari 不會跳頁，先清空再載入
+    if (frame.dataset.file === file) { frame.src = 'about:blank'; setTimeout(function () { frame.src = url; }, 30); }
+    else { frame.src = url; frame.dataset.file = file; }
+    document.getElementById('pdfTitle').textContent = '講義 p.' + page;
+    document.getElementById('pdfNewTab').href = url;
+    document.body.classList.add('pdf-open');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.pdf-link, a.pdf-open-link');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    var m = a.getAttribute('href').match(/^(.*?)(?:#page=(\d+))?$/);
+    show(m[1], parseInt(m[2] || '1', 10));
+  });
+  document.getElementById('pdfClose').onclick = function () { document.body.classList.remove('pdf-open'); };
+  document.getElementById('pdfPrev').onclick = function () { if (cur.page > 1) show(cur.file, cur.page - 1); };
+  document.getElementById('pdfNext').onclick = function () { show(cur.file, cur.page + 1); };
+  var drag = document.getElementById('pdfDrag');
+  drag.addEventListener('mousedown', function (e) {
+    e.preventDefault(); document.body.classList.add('pdf-dragging');
+    function mv(ev) { var w = Math.min(Math.max(window.innerWidth - ev.clientX, 320), window.innerWidth - 360); document.documentElement.style.setProperty('--pdfw', w + 'px'); }
+    function up() { document.body.classList.remove('pdf-dragging'); removeEventListener('mousemove', mv); removeEventListener('mouseup', up);
+      try { localStorage.setItem('pdfw', getComputedStyle(document.documentElement).getPropertyValue('--pdfw')); } catch (_) {} }
+    addEventListener('mousemove', mv); addEventListener('mouseup', up);
+  });
+  try { var w = localStorage.getItem('pdfw'); if (w) document.documentElement.style.setProperty('--pdfw', w); } catch (_) {}
+})();
+</script>
+
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+
+</body>
+</html>
