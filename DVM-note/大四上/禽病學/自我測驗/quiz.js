@@ -27,8 +27,17 @@
   }
 
   function renderIndex() {
-    var st = load(), h = '<div class="qz-chap">', totalWrong = 0;
+    var st = load(), h = '', totalWrong = 0, range = '';
+    // 依講義編號分期中（01–12）、期末（13 起）兩段
+    var RANGES = { mid: ['期中範圍', '第 1–12 週講義（病毒為主＋總論與解剖、種禽生產）'], fin: ['期末範圍', '第 13–33 份講義（黴菌、非傳染、生產與免疫、水禽、細菌、原蟲、披衣菌）'] };
     LIST.forEach(function (c) {
+      var r = +((c.id.match(/^week(\d+)/) || [])[1] || 0) >= 13 ? 'fin' : 'mid';
+      if (r !== range) {
+        var cnt = LIST.filter(function (x) { return (+((x.id.match(/^week(\d+)/) || [])[1] || 0) >= 13 ? 'fin' : 'mid') === r; });
+        h += (range ? '</div>' : '') + '<div class="qz-range qz-range--' + r + '"><span class="qz-range__tag">' + RANGES[r][0] + '</span><span class="qz-range__desc">' + RANGES[r][1] + '・' + cnt.length + ' 章 ' + cnt.reduce(function (n, x) { return n + x.n; }, 0) + ' 題</span>' +
+          (r === 'fin' ? '<a class="qz-range__link" href="../期末國考.html#section-practice">期末國考混合抽題 →</a>' : '') + '</div><div class="qz-chap">';
+        range = r;
+      }
       var w = (st.wrong && st.wrong[c.id] || []).length; totalWrong += w;
       var best = st.best && st.best[c.id];
       h += '<a href="quiz.html?c=' + encodeURIComponent(c.id) + '"><span><strong>' + esc(c.title) + '</strong></span><span class="meta">' + c.n + ' 題' + (best != null ? '　上次 ' + best + ' 分' : '') + (w ? '　錯題 ' + w : '') + '</span></a>';

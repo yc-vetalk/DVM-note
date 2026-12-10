@@ -634,7 +634,7 @@ SWINE_QUIZ["week08_馬立克病"] = {
       "Meleagrid herpesvirus 1"
      ],
      "a": 1,
-     "e": "CVI988 是血清型 1，屬 Gallid herpesvirus 2（講義 p.10）。（官方答案缺，依知識判斷）",
+     "e": "CVI988 是血清型 1，屬 Gallid herpesvirus 2（講義 p.10）。",
      "p": "115年第二次"
     },
     {

@@ -5111,6 +5111,27 @@ const SEARCH_INDEX = [
     snippet: "潛伏期、好發年齡、死亡率、血清型與疫苗時間等期末數字。"
   },
   {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末國考複習",
+    url: "大四上/禽病學/期末國考.html",
+    section: "overview", sectionName: "怎麼用這頁",
+    keywords: "期末國考 國考題 歷屆 專技高考 獸醫傳染病學 禽病學 期末 逐選項詳解 近五年",
+    snippet: "期末範圍 21 份講義的歷屆國考題 305 題，依講義順序分章，每個選項都有對錯原因。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末國考複習",
+    url: "大四上/禽病學/期末國考.html",
+    section: "practice", sectionName: "條件練習（混合抽題）",
+    keywords: "混合抽題 隨機 條件練習 錯題 近五年 近十年 國考練習 期末 禽病學",
+    snippet: "勾選章節、年份、題數，期末國考題混合隨機出題，一次一題作答並記錄錯題。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末國考複習",
+    url: "大四上/禽病學/期末國考.html",
+    section: "w31", sectionName: "黴漿菌症（MG、MS）",
+    keywords: "國考 麴菌 念珠菌 aMPV 禽痘 鴨病毒性肝炎 鴨瘟 葡萄球菌 沙門氏菌 雛白痢 結核 家禽霍亂 漿膜炎 雷氏桿菌 傳染性鼻炎 大腸桿菌 梭菌 壞死性腸炎 肉毒 黴漿菌 MG MS 球蟲 白冠病 黑頭病 披衣菌 鸚鵡熱",
+    snippet: "期末各講義對應的國考題：病毒、細菌、黴菌、原蟲、披衣菌。"
+  },
+  {
     subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末讀書地圖",
     url: "大四上/禽病學/期末讀書地圖.html",
     section: "abstract", sectionName: "大方向：這 21 份在講什麼",
