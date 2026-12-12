@@ -93,7 +93,9 @@ const SITE_NAV = [
     label: "技術SOP",
     icon: "🛠️",
     url: "技術操作與SOP/index.html",
-    topics: []
+    topics: [
+      { title: "針筒幫浦稀釋給藥與延長管死腔計算", url: "技術操作與SOP/針筒幫浦稀釋給藥與延長管死腔計算.html", desc: "稀釋給藥時延長管死腔 1.5 mL 的抽量、VTBI、速率算法與計算器" }
+    ]
   },
   {
     id: "FASAVA 2026",

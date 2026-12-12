@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>針筒幫浦稀釋給藥與延長管死腔計算 - 上群動物醫院</title>
+<link rel="stylesheet" href="../assets/nav.css?v=3">
+<link rel="stylesheet" href="../assets/ah.css?v=5">
+<style>
+.calc { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--sp-4) var(--sp-5); margin: 0 0 var(--sp-4); }
+.row { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; align-items: center; }
+.row.adj { row-gap: 1.5rem; padding-bottom: .6rem; }
+.f { position: relative; display: flex; align-items: center; gap: .3rem; }
+.f .lab { font-size: .9rem; color: var(--fg-muted); white-space: nowrap; }
+.f input, .f select { box-sizing: border-box; width: 5em; padding: .3rem .45rem; font-family: var(--mono); font-size: .95rem; color: var(--fg); background: var(--bg-faint); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.f select { width: auto; font-family: inherit; }
+.f .unit { font-size: .82rem; color: var(--fg-faint); white-space: nowrap; }
+.adj .f input { width: 5.2em; font-weight: 700; color: var(--accent-deep); background: var(--bg); border-color: var(--line-soft); border-bottom: 2px solid var(--accent); }
+.f.changed input { background: var(--amber-bg) !important; border-color: var(--amber) !important; }
+.f .was { position: absolute; left: 0; top: 100%; margin-top: 1px; font-size: .72rem; font-weight: 600; color: var(--amber); white-space: nowrap; }
+.blk-title { margin: var(--sp-4) 0 var(--sp-2); font-size: .85rem; font-weight: 700; color: var(--accent-deep); }
+.steps { margin-top: var(--sp-3); padding: .5rem .75rem; font-size: .95rem; line-height: 1.8; background: var(--bg-faint); border-radius: var(--radius-sm); }
+.steps b { font-family: var(--mono); color: var(--accent-deep); }
+.doseres { margin-top: var(--sp-2); padding-top: var(--sp-3); border-top: 2px solid var(--accent); font-size: 1rem; line-height: 1.85; }
+.doseres .big { font-size: 1.15rem; }
+.doseres b { font-family: var(--mono); color: var(--accent-deep); }
+.doseres .bad { color: var(--red); font-weight: 600; }
+.doseres .ok { color: var(--green); font-weight: 600; }
+.doseres .sub { font-size: .88rem; color: var(--fg-muted); }
+.calc button { margin-left: .4rem; padding: .2rem .7rem; font: inherit; font-size: .85rem; color: var(--bg); background: var(--accent); border: 0; border-radius: var(--radius-sm); cursor: pointer; }
+.calc button.ghost { margin-left: 0; color: var(--accent-deep); background: var(--accent-tint); }
+.frac { display: block; width: 100%; max-width: 520px; height: auto; color: var(--fg); }
+.frac .num { font-family: var(--mono); font-size: 26px; font-weight: 700; fill: currentColor; }
+.frac .key { fill: var(--accent-deep); }
+.frac .lab { font-size: 12px; fill: var(--fg-muted); }
+.frac .op { font-size: 14px; font-weight: 700; fill: var(--accent); }
+.steps .line { margin-top: .2rem; }
+.reftbl td { white-space: normal; min-width: 9em; }
+.reftbl .big { white-space: nowrap; font-family: var(--mono); font-weight: 700; color: var(--accent-deep); }
+.reftbl .sm { display: block; font-size: .8rem; color: var(--fg-faint); }
+.reftbl .nm { font-weight: 650; color: var(--fg); }
+.reftbl .rate { display: block; margin-top: .15rem; font-family: var(--mono); font-size: .98rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.reftbl .rate small { font-size: .72rem; font-weight: 600; color: var(--fg-faint); }
+.f.chk { cursor: pointer; }
+#c_convblk.big { margin: .9rem 0 .4rem; padding: 1rem 1.2rem 1.4rem; background: var(--bg-soft); border: 1px solid var(--line-soft); border-radius: var(--radius); }
+#c_convblk.big .blk-title { margin-top: 0; font-size: .95rem; }
+#c_convblk.big .f .lab { font-size: 1.05rem; color: var(--accent-deep); font-weight: 600; }
+#c_convblk.big .f input { width: 6.5em; padding: .45rem .7rem; font-size: 1.6rem; font-weight: 700; color: var(--accent-deep); background: var(--bg); border-color: var(--line-soft); border-bottom: 2px solid var(--accent); }
+#c_convblk.big .f .unit { font-size: 1rem; }
+#c_convblk.big .conv-arrow { font-size: 1.6rem !important; color: var(--accent); margin: 0 .3rem; }
+#c_convblk.big .was { font-size: .8rem; }
+.f.chk input { width: auto; margin: 0; accent-color: var(--accent); }
+.f input:disabled { color: var(--fg-muted); background: var(--accent-tint); }
+.recipe { font-size: 1rem; }
+.recipe .rstep { display: flex; gap: .7rem; align-items: baseline; padding: .45rem 0; border-top: 1px solid var(--line); }
+.recipe .rstep:first-child { border-top: 0; }
+.recipe .rn { flex: 0 0 1.5rem; height: 1.5rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font-size: .78rem; font-weight: 700; color: var(--bg); background: var(--accent); }
+.recipe .rk { flex: 0 0 3.2em; font-size: .85rem; font-weight: 700; color: var(--accent-deep); }
+.recipe b { font-family: var(--mono); color: var(--accent-deep); }
+.recipe .sub { font-size: .85rem; color: var(--fg-muted); }
+.rule { font-size: 1.05rem; line-height: 1.9; margin: 0; padding-left: 1.4em; }
+.rule b { color: var(--accent-deep); }
+.druguse { display: none; margin: 1.2rem 0 .6rem; padding: .6rem .9rem; font-size: .92rem; line-height: 1.7; color: var(--fg); background: var(--slate-100); border-left: 3px solid var(--slate-700); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.druguse.on { display: block; }
+.druguse > div { display: grid; grid-template-columns: 5.2em 1fr; gap: .6rem; }
+.druguse > div + div { margin-top: .35rem; padding-top: .35rem; border-top: 1px solid rgba(63,84,104,.15); }
+.druguse b { color: var(--slate-700); }
+.druguse ul { margin: 0; padding-left: 1.1em; }
+.druguse li + li { margin-top: .15rem; }
+.druguse li strong { color: var(--fg); font-weight: 650; }
+.druguse .du-src { display: block; margin-top: .2rem; font-size: .78rem; color: var(--fg-faint); }
+.calc-intro { margin: 0 0 1rem; color: var(--fg-muted); font-size: .95rem; }
+/* ===== 急救分頁 ===== */
+.er-top { padding: 1rem 1.3rem !important; }
+.er-bw input { width: 5.5em !important; font-size: 1.5rem !important; font-weight: 700; color: var(--accent-deep) !important; border-bottom: 2px solid var(--accent) !important; background: var(--bg) !important; }
+.er-bw .lab { font-size: 1.05rem !important; color: var(--accent-deep) !important; font-weight: 600; }
+.er-sp { display: inline-flex; background: var(--accent-tint); border-radius: 8px; padding: 3px; margin-left: .6rem; }
+.calc .er-sp button { margin: 0; font: inherit; font-size: .95rem; padding: .35rem 1.1rem; border: 0; background: transparent; color: var(--fg-muted); border-radius: 6px; cursor: pointer; }
+.calc .er-sp button.on { background: var(--bg); color: var(--accent-deep); font-weight: 700; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.er-g { margin: 1.6rem 0 .5rem !important; font-size: 1.02rem !important; color: var(--accent-deep) !important; }
+.er-g-main { font-size: 1.15rem !important; padding-left: .6rem; border-left: 4px solid var(--rust-700, #9a3d22); }
+.er-main .er-tbl { border: 1.5px solid var(--line-soft); }
+.er-main .er-ml { font-size: 1.35rem; }
+.er-rest { margin-top: 2.6rem; padding-top: 1.2rem; border-top: 1px dashed var(--line-soft); }
+.er-g-rest small { display: block; margin-top: .2rem; font-size: .8rem; font-weight: 400; color: var(--fg-faint); }
+.er-sub { margin: 1.2rem 0 .4rem; font-size: .9rem; color: var(--fg-muted); }
+.er-rest .er-tbl { opacity: .9; }
+.er-rest .er-ml { font-size: 1.02rem; color: var(--fg-muted); }
+.er-tbl { table-layout: fixed; }
+.er-tbl td { vertical-align: middle !important; }
+.er-tbl th:nth-child(1) { width: 27%; } .er-tbl th:nth-child(2) { width: 12%; } .er-tbl th:nth-child(3) { width: 13%; } .er-tbl th:nth-child(4) { width: 14%; } .er-tbl th:nth-child(5) { width: 18%; } .er-tbl th:nth-child(6) { width: 16%; }
+.er-tbl td { overflow-wrap: anywhere; }
+.er-name { display: block; font-weight: 650; color: var(--fg); }
+.er-note { display: block; font-size: .78rem; color: var(--fg-faint); line-height: 1.5; max-width: 30em; }
+.er-ml { font-family: var(--mono); font-size: 1.15rem; font-weight: 700; color: var(--accent-deep); white-space: nowrap; }
+.er-ml small { font-size: .75rem; color: var(--fg-faint); font-weight: 600; }
+.er-flag { display: block; font-size: .72rem; color: var(--amber-700, #92610c); font-weight: 600; }
+.er-conc { width: 4.6em; padding: .2rem .35rem; font-family: var(--mono); font-size: .9rem; border: 1px solid var(--line); border-radius: 4px; background: var(--bg-faint); color: var(--fg); }
+.er-conc.unconf, .er-unconf-demo { background: var(--amber-100, #fdf3dc); border-color: var(--amber-700, #92610c); }
+.er-unconf-demo { padding: 0 .3em; border: 1px solid; border-radius: 3px; }
+.er-c small, .er-d small { color: var(--fg-faint); font-size: .75rem; }
+.er-c, .er-d { white-space: nowrap; font-size: .88rem; }
+.er-own { background: var(--bg-faint); }
+.er-owni { width: 4.6em; padding: .2rem .35rem; font-family: var(--mono); font-size: .9rem; border: 1px solid var(--line-soft); border-bottom: 2px solid var(--accent); border-radius: 4px; background: var(--bg); color: var(--accent-deep); font-weight: 700; }
+.er-owni::placeholder { color: #c4bcb4; font-weight: 400; }
+.er-own small { color: var(--fg-faint); font-size: .72rem; }
+.er-ownml { display: block; margin-top: .2rem; font-size: .9rem; color: var(--fg-muted); white-space: nowrap; }
+.er-ownml b { font-family: var(--mono); font-size: 1.05rem; color: var(--accent-deep); } .er-r { font-size: .88rem; }
+
+/* ===== 手機版 ===== */
+@media (max-width: 720px) {
+  .er-tbl, .er-tbl tbody { display: block; width: 100%; }
+  .er-tbl thead { display: none; }
+  .er-tbl tr { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem .9rem; padding: .85rem .9rem; border-top: 1px solid var(--line); }
+  .er-tbl tr:first-child { border-top: 0; }
+  .er-tbl td { display: block; padding: 0 !important; border: 0 !important; overflow-wrap: normal; white-space: normal; }
+  .er-tbl td:nth-child(1) { grid-column: 1 / -1; }
+  .er-tbl td:nth-child(4) { grid-column: 1; grid-row: 2; }
+  .er-tbl td:nth-child(5) { grid-column: 2; grid-row: 2; padding: .35rem .5rem !important; border-radius: var(--radius-sm); }
+  .er-tbl td:nth-child(2) { grid-column: 1; grid-row: 3; }
+  .er-tbl td:nth-child(3) { grid-column: 2; grid-row: 3; }
+  .er-tbl td:nth-child(6) { grid-column: 1 / -1; grid-row: 4; }
+  .er-tbl td:nth-child(n+2)::before { display: block; font-size: .7rem; font-weight: 700; letter-spacing: .04em; color: var(--fg-faint); margin-bottom: .1rem; }
+  .er-tbl td:nth-child(2)::before { content: '原液'; }
+  .er-tbl td:nth-child(3)::before { content: '建議劑量'; }
+  .er-tbl td:nth-child(4)::before { content: '抽'; }
+  .er-tbl td:nth-child(5)::before { content: '自訂'; }
+  .er-tbl td:nth-child(6)::before { content: '途徑'; }
+  .er-tbl td:nth-child(6) .er-note { display: inline; margin-left: .4rem; }
+  .er-note { max-width: none; }
+  .er-main .er-ml { font-size: 1.6rem; }
+  .er-c, .er-d, .er-r { white-space: normal; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .reftbl { min-width: 560px; }
+  .reftbl td { min-width: 0; }
+}
+</style>
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="上群動物醫院" class="brand-logo">
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../" data-current="技術操作與SOP"></div>
+  <div class="header-right">
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../index.html">上群動物醫院 首頁</a>
+      <span class="sep">›</span>
+      <a href="index.html">技術操作與SOP</a>
+      <span class="sep">›</span>
+      <span class="current">針筒幫浦稀釋給藥與延長管死腔計算</span>
+    </div>
+    <div class="page-head">
+      <h1 class="page-title">針筒幫浦稀釋給藥：延長管 1.5 mL 怎麼算</h1>
+      <p class="page-subtitle">藥液要先填滿延長管（1.5 mL，不會進病患），所以要多配。預留 2 mL 保守估計。</p>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <a class="active" onclick="showSection('rule')" id="nav-rule"><span class="nav-icon">⭐</span> 算法</a>
+    <a onclick="showSection('calculator')" id="nav-calculator"><span class="nav-icon">🔢</span> 一般藥物</a>
+    <a onclick="showSection('cri')" id="nav-cri"><span class="nav-icon">❤️</span> 心臟/一般藥物 CRI</a>
+    <a onclick="showSection('er')" id="nav-er"><span class="nav-icon">🚑</span> 急救</a>
+    <a onclick="showSection('ref')" id="nav-ref"><span class="nav-icon">📏</span> 常見體重的劑量概念</a>
+    <a onclick="showSection('drugs')" id="nav-drugs"><span class="nav-icon">💊</span> 常用針劑稀釋表</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <div class="section" id="section-rule">
+      <div class="section-head"><div class="section-num">1</div><h2>算法</h2></div>
+      <ol class="rule">
+        <li>劑量要的原液量 ＝ 體重 × 劑量 ÷ 原液濃度</li>
+        <li>× 稀釋倍數 ＝ <b>推到（VTBI）</b></li>
+        <li>＋ 預留 2 mL（延長管 1.5 mL ＋ 保險）＝ <b>總量</b></li>
+        <li>總量 ÷ 稀釋倍數 ＝ <b>抽原液</b>，加稀釋液到總量</li>
+      </ol>
+      <div class="card" style="margin-top:var(--sp-4);">
+        <div class="card-title">例：劑量要 4 mL 原液，稀釋 2 倍</div>
+        <div id="ex_frac"></div>
+        <p style="margin:.3rem 0 0;"><strong>抽原液 5 mL，稀釋到 10 mL，推到 8 mL。</strong>手推填管後上幫浦，結束不沖管。</p>
+      </div>
+      <div class="alert alert-danger"><div class="alert-label">不要這樣</div><p>先稀釋，再從總量扣掉延長管的量 ← 原液沒多抽，劑量不夠。<br>藥液填管後又用生理食鹽水沖管 ← 管內的藥也被推進去，劑量過多。</p></div>
+    </div>
+
+    <div class="section" id="section-calculator">
+      <div class="section-head"><div class="section-num">2</div><h2>一般藥物</h2></div>
+      <div class="calc">
+        <div class="row">
+          <div class="f"><span class="lab">藥物</span><select id="drug"></select></div>
+          <div class="f" id="w_bw"><span class="lab">體重</span><input type="number" id="bw" step="0.01" min="0"><span class="unit">kg</span><div class="was" id="was_bw"></div></div>
+          <div class="f" id="w_dose"><span class="lab">劑量</span><input type="number" id="dose" step="0.1" min="0"><span class="unit">mg/kg</span><div class="was" id="was_dose"></div></div>
+          <div class="f" id="w_cs"><span class="lab">原液</span><input type="number" id="cs" step="0.1" min="0"><span class="unit">mg/mL</span><div class="was" id="was_cs"></div></div>
+          <div class="f" id="w_x"><span class="lab">稀釋</span><input type="number" id="x" step="0.1" min="0"><span class="unit">倍</span><div class="was" id="was_x"></div></div>
+          <div class="f" id="w_res"><span class="lab">預留</span><input type="number" id="res" step="0.1" min="0"><span class="unit">mL</span><div class="was" id="was_res"></div></div>
+          <div class="f" id="w_time"><span class="lab">時間</span><input type="number" id="time" step="1" min="0"><span class="unit">分鐘</span><div class="was" id="was_time"></div></div>
+          <div class="f"><span class="lab">原液進位</span><select id="step"><option value="0.1" selected>0.1 mL</option><option value="0.5">0.5 mL</option><option value="1">1 mL</option></select></div>
+        </div>
+        <div class="steps" id="steps"></div>
+
+        <div class="blk-title">配法（建議量，可以直接改）</div>
+        <div class="row adj">
+          <div class="f" id="w_a_stock"><span class="lab">抽原液</span><input type="number" id="a_stock" step="0.1" min="0"><span class="unit">mL</span><div class="was" id="was_a_stock"></div></div>
+          <div class="f" id="w_a_dil"><span class="lab">稀釋液</span><input type="number" id="a_dil" step="0.1" min="0"><span class="unit">mL</span><div class="was" id="was_a_dil"></div></div>
+          <div class="f" id="w_a_x"><span class="lab">稀釋</span><input type="number" id="a_x" step="0.1" min="0"><span class="unit">倍</span><div class="was" id="was_a_x"></div></div>
+          <div class="f" id="w_a_total"><span class="lab">總量</span><input type="number" id="a_total" step="0.1" min="0"><span class="unit">mL</span><div class="was" id="was_a_total"></div></div>
+          <div class="f" id="w_a_vtbi"><span class="lab">推到</span><input type="number" id="a_vtbi" step="0.1" min="0"><span class="unit">mL</span><div class="was" id="was_a_vtbi"></div></div>
+          <div class="f" id="w_a_rate"><span class="lab">速率</span><input type="number" id="a_rate" step="0.1" min="0"><span class="unit">mL/h</span><div class="was" id="was_a_rate"></div></div>
+        </div>
+        <div class="doseres" id="doseout"></div>
+      </div>
+      <p class="section-desc" id="drugnote"></p>
+    </div>
+
+    <div class="section" id="section-cri">
+      <div class="section-head"><div class="section-num">3</div><h2>心臟/一般藥物 CRI</h2></div>
+      <p class="section-desc">配一支針筒，讓「速率 1 mL/h ＝ X µg/kg/min」，之後要調劑量只要乘以速率。公式：<strong>藥量 mg ＝ 體重 × X × 0.06 × 針筒總量</strong>（0.06 ＝ 60 分鐘 ÷ 1000，把 µg/kg/min 換成 mg/h）。Lasix 的單位是 mg/kg/h，不用乘 0.06。</p>
+      <div class="calc">
+        <div class="row">
+          <div class="f"><span class="lab">藥物</span><select id="c_drug"></select></div>
+          <div class="f" id="w_c_bw"><span class="lab">體重</span><input type="number" id="c_bw" step="0.01" min="0"><span class="unit">kg</span><div class="was" id="was_c_bw"></div></div>
+          <div class="f" id="w_c_cs"><span class="lab">原液</span><input type="number" id="c_cs" step="0.1" min="0"><span class="unit">mg/mL</span><div class="was" id="was_c_cs"></div></div>
+          <div class="f" id="w_c_V"><span class="lab">針筒總量</span><input type="number" id="c_V" step="1" min="0"><span class="unit">mL</span><div class="was" id="was_c_V"></div></div>
+          <div class="f" id="w_c_X"><span class="lab">1 mL/h ＝</span><input type="number" id="c_X" step="0.1" min="0"><span class="unit">µg/kg/min</span><div class="was" id="was_c_X"></div></div>
+          <label class="f chk"><input type="checkbox" id="c_raw"><span class="lab">直接打原液（不稀釋）</span></label>
+        </div>
+        <div class="steps" id="c_steps"></div>
+
+        <div id="c_adjblk"><div class="blk-title">配法（建議量，可以直接改）</div>
+        <div class="row adj">
+          <div class="f" id="w_c_a_stock"><span class="lab">抽原液</span><input type="number" id="c_a_stock" step="0.01" min="0"><span class="unit">mL</span><div class="was" id="was_c_a_stock"></div></div>
+          <div class="f" id="w_c_a_dil"><span class="lab">稀釋液</span><input type="number" id="c_a_dil" step="0.1" min="0"><span class="unit">mL</span><div class="was" id="was_c_a_dil"></div></div>
+          <div class="f" id="w_c_a_total"><span class="lab">總量</span><input type="number" id="c_a_total" step="0.1" min="0"><span class="unit">mL</span><div class="was" id="was_c_a_total"></div></div>
+        </div></div>
+        <div class="doseres" id="c_out"></div>
+
+        <span id="c_convhome"></span><div id="c_convblk"><div class="blk-title">劑量 ⇄ 速率</div>
+        <div class="row">
+          <div class="f" id="w_c_d"><span class="lab">劑量</span><input type="number" id="c_d" step="0.1" min="0"><span class="unit">µg/kg/min</span><div class="was" id="was_c_d"></div></div>
+          <span class="unit conv-arrow" style="font-size:1rem;">⇄</span>
+          <div class="f" id="w_c_r"><span class="lab">速率</span><input type="number" id="c_r" step="0.1" min="0"><span class="unit">mL/h</span><div class="was" id="was_c_r"></div></div>
+        </div></div>
+        <div class="table-wrap" style="margin-top:.8rem;"><table><thead><tr><th id="c_th">劑量（µg/kg/min）</th><th>速率（mL/h）</th><th>這支針筒可用（扣填管 1.5 mL）</th></tr></thead><tbody id="c_tbl"></tbody></table></div>
+      </div>
+      <div class="druguse" id="c_use"></div>
+      <p class="section-desc" id="c_note"></p>
+    </div>
+
+    <div class="section" id="section-er">
+      <div class="section-head"><div class="section-num">4</div><h2>急救</h2></div>
+      <p class="calc-intro">輸入體重，直接看每種藥要抽幾 mL（體重 × 劑量 ÷ 原液濃度）。原液濃度可以改。</p>
+      <div class="calc er-top">
+        <div class="row">
+          <div class="f er-bw"><span class="lab">體重</span><input type="number" id="er_bw" value="10" step="0.1" min="0"><span class="unit">kg</span></div>
+          <div class="er-sp" role="group" aria-label="物種">
+            <button type="button" class="on" data-sp="dog">犬</button><button type="button" data-sp="cat">貓</button>
+          </div>
+        </div>
+      </div>
+      <div id="er_tables"></div>
+      <div class="alert alert-warn"><div class="alert-label">注意</div><p>劑量目前依 RECOVER 2024 等資料整理（參考「急救小本本」網頁的藥物分類），尚未逐一核對原文；院內原液規格待確認。正式使用前會補上每種藥的用途、用法與出處。</p></div>
+    </div>
+
+    <div class="section" id="section-ref">
+      <div class="section-head"><div class="section-num">5</div><h2>常見體重的劑量概念</h2></div>
+      <p class="section-desc">用上面同一套公式、院內規格自動算出來的大概數字。配藥前先對一下量級：如果算出來差到好幾倍（例如原液要抽 30 mL 或 0.3 mL），先檢查原液濃度、單位、體重有沒有打錯。</p>
+      <h3 id="h3-ref1">一般藥物</h3>
+      <div class="table-wrap"><table class="reftbl"><thead><tr><th>藥物</th><th>狗 10 kg</th><th>狗 5 kg</th><th>貓 4 kg</th></tr></thead><tbody id="ref_tbl"></tbody></table></div>
+      <h3 id="h3-ref2">心臟/一般藥物 CRI</h3>
+      <div class="table-wrap"><table class="reftbl"><thead><tr><th>藥物</th><th>狗 10 kg</th><th>狗 5 kg</th><th>貓 4 kg</th></tr></thead><tbody id="ref_cri"></tbody></table></div>
+    </div>
+
+    <div class="section" id="section-drugs">
+      <div class="section-head"><div class="section-num">6</div><h2>常用針劑稀釋表</h2></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>藥物</th><th>原液</th><th>稀釋</th><th>給藥時間</th><th>注意</th></tr></thead>
+        <tbody>
+          <tr><td>Acetylcysteine</td><td>100 mg/mL</td><td>2 倍 → 50 mg/mL（5%）</td><td>≥ 15 分鐘</td><td>70 mg/kg 維持；中毒起始 140 mg/kg</td></tr>
+          <tr><td>Pantoprazole</td><td>40 mg ＋ NS 10 mL ＝ 4 mg/mL</td><td>再稀釋 5 倍 → 0.8 mg/mL</td><td>15 分鐘</td><td>犬 0.7–1 mg/kg q12–24h</td></tr>
+          <tr><td>Meropenem</td><td>250 mg/vial ＋ N/S 10 mL ＝ 25 mg/mL</td><td>一般：取 5 mL ＋ N/S 45 mL ＝ 50 mL（2.5 mg/mL）<br>心臟病：10 mL ＋ N/S 10 mL ＝ 20 mL（12.5 mg/mL）</td><td>SC（不用幫浦）</td><td>犬 8.5 mg/kg、貓 10 mg/kg；先配好一批再分給動物；心臟病動物用濃的減少液體量</td></tr>
+          <tr><td>Enrofloxacin（Baytril）</td><td>5%：50 mg/mL（院內規格請確認）</td><td>1 份藥 ＋ 2 份 NS（3 倍）</td><td>15–20 分鐘</td><td>IV 為仿單外；推快可能低血壓、虛脫；貓 ≤ 5 mg/kg/day</td></tr>
+          <tr><td>Calcium gluconate 10%</td><td>100 mg/mL</td><td>不稀釋</td><td>≥ 10 分鐘</td><td>0.5–1.5 mL/kg；全程 ECG，心搏變慢就停</td></tr>
+          <tr><td>Vitamin K1</td><td>10 mg/mL（常見規格）</td><td>NS 或 D5W，比例依醫囑</td><td>非常慢</td><td><strong>首選 SC</strong>；IV 稀釋慢推仍可能過敏性休克致死；混合後立刻用</td></tr>
+          <tr><td>Famotidine</td><td colspan="3">稀釋比例與時間：查不到可靠來源，<strong>待確認</strong></td><td>推太快可能心搏過慢；只說要慢推</td></tr>
+          <tr><td>Doxycycline、Clindamycin IV</td><td colspan="3">稀釋濃度與輸注時間：查不到可靠來源，<strong>待確認</strong></td><td>—</td></tr>
+        </tbody>
+      </table></div>
+      <div class="alert alert-warn"><div class="alert-label">注意</div><p>原液濃度以院內實際藥品標示為準（同一種藥不同廠牌濃度可能不同，例如 Enrofloxacin 有 2.27% 與 5%）。標「待確認」的藥，請把院內實際配法給我，我再補上。</p></div>
+      <p style="font-size:var(--text-xs);color:var(--fg-faint);">Meropenem 配法與劑量依院內規範。來源：Acetylcysteine — VetSafeCare 藥物說明；Pantoprazole — MSD Veterinary Manual 抗潰瘍藥表、PetPlace；Enrofloxacin — AAVPT Fluoroquinolones (Veterinary—Systemic) 專論、Acta Vet Brno 2012；Calcium gluconate — MSD／Merck Veterinary Manual 低血鈣與產後子癇；Vitamin K1 — Neogen Vitamin K1 Injection 仿單（drugs.com）、Cornell AHDC Vitamin K therapy；Famotidine — Wedgewood、JAAHA 2017 review。未查到 Plumb's 原文。</p>
+
+      <footer class="note-footer">本頁為院內住院醫師用的計算工具，配藥前請自己再驗算一次；藥物劑量與配法以主治獸醫師醫囑為準。</footer>
+    </div>
+
+  </main>
+</div>
+
+<script>
+/* 藥物預設：新增藥物就在這裡加一行 */
+const DRUGS = [
+  { name: 'Acetylcysteine', dose: 70, cs: 100, x: 2, t: 30, minT: 15, note: 'Acetylcysteine：原液 100 mg/mL，稀釋 2 倍成 50 mg/mL（5%），至少 15 分鐘。70 mg/kg 是維持劑量，中毒時起始劑量 140 mg/kg。' },
+  { name: 'Pantoprazole', dose: 1, cs: 4, x: 5, t: 15, minT: 15, note: 'Pantoprazole：40 mg/vial ＋ 生理食鹽水 10 mL 溶解 ＝ 4 mg/mL，當作「原液」，預設再稀釋 5 倍（0.8 mg/mL）；15 分鐘。犬 0.7–1 mg/kg q12–24h。' },
+  { name: 'Meropenem 犬（一般 2.5 mg/mL）', dose: 8.5, cs: 2.5, x: 1, t: 30, minT: 0, route: 'SC', batch: { mg: 250, recon: 10, take: 5, ns: 45 }, note: 'Meropenem 犬 8.5 mg/kg，直接 SC。一般：250 mg ＋ N/S 10 mL 溶解（25 mg/mL），取 5 mL ＋ N/S 45 mL ＝ 50 mL（2.5 mg/mL）。' },
+  { name: 'Meropenem 犬（心臟病 12.5 mg/mL）', dose: 8.5, cs: 12.5, x: 1, t: 30, minT: 0, route: 'SC', batch: { mg: 250, recon: 10, take: 10, ns: 10 }, note: 'Meropenem 犬 8.5 mg/kg，直接 SC。心臟病動物減少液體量：250 mg ＋ N/S 10 mL 溶解（25 mg/mL），10 mL 全部 ＋ N/S 10 mL ＝ 20 mL（12.5 mg/mL）。' },
+  { name: 'Meropenem 貓（一般 2.5 mg/mL）', dose: 10, cs: 2.5, x: 1, t: 30, minT: 0, route: 'SC', batch: { mg: 250, recon: 10, take: 5, ns: 45 }, note: 'Meropenem 貓 10 mg/kg，直接 SC。一般：250 mg ＋ N/S 10 mL 溶解（25 mg/mL），取 5 mL ＋ N/S 45 mL ＝ 50 mL（2.5 mg/mL）。' },
+  { name: 'Meropenem 貓（心臟病 12.5 mg/mL）', dose: 10, cs: 12.5, x: 1, t: 30, minT: 0, route: 'SC', batch: { mg: 250, recon: 10, take: 10, ns: 10 }, note: 'Meropenem 貓 10 mg/kg，直接 SC。心臟病動物減少液體量：250 mg ＋ N/S 10 mL 溶解（25 mg/mL），10 mL 全部 ＋ N/S 10 mL ＝ 20 mL（12.5 mg/mL）。' },
+  { name: 'Enrofloxacin（Baytril）', dose: 5, cs: 50, x: 3, t: 20, minT: 15, note: 'Enrofloxacin：預設 5% 針劑（50 mg/mL，院內規格請確認）；1 份藥 ＋ 2 份生理食鹽水（稀釋 3 倍），15–20 分鐘。IV 屬仿單外使用，推太快可能低血壓、虛脫。貓每天不超過 5 mg/kg（視網膜毒性）。' },
+  { name: 'Calcium gluconate 10%', dose: 50, cs: 100, x: 1, t: 10, minT: 10, note: 'Calcium gluconate 10%（100 mg/mL）：不稀釋，0.5–1.5 mL/kg（50–150 mg/kg），至少 10 分鐘，全程 ECG；心搏變慢或 QT 縮短就減慢或停止。' },
+  { name: 'Vitamin K1（IV 不建議）', dose: '', cs: 10, x: '', t: 30, minT: 30, note: 'Vitamin K1：首選 SC。IV 即使稀釋、慢推，仍有過敏性休克致死的報告，只在其他途徑不行時才用；稀釋於生理食鹽水或 D5W，混合後立刻給、剩的丟掉。稀釋比例與劑量依醫囑填入。' },
+  { name: '自訂', dose: '', cs: '', x: '', t: 30, minT: 0, note: '' }
+];
+const $ = id => document.getElementById(id);
+const v = id => parseFloat($(id).value);
+const f = (x, d = 2) => isFinite(x) ? (+x.toFixed(d)).toString() : '';
+const ok = x => isFinite(x) && x > 0;
+const TOP = ['bw', 'dose', 'cs', 'x', 'res', 'time'];
+const ADJ = ['stock', 'dil', 'x', 'total', 'vtbi', 'rate'];
+const DEC = { rate: 1 };
+let P = { bw: 4, res: 2 }, A = null, base = null;
+DRUGS.forEach((d, i) => $('drug').add(new Option(d.name, i)));
+
+/* 分數圖：左＝劑量原液量／抽原液，右＝推到／總量 */
+function fracSVG(dv, stock, vtbi, total, x, res, uid, sc) {
+  const m = 'ah' + uid;
+  const T = (x0, y, txt, cls, anchor) => '<text x="' + x0 + '" y="' + y + '" class="' + cls + '" text-anchor="' + (anchor || 'middle') + '">' + txt + '</text>';
+  return '<svg class="frac" viewBox="0 0 520 250" role="img" aria-label="稀釋計算分數圖">' +
+    '<defs><marker id="' + m + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>' +
+    /* 左分數 */
+    T(130, 92, f(dv), 'num') + T(130, 112, '劑量要的原液 mL', 'lab') +
+    '<line x1="70" y1="124" x2="190" y2="124" stroke="currentColor" stroke-width="2"/>' +
+    '<rect x="88" y="135" width="84" height="40" rx="5" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="2"/>' +
+    T(130, 165, f(stock), 'num key') + T(130, 192, '抽原液 mL', 'lab') +
+    T(255, 132, '＝', 'num') +
+    /* 右分數 */
+    T(370, 92, f(vtbi), 'num') + T(370, 112, sc ? 'SC 注射量' : '推到（VTBI）', 'lab') +
+    '<line x1="310" y1="124" x2="430" y2="124" stroke="currentColor" stroke-width="2"/>' +
+    T(370, 165, f(total), 'num') + T(370, 192, '總量 mL', 'lab') +
+    /* 上箭頭 ×倍數 */
+    '<path d="M175,62 Q255,12 330,62" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#' + m + ')"/>' +
+    T(255, 30, '× ' + f(x) + ' 倍' + (x == 1 ? '（不稀釋）' : '稀釋'), 'op') +
+    /* 右箭頭 ＋預留 */
+    (res > 0 ? '<path d="M438,92 Q488,125 438,158" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#' + m + ')"/>' +
+    T(470, 129, '＋ ' + f(res), 'op', 'start') + T(470, 146, '預留', 'lab', 'start') : '') +
+    /* 下箭頭 ÷倍數 */
+    '<path d="M330,205 Q255,250 178,205" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#' + m + ')"/>' +
+    T(255, 244, '÷ ' + f(x), 'op') +
+    '</svg>';
+}
+const isSC = () => DRUGS[$('drug').value].route === 'SC';
+const curBatch = () => DRUGS[$('drug').value].batch;
+function recipeHTML(b, M, vtbi) {
+  const c1 = b.mg / b.recon, vol = b.take + b.ns, c2 = c1 * b.take / vol;
+  return '<div class="recipe">' +
+    '<div class="rstep"><span class="rn">1</span><span class="rk">溶解</span><span>' + b.mg + ' mg 粉末 ＋ N/S <b>' + f(b.recon) + ' mL</b> → <b>' + f(c1) + ' mg/mL</b></span></div>' +
+    '<div class="rstep"><span class="rn">2</span><span class="rk">稀釋</span><span>' + (b.take >= b.recon ? '整瓶 ' : '取 ') + '<b>' + f(b.take) + ' mL</b> ＋ N/S <b>' + f(b.ns) + ' mL</b> ＝ ' + f(vol) + ' mL → <b>' + f(c2) + ' mg/mL</b> <span class="sub">（濃度變成 1/' + f(vol / b.take, 1) + '）</span></span></div>' +
+    '<div class="rstep"><span class="rn">3</span><span class="rk">每隻</span><span>' + f(M) + ' mg ÷ ' + f(c2) + ' mg/mL ＝ <b>SC ' + f(vtbi) + ' mL</b></span></div>' +
+    '</div>';
+}
+function readTop() { TOP.forEach(k => { const x = v(k); P[k] = x; }); }
+function ready() { return ok(P.bw) && ok(P.dose) && ok(P.cs) && ok(P.x) && P.x >= 1 && isFinite(P.res) && P.res >= 0 && ok(P.time); }
+/* 建議量：劑量原液量 × 倍數 ＝ 推到；＋ 預留 ＝ 總量；÷ 倍數 ＝ 抽原液 */
+function plan() {
+  if (!ready()) { A = null; base = null; return; }
+  const step = v('step');
+  const M = P.bw * P.dose, doseVol = M / P.cs, vtbi = doseVol * P.x, need = vtbi + P.res;
+  const stock = Math.ceil(need / P.x / step - 1e-9) * step, total = stock * P.x;
+  A = { stock, dil: total - stock, x: P.x, total, vtbi, rate: vtbi / (P.time / 60) };
+  base = Object.assign({}, A);
+  const sc = isSC(), give = sc ? 'SC 注射 ' : '推到 ';
+  if (curBatch()) { $('steps').innerHTML = recipeHTML(curBatch(), M, vtbi); return; }
+  $('steps').innerHTML = fracSVG(doseVol, need / P.x, vtbi, need, P.x, P.res, 'c', sc) +
+    '<div class="line">劑量 ' + f(M) + ' mg ÷ 原液 ' + f(P.cs) + ' mg/mL ＝ ' + f(doseVol) + ' mL　→　<b>抽原液 ' + f(need / P.x) + ' mL，稀釋到 ' + f(need) + ' mL，' + give + f(vtbi) + ' mL</b>' +
+    (Math.abs(stock - need / P.x) > 1e-6 ? '<br>原液進位成 ' + f(stock) + ' mL → 稀釋到 ' + f(total) + ' mL（' + (sc ? '注射量' : '推到') + '不變）' : '') + '</div>';
+}
+function onAdj(k) {
+  const x = v('a_' + k);
+  if (!A || !isFinite(x) || x < 0) return;
+  A[k] = x;
+  if (k === 'stock' || k === 'dil') { A.total = A.stock + A.dil; A.x = A.total / A.stock; }
+  else if (k === 'x') { A.dil = A.stock * (x - 1); A.total = A.stock + A.dil; }
+  else if (k === 'total') { A.dil = A.total - A.stock; A.x = A.total / A.stock; } /* 改總量＝「稀釋到幾 mL」：原液不變，濃度跟著變 */
+  else if (k === 'vtbi') { A.rate = A.vtbi / (P.time / 60); }
+  render(k);
+}
+function render(edited) {
+  const box = $('doseout');
+  if (!A) {
+    ADJ.forEach(k => { $('a_' + k).value = ''; $('was_a_' + k).textContent = ''; $('w_a_' + k).classList.remove('changed'); });
+    $('steps').textContent = '請填體重、劑量、原液濃度、稀釋倍數（不稀釋填 1）、時間。';
+    box.innerHTML = ''; return;
+  }
+  ADJ.forEach(k => {
+    const d = DEC[k] || 2;
+    if (k !== edited) $('a_' + k).value = f(A[k], d);
+    const ch = base && Math.abs(base[k] - A[k]) >= Math.pow(10, -d) / 2;
+    $('w_a_' + k).classList.toggle('changed', !!ch);
+    $('was_a_' + k).textContent = ch ? '原本 ' + f(base[k], d) : '';
+  });
+  const M = P.bw * P.dose, conc = A.stock * P.cs / A.total, given = A.vtbi * conc, pct = given / M * 100;
+  const hit = Math.abs(pct - 100) <= 2, left = A.total - P.res - A.vtbi, mins = A.vtbi / A.rate * 60;
+  const minT = DRUGS[$('drug').value].minT || 0, vtOk = M / conc;
+  let h = '<div class="big">給動物 <b>' + f(given) + ' mg ＝ ' + f(given / P.bw) + ' mg/kg</b>（<span class="' + (hit ? 'ok' : 'bad') + '">目標 ' + f(P.dose) + ' mg/kg 的 ' + f(pct, 1) + '%</span>）';
+  const sc = isSC();
+  if (!hit) h += '<button type="button" id="btn_fix">' + (sc ? '注射量' : '推到') + '改 ' + f(vtOk) + ' mL 剛好達標</button>';
+  const bt = curBatch();
+  if (bt) { const vol = bt.take + bt.ns; h += '</div><div class="sub">稀釋液 ' + f(conc) + ' mg/mL；SC 注射 ' + f(A.vtbi) + ' mL，不用幫浦；這批共 ' + f(vol) + ' mL' +
+    (A.vtbi > vol ? '</div><div class="bad">一批 ' + f(vol) + ' mL 不夠這隻用（要 ' + f(A.vtbi) + ' mL），要多配一批。' : '，約可打 ' + Math.floor(vol / A.vtbi + 1e-9) + ' 次') + '</div>'; }
+  else if (sc) h += '</div><div class="sub">濃度 ' + f(conc) + ' mg/mL；SC 注射 ' + f(A.vtbi) + ' mL，不用幫浦、不用預留延長管；' +
+    (left < -1e-9 ? '</div><div class="bad">量不夠：要注射 ' + f(A.vtbi) + ' mL，總量只有 ' + f(A.total) + ' mL。' : '配好後剩 ' + f(left) + ' mL') + '</div>';
+  else h += '</div><div class="sub">針筒濃度 ' + f(conc) + ' mg/mL；約 ' + f(mins, 0) + ' 分鐘；推完扣掉預留 ' + f(P.res) + ' mL，' +
+    (left < -1e-9 ? '</div><div class="bad">針筒不夠：推到 ' + f(A.vtbi) + ' ＋ 預留 ' + f(P.res) + ' ＝ ' + f(A.vtbi + P.res) + ' mL，總量只有 ' + f(A.total) + ' mL。' : '還剩 ' + f(left) + ' mL') + '</div>';
+  if (!sc && mins < minT - 0.5) h += '<div class="bad">給藥時間太短：這個藥至少要 ' + minT + ' 分鐘。</div>';
+  const pd = DRUGS[$('drug').value];
+  if (pd.cs !== '' && Math.abs(P.cs - pd.cs) > 1e-9) h += '<div class="bad">原液濃度 ' + f(P.cs) + ' mg/mL 跟院內規格 ' + f(+pd.cs) + ' mg/mL 不同，確認有沒有打錯。</div>';
+  if (pd.dose !== '' && (P.dose > pd.dose * 2 || P.dose < pd.dose / 2)) h += '<div class="bad">劑量 ' + f(P.dose) + ' mg/kg 跟院內常用 ' + f(+pd.dose) + ' mg/kg 差很多，確認有沒有打錯。</div>';
+  if (!bt && A.total > 50) h += '<div class="bad">總量 ' + f(A.total) + ' mL 超過 50 mL，注意針筒容量（可能要分兩支）。</div>';
+  h += '<div style="margin-top:.4rem;"><button type="button" class="ghost" id="btn_reset">回到建議量</button></div>';
+  box.innerHTML = h;
+  const fix = $('btn_fix');
+  if (fix) fix.onclick = () => { A.vtbi = vtOk; A.rate = A.vtbi / (P.time / 60); render(null); };
+  $('btn_reset').onclick = () => { plan(); render(null); };
+}
+function onTop() {
+  const prev = Object.assign({}, P);
+  readTop();
+  if (!ready() && A) { P = prev; return; } /* 打字中（空白或不完整）先保留上一次結果，不清掉 */
+  plan(); render(null);
+}
+function loadDrug() {
+  const d = DRUGS[$('drug').value];
+  $('dose').value = d.dose; $('cs').value = d.cs; $('x').value = d.x; $('time').value = d.t;
+  if ($('bw').value === '') $('bw').value = P.bw;
+  if ($('res').value === '') $('res').value = P.res;
+  const sc = d.route === 'SC';
+  if (sc) $('res').value = 0; else if (+$('res').value === 0) $('res').value = 2;
+  const bt = !!d.batch;
+  ['w_res', 'w_time', 'w_a_rate'].forEach(id => { $(id).style.display = sc ? 'none' : ''; });
+  ['w_x', 'w_a_stock', 'w_a_dil', 'w_a_x', 'w_a_total'].forEach(id => { $(id).style.display = bt ? 'none' : ''; });
+  $('step').parentNode.style.display = bt ? 'none' : '';
+  $('w_cs').querySelector('.lab').textContent = bt ? '稀釋液濃度' : '原液';
+  $('w_a_vtbi').querySelector('.lab').textContent = sc ? 'SC 注射' : '推到';
+  $('drugnote').textContent = d.note;
+  A = null; base = null; /* 換藥物：不沿用上一個藥的結果 */
+  onTop();
+}
+$('ex_frac').innerHTML = fracSVG(4, 5, 8, 10, 2, 2, 'e');
+TOP.forEach(k => $(k).addEventListener('input', onTop));
+$('step').addEventListener('change', onTop);
+ADJ.forEach(k => $('a_' + k).addEventListener('input', () => onAdj(k)));
+$('drug').addEventListener('change', loadDrug);
+loadDrug();
+
+/* ===== 心臟藥物 CRI ===== */
+/* X：1 mL/h 對應的劑量（unit 預設 µg/kg/min，Lasix 用 mg/kg/h）；doses：表格列出的參考劑量 */
+const CRI = [
+  { name: 'Dopamine', cs: 40, X: 2.5, V: 50, doses: [2.5, 5, 7.5, 10, 12.5, 15, 20], start: 2.5, note: 'Dopamine（犬，藥典建議）：心收縮力差或周邊血管擴張造成的嚴重低血壓／休克 5–20 µg/kg/min IV CRI；起始 2.5–5 µg/kg/min，每約 30 分鐘增加 2.5–5 µg/kg/min 調到有效。吸入麻醉造成的低血壓 3–20 µg/kg/min IV CRI。院內規格：200 mg/5 mL/Amp ＝ 40 mg/mL。用 N/S 或 D5W 稀釋，不要跟碳酸氫鈉混在一起。' },
+  { name: 'Dobutamine', cs: 12.5, X: 2, V: 50, doses: [2, 5, 7.5, 10, 15], note: 'Dobutamine：犬常用約 2–15 µg/kg/min；貓較敏感，常用約 1–5 µg/kg/min，劑量高可能抽搐。院內規格：12.5 mg/mL。' },
+  { name: 'Furosemide（Lasix）', unit: 'mg/kg/h', cs: 10, X: 0.1, V: 10, raw: true, doses: [0.1, 0.2, 0.5, 0.66, 1], note: 'Furosemide（Lasix）：院內規格 10 mg/mL，院內一律直接打原液、只調速率。CRI 單位是 mg/kg/h（不是 µg/kg/min），公式不用乘 0.06。參考範圍約 0.1–1 mg/kg/h，以醫囑為準。用 N/S 稀釋，避光。' },
+  { name: 'Metoclopramide', unit: 'mg/kg/h', cs: 5, X: 0.04, V: 20, doses: [0.04, 0.05, 0.06, 0.07, 0.08, 0.09], start: 0.04,
+    ind: '止吐、促進胃排空（犬，仿單外使用）。也用在預防 morphine 引起的噁心嘔吐，以及 ropinirole 催吐後一直吐不停時。作用在胃和小腸前段，對大腸便秘沒有效果；半衰期短，所以常用 CRI 持續給。',
+    dose: '<ul><li><strong>CRI</strong>：0.04–0.09 mg/kg/h IV（＝ 1–2 mg/kg/day）</li><li><strong>間歇</strong>：0.2–0.5 mg/kg PO／SC／IM／IV q6–8h；當促蠕動藥時，餵食前 30–60 分鐘給；化療引起的嘔吐可能要到 1 mg/kg SC／IM</li><li><strong>預防 morphine 嘔吐</strong>：0.2–0.5 mg/kg SC，morphine 前 30–45 分鐘</li><li><strong>Ropinirole 催吐後吐不停</strong>：0.5 mg/kg SC 或 IV</li></ul><span class="du-src">以上為犬的劑量（藥典）</span>',
+    note: 'Metoclopramide：院內規格 10 mg/2 mL ＝ 5 mg/mL，院內用 20 mL 針筒，1 mL/h 約可打 20 小時。機轉：阻斷 D2 受體（化學受器觸發區止吐）並刺激 5-HT4 受體（促進胃排空）。另外 MSD Veterinary Manual 列的 CRI 是 0.01–0.02 mg/kg/h，比藥典低。禁忌：腸胃道阻塞或穿孔。注意：有癲癇病史者可能增加發作；腎功能不好要減量；劑量高可能出現躁動、流涎、肌肉僵硬等錐體外徑症狀；併用 opioid 或抗膽鹼藥會抵消促蠕動效果。' },
+  { name: '自訂', cs: '', X: '', V: 50, doses: [], note: '' }
+];
+const PUMP_MIN = 0.1; /* 院內幫浦最低速率 mL/h */
+const CTOP = ['c_bw', 'c_cs', 'c_V', 'c_X'], CADJ = ['stock', 'dil', 'total'];
+let CP = {}, CA = null, Cbase = null, Crate = null;
+CRI.forEach((d, i) => $('c_drug').add(new Option(d.name, i)));
+const cU = () => CRI[$('c_drug').value].unit || 'µg/kg/min';
+const cK = () => cU() === 'mg/kg/h' ? 1 : 0.06; /* µg/kg/min 要乘 0.06 換成 mg/h */
+function cReady() { return ok(CP.c_bw) && ok(CP.c_cs) && ok(CP.c_V) && ok(CP.c_X); }
+function cActualX() { return CA ? (CA.stock * CP.c_cs / CA.total) / cK() / CP.c_bw : NaN; } /* 1 mL/h 對應的劑量（單位依藥物） */
+function cPlan() {
+  if (!cReady()) { CA = null; Cbase = null; return; }
+  const U = cU(), K = cK();
+  if (cRaw()) {
+    CA = { stock: CP.c_V, dil: 0, total: CP.c_V }; Cbase = Object.assign({}, CA);
+    $('c_steps').innerHTML = '<div class="recipe">' +
+      '<div class="rstep"><span class="rn">1</span><span class="rk">不稀釋</span><span>原液 ' + f(CP.c_cs) + ' mg/mL 直接抽 <b>' + f(CP.c_V) + ' mL</b>（含藥 ' + f(CP.c_cs * CP.c_V) + ' mg）</span></div>' +
+      '<div class="rstep"><span class="rn">2</span><span class="rk">換算</span><span>' + f(CP.c_cs) + ' mg/mL ' + (K === 1 ? '' : '÷ 0.06 ') + '÷ ' + f(CP.c_bw) + ' kg → <b>1 mL/h ＝ ' + f(CP.c_X, 3) + ' ' + U + '</b></span></div>' +
+      '</div>';
+    return;
+  }
+  const mg = CP.c_bw * CP.c_X * K * CP.c_V, stock = mg / CP.c_cs;
+  CA = { stock, dil: CP.c_V - stock, total: CP.c_V }; Cbase = Object.assign({}, CA);
+  $('c_steps').innerHTML = '<div class="recipe">' +
+    '<div class="rstep"><span class="rn">1</span><span class="rk">藥量</span><span>' + f(CP.c_bw) + ' kg × ' + f(CP.c_X) + ' ' + U + (K === 1 ? ' × ' : ' × 0.06 × ') + f(CP.c_V) + ' mL ＝ <b>' + f(mg) + ' mg</b></span></div>' +
+    '<div class="rstep"><span class="rn">2</span><span class="rk">原液</span><span>' + f(mg) + ' mg ÷ ' + f(CP.c_cs) + ' mg/mL ＝ <b>' + f(stock) + ' mL</b></span></div>' +
+    '<div class="rstep"><span class="rn">3</span><span class="rk">配</span><span>抽原液 <b>' + f(stock) + ' mL</b> ＋ N/S <b>' + f(CP.c_V - stock) + ' mL</b> ＝ ' + f(CP.c_V) + ' mL → <b>1 mL/h ＝ ' + f(CP.c_X) + ' ' + U + '</b></span></div>' +
+    '</div>' + (stock > CP.c_V ? '<p class="bad" style="color:var(--red);font-weight:600;margin:.4rem 0 0;">原液量超過針筒總量，請把「1 mL/h ＝」調小或加大針筒。</p>' : '');
+}
+function cRender(edited) {
+  const out = $('c_out');
+  if (!CA) {
+    CADJ.forEach(k => { $('c_a_' + k).value = ''; $('was_c_a_' + k).textContent = ''; $('w_c_a_' + k).classList.remove('changed'); });
+    $('c_steps').textContent = '請填體重、原液濃度、針筒總量、1 mL/h 要對應多少 ' + cU() + '。';
+    out.innerHTML = ''; $('c_tbl').innerHTML = ''; return;
+  }
+  CADJ.forEach(k => {
+    if (k !== edited) $('c_a_' + k).value = f(CA[k]);
+    const ch = Cbase && Math.abs(Cbase[k] - CA[k]) >= 0.005;
+    $('w_c_a_' + k).classList.toggle('changed', !!ch);
+    $('was_c_a_' + k).textContent = ch ? '原本 ' + f(Cbase[k]) : '';
+  });
+  const xa = cActualX(), pct = xa / CP.c_X * 100, hit = Math.abs(pct - 100) <= 2, conc = CA.stock * CP.c_cs / CA.total;
+  $('c_adjblk').style.display = cRaw() ? 'none' : '';
+  if (cRaw()) out.innerHTML = '<div class="big">1 ' + cU() + ' ＝ <b>' + f(1 / xa, 3) + ' mL/h</b><span class="sub">（' + f(CP.c_bw) + ' kg' + (cK() === 1 ? '' : ' × 0.06') + ' ÷ 原液 ' + f(CP.c_cs) + ' mg/mL）</span></div>' +
+    '<div class="sub">不稀釋，只調速率：在下面填劑量就會算出速率。針筒抽原液 ' + f(CA.total) + ' mL（含藥 ' + f(CA.total * CP.c_cs) + ' mg）。</div><span id="c_reset"></span>';
+  else out.innerHTML = '<div class="big">1 mL/h ＝ <b>' + f(xa, 3) + ' ' + cU() + '</b>（<span class="' + (hit ? 'ok' : 'bad') + '">設定 ' + f(CP.c_X) + ' 的 ' + f(pct, 1) + '%</span>）</div>' +
+    '<div class="sub">針筒濃度 ' + f(conc, 3) + ' mg/mL（' + f(conc * 1000, 1) + ' µg/mL）；含藥 ' + f(CA.stock * CP.c_cs) + ' mg' + (CA.stock < 1 ? '；原液不到 1 mL，建議用 1 mL 針筒抽' : '') + '</div>' +
+    (CA.dil < -1e-9 ? '<div class="bad">稀釋液是負的：原液已經超過總量。</div>' : '') +
+    '<div style="margin-top:.4rem;"><button type="button" class="ghost" id="c_reset">回到建議量</button></div>';
+  $('c_reset').onclick = () => { cPlan(); cRender(null); cConv('c_d'); };
+  const d = CRI[$('c_drug').value], usable = CA.total - 1.5;
+  let slow = false;
+  $('c_tbl').innerHTML = (d.doses.length ? d.doses : [1, 2, 5]).map(x => { const r = x / xa; if (r < PUMP_MIN - 1e-9) slow = true; return '<tr><td>' + x + '</td><td><strong>' + f(r, 2) + '</strong>' + (r < PUMP_MIN - 1e-9 ? ' <span style="color:var(--amber);font-weight:600;">打不到</span>' : '') + '</td><td>約 ' + f(usable / r, 1) + ' 小時</td></tr>'; }).join('');
+  if (d.cs !== '' && Math.abs(CP.c_cs - d.cs) > 1e-9) out.innerHTML += '<div class="bad">原液濃度 ' + f(CP.c_cs) + ' mg/mL 跟院內規格 ' + f(+d.cs) + ' mg/mL 不同，確認有沒有打錯。</div>';
+  if (slow) out.innerHTML += '<div class="sub" style="color:var(--amber);font-weight:600;margin-top:.3rem;">有些劑量的速率低於 ' + PUMP_MIN + ' mL/h，院內幫浦打不到' + (d.raw ? '。' : '，建議稀釋。') + '</div>';
+}
+function cDoseWarn() {
+  const d = CRI[$('c_drug').value], x = v('c_d'), w = $('was_c_d');
+  if (!d.doses.length || !isFinite(x)) { w.textContent = ''; return; }
+  const lo = Math.min(...d.doses), hi = Math.max(...d.doses);
+  w.textContent = (x > hi * 1.5) ? '高於參考 ' + hi + '，確認' : (x < lo / 1.5 ? '低於參考 ' + lo + '，確認' : '');
+}
+function cConv(src) {
+  setTimeout(cDoseWarn, 0);
+  const xa = cActualX(); if (!ok(xa)) return;
+  if (src === 'c_d') { const d = v('c_d'); if (isFinite(d)) $('c_r').value = f(d / xa, 2); }
+  else { const r = v('c_r'); if (isFinite(r)) $('c_d').value = f(r * xa, 3); }
+}
+const cRaw = () => $('c_raw').checked;
+function cTop() {
+  const prev = Object.assign({}, CP);
+  CTOP.forEach(k => { CP[k] = v(k); });
+  $('c_X').disabled = cRaw();
+  const cb = $('c_convblk');
+  if (cRaw()) { $('c_steps').parentNode.insertBefore(cb, $('c_steps')); cb.classList.add('big'); }
+  else { $('c_convhome').parentNode.insertBefore(cb, $('c_convhome').nextSibling); cb.classList.remove('big'); }
+  $('w_c_V').querySelector('.lab').textContent = cRaw() ? '抽原液' : '針筒總量';
+  if (cRaw() && ok(CP.c_cs) && ok(CP.c_bw)) { CP.c_X = CP.c_cs / (cK() * CP.c_bw); $('c_X').value = f(CP.c_X, 3); }
+  if (!cReady() && CA) { CP = prev; return; }
+  cPlan(); cRender(null); cConv('c_d');
+}
+function cAdj(k) {
+  const x = v('c_a_' + k); if (!CA || !isFinite(x) || x < 0) return;
+  CA[k] = x;
+  if (k === 'stock' || k === 'dil') CA.total = CA.stock + CA.dil;
+  else { const r = CA.stock / (CA.stock + CA.dil); CA.stock = x * r; CA.dil = x - CA.stock; } /* 改總量：濃度不變，原液與稀釋液等比例 */
+  cRender(k); cConv('c_d');
+}
+function cLoad() {
+  const d = CRI[$('c_drug').value];
+  $('c_cs').value = d.cs; $('c_X').value = d.X; $('c_V').value = d.V; $('c_raw').checked = !!d.raw;
+  const U = d.unit || 'µg/kg/min';
+  $('w_c_X').querySelector('.unit').textContent = U; $('w_c_d').querySelector('.unit').textContent = U; $('c_th').textContent = '劑量（' + U + '）';
+  if ($('c_bw').value === '') $('c_bw').value = 4;
+  $('c_d').value = d.start != null ? d.start : (d.doses.length ? d.doses[2] : '');
+  $('c_note').textContent = d.note;
+  $('c_use').innerHTML = (d.ind ? '<div><b>適應症</b><div>' + d.ind + '</div></div>' : '') + (d.dose ? '<div><b>建議劑量</b><div>' + d.dose + '</div></div>' : ''); $('c_use').classList.toggle('on', !!(d.ind || d.dose));
+  CA = null; Cbase = null; cTop();
+}
+CTOP.forEach(k => $(k).addEventListener('input', cTop));
+CADJ.forEach(k => $('c_a_' + k).addEventListener('input', () => cAdj(k)));
+$('c_d').addEventListener('input', () => cConv('c_d'));
+$('c_r').addEventListener('input', () => cConv('c_r'));
+$('c_drug').addEventListener('change', cLoad);
+$('c_raw').addEventListener('change', () => { if (!cRaw()) $('c_X').value = CRI[$('c_drug').value].X; CA = null; Cbase = null; cTop(); });
+cLoad();
+
+/* ===== 常見體重的劑量概念（自動依院內規格計算） ===== */
+function refTable() {
+  const pts = [{ sp: '犬', bw: 10 }, { sp: '犬', bw: 5 }, { sp: '貓', bw: 4 }];
+  const g = n => DRUGS.find(d => d.name.indexOf(n) === 0);
+  const cell = (big, sm) => '<td><span class="big">' + big + '</span>' + (sm ? '<span class="sm">' + sm + '</span>' : '') + '</td>';
+  /* 一般藥物 */
+  const rows = [];
+  [['一般', '一般'], ['心臟病', '心臟病動物']].forEach(([k, lab]) => {
+    const d0 = g('Meropenem 犬（' + k);
+    rows.push('<tr><td><span class="nm">Meropenem</span><span class="sm">' + lab + '，' + f(d0.cs) + ' mg/mL，SC</span></td>' + pts.map(pt => {
+      const d = g('Meropenem ' + pt.sp + '（' + k), mg = pt.bw * d.dose; return cell('SC ' + f(mg / d.cs, 1) + ' mL', f(mg, 1) + ' mg');
+    }).join('') + '</tr>');
+  });
+  const n = g('Acetylcysteine');
+  rows.push('<tr><td><span class="nm">Acetylcysteine</span><span class="sm">' + n.dose + ' mg/kg，稀釋 ' + n.x + ' 倍，' + n.t + ' 分鐘</span></td>' + pts.map(pt => {
+    const M = pt.bw * n.dose, vt = M / n.cs * n.x, st = Math.ceil((vt + 2) / n.x / 0.1 - 1e-9) * 0.1;
+    return cell('抽 ' + f(st, 1) + ' → ' + f(st * n.x, 1) + ' mL', '推到 ' + f(vt, 1) + ' mL · ' + f(vt / (n.t / 60), 1) + ' mL/h');
+  }).join('') + '</tr>');
+  $('ref_tbl').innerHTML = rows.join('');
+  /* 心臟藥物 CRI */
+  $('ref_cri').innerHTML = CRI.filter(d => d.name !== '自訂').map(d => {
+    const U = d.unit || 'µg/kg/min', K = U === 'mg/kg/h' ? 1 : 0.06;
+    if (d.raw) return '<tr><td><span class="nm">' + d.name + '</span><span class="sm">直接打原液 ' + f(d.cs) + ' mg/mL</span></td>' +
+      pts.map(pt => '<td><span class="rate">1 ' + U + ' ＝ ' + f(K * pt.bw / d.cs, 2) + ' <small>mL/h</small></span></td>').join('') + '</tr>';
+    return '<tr><td><span class="nm">' + d.name + '</span><span class="rate">1 mL/h ＝ ' + d.X + ' <small>' + U + '</small></span><span class="sm">' + d.V + ' mL 針筒</span></td>' +
+      pts.map(pt => { const st = pt.bw * d.X * K * d.V / d.cs; return cell('抽 ' + f(st, 2) + ' mL', '＋ N/S ' + f(d.V - st, 1) + ' mL'); }).join('') + '</tr>';
+  }).join('');
+}
+refTable();
+/* ===== 急救 ===== */
+/* conc：原液濃度；cu：濃度單位；lo/hi：每公斤劑量；du：劑量單位；mlkg：劑量直接是 mL/kg；max：單次上限（同 du 去掉 /kg）；ok：院內規格已確認 */
+const ER = [
+  { g: 'CPR', name: 'Epinephrine', conc: 1, cu: 'mg/mL', lo: 0.01, du: 'mg/kg', route: 'IV / IO', note: '每 3–5 分鐘（每 2 個循環）一次；不跟 bicarbonate 走同一條管路', ok: true, main: true },
+  { g: 'CPR', name: 'Epinephrine 氣管內', conc: 1, cu: 'mg/mL', lo: 0.1, du: 'mg/kg', route: 'IT', note: '沒有血管路時；用 N/S 稀釋到 5–10 mL 再打', ok: true, main: true },
+  { g: 'CPR', name: 'Atropine', conc: 1, cu: 'mg/mL', lo: 0.04, du: 'mg/kg', route: 'IV / IO', note: '懷疑迷走性心停、asystole、PEA；只給一次', ok: true, main: true },
+  { g: 'CPR', name: 'Vasopressin', conc: 20, cu: 'U/mL', lo: 0.8, du: 'U/kg', route: 'IV / IO', note: '可代替 epinephrine', ok: false },
+  { g: 'CPR', name: 'Lidocaine 2%', sp: 'dog', conc: 20, cu: 'mg/mL', lo: 2, du: 'mg/kg', route: 'IV 慢推', note: 'VF / 無脈性 VT', ok: false },
+  { g: 'CPR', name: 'Lidocaine 2%', sp: 'cat', conc: 20, cu: 'mg/mL', lo: 0.25, hi: 0.5, du: 'mg/kg', route: 'IV 慢推', note: '貓對 lidocaine 敏感，謹慎使用', ok: false },
+  { g: 'CPR', name: 'Amiodarone', conc: 50, cu: 'mg/mL', lo: 5, du: 'mg/kg', route: 'IV，10 分鐘', note: '電擊後仍持續的 VF / VT', ok: false },
+  { g: 'CPR', name: 'Magnesium sulfate 50%', conc: 500, cu: 'mg/mL', lo: 30, du: 'mg/kg', route: 'IV，5–15 分鐘', note: 'Torsades、頑固性 VF', ok: false },
+  { g: 'CPR', name: 'Sodium bicarbonate', conc: 0.83, cu: 'mEq/mL', lo: 1, du: 'mEq/kg', route: 'IV 慢推', note: '心停超過 10–15 分鐘、高血鉀；預設 7%（0.83 mEq/mL），8.4% 是 1 mEq/mL', ok: false },
+  { g: '電解質／代謝', name: 'Calcium gluconate 10%', conc: 100, cu: 'mg/mL', lo: 50, hi: 100, du: 'mg/kg', route: 'IV 慢推，接 ECG', note: '高血鉀、低血鈣、鈣離子阻斷劑中毒', ok: true },
+  { g: '電解質／代謝', name: '50% Dextrose', conc: 1, cu: '', lo: 0.5, hi: 1, du: 'mL/kg', mlkg: true, route: 'IV', note: '低血糖；先用 N/S 稀釋 1:4 再打', ok: false },
+  { g: '反轉劑', name: 'Naloxone', conc: 0.4, cu: 'mg/mL', lo: 0.04, du: 'mg/kg', route: 'IV / IM / IT', note: '反轉 opioid', ok: false },
+  { g: '反轉劑', name: 'Flumazenil', conc: 0.1, cu: 'mg/mL', lo: 0.01, du: 'mg/kg', route: 'IV', note: '反轉 benzodiazepine', ok: false },
+  { g: '反轉劑', name: 'Atipamezole', conc: 5, cu: 'mg/mL', lo: 0.1, hi: 0.2, du: 'mg/kg', route: 'IM（緊急時 IV 慢推）', note: '反轉 α2 agonist', ok: false },
+  { g: '過敏性休克', name: 'Epinephrine IM', conc: 1, cu: 'mg/mL', lo: 0.01, du: 'mg/kg', max: 0.5, route: 'IM 大腿外側', note: '主要治療；每 5–15 分鐘可重複，單次最多 0.5 mg', ok: true, main: true },
+  { g: '過敏性休克', name: 'Diphenhydramine', conc: 50, cu: 'mg/mL', lo: 1, hi: 2, du: 'mg/kg', route: 'IM', note: '輔助', ok: false },
+  { g: '過敏性休克', name: 'Famotidine', conc: 10, cu: 'mg/mL', lo: 0.5, hi: 1, du: 'mg/kg', route: 'IV 慢推', note: '輔助', ok: false },
+  { g: '過敏性休克', name: 'Dexamethasone SP', conc: 4, cu: 'mg/mL', lo: 0.1, hi: 0.2, du: 'mg/kg', route: 'IV', note: '輔助，非必要', ok: false },
+  { g: '癲癇（急性）', name: 'Diazepam', conc: 5, cu: 'mg/mL', lo: 0.5, du: 'mg/kg', route: 'IV', note: '每 2 分鐘可重複，最多 3 次', ok: true, main: true },
+  { g: '癲癇（急性）', name: 'Diazepam 直腸', conc: 5, cu: 'mg/mL', lo: 1, hi: 2, du: 'mg/kg', route: '直腸', note: 'IV 打不上時；劑量比 IV 高（首渡效應），長期吃 phenobarbital 的狗常用 2 mg/kg', ok: true, main: true },
+  { g: '癲癇（急性）', name: 'Midazolam', conc: 5, cu: 'mg/mL', lo: 0.2, hi: 0.3, du: 'mg/kg', route: 'IV / IM / 鼻內', note: '沒有 IV 時改鼻內 0.2 mg/kg 或 IM；不建議直腸（吸收差）', ok: true, main: true },
+  { g: '癲癇（急性）', name: 'Levetiracetam', conc: 100, cu: 'mg/mL', lo: 20, hi: 60, du: 'mg/kg', route: 'IV，5 分鐘', note: '第二線負荷；重積用 60 mg/kg', ok: false },
+  { g: '癲癇（急性）', name: 'Phenobarbital（每次）', conc: 100, cu: 'mg/mL', lo: 4, hi: 5, du: 'mg/kg', route: 'IV', note: '負荷總量 15–20 mg/kg，分 4 次、每 20 分鐘', ok: false }
+];
+const ER_MAIN_ORDER = ['Epinephrine', 'Epinephrine 氣管內', 'Epinephrine IM', 'Atropine', 'Diazepam', 'Diazepam 直腸', 'Midazolam'];
+let erSp = 'dog';
+function erOwn(d) {
+  const bw = parseFloat($('er_bw').value), x = d.own;
+  if (!(x > 0) || !ok(bw)) return '';
+  let amt = bw * x; const capped = d.max && amt > d.max; if (capped) amt = d.max;
+  const ml = d.mlkg ? amt : amt / d.conc, top = d.hi != null ? d.hi : d.lo;
+  return '→ <b>' + erF(ml) + '</b> mL' + (capped ? '（上限）' : '') + (x > top * 1.5 || x < d.lo / 1.5 ? '<span class="er-flag">跟建議差很多，確認</span>' : '');
+}
+const erF = x => !isFinite(x) ? '—' : (x < 1 ? (+x.toFixed(2)).toString() : (+x.toFixed(x < 10 ? 2 : 1)).toString());
+function erRender() {
+  const bw = parseFloat($('er_bw').value);
+  const rowHTML = ([d, i]) => {
+    const vol = x => { let amt = bw * x; if (d.max) amt = Math.min(amt, d.max); return d.mlkg ? amt : amt / d.conc; };
+    const lo = vol(d.lo), hi = d.hi != null ? vol(d.hi) : null;
+    const capped = d.max && bw * d.lo > d.max, tiny = lo < 0.1;
+    const ml = ok(bw) ? '<span class="er-ml">' + erF(lo) + (hi != null ? '–' + erF(hi) : '') + ' <small>mL</small></span>' + (capped ? '<span class="er-flag">已達上限 ' + d.max + ' mg</span>' : '') + (tiny ? '<span class="er-flag">量很少，可先稀釋 10 倍</span>' : '') : '—';
+    const conc = d.mlkg ? '<span class="er-plain">50%</span>' : '<input type="number" class="er-conc' + (d.ok ? '' : ' unconf') + '" data-i="' + i + '" value="' + d.conc + '" step="0.01" min="0"> <small>' + d.cu + '</small>';
+    const own = '<td class="er-own"><input type="number" class="er-owni" data-i="' + i + '" value="' + (d.own != null ? d.own : '') + '" step="0.01" min="0" placeholder="' + d.lo + '"> <small>' + d.du + '</small><span class="er-ownml" id="er_own_' + i + '">' + erOwn(d) + '</span></td>';
+    return '<tr><td><span class="er-name">' + d.name + '</span><span class="er-note">' + d.note + '</span></td><td class="er-c">' + conc + '</td><td class="er-d">' + d.lo + (d.hi != null ? '–' + d.hi : '') + ' <small>' + d.du + '</small></td><td>' + ml + '</td>' + own + '<td class="er-r">' + d.route + (d.g && d.main ? '<span class="er-note">' + d.g + '</span>' : '') + '</td></tr>';
+  };
+  const table = rows => '<div class="table-wrap"><table class="er-tbl"><thead><tr><th>藥物</th><th>原液</th><th>建議劑量</th><th>抽</th><th>自訂</th><th>途徑</th></tr></thead><tbody>' + rows.map(rowHTML).join('') + '</tbody></table></div>';
+  const all = ER.map((d, i) => [d, i]).filter(([d]) => !d.sp || d.sp === erSp);
+  const main = ER_MAIN_ORDER.map(n => all.find(([d]) => d.main && d.name === n)).filter(Boolean);
+  const rest = all.filter(([d]) => !d.main);
+  const groups = [...new Set(rest.map(([d]) => d.g))];
+  $('er_tables').innerHTML =
+    '<div class="er-main"><h3 class="er-g er-g-main">上群常用急救用藥</h3>' + table(main) + '</div>' +
+    '<div class="er-rest"><h3 class="er-g er-g-rest">其他急救用藥 <small>院內目前未列，僅供參考；<span class="er-unconf-demo">黃色</span>為規格未確認</small></h3>' +
+    groups.map(g => '<h4 class="er-sub">' + g + '</h4>' + table(rest.filter(([d]) => d.g === g))).join('') + '</div>';
+  document.querySelectorAll('.er-owni').forEach(el => el.addEventListener('input', () => { const d = ER[el.dataset.i], x = parseFloat(el.value); d.own = isFinite(x) ? x : null; $('er_own_' + el.dataset.i).innerHTML = erOwn(d); }));
+  document.querySelectorAll('.er-conc').forEach(el => el.addEventListener('change', () => { const v2 = parseFloat(el.value); if (ok(v2)) { ER[el.dataset.i].conc = v2; ER[el.dataset.i].ok = true; } erRender(); }));
+}
+$('er_bw').addEventListener('input', () => { if (ok(parseFloat($('er_bw').value))) erRender(); });
+document.querySelectorAll('.er-sp button').forEach(b => b.addEventListener('click', () => { erSp = b.dataset.sp; document.querySelectorAll('.er-sp button').forEach(x => x.classList.toggle('on', x === b)); erRender(); }));
+erRender();
+
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.toggle('active', a.id === 'nav-' + id));
+}
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) showSection(location.hash.replace('#section-', ''));
+});
+const SECTION_NAMES = { rule: '算法', calculator: '一般藥物', cri: '心臟/一般藥物 CRI', er: '急救', ref: '常見體重的劑量概念', drugs: '常用針劑稀釋表' };
+</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js?v=4"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+
+</body>
+</html>

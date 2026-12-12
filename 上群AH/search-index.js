@@ -2593,4 +2593,40 @@ const SEARCH_INDEX = [
     keywords: "練習題 糖尿病",
     snippet: "5 題情境問答"
   },
+  {
+    subject: "技術操作與SOP", week: null, weekTitle: "針筒幫浦稀釋給藥與延長管死腔計算",
+    url: "技術操作與SOP/針筒幫浦稀釋給藥與延長管死腔計算.html", section: "rule", sectionName: "算法",
+    keywords: "死腔 延長管 1.5 VTBI 針筒幫浦 稀釋 填管 沖管 Acetylcysteine",
+    snippet: "原液量×倍數＝推到，＋預留 2 mL＝總量，÷倍數＝抽原液"
+  },
+  {
+    subject: "技術操作與SOP", week: null, weekTitle: "針筒幫浦稀釋給藥與延長管死腔計算",
+    url: "技術操作與SOP/針筒幫浦稀釋給藥與延長管死腔計算.html", section: "calculator", sectionName: "一般藥物",
+    keywords: "計算器 Acetylcysteine Pantoprazole VTBI 速率 原液抽量",
+    snippet: "選藥物輸入體重，算抽量、VTBI、速率"
+  },
+  {
+    subject: "技術操作與SOP", week: null, weekTitle: "針筒幫浦稀釋給藥與延長管死腔計算",
+    url: "技術操作與SOP/針筒幫浦稀釋給藥與延長管死腔計算.html", section: "drugs", sectionName: "常用針劑稀釋表",
+    keywords: "Enrofloxacin Baytril Vitamin K1 Calcium gluconate Pantoprazole Acetylcysteine Famotidine 稀釋 給藥時間",
+    snippet: "常用針劑的原液、稀釋倍數、最短給藥時間與注意事項"
+  },
+  {
+    subject: "技術操作與SOP", week: null, weekTitle: "針筒幫浦稀釋給藥與延長管死腔計算",
+    url: "技術操作與SOP/針筒幫浦稀釋給藥與延長管死腔計算.html", section: "cri", sectionName: "心臟/一般藥物 CRI",
+    keywords: "CRI Dopamine Dobutamine Metoclopramide 腸胃蠕動 止吐 Furosemide Lasix mg/kg/h 1 mL/h µg/kg/min 恆速輸注 速率 心臟藥物",
+    snippet: "配一支針筒讓 1 mL/h ＝ X µg/kg/min，劑量與速率互換"
+  },
+  {
+    subject: "技術操作與SOP", week: null, weekTitle: "針筒幫浦稀釋給藥與延長管死腔計算",
+    url: "技術操作與SOP/針筒幫浦稀釋給藥與延長管死腔計算.html", section: "ref", sectionName: "常見體重的劑量概念",
+    keywords: "劑量概念 10 kg 5 kg 貓 4 kg Meropenem Acetylcysteine Dobutamine 量級 防呆",
+    snippet: "常見體重大約抽多少、打多少，避免差到好幾倍"
+  },
+  {
+    subject: "技術操作與SOP", week: null, weekTitle: "針筒幫浦稀釋給藥與延長管死腔計算",
+    url: "技術操作與SOP/針筒幫浦稀釋給藥與延長管死腔計算.html", section: "er", sectionName: "急救",
+    keywords: "急救 CPR Epinephrine Atropine Diazepam Midazolam 直腸 癲癇 過敏性休克 反轉劑 RECOVER",
+    snippet: "輸入體重直接看各急救藥要抽幾 mL；上群常用急救用藥＋其他參考"
+  },
 ];
