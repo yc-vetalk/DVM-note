@@ -55,7 +55,7 @@
 .recipe .rstep { display: flex; gap: .7rem; align-items: baseline; padding: .45rem 0; border-top: 1px solid var(--line); }
 .recipe .rstep:first-child { border-top: 0; }
 .recipe .rn { flex: 0 0 1.5rem; height: 1.5rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font-size: .78rem; font-weight: 700; color: var(--bg); background: var(--accent); }
-.recipe .rk { flex: 0 0 3.2em; font-size: .85rem; font-weight: 700; color: var(--accent-deep); }
+.recipe .rk { flex: 0 0 3.8em; white-space: nowrap; font-size: .85rem; font-weight: 700; color: var(--accent-deep); }
 .recipe b { font-family: var(--mono); color: var(--accent-deep); }
 .recipe .sub { font-size: .85rem; color: var(--fg-muted); }
 .rule { font-size: 1.05rem; line-height: 1.9; margin: 0; padding-left: 1.4em; }
@@ -69,6 +69,9 @@
 .druguse li + li { margin-top: .15rem; }
 .druguse li strong { color: var(--fg); font-weight: 650; }
 .druguse .du-src { display: block; margin-top: .2rem; font-size: .78rem; color: var(--fg-faint); }
+.formula { margin: -.4rem 0 1rem; font-size: .88rem; color: var(--fg-muted); }
+.formula summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.formula p { margin: .4rem 0 0 1rem; }
 .calc-intro { margin: 0 0 1rem; color: var(--fg-muted); font-size: .95rem; }
 /* ===== 急救分頁 ===== */
 .er-top { padding: 1rem 1.3rem !important; }
@@ -224,7 +227,8 @@
 
     <div class="section" id="section-cri">
       <div class="section-head"><div class="section-num">3</div><h2>心臟/一般藥物 CRI</h2></div>
-      <p class="section-desc">配一支針筒，讓「速率 1 mL/h ＝ X µg/kg/min」，之後要調劑量只要乘以速率。公式：<strong>藥量 mg ＝ 體重 × X × 0.06 × 針筒總量</strong>（0.06 ＝ 60 分鐘 ÷ 1000，把 µg/kg/min 換成 mg/h）。Lasix 的單位是 mg/kg/h，不用乘 0.06。</p>
+      <p class="section-desc">配一支針筒，讓「速率 1 mL/h ＝ X µg/kg/min」。做法是讓針筒裡<strong>每 1 mL 剛好裝一小時的藥量</strong>：幫浦每小時推 1 mL，就剛好給到 X；之後要調劑量，只要調速率。</p>
+      <details class="formula"><summary>公式</summary><p>藥量 mg ＝ 體重 × X × 0.06 × 針筒總量（0.06 ＝ 60 分鐘 ÷ 1000，把 µg/kg/min 換成 mg/h）。Lasix、Metoclopramide 的單位是 mg/kg/h，不用乘 0.06：藥量 mg ＝ 體重 × X × 針筒總量。</p></details>
       <div class="calc">
         <div class="row">
           <div class="f"><span class="lab">藥物</span><select id="c_drug"></select></div>
@@ -462,14 +466,14 @@ loadDrug();
 /* ===== 心臟藥物 CRI ===== */
 /* X：1 mL/h 對應的劑量（unit 預設 µg/kg/min，Lasix 用 mg/kg/h）；doses：表格列出的參考劑量 */
 const CRI = [
-  { name: 'Dopamine', cs: 40, X: 2.5, V: 50, doses: [2.5, 5, 7.5, 10, 12.5, 15, 20], start: 2.5, note: 'Dopamine（犬，藥典建議）：心收縮力差或周邊血管擴張造成的嚴重低血壓／休克 5–20 µg/kg/min IV CRI；起始 2.5–5 µg/kg/min，每約 30 分鐘增加 2.5–5 µg/kg/min 調到有效。吸入麻醉造成的低血壓 3–20 µg/kg/min IV CRI。院內規格：200 mg/5 mL/Amp ＝ 40 mg/mL。用 N/S 或 D5W 稀釋，不要跟碳酸氫鈉混在一起。' },
-  { name: 'Dobutamine', cs: 12.5, X: 2, V: 50, doses: [2, 5, 7.5, 10, 15], note: 'Dobutamine：犬常用約 2–15 µg/kg/min；貓較敏感，常用約 1–5 µg/kg/min，劑量高可能抽搐。院內規格：12.5 mg/mL。' },
-  { name: 'Furosemide（Lasix）', unit: 'mg/kg/h', cs: 10, X: 0.1, V: 10, raw: true, doses: [0.1, 0.2, 0.5, 0.66, 1], note: 'Furosemide（Lasix）：院內規格 10 mg/mL，院內一律直接打原液、只調速率。CRI 單位是 mg/kg/h（不是 µg/kg/min），公式不用乘 0.06。參考範圍約 0.1–1 mg/kg/h，以醫囑為準。用 N/S 稀釋，避光。' },
+  { name: 'Dopamine', cs: 40, X: 2.5, V: 20, doses: [2.5, 5, 7.5, 10, 12.5, 15, 20], start: 2.5, note: 'Dopamine（犬，藥典建議）：心收縮力差或周邊血管擴張造成的嚴重低血壓／休克 5–20 µg/kg/min IV CRI；起始 2.5–5 µg/kg/min，每約 30 分鐘增加 2.5–5 µg/kg/min 調到有效。吸入麻醉造成的低血壓 3–20 µg/kg/min IV CRI。院內規格：200 mg/5 mL/Amp ＝ 40 mg/mL。用 N/S 或 D5W 稀釋，不要跟碳酸氫鈉混在一起。' },
+  { name: 'Dobutamine', cs: 12.5, X: 2, V: 20, doses: [2, 5, 7.5, 10, 15], note: 'Dobutamine：犬常用約 2–15 µg/kg/min；貓較敏感，常用約 1–5 µg/kg/min，劑量高可能抽搐。院內規格：12.5 mg/mL。' },
+  { name: 'Furosemide（Lasix）', unit: 'mg/kg/h', cs: 10, X: 0.1, V: 20, raw: true, doses: [0.1, 0.2, 0.5, 0.66, 1], note: 'Furosemide（Lasix）：院內規格 10 mg/mL，院內一律直接打原液、只調速率。CRI 單位是 mg/kg/h（不是 µg/kg/min），公式不用乘 0.06。參考範圍約 0.1–1 mg/kg/h，以醫囑為準。用 N/S 稀釋，避光。' },
   { name: 'Metoclopramide', unit: 'mg/kg/h', cs: 5, X: 0.04, V: 20, doses: [0.04, 0.05, 0.06, 0.07, 0.08, 0.09], start: 0.04,
     ind: '止吐、促進胃排空（犬，仿單外使用）。也用在預防 morphine 引起的噁心嘔吐，以及 ropinirole 催吐後一直吐不停時。作用在胃和小腸前段，對大腸便秘沒有效果；半衰期短，所以常用 CRI 持續給。',
     dose: '<ul><li><strong>CRI</strong>：0.04–0.09 mg/kg/h IV（＝ 1–2 mg/kg/day）</li><li><strong>間歇</strong>：0.2–0.5 mg/kg PO／SC／IM／IV q6–8h；當促蠕動藥時，餵食前 30–60 分鐘給；化療引起的嘔吐可能要到 1 mg/kg SC／IM</li><li><strong>預防 morphine 嘔吐</strong>：0.2–0.5 mg/kg SC，morphine 前 30–45 分鐘</li><li><strong>Ropinirole 催吐後吐不停</strong>：0.5 mg/kg SC 或 IV</li></ul><span class="du-src">以上為犬的劑量（藥典）</span>',
     note: 'Metoclopramide：院內規格 10 mg/2 mL ＝ 5 mg/mL，院內用 20 mL 針筒，1 mL/h 約可打 20 小時。機轉：阻斷 D2 受體（化學受器觸發區止吐）並刺激 5-HT4 受體（促進胃排空）。另外 MSD Veterinary Manual 列的 CRI 是 0.01–0.02 mg/kg/h，比藥典低。禁忌：腸胃道阻塞或穿孔。注意：有癲癇病史者可能增加發作；腎功能不好要減量；劑量高可能出現躁動、流涎、肌肉僵硬等錐體外徑症狀；併用 opioid 或抗膽鹼藥會抵消促蠕動效果。' },
-  { name: '自訂', cs: '', X: '', V: 50, doses: [], note: '' }
+  { name: '自訂', cs: '', X: '', V: 20, doses: [], note: '' }
 ];
 const PUMP_MIN = 0.1; /* 院內幫浦最低速率 mL/h */
 const CTOP = ['c_bw', 'c_cs', 'c_V', 'c_X'], CADJ = ['stock', 'dil', 'total'];
@@ -492,10 +496,14 @@ function cPlan() {
   }
   const mg = CP.c_bw * CP.c_X * K * CP.c_V, stock = mg / CP.c_cs;
   CA = { stock, dil: CP.c_V - stock, total: CP.c_V }; Cbase = Object.assign({}, CA);
+  const perH = CP.c_bw * CP.c_X * K;   /* 一小時要給的 mg */
   $('c_steps').innerHTML = '<div class="recipe">' +
-    '<div class="rstep"><span class="rn">1</span><span class="rk">藥量</span><span>' + f(CP.c_bw) + ' kg × ' + f(CP.c_X) + ' ' + U + (K === 1 ? ' × ' : ' × 0.06 × ') + f(CP.c_V) + ' mL ＝ <b>' + f(mg) + ' mg</b></span></div>' +
-    '<div class="rstep"><span class="rn">2</span><span class="rk">原液</span><span>' + f(mg) + ' mg ÷ ' + f(CP.c_cs) + ' mg/mL ＝ <b>' + f(stock) + ' mL</b></span></div>' +
-    '<div class="rstep"><span class="rn">3</span><span class="rk">配</span><span>抽原液 <b>' + f(stock) + ' mL</b> ＋ N/S <b>' + f(CP.c_V - stock) + ' mL</b> ＝ ' + f(CP.c_V) + ' mL → <b>1 mL/h ＝ ' + f(CP.c_X) + ' ' + U + '</b></span></div>' +
+    '<div class="rstep"><span class="rn">1</span><span class="rk">一小時</span><span>' + (K === 1
+      ? f(CP.c_X) + ' ' + U + ' × ' + f(CP.c_bw) + ' kg ＝ <b>' + f(perH, 3) + ' mg</b>'
+      : f(CP.c_X) + ' ' + U + ' × ' + f(CP.c_bw) + ' kg × 60 分鐘 ＝ ' + f(CP.c_X * CP.c_bw * 60, 1) + ' µg ＝ <b>' + f(perH, 3) + ' mg</b>') + '</span></div>' +
+    '<div class="rstep"><span class="rn">2</span><span class="rk">每 mL</span><span>1 mL/h 要剛好給這麼多（<b>1 = ' + f(CP.c_X) + '</b> ' + U + '）→ 每 1 mL 裝 <b>' + f(perH, 3) + ' mg</b>（濃度 ' + f(perH, 3) + ' mg/mL）</span></div>' +
+    '<div class="rstep"><span class="rn">3</span><span class="rk">抽原液</span><span>' + f(CP.c_V) + ' mL 針筒共要 ' + f(perH, 3) + ' mg/mL × ' + f(CP.c_V) + ' mL ＝ ' + f(mg) + ' mg → ' + f(mg) + ' mg ÷ 原液 ' + f(CP.c_cs) + ' mg/mL ＝ 抽原液 <b>' + f(stock) + ' mL</b></span></div>' +
+    '<div class="rstep"><span class="rn">4</span><span class="rk">加 N/S</span><span>' + f(CP.c_V) + ' − ' + f(stock) + ' ＝ N/S <b>' + f(CP.c_V - stock) + ' mL</b> → 共 ' + f(CP.c_V) + ' mL（1 = ' + f(CP.c_X) + ' ' + U + '）</span></div>' +
     '</div>' + (stock > CP.c_V ? '<p class="bad" style="color:var(--red);font-weight:600;margin:.4rem 0 0;">原液量超過針筒總量，請把「1 mL/h ＝」調小或加大針筒。</p>' : '');
 }
 function cRender(edited) {
