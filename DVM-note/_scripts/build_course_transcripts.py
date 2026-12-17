@@ -11,7 +11,7 @@
   title / en / speaker / when / chapters / fixes / lang 與 FASAVA 設定檔相同
     chapters：[起始時間, 章名, 筆記節 id, [[pdf key, 起頁, 迄頁]], 中文提要]
     fixes：[正規式, 改成, ("guess")]
-錄音不進 git：out_dir/錄音 是指向 src_dir 的 symlink（.gitignore 已排除），只有本機能播，公開網站只有文字。
+錄音：放在 out_dir/錄音/（隨 repo 上傳，網站上可播放；2026-12-17 使用者同意）。
 用法：python3 DVM-note/_scripts/build_course_transcripts.py [設定檔 …]（不給就全部重建）"""
 import glob, json, os, re, sys, urllib.parse
 
@@ -34,9 +34,11 @@ def build(spec_path):
     fixer = F.Fixer(spec['fixes'])
     out_dir = os.path.join(REPO, spec['out_dir'])
     os.makedirs(out_dir, exist_ok=True)
-    link = os.path.join(out_dir, '錄音')
-    if not os.path.lexists(link):
-        os.symlink(src, link)
+    # 錄音放在 out_dir/錄音/（2026-12-17 使用者同意上傳，隨 repo 公開）；沒有就從 src_dir 複製
+    import shutil
+    adir = os.path.join(out_dir, '錄音'); os.makedirs(adir, exist_ok=True)
+    if not os.path.exists(os.path.join(adir, spec['audio'])):
+        shutil.copy2(os.path.join(src, spec['audio']), adir)
     up = os.path.relpath(REPO, out_dir) + '/'
     note = url(spec['note'])
     chapters = [[F.secs(c[0])] + c[1:] for c in spec['chapters']]
@@ -86,8 +88,8 @@ def build(spec_path):
                        for c, r in fixes)
     tpl = (F.TEMPLATE
            .replace('<a href="{fasava}">FASAVA 2026 課表</a>', '<a href="{fasava}">{crumb}</a>')
-           .replace('錄音只放在本機，公開網站只有文字。', '錄音只放在本機，公開網站只有文字。轉錄錯字很多，請以筆記頁整理過的內容為準。')
-           .replace('請在自己的電腦用「開啟筆記網站.command」開啟。', '請在自己的電腦用本機檔案開啟。')
+           .replace('錄音只放在本機，公開網站只有文字。', '點時間或句子可以從那裡開始播放錄音。轉錄錯字很多，請以筆記頁整理過的內容為準。')
+           .replace('錄音只放在本機，這裡只能讀文字；要邊聽邊看，請在自己的電腦用「開啟筆記網站.command」開啟。', '錄音載入失敗，這裡只能讀文字；請重新整理頁面再試一次。')
            .replace('逐字稿為講者演講內容的自動轉錄，僅供個人複習；未經講者同意請勿公開或轉傳。',
                     '逐字稿為老師上課內容的自動轉錄（含錯字），僅供個人複習；未經老師同意請勿轉傳。'))
     page = tpl.format(
