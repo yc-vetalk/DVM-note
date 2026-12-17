@@ -18,6 +18,8 @@
   [[F:頁碼|圖說]] → 自動展開成 .figure（含「來源：課程講義 p.N」）
   [[S:投影片號|圖說]] → 講義一頁多張投影片時用（需 @@meta slides_per_page=2）；圖檔 img/<imgdir>/<prefix>_sNNN.jpg，
                        來源寫「課程講義 p.<頁>（投影片 N）」
+  @@meta transcripts=名稱|逐字稿閱讀版檔名|錄音檔名;;名稱|…   ← 頁首「原始資料」列（比照 FASAVA）：逐字稿閱讀版放在 逐字稿/，
+                       錄音在 逐字稿/錄音/（symlink，不進 git），公開網站自動隱藏錄音、改顯示「錄音只放在本機」
   [[C:頁碼|圖說]] → 左右對照：講義原圖（<prefix>_pNNN.jpg）＋疊上使用者 GoodNotes 手寫筆記的版本（<prefix>_nNNN.jpg），
                        窄螢幕自動上下排；點圖開新分頁看大圖
 
@@ -95,6 +97,25 @@ out = sub(r'<h1 class="page-title">.*?</h1>', f'<h1 class="page-title">{meta["h1
 out = sub(r'<p class="page-subtitle">.*?</p>', f'<p class="page-subtitle">{meta["subtitle"]}</p>')
 out = re.sub(r'(<div class="meta-label">資料來源</div><div class="meta-value">).*?(</div>)', lambda m: m.group(1) + meta['source'] + m.group(2), out, count=1)
 out = re.sub(r'(<div class="meta-label">最後更新</div><div class="meta-value">).*?(</div>)', lambda m: m.group(1) + meta['date'] + m.group(2), out, count=1)
+# 頁首「原始資料」列（逐字稿閱讀版＋本機錄音），比照 FASAVA；先移除模板帶來的舊列
+out = re.sub(r'\n\s*<div class="src-row">.*?</div><!--/src-row-->', '', out, flags=re.S)
+if meta.get('transcripts'):
+    from urllib.parse import quote
+    q = lambda x: '/'.join(quote(y) for y in x.split('/'))
+    pills = []
+    for item in meta['transcripts'].split(';;'):
+        name, page, audio = (item.split('|') + ['', ''])[:3]
+        pills.append(f'<a href="逐字稿/{q(page)}">📝 逐字稿閱讀版{("：" + name) if name else ""}</a>')
+        if audio:
+            pills.append(f'<a class="src-row__local" href="逐字稿/錄音/{q(audio)}" target="_blank" rel="noopener">🎧 錄音{("：" + name) if name else ""}</a>')
+    row = ('\n    <div class="src-row"><span class="src-row__label">原始資料</span>' + ''.join(pills) +
+           '<span class="src-row__off" hidden>錄音只放在本機</span><a href="index.html">← 課程首頁</a>'
+           '<script>(function(){var L=location.protocol==="file:"||/^(localhost|127\\.|192\\.168\\.|10\\.)/.test(location.hostname);'
+           'if(!L){document.querySelectorAll(".src-row__local").forEach(function(a){a.remove()});'
+           'document.querySelectorAll(".src-row__off").forEach(function(x){x.hidden=false})}})();</script></div><!--/src-row-->')
+    k = out.index('<div class="meta-bar">')
+    k = out.rindex('\n', 0, k)
+    out = out[:k] + row + out[k:]
 # 模板若帶自我測驗入口，先移除（之後用 add_quiz_entries.py 重加）
 out = re.sub(r'<div class="meta-item"><div class="meta-label">自我測驗</div>.*?</div></div>\n\s*', '', out, flags=re.S)
 out = re.sub(r'\s*<div class="section-label" style="margin-top:8px;">練習</div>\s*<a href="[^"]*" id="nav-quiz-link">.*?</a>', '', out, flags=re.S)
