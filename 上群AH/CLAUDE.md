@@ -29,3 +29,7 @@
 
 ## 內容性質
 這裡整理的是醫院真實病例累積下來的臨床知識與技術（診斷思路、用藥邏輯、技術操作 SOP 等），供住院醫師／實習生查詢複習用，**不作為正式診斷或用藥依據**，且內容可能涉及院內病患資料，注意保密、不外流。
+
+## 全站搜尋與 PDF 面板（2026-12-14 起，比照 DVM-note）
+- **搜尋**：`assets/nav.js` 會自動載入 `assets/spotlight.js`（頁首「搜尋全站」、⌘K／`/`），舊的頁首搜尋框會自動隱藏。資料是 `search-index.js`（手寫）＋ `search-fulltext.js`（全文，**自動產生、勿手改**：`python3 DVM-note/_scripts/build_search_fulltext.py --ah`；pre-commit hook 改到 `上群AH/` 頁面時會自動重建）。被 `.gitignore` 排除的頁面不進全文索引。
+- **PDF**：`assets/nav.js` 在頁面有本站 `.pdf` 連結時自動載入 `assets/pdf-panel.js`，點了一律在右側面板開（含 `class="btn" target="_blank"` 的講義按鈕、FASAVA 課表彈窗）。外站 PDF（http/https）維持開新分頁；個別連結不想走面板可加 `data-no-panel`。

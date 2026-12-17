@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>針筒幫浦稀釋給藥與延長管死腔計算 - 上群動物醫院</title>
+<title>上群藥物劑量計算機 - 上群動物醫院</title>
 <link rel="stylesheet" href="../assets/nav.css?v=3">
 <link rel="stylesheet" href="../assets/ah.css?v=5">
 <style>
@@ -137,6 +137,26 @@
   .reftbl { min-width: 560px; }
   .reftbl td { min-width: 0; }
 }
+
+/* ===== 上方分頁版 ===== */
+.pagehead__inner { max-width: 1180px !important; padding-bottom: 1.6rem !important; }
+.tabbar { position: sticky; top: var(--nav-h, 0px); z-index: 20; background: var(--bg-soft); border-bottom: 1px solid var(--line); }
+.tabbar__in { max-width: 1180px; margin: 0 auto; padding: 0 var(--sp-5); display: flex; gap: .25rem; overflow-x: auto; }
+.tabbar .tab { padding: .85rem 1.1rem .75rem; font-size: .95rem; color: var(--fg-muted); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; }
+.tabbar .tab:first-child { margin-left: -1.1rem; }
+.tabbar .tab:hover { color: var(--accent-deep); }
+@media (max-width: 720px) { .tabbar .tab { padding: .8rem .7rem .7rem; font-size: .9rem; } .tabbar .tab:first-child { margin-left: -.7rem; } }
+.tabbar .tab.on { color: var(--accent-deep); font-weight: 700; border-bottom-color: var(--accent); }
+.tabbar .tab-er, .tabbar .tab-er.on { color: var(--rust-700); }
+.tabbar .tab-er.on { border-bottom-color: var(--rust-700); }
+.pagewrap { display: block !important; max-width: 1180px; padding-top: 1.6rem; }
+.pagebody { max-width: none !important; }
+.pagebody > .section { display: none; margin-top: 0; }
+.pagebody > .section.on { display: block; }
+.pagebody > .section > .section-head { display: none; }
+.calc-intro { margin: 0 0 1rem; color: var(--fg-muted); font-size: .95rem; }
+.rule-block { margin-top: 2.4rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+.rule-block h3 { margin: 0 0 1rem; font-size: 1.1rem; color: var(--accent-deep); }
 </style>
 </head>
 <body class="ah">
@@ -159,45 +179,23 @@
       <span class="sep">›</span>
       <a href="index.html">技術操作與SOP</a>
       <span class="sep">›</span>
-      <span class="current">針筒幫浦稀釋給藥與延長管死腔計算</span>
+      <span class="current">上群藥物劑量計算機</span>
     </div>
     <div class="page-head">
-      <h1 class="page-title">針筒幫浦稀釋給藥：延長管 1.5 mL 怎麼算</h1>
-      <p class="page-subtitle">藥液要先填滿延長管（1.5 mL，不會進病患），所以要多配。預留 2 mL 保守估計。</p>
+      <h1 class="page-title">上群藥物劑量計算機</h1>
     </div>
   </div>
 </section>
+<nav class="tabbar"><div class="tabbar__in"><a class="tab" data-tab="calculator" href="#tab-calculator">一般藥物</a><a class="tab" data-tab="cri" href="#tab-cri">心臟/一般藥物 CRI</a><a class="tab tab-er" data-tab="er" href="#tab-er">急救</a><a class="tab" data-tab="ref" href="#tab-ref">劑量概念</a><a class="tab" data-tab="drugs" href="#tab-drugs">稀釋表</a></div></nav>
+
 
 <div class="pagewrap">
-  <nav class="toc">
-    <a class="active" onclick="showSection('rule')" id="nav-rule"><span class="nav-icon">⭐</span> 算法</a>
-    <a onclick="showSection('calculator')" id="nav-calculator"><span class="nav-icon">🔢</span> 一般藥物</a>
-    <a onclick="showSection('cri')" id="nav-cri"><span class="nav-icon">❤️</span> 心臟/一般藥物 CRI</a>
-    <a onclick="showSection('er')" id="nav-er"><span class="nav-icon">🚑</span> 急救</a>
-    <a onclick="showSection('ref')" id="nav-ref"><span class="nav-icon">📏</span> 常見體重的劑量概念</a>
-    <a onclick="showSection('drugs')" id="nav-drugs"><span class="nav-icon">💊</span> 常用針劑稀釋表</a>
-  </nav>
 
   <main class="pagebody" id="mainContent">
 
-    <div class="section" id="section-rule">
-      <div class="section-head"><div class="section-num">1</div><h2>算法</h2></div>
-      <ol class="rule">
-        <li>劑量要的原液量 ＝ 體重 × 劑量 ÷ 原液濃度</li>
-        <li>× 稀釋倍數 ＝ <b>推到（VTBI）</b></li>
-        <li>＋ 預留 2 mL（延長管 1.5 mL ＋ 保險）＝ <b>總量</b></li>
-        <li>總量 ÷ 稀釋倍數 ＝ <b>抽原液</b>，加稀釋液到總量</li>
-      </ol>
-      <div class="card" style="margin-top:var(--sp-4);">
-        <div class="card-title">例：劑量要 4 mL 原液，稀釋 2 倍</div>
-        <div id="ex_frac"></div>
-        <p style="margin:.3rem 0 0;"><strong>抽原液 5 mL，稀釋到 10 mL，推到 8 mL。</strong>手推填管後上幫浦，結束不沖管。</p>
-      </div>
-      <div class="alert alert-danger"><div class="alert-label">不要這樣</div><p>先稀釋，再從總量扣掉延長管的量 ← 原液沒多抽，劑量不夠。<br>藥液填管後又用生理食鹽水沖管 ← 管內的藥也被推進去，劑量過多。</p></div>
-    </div>
-
     <div class="section" id="section-calculator">
-      <div class="section-head"><div class="section-num">2</div><h2>一般藥物</h2></div>
+      <div class="section-head"><div class="section-num">1</div><h2>一般藥物</h2></div>
+      <p class="calc-intro">針筒幫浦稀釋給藥用。延長管要先用藥液填滿（約 1.5 mL，不會進到病患），所以要多配；預留 2 mL 保守估計。</p>
       <div class="calc">
         <div class="row">
           <div class="f"><span class="lab">藥物</span><select id="drug"></select></div>
@@ -223,10 +221,24 @@
         <div class="doseres" id="doseout"></div>
       </div>
       <p class="section-desc" id="drugnote"></p>
+      <div class="rule-block"><h3>算法說明</h3>
+      <ol class="rule">
+        <li>劑量要的原液量 ＝ 體重 × 劑量 ÷ 原液濃度</li>
+        <li>× 稀釋倍數 ＝ <b>推到（VTBI）</b></li>
+        <li>＋ 預留 2 mL（延長管 1.5 mL ＋ 保險）＝ <b>總量</b></li>
+        <li>總量 ÷ 稀釋倍數 ＝ <b>抽原液</b>，加稀釋液到總量</li>
+      </ol>
+      <div class="card" style="margin-top:var(--sp-4);">
+        <div class="card-title">例：劑量要 4 mL 原液，稀釋 2 倍</div>
+        <div id="ex_frac"></div>
+        <p style="margin:.3rem 0 0;"><strong>抽原液 5 mL，稀釋到 10 mL，推到 8 mL。</strong>手推填管後上幫浦，結束不沖管。</p>
+      </div>
+      <div class="alert alert-danger"><div class="alert-label">不要這樣</div><p>先稀釋，再從總量扣掉延長管的量 ← 原液沒多抽，劑量不夠。<br>藥液填管後又用生理食鹽水沖管 ← 管內的藥也被推進去，劑量過多。</p></div>
+    </div>
     </div>
 
     <div class="section" id="section-cri">
-      <div class="section-head"><div class="section-num">3</div><h2>心臟/一般藥物 CRI</h2></div>
+      <div class="section-head"><div class="section-num">2</div><h2>心臟/一般藥物 CRI</h2></div>
       <p class="section-desc">配一支針筒，讓「速率 1 mL/h ＝ X µg/kg/min」。做法是讓針筒裡<strong>每 1 mL 剛好裝一小時的藥量</strong>：幫浦每小時推 1 mL，就剛好給到 X；之後要調劑量，只要調速率。</p>
       <details class="formula"><summary>公式</summary><p>藥量 mg ＝ 體重 × X × 0.06 × 針筒總量（0.06 ＝ 60 分鐘 ÷ 1000，把 µg/kg/min 換成 mg/h）。Lasix、Metoclopramide 的單位是 mg/kg/h，不用乘 0.06：藥量 mg ＝ 體重 × X × 針筒總量。</p></details>
       <div class="calc">
@@ -261,7 +273,7 @@
     </div>
 
     <div class="section" id="section-er">
-      <div class="section-head"><div class="section-num">4</div><h2>急救</h2></div>
+      <div class="section-head"><div class="section-num">3</div><h2>急救</h2></div>
       <p class="calc-intro">輸入體重，直接看每種藥要抽幾 mL（體重 × 劑量 ÷ 原液濃度）。原液濃度可以改。</p>
       <div class="calc er-top">
         <div class="row">
@@ -276,7 +288,7 @@
     </div>
 
     <div class="section" id="section-ref">
-      <div class="section-head"><div class="section-num">5</div><h2>常見體重的劑量概念</h2></div>
+      <div class="section-head"><div class="section-num">4</div><h2>常見體重的劑量概念</h2></div>
       <p class="section-desc">用上面同一套公式、院內規格自動算出來的大概數字。配藥前先對一下量級：如果算出來差到好幾倍（例如原液要抽 30 mL 或 0.3 mL），先檢查原液濃度、單位、體重有沒有打錯。</p>
       <h3 id="h3-ref1">一般藥物</h3>
       <div class="table-wrap"><table class="reftbl"><thead><tr><th>藥物</th><th>狗 10 kg</th><th>狗 5 kg</th><th>貓 4 kg</th></tr></thead><tbody id="ref_tbl"></tbody></table></div>
@@ -285,7 +297,7 @@
     </div>
 
     <div class="section" id="section-drugs">
-      <div class="section-head"><div class="section-num">6</div><h2>常用針劑稀釋表</h2></div>
+      <div class="section-head"><div class="section-num">5</div><h2>常用針劑稀釋表</h2></div>
       <div class="table-wrap"><table>
         <thead><tr><th>藥物</th><th>原液</th><th>稀釋</th><th>給藥時間</th><th>注意</th></tr></thead>
         <tbody>
@@ -678,11 +690,7 @@ $('er_bw').addEventListener('input', () => { if (ok(parseFloat($('er_bw').value)
 document.querySelectorAll('.er-sp button').forEach(b => b.addEventListener('click', () => { erSp = b.dataset.sp; document.querySelectorAll('.er-sp button').forEach(x => x.classList.toggle('on', x === b)); erRender(); }));
 erRender();
 
-function showSection(id) {
-  const el = document.getElementById('section-' + id);
-  if (el) el.scrollIntoView({ block: 'start' });
-  document.querySelectorAll('nav.toc a').forEach(a => a.classList.toggle('active', a.id === 'nav-' + id));
-}
+function showSection(id) { if (window.goTab) goTab(id === 'rule' ? 'calculator' : id); }
 function toggleTheme() {
   const html = document.documentElement, btn = document.getElementById('themeBtn');
   const isDark = html.getAttribute('data-theme') === 'dark';
@@ -694,13 +702,26 @@ function toggleTheme() {
 document.addEventListener('DOMContentLoaded', function () {
   if (location.hash && location.hash.indexOf('#section-') === 0) showSection(location.hash.replace('#section-', ''));
 });
-const SECTION_NAMES = { rule: '算法', calculator: '一般藥物', cri: '心臟/一般藥物 CRI', er: '急救', ref: '常見體重的劑量概念', drugs: '常用針劑稀釋表' };
+const SECTION_NAMES = { calculator: '一般藥物', cri: '心臟/一般藥物 CRI', er: '急救', ref: '常見體重的劑量概念', drugs: '常用針劑稀釋表' };
 </script>
 <script src="../assets/nav-data.js"></script>
-<script src="../assets/nav.js?v=4"></script>
+<script src="../assets/nav.js?v=5"></script>
 <script>
 initSiteNav('siteNav', 'navPanel');
 </script>
 
+<script>
+(function () {
+  const tabs = [...document.querySelectorAll('.tabbar .tab')];
+  function go(k) {
+    tabs.forEach(t => t.classList.toggle('on', t.dataset.tab === k));
+    document.querySelectorAll('.pagebody > .section').forEach(s => s.classList.toggle('on', s.id === 'section-' + k));
+  }
+  tabs.forEach(t => t.addEventListener('click', e => { e.preventDefault(); go(t.dataset.tab); history.replaceState(null, '', '#tab-' + t.dataset.tab); window.scrollTo(0, 0); }));
+  window.goTab = go;
+  let h = location.hash.replace('#tab-', '').replace('#section-', ''); if (h === 'rule') h = 'calculator';
+  go(tabs.some(t => t.dataset.tab === h) ? h : 'calculator');
+})();
+</script>
 </body>
 </html>

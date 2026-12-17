@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI輔助臨床病理-原理採樣與病例 - 上群動物醫院</title>
+<link rel="stylesheet" href="../assets/nav.css?v=3">
+<link rel="stylesheet" href="../assets/ah.css?v=6">
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="上群動物醫院" class="brand-logo">
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../" data-current="研討會"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../index.html">上群動物醫院 首頁</a>
+      <span class="sep">›</span>
+      <a href="../FASAVA2026/index.html#1101">FASAVA 2026</a>
+      <span class="sep">›</span>
+      <span class="current">AI輔助臨床病理-原理採樣與病例</span>
+    </div>
+
+    <div class="page-head">
+      <h1 class="page-title">AI 輔助臨床病理：怎麼訓練、採樣品質與病例</h1>
+      <p class="page-subtitle">Zoetis 臨床病理專科醫師介紹 AI 影像判讀（Vetscan Imagyst）：專科醫師標註、資料分池、驗證的開發流程；AI 和大型語言模型的差別；血液抹片、尿沉渣、細胞學、糞便檢查的採樣與製片重點——AI 的結果取決於樣本品質；以及九個「教學用」病例（FASAVA 2026 Eric Morissette 第 3、4 節）。</p>
+    </div>
+    <div class="pagehead__actions">
+
+    </div>
+    <div class="fas-sources" data-sessions="1101|D|3 1101|D|4"></div>
+
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">場次</div><div class="meta-value">FASAVA 2026 台北｜11/1（日）D 廳 臨床病理學（Clinical Pathology）第 3 節 14:00–15:30、第 4 節 16:00–17:30（英語、無翻譯）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">Eric Morissette 投影片（174＋243 張，Zoetis 公司簡報）；沒有錄音</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-16</div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">只整理成文字：投影片著作權屬 Zoetis（All rights reserved），不轉載截圖、不放 PDF；講者為 Zoetis 員工，產品相關數據多為廠商內部資料</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 重點摘要</a>
+    <a onclick="showSection('coi')" id="nav-coi"><span class="nav-icon">⚠️</span> 利益衝突與閱讀方式</a>
+    <div class="section-label">AI 原理</div>
+    <a onclick="showSection('basics')" id="nav-basics"><span class="nav-icon">🤖</span> AI 的基本觀念與三個迷思</a>
+    <a onclick="showSection('llm')" id="nav-llm"><span class="nav-icon">💬</span> 專用影像 AI vs 大型語言模型</a>
+    <a onclick="showSection('pipeline')" id="nav-pipeline"><span class="nav-icon">🔁</span> AI 怎麼訓練與驗證</a>
+    <div class="section-label">採樣品質</div>
+    <a onclick="showSection('blood')" id="nav-blood"><span class="nav-icon">🩸</span> 血液抹片製作</a>
+    <a onclick="showSection('urine')" id="nav-urine"><span class="nav-icon">🧪</span> 尿液採集與尿沉渣標準化</a>
+    <a onclick="showSection('cytology')" id="nav-cytology"><span class="nav-icon">🔬</span> 細胞學採樣與製片</a>
+    <a onclick="showSection('fecal')" id="nav-fecal"><span class="nav-icon">💩</span> 糞便寄生蟲檢查</a>
+    <div class="section-label">病例</div>
+    <a onclick="showSection('cases_dog')" id="nav-cases_dog"><span class="nav-icon">🐕</span> 犬的病例</a>
+    <a onclick="showSection('cases_cat')" id="nav-cases_cat"><span class="nav-icon">🐈</span> 貓的病例</a>
+    <a onclick="showSection('cases_derm')" id="nav-cases_derm"><span class="nav-icon">🩹</span> 皮膚科病例</a>
+    <div class="section-label">複習</div>
+    <a onclick="showSection('takeaways')" id="nav-takeaways"><span class="nav-icon">✅</span> 帶回院內的重點</a>
+    <a onclick="showSection('glossary')" id="nav-glossary"><span class="nav-icon">🔤</span> 縮寫與名詞對照</a>
+    <a onclick="showSection('quiz')" id="nav-quiz"><span class="nav-icon">📝</span> 練習題</a>
+    <a onclick="showSection('references')" id="nav-references"><span class="nav-icon">📖</span> 參考資料</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>重點摘要 <span style="font-weight:400;font-size:.62em;opacity:.75;">Key points</span></h2></div>
+      <h3 style="margin:4px 0 10px;">臨床速覽：不論用不用 AI，都能帶回院內的事</h3>
+      <div class="glance">
+        <div class="card"><h4>血液抹片</h4><ul style="margin:6px 0 0;padding-left:1.1em;line-height:1.75;font-size:.92em;">
+          <li>小滴（約 2 µL），離毛玻璃標籤約 1 cm。</li>
+          <li>推片 30°；貧血樣本 40–45°。</li>
+          <li>血抹覆蓋玻片 ½–⅔，有羽狀緣。</li>
+          <li>完全乾燥再染色。</li>
+        </ul></div>
+        <div class="card"><h4>尿液與細胞學</h4><ul style="margin:6px 0 0;padding-left:1.1em;line-height:1.75;font-size:.92em;">
+          <li>尿液採集後 15–60 分鐘內檢查；延遲就 2–8 °C 冷藏最多 4 小時，回溫再做。</li>
+          <li>尿量與再懸浮體積要固定，否則半定量結果會跳級。</li>
+          <li>細胞學玻片不要冷藏、遠離福馬林蒸氣。</li>
+          <li>染液最好每週更換。</li>
+        </ul></div>
+        <div class="card"><h4>糞便</h4><ul style="margin:6px 0 0;padding-left:1.1em;line-height:1.75;font-size:.92em;">
+          <li>離心浮游是標準做法。</li>
+          <li>被動浮游可能漏掉多達一半的感染犬。</li>
+          <li>浮游液比重太低浮不起來、太高雜質多又會破壞蟲卵。</li>
+        </ul></div>
+      </div>
+      <h3 style="margin:18px 0 10px;">五個重點</h3>
+      <div class="alert alert-info"><div class="alert-label">重點</div>
+        <ul style="margin:8px 0 0 0;padding-left:1.2em;line-height:1.85;">
+          <li><strong>專用 AI 和大型語言模型是兩回事：</strong>為獸醫細胞學訓練、經臨床病理專科醫師驗證的影像 AI，和沒有用醫學影像訓練、容易「幻覺」、同一張圖問兩次答案可能不同、也沒有被驗證用於診斷的大型語言模型（LLM），不能混為一談。講者把同一張肥大細胞瘤細胞學照片丟給 ChatGPT、Copilot、Perplexity，答案分別是組織球瘤、組織球瘤、漿細胞瘤。</li>
+          <li><strong>「AI 很強，但不是萬能」：</strong>AI 只和它學到的資料一樣準，需要持續修正與人類監督；結果一定要搭配臨床判斷。AI 也不會自己學——資料蒐集、標註、訓練、驗證、監測都需要專家。</li>
+          <li><strong>好的 AI 開發流程有四階段：</strong>整理資料（專科醫師標註「標準答案」、涵蓋多物種與不同樣本品質）→ 訓練（專家反覆校正）→ 測試（每日以未見過的資料監測 precision 與 recall）→ 驗證（全球獨立樣本、與專科醫師比較）。三個資料池（訓練、開發監測、驗證）完全不重疊。專家之間本來就會不一致，這是任何 AI 的天花板。</li>
+          <li><strong>品質進、品質出：</strong>AI 的結果取決於你的樣本——抹片太厚、血液稀釋、取錯位置、細胞被推破、玻片冷藏或碰到福馬林，AI 和人一樣會讀錯。</li>
+          <li><strong>病例的共同訊息：</strong>完整的基本資料（CBC＋血液抹片、生化、完整尿檢）常在一小時內指出方向；但每個病例的確診仍靠細胞學／病理專科醫師、外科、內科或腫瘤科會診。</li>
+        </ul></div>
+      <div class="alert alert-warn"><div class="alert-label">資料來源與限制</div><p>兩堂都是 Zoetis 公司簡報，講者是 Zoetis 全球診斷醫學事務部的臨床病理專科醫師（DACVP）。投影片有「© Zoetis Services LLC. All rights reserved」聲明，本頁只寫文字摘要、不轉載圖片、不放 PDF。產品效能數據多引用「Zoetis data on file」（未發表的內部資料），本頁不收錄這類數字。病例標示為「教學用示範病例（illustrative case for education）」。</p></div>
+    </div>
+
+    <div class="section" id="section-coi">
+      <div class="section-head"><div class="section-num">2</div><h2>利益衝突與閱讀方式 <span style="font-weight:400;font-size:.62em;opacity:.75;">Conflict of interest</span></h2></div>
+      <ul>
+        <li><strong>講者身分：</strong>Eric Morissette, DVM, DACVP (Clinical)，Zoetis Global Diagnostics, Medical Affairs，負責 AI 產品組合（Imagyst／OptiCell）。</li>
+        <li><strong>內容性質：</strong>以 Zoetis 的 Vetscan Imagyst（AI 影像判讀）、Vetscan OptiCell（血液分析儀）、ZoetisDx 線上會診服務為主軸；病例中使用的藥物多為 Zoetis 產品（Convenia、Revolution Plus、Apoquel、Atopica、Palladia），投影片也附了產品安全資訊。</li>
+        <li><strong>數據來源：</strong>產品準確度、檢驗時間等多為「Zoetis data on file」；細胞學判讀時間「約 2 小時」也是內部資料。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">我的備註</div><p>這兩堂最有用的是「通則」：AI 的開發與驗證該怎麼看、採樣製片的細節、以及用基本資料逐步推理病例的過程。產品比較與效能宣稱請以獨立發表的研究為準。同樣的道理也適用於其他廠商（例如 IDEXX）的 AI 產品。</p></div>
+    </div>
+
+    <div class="section" id="section-basics">
+      <div class="section-head"><div class="section-num">3</div><h2>AI 的基本觀念與三個迷思 <span style="font-weight:400;font-size:.62em;opacity:.75;">AI basics and myths</span></h2></div>
+      <p style="font-size:.9em;opacity:.85;">第 3 節投影片 2–25</p>
+      <ul>
+        <li><strong>定義：</strong>人工智慧是設計來執行模仿人類智慧任務的電腦系統（Mutasa 2020）。</li>
+        <li><strong>深度機器學習的類型（不完整）：</strong>卷積神經網路（convolutional neural network, CNN，影像判讀，例如 Imagyst）、機器視覺（例如 OptiCell）、生成式 AI、自然語言處理、認知運算。</li>
+      </ul>
+      <div class="table-wrap"><table>
+        <thead><tr><th>迷思</th><th>講者的說法</th></tr></thead>
+        <tbody>
+          <tr><td>AI 什麼都知道</td><td>AI 不是不會錯：只和學到的資料一樣準；需要持續精進；人類監督不可少；一定要搭配臨床判斷與經驗。「AI 很強，但不是萬能。」</td></tr>
+          <tr><td>AI 很複雜</td><td>技術複雜，但應用可以很友善：主要角色是簡化複雜流程、快速處理大量資料、以易用的方式呈現有診斷價值的資訊。</td></tr>
+          <tr><td>AI 會自己學</td><td>需要人類專家：蒐集、整理、標註資料；用資料訓練；開發演算法；驗證結果；持續監測。「演算法也需要寫作業。」</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="section" id="section-llm">
+      <div class="section-head"><div class="section-num">4</div><h2>專用影像 AI vs 大型語言模型 <span style="font-weight:400;font-size:.62em;opacity:.75;">Purpose-built AI vs LLM</span></h2></div>
+      <p style="font-size:.9em;opacity:.85;">第 3 節投影片 12–21、144–149</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th></th><th>專用細胞學影像 AI（講者以 Imagyst 為例）</th><th>大型語言模型（LLM）</th></tr></thead>
+        <tbody>
+          <tr><td>模型類型</td><td>專為獸醫細胞學影像分析的深度學習</td><td>生成式 transformer，理解提示並產生連貫、符合語境的回應</td></tr>
+          <tr><td>訓練資料</td><td>數十萬張獸醫細胞學影像</td><td>沒有用醫學或獸醫細胞學影像訓練</td></tr>
+          <tr><td>驗證</td><td>由獸醫臨床病理專家驗證</td><td>沒有被驗證或核准用於醫療、獸醫診斷</td></tr>
+          <tr><td>輸出</td><td>以實證為基礎、快速、可行動的結果</td><td>容易幻覺；相似影像或重複提問時答案不一致</td></tr>
+        </tbody>
+      </table></div>
+      <h3>講者的示範：同一張細胞學照片問 LLM</h3>
+      <p>提示：「6 歲去勢公混種犬前臂腫塊，存在時間不明，不痛、不困擾病患，其他都健康。依細胞學，這是什麼腫塊？」（實際是肥大細胞瘤，見下方病例 Bob）</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>工具</th><th>回答</th></tr></thead>
+        <tbody>
+          <tr><td>ChatGPT</td><td>犬皮膚組織球瘤（描述為「荷包蛋樣」圓形細胞、缺乏惡性特徵）</td></tr>
+          <tr><td>Copilot</td><td>組織球瘤</td></tr>
+          <tr><td>Perplexity</td><td>漿細胞瘤（髓外皮膚漿細胞瘤）</td></tr>
+          <tr><td>Gemini</td><td>投影片有結果，但文字無法辨識，未收錄</td></tr>
+        </tbody>
+      </table></div>
+      <div class="alert alert-warn"><div class="alert-label">我的備註</div><p>這個示範很適合提醒自己：把細胞學照片丟給通用聊天機器人，得到的答案聽起來很專業、還會列出「支持的細胞學特徵」，但可能完全錯——圓形細胞腫瘤之間的鑑別正是需要專業判讀的地方。這是廠商簡報中的示範，不是正式研究，各 LLM 的版本與提示方式也會影響結果。</p></div>
+    </div>
+
+    <div class="section" id="section-pipeline">
+      <div class="section-head"><div class="section-num">5</div><h2>AI 怎麼訓練與驗證 <span style="font-weight:400;font-size:.62em;opacity:.75;">Curate, train, test, validate</span></h2></div>
+      <p style="font-size:.9em;opacity:.85;">第 3 節投影片 26–73</p>
+      <p><strong>為什麼需要 AI 輔助？</strong>人工判讀依操作者訓練與經驗而異；即使專科醫師也會意見不一；時間與訓練不足時常跳過顯微鏡檢查。目標是從樣本到結果有一條一致、標準化的路徑。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>階段</th><th>做什麼</th><th>重點</th></tr></thead>
+        <tbody>
+          <tr><td>1. 整理（Curate）</td><td>蒐集犬、貓、馬的真實樣本並數位化；由獸醫寄生蟲學家或 ACVP 臨床病理專科醫師逐張標註每個有診斷意義的物件（是什麼、在哪裡、邊界）</td><td>專家標註＝「標準答案（ground truth）」；評估標註者之間的一致性；涵蓋物種、品種、地區、氣候、健康到重病、不同染色／製片／對焦品質</td></tr>
+          <tr><td>資料分池</td><td>訓練池、開發監測池、驗證池三個完全不重疊</td><td>「如果 AI 考試前就看過考題，成績沒有意義」</td></tr>
+          <tr><td>2. 訓練（Train）</td><td>像住院醫師跟主治醫師學：讀標註好的影像（教科書）→ 對沒標註的新影像預測（每類別給機率，最高者為答案）→ 專家檢查並修正（分類錯誤重新標、漏掉的框起來、邊界錯重畫）→ 重新訓練</td><td>每跑完整個資料集一次叫一個 epoch；內圈是自動的反向傳播修正，外圈是專家介入（human-in-the-loop），每一輪產生一個新模型</td></tr>
+          <tr><td>3. 測試（Test）</td><td>開發期間至少每天用開發監測池評估</td><td>Precision（找到的有多少是對的，懲罰誤報）與 Recall（存在的有多少被找到，懲罰漏報）此消彼長：放寬門檻 recall↑ precision↓，收緊則相反；表現差的地方由專家補更多例子</td></tr>
+          <tr><td>4. 驗證（Validate）</td><td>全球診所與檢驗室的獨立樣本，模型從未見過；模型與專科醫師各自判讀同一批樣本後比較</td><td>計算整體一致性、敏感度、特異度、準確度，依物種、樣本類型、物件類別分層；專家之間的差異是 AI 的天花板；每個新版本都要重跑整個流程才能上市</td></tr>
+        </tbody>
+      </table></div>
+      <div class="alert alert-info"><div class="alert-label">我的備註：評估任何 AI 檢驗產品時可以問</div><p>① 標準答案是誰標的、幾位、一致性多少？② 驗證樣本是否獨立於訓練資料、來自哪些地區與物種？③ 和誰比較（單一專家還是專家共識）？④ 有沒有分物種、樣本類型報告敏感度與特異度？⑤ 數據是否發表在同儕審查期刊，還是只有「data on file」？</p></div>
+    </div>
+
+    <div class="section" id="section-blood">
+      <div class="section-head"><div class="section-num">6</div><h2>血液抹片製作 <span style="font-weight:400;font-size:.62em;opacity:.75;">Blood smear</span></h2></div>
+      <p style="font-size:.9em;opacity:.85;">第 3 節投影片 79–89</p>
+      <ul>
+        <li><strong>步驟：</strong>小滴血（約 2 µL）放在距離毛玻璃標籤約 1 cm 處；推片以 30° 角先輕輕往後接觸血滴（approach → adhesion），再往前推（advancement）；貧血樣本改用 40–45°；完全乾燥後再染色。</li>
+        <li><strong>理想形狀：</strong>血抹覆蓋玻片 ½–⅔；分為病患標示區、主體（body）、單層區（monolayer）、羽狀緣（feathered edge）。</li>
+        <li><strong>常見問題：</strong>血量太多；推片施力太大；接觸期讓血液流到推片兩側。</li>
+        <li>AI 血液抹片會以估計方法計算白血球、分類、血小板與多染性紅血球數（投影片註明為估計值）。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">補充（非講者內容）</div><p>貧血樣本血較稀、黏度低，推片角度加大才能得到夠長的單層區；血比容很高的樣本則相反，通常要減小角度。血小板凝集常聚在羽狀緣，判讀血小板數前要先看羽狀緣。</p></div>
+    </div>
+
+    <div class="section" id="section-urine">
+      <div class="section-head"><div class="section-num">7</div><h2>尿液採集與尿沉渣標準化 <span style="font-weight:400;font-size:.62em;opacity:.75;">Urine</span></h2></div>
+      <p style="font-size:.9em;opacity:.85;">第 3 節投影片 90–100</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>方法</th><th>優點</th><th>缺點</th></tr></thead>
+        <tbody>
+          <tr><td>自然排尿／接尿</td><td>對病患沒有風險、容易</td><td>常有污染；要等病患想尿</td></tr>
+          <tr><td>膀胱穿刺</td><td>相對安全、可不鎮靜；細菌培養的最佳樣本</td><td>需要技術</td></tr>
+          <tr><td>導尿</td><td>相對安全、污染風險較低</td><td>常需鎮靜、需要技術；出血與膀胱破裂風險較高</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><strong>處理：</strong>移到乾淨無菌的容器；容器不要重複使用（即使洗過）；用透明容器才能評估物理性質。</li>
+        <li><strong>時效：</strong>採集後 15–60 分鐘內檢查；延遲會造成人工變化。若必須延遲，可 2–8 °C 冷藏最多 4 小時（延緩細菌生長，但可能使比重上升、析出無定形結晶）；冷藏過的尿液必須回到室溫再分析。</li>
+      </ul>
+      <h3>標準化很重要：同一個樣本，結果可以跳一級</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>變因</th><th>設定</th><th>WBC/HPF</th><th>半定量分級</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="3">起始尿量（再懸浮固定 0.3 mL）</td><td>1.0 mL</td><td>20</td><td>6–20</td></tr>
+          <tr><td>2.0 mL</td><td>40</td><td>21–50</td></tr>
+          <tr><td>3.0 mL</td><td>60</td><td>&gt;50</td></tr>
+          <tr><td rowspan="3">再懸浮體積（起始尿量固定 2.0 mL）</td><td>0.2 mL</td><td>60</td><td>&gt;50</td></tr>
+          <tr><td>0.4 mL</td><td>30</td><td>21–50</td></tr>
+          <tr><td>0.8 mL</td><td>15</td><td>6–20</td></tr>
+        </tbody>
+      </table></div>
+      <p>其他影響尿沉渣結果的因素：離心速度與時間、尿液濃度、檢查的沉渣體積、報告方式。講者也展示尿沉渣物件在玻片上分布不均的情況。</p>
+      <div class="alert alert-info"><div class="alert-label">我的備註</div><p>院內可以把「幾 mL 尿、離心幾轉幾分鐘、留多少再懸浮」寫成固定 SOP 貼在離心機旁，否則不同人做的尿沉渣無法互相比較，追蹤時也會誤判變化。</p></div>
+    </div>
+
+    <div class="section" id="section-cytology">
+      <div class="section-head"><div class="section-num">8</div><h2>細胞學採樣與製片 <span style="font-weight:400;font-size:.62em;opacity:.75;">Cytology</span></h2></div>
+      <p style="font-size:.9em;opacity:.85;">第 3 節投影片 74–78、101–118</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>時機</th><th>常見錯誤</th></tr></thead>
+        <tbody>
+          <tr><td>採樣時</td><td>沒採到病灶（地理性失誤）；採錯病灶區域；細胞太少或只做一張片；嚴重血液稀釋；抹片太厚，細胞無法展開與染色</td></tr>
+          <tr><td>製片時與之後</td><td>樣本不具代表性（例如採到唾液腺而不是淋巴結）；推片時壓力過大把細胞推破；儲存、運送、處理不當；發炎碎屑或壞死組織遮蔽診斷細胞</td></tr>
+          <tr><td>採樣後的損傷</td><td><strong>冷藏玻片</strong>：表面凝結水氣，細胞形態扭曲；<strong>接觸福馬林或其蒸氣</strong>：破壞細胞、改變染色，變成無法診斷</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><strong>一定要把樣本推開：</strong>壓片（slide over slide）、血液抹片法、線狀濃縮法；「拉開」或「三明治」法；有液滴時避免直接滴乾。</li>
+        <li><strong>染色：</strong>Romanowsky 類染色（如 Diff-Quik）照染劑說明操作；<strong>因污染風險，染液最好每週更換</strong>；講者展示太深、太淺、剛好的染色對比。</li>
+        <li><strong>皮膚與耳朵：</strong>耳朵細胞學（間接採樣）與皮膚壓印（直接採樣）的示範影片。</li>
+        <li><strong>判讀時間：</strong>投影片估計送外部檢驗室 1–5 天；數位細胞學約 2–24 小時（廠商資料）。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">本站相關</div><p>淋巴結與腫塊的細胞學實務可對照〈<a href="從診斷到化療-家醫科的腫瘤照護.html">從診斷到化療</a>〉〈<a href="破解犬貓肥大細胞瘤.html">破解犬貓肥大細胞瘤</a>〉。</p></div>
+    </div>
+
+    <div class="section" id="section-fecal">
+      <div class="section-head"><div class="section-num">9</div><h2>糞便寄生蟲檢查 <span style="font-weight:400;font-size:.62em;opacity:.75;">Fecal testing</span></h2></div>
+      <p style="font-size:.9em;opacity:.85;">第 3 節投影片 119–133</p>
+      <ul>
+        <li><strong>準確度取決於：</strong>檢查的糞便量；方法（被動浮游 vs 離心浮游）；浮游液選擇；人員技術（Ballweber 等，Vet Parasitol 2014）。</li>
+        <li><strong>被動浮游可能漏掉多達一半：</strong>一般診所的糞便浮游，因技術人員失誤或被動浮游的限制，可能漏掉多達一半的感染犬（Gates &amp; Nolan，J Parasitol 2009：獸醫系學生做的被動浮游 vs 診斷寄生蟲實驗室的硫酸鋅離心浮游）。</li>
+        <li><strong>離心浮游是首選：</strong>被視為黃金標準，回收率優於被動浮游（Blagburn 2006、Dryden 2005、Zajac 2002）。</li>
+        <li><strong>浮游液沒有完美的：</strong>比重太低 → 蟲卵、囊體、卵囊浮不起來；比重太高 → 雜質也浮上來，高滲透壓破壞蟲卵。常用硫酸鋅、Sheather 糖液。</li>
+        <li><strong>大海撈針：</strong>22 × 22 mm 蓋玻片＝484 mm² 的搜尋範圍，要找 12 µm 的梨形鞭毛蟲囊體。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">講者的結論</div><p>品質進，品質出：人員專業、最佳流程、適當設備；講者的主張是 AI 能讓流程與結果標準化。</p></div>
+    </div>
+
+    <div class="section" id="section-cases_dog">
+      <div class="section-head"><div class="section-num">10</div><h2>犬的病例 <span style="font-weight:400;font-size:.62em;opacity:.75;">Canine cases</span></h2></div>
+      <p style="font-size:.9em;opacity:.85;">第 3 節投影片 134–167；第 4 節投影片 2–34、170–185（皆為教學用示範病例）</p>
+      <h3>Bob：6 歲去勢公混種犬，左前肢皮膚腫塊</h3>
+      <ul>
+        <li>收養兩個月後發現；單一、界線清楚、圓形隆起、粉紅色真皮腫塊；不發燒。</li>
+        <li>FNA AI 報告：細胞量高、血液稀釋低；個別與成團肥大細胞顯著、嗜酸性球中度、紡錘形細胞顯著 → 提示肥大細胞瘤。</li>
+        <li>前肩胛淋巴結細胞學（專家判讀）：反應性淋巴增生，未見明顯腫瘤。影像未見轉移；手術切除。</li>
+        <li><strong>病理：</strong>皮下肥大細胞瘤；周邊邊界 2.5 mm、深部邊界 2.0 mm（纖維脂肪組織）。預後指標（Thompson 2011、Cherzan 2023）：有絲分裂數 7（每 2.37 mm²）、浸潤型態為混合型、有多核細胞。病理註解：皮下型多數長期預後好，但部分具侵襲性；皮下型沒有公認的分級系統，若套用 Kiupel 兩級制會是低惡性度。</li>
+        <li><strong>腫瘤科會診：</strong>有絲分裂數 &gt;4 與多核細胞和較差預後相關，可能是較高惡性度的行為，轉移與局部復發風險較高——即使完整切除，建議討論進一步治療。</li>
+      </ul>
+      <div class="alert alert-warn"><div class="alert-label">我的備註</div><p>這是示範病例，資料有幾處不一致：病史寫左前肢，AI 報告位置寫「右前胸」；淋巴結報告標題是左前肩胛淋巴結，內文寫「左下顎淋巴結」。病理的 2.5 mm、2.0 mm 邊界在皮下型的意義，可對照〈<a href="破解犬貓肥大細胞瘤.html">破解犬貓肥大細胞瘤</a>〉的 HTFM 討論。</p></div>
+
+      <h3>Murphy：5 歲去勢公拉布拉多，嘔吐、腹瀉、腹痛</h3>
+      <ul>
+        <li>厭食、嗜睡 3 天，多次嘔吐黃綠色清液、大量腹瀉；精神沉鬱、脫水 9–10%、黏膜乾黏、腹部觸診疼痛。</li>
+        <li><strong>約 60 分鐘內完成：</strong>理學檢查、腹部 FAST、生化、CBC、AI 血液抹片、尿液化學、AI 尿沉渣、AI 糞便、腹部 X 光。</li>
+        <li><strong>已知：</strong>腎前性氮血症、輕度低白蛋白、輕度低血鉀、高血磷；嗜中性球增多合併核左移；尿路感染（球菌）；鉤蟲陽性；腹水。</li>
+        <li><strong>腹水：</strong>離心前紅色混濁、離心後淡紅清澈，總蛋白 5.0 g/dL；細胞學為<strong>敗血性滲出液，有絲狀細菌</strong>（可能是放線菌、諾卡氏菌、梭桿菌等；放線菌常與其他細菌混合）→ 建議需氧與厭氧培養，並告知檢驗室可能需要延長培養。</li>
+        <li><strong>外科會診與手術：</strong>敗血性腹膜炎 → 穩定（輸液、電解質、止痛、止吐）、廣效抗生素、緊急剖腹探查。術中發現滲漏的腹腔膿瘍，一段<strong>木製烤肉串籤</strong>穿破小腸；切除膿瘍並腸切除吻合。術後恢復良好，出院帶口服抗生素、止痛藥、驅蟲藥，兩週後複檢正常。</li>
+      </ul>
+
+      <h3>Cody：7 歲去勢公邊境牧羊犬，慢性腹瀉帶血與體重減輕</h3>
+      <ul>
+        <li>間歇性軟便到腹瀉、帶黏液與偶爾帶血；食慾好但體重下降；有點僵硬，<strong>飼主自行給人用 aspirin</strong>；每月有心絲蟲與腸道寄生蟲預防。</li>
+        <li>BCS 4/9、22 kg，輕度肌肉流失；腹部輕度不適、腸音增加；直腸檢查黏液便帶血絲；下背不適。</li>
+        <li><strong>AI 血液抹片＋專家複判：</strong>中度、非再生或再生不良、<strong>小球性低色素性貧血</strong>（HCT 約 26%），白血球正常、血小板足夠 → 高度支持<strong>缺鐵</strong>，最可能來自慢性失血（寄生蟲、慢性潰瘍、出血性腫瘤、慢性血尿、嚴重外寄生蟲）。</li>
+        <li><strong>內科會診建議：</strong>停用 aspirin 以減少持續失血（脊椎疼痛另找替代方案）；考慮糞便潛血；驗血清鐵、TIBC、ferritin；腸胃面板（B12／葉酸評估吸收不良、TLI 評估胰臟外分泌不足）；腹部超音波，必要時內視鏡；依結果考慮飲食試驗。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">我的備註</div><p>講者在這個病例特別強調：完整的血液學評估（自動 CBC＋血液抹片）應該是每個病患基本資料的一部分——小球性低色素性貧血這個線索，直接把方向指向慢性腸胃失血與 NSAID 類藥物。</p></div>
+    </div>
+
+    <div class="section" id="section-cases_cat">
+      <div class="section-head"><div class="section-num">11</div><h2>貓的病例 <span style="font-weight:400;font-size:.62em;opacity:.75;">Feline cases</span></h2></div>
+      <p style="font-size:.9em;opacity:.85;">第 4 節投影片 35–85、156–169、186–212（皆為教學用示範病例）</p>
+      <h3>Mr. Jingles：6 歲去勢公家貓，厭食一週、黃疸</h3>
+      <ul>
+        <li>精神沉鬱、脫水 7–9%、體溫 39.6 °C、黏膜蒼白輕度黃疸、輕度肝腫大、過重。</li>
+        <li>CBC 警示可能有血小板凝集、紅血球損傷 → AI 血液抹片與專家複判。凝血檢查、超音波導引肝臟 FNA。</li>
+        <li><strong>已知：</strong>中度再生性 Heinz body 貧血；明顯發炎反應；膽汁滯留；肝細胞損傷；血紅素尿；膽紅素尿合併膽紅素結晶；<strong>肝脂肪沉積症</strong>。</li>
+        <li>內科會診（重點是放置餵食管、提供營養與處理共病）；住院 6 天後改口服藥出院，4 週後複檢正常。</li>
+      </ul>
+
+      <h3>Penny：12 歲絕育母家貓，健康檢查</h3>
+      <ul>
+        <li>體重比上次少 0.5 kg；多貓家庭、多在戶外，飼主不清楚吃喝排泄情形。中度牙周病、毛髮稍凌亂、輕度肌肉流失、脫水。</li>
+        <li><strong>結果：</strong>血液學無臨床意義異常；T4 升高、肝膽酵素輕度上升；尿比重臨界 → 甲狀腺機能亢進（治療選項：藥物、放射碘、限碘飲食、甲狀腺切除）。</li>
+        <li><strong>複診：</strong>精神較好、用藥順利，但飼主覺得喝水變多。複檢出現非再生性貧血；血壓 120 mmHg、UPC 0.2 → 依 IRIS 分期監測腎臟。</li>
+        <li><strong>會診建議：</strong>貧血目前輕度，先監測。若進行性 CKD 合併 HCT／PCV &lt;20% 的進行性貧血：可考慮輸血（貧血造成較嚴重症狀時）、紅血球生成刺激劑（如 darbepoetin），或較新的 HIF-PH 抑制劑（如 molidustat）；常建議早期補鐵（許多 CKD 貓同時缺鐵，darbepoetin 會增加鐵需求）；長期監測 CHCM 早期發現缺鐵，補鐵時注意胃腸保護。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">我的備註</div><p>甲狀腺機能亢進會提高腎絲球過濾率而掩蓋 CKD，治療後腎指數上升、喝水變多是常見情境。投影片沒有寫出複檢的腎指數與 IRIS 分期數字。</p></div>
+
+      <h3>Belle：8 歲絕育母家貓，牙科手術前檢查</h3>
+      <ul>
+        <li>因抓臉就診，牙科疾病 3/4 級。麻醉前做生化、CBC＋AI 血液抹片、完整尿檢，約 30 分鐘完成。</li>
+        <li>投影片以同一組生化數值，分別套用「現行」與「新」參考區間比較（例如肌酸酐 1.9 mg/dL：現行區間約 0.3–2.1 時在中段，新區間約 0.8–1.9 時落在上限），講者沒有寫文字說明。</li>
+        <li>AI 血液抹片：血小板估計 167 K/µL、<strong>有血小板凝集</strong>（貓常見，自動計數會低估）。結論：可以進行牙科手術。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">我的備註</div><p>這張投影片想說的應該是：參考區間的上下限一改，同一個數值的解讀就不同——肌酸酐 1.9 在舊區間看起來「正常」，在新區間已在上限，對 8 歲貓值得配合 SDMA、尿比重追蹤早期腎病。這是我的推論。</p></div>
+
+      <h3>Harold：11 歲去勢公家貓，慢性嘔吐、脾臟腫大</h3>
+      <ul>
+        <li>4 個月間歇性嘔吐、精神差、食慾下降、可能體重減輕；脫水 7–9%、黏膜蒼白、輕度肝脾腫大、體溫 39.0 °C。</li>
+        <li><strong>AI 血液抹片＋專家複判：</strong>血液中可見中等數量的肥大細胞（羽狀緣）；可能輕度貧血。脾臟明顯腫大加上沒有明顯發炎性白血球象的循環肥大細胞 → 懷疑<strong>內臟型肥大細胞病</strong>。</li>
+        <li>影像：肝腫大、脾臟明顯腫大；超音波導引脾臟 FNA 支持肥大細胞瘤；切除脾臟，病理確認（HE 可見嗜伊紅顆粒、核偏位；toluidine blue 可見大量異染性顆粒）。</li>
+        <li><strong>腫瘤科會診重點：</strong>貓內臟型肥大細胞病比狗常見，脾臟最常見；分期包括 CBC、生化、尿檢、胸腔 X 光、腹部超音波、可疑腫塊與淋巴結細胞學。脾臟型通常以手術治療，即使診斷時已轉移也可能從脾臟切除獲益；骨髓侵犯可達 50%，很多貓有貧血。不良預後因子：厭食、明顯體重減輕、腸道型、公貓。中位存活：腸道型 3–6 個月；脾臟型治療後 1–2 年。腫瘤負擔高時可輔助化療（cyclophosphamide、chlorambucil、toceranib、prednisolone、lomustine、vinblastine）。</li>
+      </ul>
+    </div>
+
+    <div class="section" id="section-cases_derm">
+      <div class="section-head"><div class="section-num">12</div><h2>皮膚科病例 <span style="font-weight:400;font-size:.62em;opacity:.75;">Dermatology cases</span></h2></div>
+      <p style="font-size:.9em;opacity:.85;">第 4 節投影片 87–155、213–234（病例照片由 J. Schissler 提供）</p>
+      <h3>Leroy：4 歲去勢公法鬥，鼻吻與軀幹結痂、結節</h3>
+      <ul>
+        <li>4 個月漸進性皮膚炎；臉與軀幹結痂、「蕁麻疹」；以往有季節性搔癢與膿皮症，搔癢 5/10。</li>
+        <li>曾用：cephalexin 20 mg/kg BID × 7 天（多次）、改良型 cyclosporine 3.5 mg/kg/day、oclacitinib、diphenhydramine、dexamethasone 0.2 mg/kg 注射、prednisolone 0.5–1 mg/kg/day。目前：itraconazole 6 mg/kg q24h × 28 天、prednisolone 0.75 mg/kg（投影片寫 q 25 hr，應為 q24h 的筆誤）× 28 天、水解蛋白飲食 × 3 個月。</li>
+        <li><strong>問題導向鑑別：</strong>搔癢與結痂（過敏＋葡萄球菌、發炎、淋巴瘤、蠕形蟎、皮癬菌）；結節、糜爛、斑塊（感染、無菌性發炎、淋巴瘤）；黏膜侵犯（發炎／自體免疫、淋巴瘤）；淋巴結腫大。</li>
+        <li><strong>檢查：</strong>拔毛鏡檢、深層刮皮、結痂下與潰瘍結節壓印、結節與前肩胛淋巴結抽吸。</li>
+        <li><strong>評估：</strong>懷疑皮膚 T 細胞淋巴瘤＋續發葡萄球菌膿皮症。培養為<strong>甲氧西林抗藥性凝固酶陰性葡萄球菌</strong>（對 amoxicillin-clavulanate、cefovecin、cephalexin、oxacillin、penicillin 抗藥；對 clindamycin、doxycycline、氟喹諾酮類、TMS 等敏感），使用 clindamycin 與 silver sulfadiazine 乳膏。</li>
+        <li><strong>病理：</strong>皮膚上皮趨向性淋巴瘤（cutaneous epitheliotropic lymphoma）。腫瘤科會診：多數皮膚淋巴瘤最終會全身化，需要全身性化療，沒有治癒；lomustine 是上皮趨向性淋巴瘤最理想的方案，可單用或用於 LOPP（vincristine 注射、lomustine 口服、procarbazine 口服、prednisone；每週到隔週輪替，共 16–20 週）；目標是生活品質。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">我的備註</div><p>這個病例的教訓是：多次「抗生素＋止癢藥」反應不好的慢性皮膚病，要早點做細胞學、培養與切片。一路用 cephalexin 的結果，是培養出甲氧西林抗藥菌。</p></div>
+
+      <h3>Ruby：3.5 歲絕育母混種犬，膿疱、結痂、耳炎</h3>
+      <ul>
+        <li>收養 3 個月；結痂、搔癢 8/10、外耳炎；分布在鼻吻、耳廓、鼠蹊、外陰周圍。曾用 isoxazoline、diphenhydramine、hydrocortisone、oclacitinib、cephalexin／cefovecin、市售鯰魚地瓜飼料。</li>
+        <li>初步評估：異位性皮膚炎與外耳炎＋續發葡萄球菌膿皮症 → cefpodoxime 5–10 mg/kg SID、oclacitinib；2–3 週複診仍結痂，但細胞學已無感染證據 → 皮膚科線上會診 → 皮癬菌 PCR 與切片。</li>
+        <li><strong>病理：</strong>鼻部嗜中性角膜下膿疱與結痂性皮膚炎合併棘層鬆解，最符合<strong>落葉型天疱瘡（pemphigus foliaceus, PF）</strong>。</li>
+        <li><strong>皮膚科會診：</strong>考慮發病前兩週內使用的外用或全身藥物（藥物可能誘發），但多數病例即使停藥仍需免疫調節，常需終生治療。Prednisolone 2 mg/kg/day（廣泛潰瘍、疼痛或嚴重結痂時），1–2 週後複診並在 6–8 週內緩慢減到隔天給藥，目標 ≤0.25 mg/kg 隔天；約 50% 以上需要加類固醇節省藥物；嚴重或難治時可加 cyclosporine 5–10 mg/kg/day（文獻支持但似乎不如 azathioprine 可靠），併用 ketoconazole 2.5–5 mg/kg 可讓 cyclosporine 劑量減約 50%，需 4 週以上才見效。</li>
+        <li><strong>病程：</strong>prednisolone 2 mg/kg/day＋mycophenolate；2 週明顯改善，但出現多尿多渴、喘 → 減為 1 mg/kg 隔天；再 3 週搔癢復發但沒有病灶 → 改良型 cyclosporine 5 mg/kg PO q24h 同時控制過敏與 PF，prednisolone 6 週內減停。最終診斷：落葉型天疱瘡＋過敏性皮膚炎＋過敏性外耳炎。</li>
+      </ul>
+
+      <h3>Sammy：4 歲絕育母家貓，腹部舔咬、斑塊</h3>
+      <ul>
+        <li>每月有防蚤；舔咬腹部 2 個月，開始在被摸時有攻擊性；吃市售雞肉乾飼料；每週嘔吐 1–2 次。BCS 6/9、牙周病 2/4；鼠蹊多個界線清楚、隆起、紅斑、糜爛潰瘍的斑塊。</li>
+        <li>確認防蚤藥使用；沒有跳蚤證據、刮皮無蟎；壓印抹片 AI 結果懷疑嗜酸性斑塊 → 皮膚科線上會診。</li>
+        <li><strong>診斷：</strong>嗜酸性斑塊＋葡萄球菌膿皮症。治療：cefovecin、prednisolone 2 mg/kg/day × 5–7 天後減量、selamectin＋sarolaner 外用；2 週複診皮膚改善、細胞學陰性，但搔癢仍 5/10。</li>
+        <li><strong>排除飲食 8 週（加類固醇最低有效劑量）：</strong>第 0 週搔癢 5/10（戴頸圈）；第 4 週 2/10（拿掉頸圈）；第 10 週 0/10、毛長回 → 停類固醇、持續飲食。診斷：<strong>食物不良反應</strong>。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">我的備註</div><p>Sammy 在被摸時變兇、每週嘔吐，搭配皮膚病灶，正好呼應 Mills 講座「疼痛與不適會表現為攻擊與易怒」（見〈<a href="疼痛與行為問題.html">疼痛與行為問題</a>〉）。投影片附的 isoxazoline 安全資訊也提醒：sarolaner 屬 isoxazoline 類，曾有震顫、運動失調、癲癇的不良反應報告。</p></div>
+    </div>
+
+    <div class="section" id="section-takeaways">
+      <div class="section-head"><div class="section-num">13</div><h2>帶回院內的重點 <span style="font-weight:400;font-size:.62em;opacity:.75;">Take-home points</span></h2></div>
+      <ul>
+        <li>基本資料要完整：CBC 一定搭配血液抹片判讀（不論是人看還是 AI），生化與完整尿檢一起做；講者病例中這些檢查多在 30–60 分鐘內給出方向。</li>
+        <li>自動化或 AI 的警示（血小板凝集、紅血球損傷、非典型細胞）是「去看抹片」的訊號，不是最終答案。</li>
+        <li>採樣製片是瓶頸：血抹角度、尿量與再懸浮體積、細胞學推片、玻片保存、染液更換、糞便離心浮游——這些都在自己手上。</li>
+        <li>不要用通用聊天機器人判讀細胞學照片；它們沒有用醫學影像訓練、沒有驗證，而且答錯時聽起來一樣有把握。</li>
+        <li>參考區間會改：換機器或換區間時，對邊界值（例如肌酸酐）要重新思考解讀。</li>
+      </ul>
+    </div>
+
+    <div class="section" id="section-glossary">
+      <div class="section-head"><div class="section-num">14</div><h2>縮寫與名詞對照 <span style="font-weight:400;font-size:.62em;opacity:.75;">Glossary</span></h2></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>縮寫／名詞</th><th>英文全名</th><th>中文</th></tr></thead>
+        <tbody>
+          <tr><td>AI</td><td>Artificial intelligence</td><td>人工智慧</td></tr>
+          <tr><td>CNN</td><td>Convolutional neural network</td><td>卷積神經網路</td></tr>
+          <tr><td>LLM</td><td>Large language model</td><td>大型語言模型</td></tr>
+          <tr><td>Ground truth</td><td>—</td><td>標準答案（專家標註）</td></tr>
+          <tr><td>Epoch</td><td>—</td><td>訓練回合（完整跑過一次資料集）</td></tr>
+          <tr><td>Precision／Recall</td><td>—</td><td>精確度（找到的有多少對）／召回率（存在的找到多少，即敏感度）</td></tr>
+          <tr><td>Human-in-the-loop</td><td>—</td><td>人類參與迴圈（專家修正後再訓練）</td></tr>
+          <tr><td>HPF</td><td>High-power field</td><td>高倍視野</td></tr>
+          <tr><td>FAST</td><td>Focused assessment with sonography for trauma</td><td>聚焦超音波評估</td></tr>
+          <tr><td>R&amp;A</td><td>Resection and anastomosis</td><td>腸切除吻合</td></tr>
+          <tr><td>TIBC／TLI</td><td>Total iron-binding capacity／Trypsin-like immunoreactivity</td><td>總鐵結合能力／類胰蛋白酶免疫反應</td></tr>
+          <tr><td>CHCM</td><td>Cell hemoglobin concentration mean</td><td>細胞血紅素濃度平均值</td></tr>
+          <tr><td>ESA／HIF-PH</td><td>Erythropoiesis-stimulating agent／Hypoxia-inducible factor prolyl hydroxylase</td><td>紅血球生成刺激劑／缺氧誘導因子脯胺醯羥化酶</td></tr>
+          <tr><td>UPC</td><td>Urine protein:creatinine ratio</td><td>尿蛋白／肌酸酐比</td></tr>
+          <tr><td>PF</td><td>Pemphigus foliaceus</td><td>落葉型天疱瘡</td></tr>
+          <tr><td>LOPP</td><td>Lomustine, vincristine (Oncovin), procarbazine, prednisone</td><td>淋巴瘤化療方案</td></tr>
+          <tr><td>AFR</td><td>Adverse food reaction</td><td>食物不良反應</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="section" id="section-quiz">
+      <div class="section-head"><div class="section-num">15</div><h2>練習題 <span style="font-weight:400;font-size:.62em;opacity:.75;">Practice questions</span></h2></div>
+      <p class="section-desc">臨床情境題，先自己作答再展開答案。</p>
+      <div class="quiz-item"><span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q1. 同事把一張腫塊 FNA 的照片貼給 ChatGPT，得到「組織球瘤，良性」的答案，打算跟飼主說不用處理。你怎麼回應？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">通用 LLM 沒有用醫學或獸醫細胞學影像訓練、沒有被驗證用於診斷，容易幻覺且答案不一致。講者示範的肥大細胞瘤照片，ChatGPT 與 Copilot 都答組織球瘤、Perplexity 答漿細胞瘤。圓形細胞腫瘤的鑑別要由受過訓練的人判讀（院內有經驗者、臨床病理專科醫師，或經驗證的專用工具），必要時切片。</p></details></div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q2. 同一隻狗兩次尿沉渣，第一次 WBC 6–20/HPF、第二次 &gt;50/HPF，但症狀沒變。可能是什麼原因？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">可能是操作沒有標準化：起始尿量（1 vs 3 mL）或再懸浮體積（0.8 vs 0.2 mL）不同，同一個樣本就會從 20 變成 60 WBC/HPF、跳兩個半定量等級。離心速度時間、檢查時效（超過 15–60 分鐘或冷藏未回溫）也會影響。院內應固定 SOP。</p></details></div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q3. 一隻 7 歲狗慢性血便、體重下降，CBC 是中度小球性低色素性貧血、非再生不良。飼主有給牠吃人用止痛藥。你的推理與下一步？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">小球性低色素性貧血高度支持缺鐵，最常見原因是慢性失血；飼主自行給 aspirin 可能造成腸胃潰瘍出血。下一步：停用 aspirin（另找止痛方案）、驗鐵、TIBC、ferritin，糞便潛血與寄生蟲檢查，腸胃面板（B12／葉酸、TLI），腹部超音波，必要時內視鏡。</p></details></div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q4. 嘔吐腹痛的狗做腹部 FAST 發現腹水，抽出紅色混濁液、總蛋白 5.0 g/dL，細胞學有大量退化性嗜中性球與絲狀細菌。接下來？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">敗血性腹膜炎：穩定病患（輸液、矯正電解質、止痛、止吐），盡快廣效靜脈抗生素，緊急剖腹探查找來源。送需氧與厭氧培養，並告知檢驗室看到絲狀菌（放線菌、諾卡氏菌等）可能需要延長培養。講者病例的原因是木製烤肉串籤穿破小腸。</p></details></div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q5. 11 歲貓慢性嘔吐、脾臟明顯腫大，血液抹片羽狀緣看到幾個肥大細胞。你最懷疑什麼？治療方向？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">內臟型（脾臟型）肥大細胞瘤，在貓比狗常見。分期（CBC、生化、尿檢、胸腔 X 光、腹部超音波、脾臟與可疑淋巴結細胞學）後，脾臟型通常建議脾臟切除，即使已有轉移也可能獲益；中位存活約 1–2 年（腸道型只有 3–6 個月）。腫瘤負擔高時可考慮輔助化療（如 lomustine、vinblastine、chlorambucil、toceranib 等）。</p></details></div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q6. 一隻狗鼻吻、耳廓有膿疱結痂，抗生素治療後細胞學已無細菌但病灶仍在。你會想到什麼、怎麼確診？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">要想到落葉型天疱瘡（也要排除皮癬菌、蠕形蟎）。做皮癬菌 PCR／培養、刮皮，並切取完整膿疱或結痂送皮膚病理，看角膜下膿疱與棘層鬆解細胞。問發病前兩週內的用藥（可能誘發）。治療多以 prednisolone 2 mg/kg/day 開始，再慢慢減量，常需加類固醇節省藥物。</p></details></div>
+    </div>
+
+    <div class="section" id="section-references">
+      <div class="section-head"><div class="section-num">16</div><h2>參考資料 <span style="font-weight:400;font-size:.62em;opacity:.75;">References</span></h2></div>
+      <p style="font-size:.9em;">投影片所附、已正式發表的文獻（廠商內部資料「data on file」與市場調查未列）：</p>
+      <ul style="font-size:.9em;line-height:1.8;">
+        <li>Mutasa S, Sun S, Ha R. Understanding artificial intelligence based radiology studies: what is overfitting? <i>Clin Imaging</i>. 2020;65:96–99.</li>
+        <li>Ballweber LR, Beugnet F, Marchiondo AA, Payne PA. American Association of Veterinary Parasitologists' review of veterinary fecal flotation methods and factors influencing their accuracy and use—is there really one best technique? <i>Vet Parasitol</i>. 2014;204(1–2):73–80.</li>
+        <li>Gates MC, Nolan TJ. Comparison of passive fecal flotation run by veterinary students to zinc-sulfate centrifugation flotation run in a diagnostic parasitology laboratory. <i>J Parasitol</i>. 2009;95(5):1213–1214.</li>
+        <li>Dryden MW, Payne PA, Ridley R, et al. Comparison of common fecal flotation techniques for the recovery of parasite eggs and oocysts. <i>Vet Ther</i>. 2005;6:15–28.</li>
+        <li>Zajac AM, Johnson J, King SE. Evaluation of the importance of centrifugation as a component of zinc sulfate fecal flotation examinations. <i>J Am Anim Hosp Assoc</i>. 2002;38:221–224.</li>
+        <li>Amores-Fuster I, et al. The diagnostic utility of lymph node cytology samples in dogs and cats. <i>J Small Anim Pract</i>. 2011;52(6):299–306.</li>
+        <li>Skeldon N, Dewhurst E. The perceived and actual diagnostic utility of veterinary cytologic samples. <i>J Small Anim Pract</i>. 2009;50(4):180–185.</li>
+        <li>Olson SW, Hohenhaus AE. Feline non-regenerative anemia: diagnostic and treatment recommendations. <i>J Feline Med Surg</i>. 2019;21(7):615–631.</li>
+        <li>Landis JR, Koch GG. The measurement of observer agreement for categorical data. <i>Biometrics</i>. 1977;33(1):159–174.</li>
+        <li>Sink CA, Weinstein NM. <i>Practical Veterinary Urinalysis</i>. Wiley-Blackwell; 2012.</li>
+      </ul>
+    </div>
+
+    <footer class="note-footer">
+      本頁整理自 FASAVA 2026 台北 Eric Morissette 醫師（Zoetis）的投影片（無錄音），僅以文字摘要整理，未轉載投影片圖片；僅供院內教學複習使用，不作為正式診斷或用藥依據，也不代表推薦任何產品。
+    </footer>
+
+  </main>
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+  document.querySelectorAll('nav.toc a.toc-sub').forEach(x => x.classList.toggle('open', x.dataset.sec === id));
+}
+function goSub(hid) {
+  const el = document.getElementById(hid);
+  if (el) el.scrollIntoView({ block: 'start' });
+  document.querySelectorAll('nav.toc a.toc-sub').forEach(x => x.classList.toggle('active', x.id === 'nav-' + hid));
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+  const hio = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) document.querySelectorAll('nav.toc a.toc-sub').forEach(x => x.classList.toggle('active', x.id === 'nav-' + e.target.id)); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  document.querySelectorAll('.section h3[id^="h3-"]').forEach(h => hio.observe(h));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  abstract: '重點摘要',
+  coi: '利益衝突與閱讀方式',
+  basics: 'AI 的基本觀念與三個迷思',
+  llm: '專用影像 AI vs 大型語言模型',
+  pipeline: 'AI 怎麼訓練與驗證',
+  blood: '血液抹片製作',
+  urine: '尿液採集與尿沉渣標準化',
+  cytology: '細胞學採樣與製片',
+  fecal: '糞便寄生蟲檢查',
+  cases_dog: '犬的病例',
+  cases_cat: '貓的病例',
+  cases_derm: '皮膚科病例',
+  takeaways: '帶回院內的重點',
+  glossary: '縮寫與名詞對照',
+  quiz: '練習題',
+  references: '參考資料'
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js?v=5"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+<script src="../FASAVA2026/fasava-files.js?v=3"></script>
+<script src="../assets/fasava-sources.js?v=3"></script>
+<script src="../assets/pdf-panel.js?v=4"></script>
+
+</body>
+</html>

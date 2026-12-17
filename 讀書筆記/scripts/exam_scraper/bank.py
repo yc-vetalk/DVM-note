@@ -3,16 +3,17 @@
 用法（repo 根目錄，用 .venv 的 python，需要 pymupdf／Pillow）：
   ./.venv/bin/python 讀書筆記/scripts/exam_scraper/bank.py check 獸醫傳染病學 [115-2 ...]   檢查詳解與標籤（不給年次＝整科）
   ./.venv/bin/python 讀書筆記/scripts/exam_scraper/bank.py build                          重建 國考專區/索引.tsv（六科）
-  ./.venv/bin/python 讀書筆記/scripts/exam_scraper/bank.py site 獸醫傳染病學                產生網站練習系統資料與含圖題截圖
+  ./.venv/bin/python 讀書筆記/scripts/exam_scraper/bank.py site 獸醫傳染病學                產生網站練習系統資料與含圖題截圖（含筆記連結，見 note_links.py）
 
 資料來源：
   題目  國考專區/考科/<科>/試卷/<年-次>.md
   詳解  國考專區/詳解/<科>/<年-次>.txt（新寫的，優先）＋ 國考專區/課程/*/詳解/*.txt（傳染病學舊有詳解，各課程對話框可能持續新增）
   標籤  國考專區/標籤/<科>/<年-次>.tsv
+  連結  國考專區/連結/<科>.tsv（題目 ↔ 筆記，依章節＋關鍵詞比對，一個單元寫一次）
 """
 import glob, json, os, re, sys, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import paths, species
+import paths, species, note_links
 
 ROOT = paths.root()
 SUBJECTS = ['獸醫傳染病學', '獸醫病理學', '獸醫藥理學', '獸醫實驗診斷學', '獸醫普通疾病學', '獸醫公共衛生學']
@@ -26,11 +27,15 @@ CHAPTER_RE = {
     '獸醫病理學': r'P1\.[1-6]|P2\.([1-9]|10)',
     '獸醫藥理學': r'M(0[1-9]|1[01])(/.+)?',
     '獸醫實驗診斷學': r'L(0[1-9]|1[01])[a-d]?',
-    '獸醫普通疾病學': r'G[123]-(內|外|麻|影|營|防|生理|妊娠分娩|產後|不孕與繁殖管理|雄性)',
+    # 規格第 9 節：物種群 × 系統的讀書單元；G3 依繁殖階段；技術篇跨物種
+    '獸醫普通疾病學': r'G1-(牛羊|馬|豬|大動物)-(消化|代謝營養|呼吸|運動器|乳房|皮膚|神經|泌尿|心血管|血液免疫|眼|其他)'
+                      r'|G2-犬貓-(心血管|呼吸|消化|肝膽|腎泌尿|內分泌|血液免疫|神經|皮膚耳|眼|骨骼肌肉|腫瘤|營養與其他)'
+                      r'|G3-(生理內分泌|配種授精|妊娠|分娩難產|產後|不孕|雄性)|技術-(麻醉|影像)',
     '獸醫公共衛生學': r'H(1[a-d]?|2|3[a-e]?|4|5)',
 }
-NEG = re.compile(r'何(者|種|項)[^？?]{0,4}(錯誤|不|非)|最不|較不|錯誤[？?]|不正確|無關')   # 否定問法：只認問句本身，避免題幹敘述裡的「不會」「非退化」誤判
-TSV_HEAD = ['ID', '章節', '物種', '系統', '題型', '通報', '關鍵詞']
+NEG = re.compile(r'何(者|種|項)[^？?]{0,4}(錯誤|不(?!平衡|同|整|良|規則)|非)|最不|較不|錯誤[？?]|不正確|無關')   # 否定問法：只認問句本身，避免題幹敘述裡的「不會」「非退化」誤判
+TSV_HEAD = ['ID', '章節', '物種', '系統', '題型', '通報', '關鍵詞', '標記']   # 標記（可空）：外科;麻醉;影像;注意
+MARK_OK = {'外科', '麻醉', '影像', '注意'}   # 注意：官方答案與新文獻不同、題目用字有問題等，原因寫在詳解總評
 
 def papers(subj):
     fs = glob.glob(f'{ROOT}考科/{subj}/試卷/*.md')
@@ -153,6 +158,8 @@ def check(subj, only=None):
             if t['通報'] not in NOTIFY_OK: errs.append(f'{qid} 通報不在清單：{t["通報"]}')
             if subj in ('獸醫傳染病學',) and not t['通報']: warns.append(f'{qid} 傳染病學題沒填通報')
             if not t['關鍵詞']: warns.append(f'{qid} 沒有關鍵詞')
+            bad = [x for x in t['標記'].split(';') if x and x not in MARK_OK]
+            if bad: errs.append(f'{qid} 標記不在清單：{bad}')
         elif only: errs.append(f'{qid} 缺標籤')
     print(f'{subj}' + (f' {",".join(only)}' if only else '（整科）'), stat)
     for x in errs: print('  ✗', x)
@@ -217,16 +224,41 @@ def auto_species(q, subj):
             sp += {'豬': ['豬'], '禽': ['禽'], '水產': ['水產'], '反芻': ['牛', '羊']}.get(a, [])
     return list(dict.fromkeys(sp)) or ['通論']
 
+_BLOCK = {}
+def auto_block(subj):
+    """普通疾病學：依題號位置＋前後題物種，自動判斷官方三大類 G1 大動物／G2 小動物／G3 產科（規格第 9 節）。"""
+    if subj != '獸醫普通疾病學': return {}
+    if subj in _BLOCK: return _BLOCK[subj]
+    LA, SA = {'牛', '羊', '豬', '馬', '禽'}, {'犬', '貓'}
+    repro = re.compile(r'分娩|難產|發情|妊娠|懷孕|卵巢|子宮|胎(?!盤炎)|精液|精子|受胎|黃體|授精|繁殖|不孕|產後|陰道|睪丸|陰囊|陰莖|副性腺|助產|剖腹產|流產|動情|配種|交配|GnRH|PGF')
+    out = {}
+    allq = resolve(subj)
+    for p in papers(subj):
+        lab = {}
+        for n in range(1, 81):
+            q = allq.get(f'{p}#{n}')
+            if not q: continue
+            sp = set(auto_species(q, subj))
+            lab[n] = 'G3' if repro.search(q['q']) else 'G1' if sp & LA and not sp & SA else 'G2' if sp & SA and not sp & LA else None
+        for n in lab:
+            v = {}
+            for m in range(max(1, n - 3), min(80, n + 3) + 1):
+                if lab.get(m): v[lab[m]] = v.get(lab[m], 0) + 1
+            own = lab[n]
+            out[f'{p}#{n}'] = own if own and v.get(own, 0) >= 2 else (max(v, key=v.get) if v else '')
+    _BLOCK[subj] = out
+    return out
+
 # ---------- 索引 ----------
 def build():
-    rows = ['\t'.join(['科', 'ID', '答案', '題幹', 'A', 'B', 'C', 'D', '章節', '物種', '系統', '題型', '通報', '關鍵詞', '含圖頁', '詳解', '自動物種'])]
+    rows = ['\t'.join(['科', 'ID', '答案', '題幹', 'A', 'B', 'C', 'D', '章節', '物種', '系統', '題型', '通報', '關鍵詞', '含圖頁', '詳解', '自動物種', '標記', '自動區塊'])]
     for subj in SUBJECTS:
         for qid, q in resolve(subj).items():
             t = q['tag'] or {}
             clean = lambda s: re.sub(r'\s+', ' ', s).replace('\t', ' ')
             rows.append('\t'.join([SHORT[subj], qid, q['a'], clean(q['q'])] + [clean(o) for o in q['o']] +
                                   [t.get(k, '') for k in ('章節', '物種', '系統', '題型', '通報', '關鍵詞')] +
-                                  [q['flagpg'] or '', '有' if q['e'] else '', ';'.join(auto_species(q, subj))]))
+                                  [q['flagpg'] or '', '有' if q['e'] else '', ';'.join(auto_species(q, subj)), t.get('標記', ''), auto_block(subj).get(qid, '')]))
     open(f'{ROOT}索引.tsv', 'w', encoding='utf-8').write('\n'.join(rows) + '\n')
     print('索引.tsv', len(rows) - 1, '題')
 
@@ -325,6 +357,8 @@ def site(subj):
     base = os.path.join(paths.REPO, 'DVM-note/國考/練習')
     imgdir = os.path.join(base, 'img', subj); os.makedirs(imgdir, exist_ok=True)
     allq = resolve(subj); out = []; nimg = 0
+    rows = note_links.load(subj)   # 題目 ↔ 筆記連結（國考專區/連結/<科>.tsv）；路徑相對 repo 根目錄，網頁上要從 DVM-note/國考/練習/ 退三層
+    up = lambda ls: [['../../../' + h, n] for h, n in ls]
     for p in papers(subj):
         qs = [allq[f'{p}#{n}'] for n in range(1, 81) if f'{p}#{n}' in allq]
         imgs = crop_questions(subj, p, qs, imgdir); nimg += len(imgs)
@@ -346,12 +380,18 @@ def site(subj):
             if q.get('ctx'): d['ctx'] = q['ctx']
             if t:
                 d['tg'] = {'ch': t['章節'], 'sp': t['物種'].split(';'), 'sy': t['系統'].split(';'), 'ty': t['題型'], 'nt': t['通報'], 'kw': t['關鍵詞']}
+                if t.get('標記'): d['tg']['mk'] = t['標記'].split(';')
+                lk = note_links.links_for(rows, t['章節'], t['關鍵詞'])
+                if lk: d['lk'] = up(lk)
             else:
                 d['asp'] = auto_species(q, subj)
                 if subj == '獸醫傳染病學': d['auto'] = auto_animal(q)
+                if subj == '獸醫普通疾病學': d['ablk'] = auto_block(subj).get(q['id'], '')
             out.append(d)
     os.makedirs(os.path.join(base, 'data'), exist_ok=True)
     js = f'window.QBANK = window.QBANK || {{}};\nQBANK[{json.dumps(subj, ensure_ascii=False)}] = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n'
+    ul = {k: up(v) for k, v in note_links.unit_links(rows).items()}
+    if ul: js += f'window.QLINKS = window.QLINKS || {{}};\nQLINKS[{json.dumps(subj, ensure_ascii=False)}] = ' + json.dumps(ul, ensure_ascii=False, separators=(',', ':')) + ';\n'
     open(os.path.join(base, 'data', f'{subj}.js'), 'w', encoding='utf-8').write(js)
     print(subj, len(out), '題；截圖', nimg, '張；有詳解', sum('e' in d for d in out), '；有標籤', sum('tg' in d for d in out))
 

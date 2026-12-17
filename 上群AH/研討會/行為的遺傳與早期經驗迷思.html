@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>行為的遺傳與早期經驗迷思 - 上群動物醫院</title>
+<link rel="stylesheet" href="../assets/nav.css?v=3">
+<link rel="stylesheet" href="../assets/ah.css?v=6">
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="上群動物醫院" class="brand-logo">
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../" data-current="研討會"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../index.html">上群動物醫院 首頁</a>
+      <span class="sep">›</span>
+      <a href="../FASAVA2026/index.html#1102">FASAVA 2026</a>
+      <span class="sep">›</span>
+      <span class="current">行為的遺傳與早期經驗迷思</span>
+    </div>
+
+    <div class="page-head">
+      <h1 class="page-title">遺傳與早期經驗：獸醫師要破除的十二個迷思</h1>
+      <p class="page-subtitle">遺傳影響易感性、不決定命運；早期經驗塑造風險、不保證結果；行為是動態且會隨生理改變的；疼痛永遠排除不了；絕望的訊息很少有道理、而且有害。從「是遺傳所以沒辦法」到「littermate syndrome」與「流浪動物都能／都不能變成好家犬」，逐一說明臨床意義與自省問題（FASAVA 2026 Daniel S. Mills 第 4 節）。</p>
+    </div>
+    <div class="pagehead__actions">
+      <a class="btn fig-link" href="../../研討會講義/FASAVA2026/Mills_L4_genetics.pdf#page=1" data-label="摘要 p.1">📄 第 4 節摘要（14 頁）</a>
+    </div>
+    <div class="fas-sources" data-sessions="1102|C|4"></div>
+
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">場次</div><div class="meta-value">FASAVA 2026 台北｜11/2（一）C 廳 行為學（Behaviour）第 4 節 16:00–17:30（英語）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">Daniel S. Mills 講座摘要（14 頁文字）；沒有投影片、沒有錄音</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-16</div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">依摘要整理；同一位講者：<a href="行為問題的門診處理與評估架構.html">評估架構</a>、<a href="疼痛與行為問題.html">疼痛與行為</a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 重點摘要</a>
+    <div class="section-label">遺傳與品種</div>
+    <a onclick="showSection('m1')" id="nav-m1"><span class="nav-icon">🧬</span> 迷思 1：「是遺傳的，所以沒辦法」</a>
+    <a onclick="showSection('m3')" id="nav-m3"><span class="nav-icon">🪨</span> 迷思 3：「氣質是固定的」</a>
+    <a onclick="showSection('m4')" id="nav-m4"><span class="nav-icon">🐈</span> 迷思 4：「媽媽就是這樣，一定是遺傳」</a>
+    <div class="section-label">早期發展</div>
+    <a onclick="showSection('m2')" id="nav-m2"><span class="nav-icon">🍼</span> 迷思 2：幼犬幼貓是一張白紙</a>
+    <a onclick="showSection('m5')" id="nav-m5"><span class="nav-icon">⏳</span> 迷思 5：社會化沒做好就無法挽回</a>
+    <a onclick="showSection('m8')" id="nav-m8"><span class="nav-icon">💉</span> 迷思 8：疫苗打完兩週前不能出門</a>
+    <div class="section-label">訓練與關係</div>
+    <a onclick="showSection('m6')" id="nav-m6"><span class="nav-icon">🎓</span> 迷思 6：行為問題就是沒訓練好</a>
+    <a onclick="showSection('m7')" id="nav-m7"><span class="nav-icon">👑</span> 迷思 7：要讓狗知道誰是老大</a>
+    <div class="section-label">疼痛與創傷</div>
+    <a onclick="showSection('m9')" id="nav-m9"><span class="nav-icon">🩹</span> 迷思 9：從小就有的問題不會是疼痛</a>
+    <a onclick="showSection('m10')" id="nav-m10"><span class="nav-icon">🌧️</span> 迷思 10：早期創傷造成 PTSD 與永久損傷</a>
+    <div class="section-label">其他迷思</div>
+    <a onclick="showSection('m11')" id="nav-m11"><span class="nav-icon">👯</span> 迷思 11：Littermate syndrome</a>
+    <a onclick="showSection('m12')" id="nav-m12"><span class="nav-icon">🏙️</span> 迷思 12：流浪動物都能／都不能變成好家寵</a>
+    <div class="section-label">複習</div>
+    <a onclick="showSection('glossary')" id="nav-glossary"><span class="nav-icon">🔤</span> 縮寫與名詞對照</a>
+    <a onclick="showSection('quiz')" id="nav-quiz"><span class="nav-icon">📝</span> 練習題</a>
+    <a onclick="showSection('references')" id="nav-references"><span class="nav-icon">📖</span> 參考資料</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>重點摘要 <span style="font-weight:400;font-size:.62em;opacity:.75;">Key points</span></h2></div>
+      <h3 style="margin:4px 0 10px;">十二個迷思一覽</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>#</th><th>迷思</th><th>一句話的事實</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>「是遺傳的，所以沒辦法」</td><td>遺傳影響傾向，不決定行為；品種內變異常大於品種間</td></tr>
+          <tr><td>2</td><td>幼犬幼貓到新家時是一張白紙</td><td>8 週時已因遺傳、胎內環境、母親照顧而各不相同</td></tr>
+          <tr><td>3</td><td>「氣質是固定的」</td><td>氣質是相對穩定的傾向；可塑性終生存在</td></tr>
+          <tr><td>4</td><td>「媽媽就是這樣，一定是遺傳」</td><td>相似也可能來自胎內環境、母親照顧、觀察學習、共同環境</td></tr>
+          <tr><td>5</td><td>社會化沒做好就無法挽回</td><td>敏感期是可塑性較高的時期，不是硬性截止日</td></tr>
+          <tr><td>6</td><td>行為問題就是沒訓練好</td><td>很少單純是訓練問題；常源於適應性的情緒反應</td></tr>
+          <tr><td>7</td><td>要讓狗知道誰是老大</td><td>攻擊代表社會群體不穩定；強迫只會增加壓力與風險</td></tr>
+          <tr><td>8</td><td>疫苗打完兩週前不能出門</td><td>行為風險期和未完成疫苗期幾乎重疊，要有控制地社會化</td></tr>
+          <tr><td>9</td><td>從小就有的問題不會是疼痛</td><td>任何年齡都可能有疼痛，且可能影響發展軌跡</td></tr>
+          <tr><td>10</td><td>早期創傷 = PTSD、永久損傷</td><td>過去經驗影響現在的預測；處理現在的期待與情緒</td></tr>
+          <tr><td>11</td><td>Littermate syndrome</td><td>沒有科學證據；問題來自同時照顧兩隻幼犬的資源不足</td></tr>
+          <tr><td>12</td><td>流浪動物都能／都不能變成好家寵</td><td>依個體而定；成功以福利定義，不是符合人的期待</td></tr>
+        </tbody>
+      </table></div>
+      <div class="alert alert-info"><div class="alert-label">講者的結論</div>
+        <ul style="margin:8px 0 0 0;padding-left:1.2em;line-height:1.85;">
+          <li>遺傳影響易感性，不決定命運。</li>
+          <li>早期經驗塑造風險，不保證結果。</li>
+          <li>行為是動態的、會隨生理改變，不是固定的。</li>
+          <li>醫療因素（尤其疼痛）一定要考慮，因為永遠無法完全排除。</li>
+          <li>絕望的訊息很少有道理，沒有幫助，而且常有害。</li>
+        </ul></div>
+      <div class="alert alert-warn"><div class="alert-label">資料來源</div><p>依 14 頁講座摘要整理，沒有投影片與錄音。摘要每個迷思都附「自省問題」，本頁精選列出。</p></div>
+    </div>
+
+    <div class="section" id="section-m1">
+      <div class="section-head"><div class="section-num">2</div><h2>迷思 1：「是遺傳的，所以沒辦法」 <span style="font-weight:400;font-size:.62em;opacity:.75;">Genetics is not destiny</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Mills_L4_genetics.pdf#page=1" data-label="摘要 p.1">摘要 p.1–3</a></p>
+      <ul>
+        <li><strong>事實：</strong>遺傳影響行為傾向，不是決定性的。遺傳影響許多特質（情緒反應性、恐懼傾向、挫折容忍度、激發調控），但不決定特定行為在單獨或特定情境下會不會出現。表現取決於表觀遺傳因素——基因可以被經驗開啟或關閉，而學習永遠可以用來修改反應。健康因素也可能被誤認為遺傳因素。</li>
+        <li><strong>毛色與外觀的迷思：</strong>狐紅色拉布拉多常被說「比較難搞」；白色拳師犬「難訓練」可能是因為多達四分之一是聾的。</li>
+        <li><strong>品種刻板印象：</strong>「某些品種天生兇／焦慮」——例如定義不清、有遺傳基礎的「狂怒症候群（rage syndrome）」常被拿來解釋並打發可卡犬對人的任何攻擊，但仔細評估常能找到可以改善的地方。設計犬（混種）一樣有刻板印象。「某些品種教不會」會讓飼主不去上幼犬課，再加上「等牠長大就好」。</li>
+        <li><strong>品種也受文化影響：</strong>不同品種從小就被不同方式對待。品種內的變異常大於品種間，所以知道品種不能很好地預測行為。性別決定行為、氣質或好不好教的說法也一樣。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">臨床意義</div><p>把行為貼上「遺傳」標籤會太早結束調查與介入；品種刻板印象會偏差評估、掩蓋疼痛或其他可改變的情緒傾向，還會形成自我應驗預言，影響動物被如何對待。這也是品種限制法規在降低風險上效果很差的原因——重點應該是「看行為，不看品種（deed not breed）」。</p></div>
+      <p><strong>自省問題（節錄）：</strong>我是否在完整評估健康、情緒、學習史與環境前，就歸因於遺傳？有什麼證據顯示這是遺傳「決定」而不只是「影響」？如果這隻是不同品種、毛色或性別，我會不會有不同解讀？</p>
+    </div>
+
+    <div class="section" id="section-m3">
+      <div class="section-head"><div class="section-num">3</div><h2>迷思 3：「氣質是固定的」 <span style="font-weight:400;font-size:.62em;opacity:.75;">Temperament is not fixed</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Mills_L4_genetics.pdf#page=4" data-label="摘要 p.4">摘要 p.4</a></p>
+      <ul>
+        <li><strong>事實：</strong>氣質反映相對穩定的傾向，不是不變的反應；可塑性終生存在。看起來像氣質的行為傾向，也可能來自較可變的因素：健康狀態、反覆暴露於特定誘因、環境的可預測性與個體的控制感。這些改變時，行為傾向也可能很快改變。</li>
+        <li><strong>臨床意義：</strong>要區分「反覆被環境誘發」的行為傾向和「真正與氣質相關」的特質。即使真的是氣質，也能用「生活練習（life exercises）」改變——鼓勵以另一種方式回應環境的活動，常避免使用飼主下指令的回應。</li>
+      </ul>
+      <p><strong>自省問題（節錄）：</strong>我說的「氣質」是什麼意思？我們是要改變氣質，還是改善情境中的反應？</p>
+    </div>
+
+    <div class="section" id="section-m4">
+      <div class="section-head"><div class="section-num">4</div><h2>迷思 4：「媽媽就是這樣，一定是遺傳」 <span style="font-weight:400;font-size:.62em;opacity:.75;">Maternal effects</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Mills_L4_genetics.pdf#page=5" data-label="摘要 p.5">摘要 p.5</a></p>
+      <ul>
+        <li><strong>事實：</strong>母子行為相似可能來自共同基因以外的多種影響：胎內環境、母親壓力、母親照顧、觀察學習、共同環境。母親的行為本身會改變後代的神經發育，後代也傾向和母親的行為與生理（包括激發程度）同步。</li>
+        <li><strong>「貓的氣質遺傳自爸爸、不是媽媽」：</strong>這是誤解遺傳力研究。母貓和小貓一起養時，無法把母親的非遺傳影響和遺傳貢獻分開；公貓則很容易和後代分開，所以實驗證明了父親的氣質會影響後代。這不代表母親不影響——只是還沒有人做這個研究。</li>
+        <li><strong>臨床意義：</strong>避免對遺傳力下過度簡化的結論；保持質疑，找證據支持自己的專業意見。</li>
+      </ul>
+      <p><strong>自省問題（節錄）：</strong>我該鼓勵負責任的繁殖者記錄哪些資訊？</p>
+    </div>
+
+    <div class="section" id="section-m2">
+      <div class="section-head"><div class="section-num">5</div><h2>迷思 2：幼犬幼貓是一張白紙 <span style="font-weight:400;font-size:.62em;opacity:.75;">Not blank slates</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Mills_L4_genetics.pdf#page=2" data-label="摘要 p.2">摘要 p.2–4</a></p>
+      <ul>
+        <li><strong>事實：</strong>到新家前，牠們已經歷了遺傳、胎內環境（母親壓力、營養、疾病）、早期表觀遺傳影響（母親行為、同窩互動、新生兒期觸摸）、早期學習與情緒發展。到 8 週大時，個體在恐懼傾向、探索、挫折容忍、韌性、社交性、激發調控上已經不同。這些是發展軌跡，不是固定個性。</li>
+        <li>例如：試圖撫摸緊張的動物來安撫牠不是好主意，讓牠依自己的步調適應比較好。</li>
+        <li><strong>臨床意義：</strong>不要暗示新飼主要為寵物一開始的行為全權負責，而是了解飼主需要什麼才能幫助這個個體發揮潛能；通用建議只是起點。「血統好就不會有遺傳影響」也是迷思——血統書記錄的是祖先，不是行為品質。</li>
+        <li>幼犬一開始正常、之後才出現行為問題的飼主，要安慰他們不一定是自己做錯了。獸醫應該是最密切監測並提供建議的專家，必要時設立追蹤行為發展的門診。</li>
+      </ul>
+      <p><strong>自省問題（節錄）：</strong>第一次看診時我怎麼評估幼犬幼貓的行為？給了什麼幫助行為發展的建議？</p>
+    </div>
+
+    <div class="section" id="section-m5">
+      <div class="section-head"><div class="section-num">6</div><h2>迷思 5：社會化沒做好就無法挽回 <span style="font-weight:400;font-size:.62em;opacity:.75;">The socialisation window</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Mills_L4_genetics.pdf#page=5" data-label="摘要 p.5">摘要 p.5–6</a></p>
+      <ul>
+        <li><strong>事實：</strong>早期社會化很重要，但敏感期結束後發展並沒有停止。敏感期是神經可塑性較高的時期，不是硬性截止日。之後的經驗仍可改善信心、建立韌性、改變情緒反應性、建立新的情緒聯結。不良早期經驗增加風險，不是確定會有問題；補救通常需要大量時間、專業與個別化做法。預防比復健容易，但復健仍然可能。</li>
+        <li><strong>臨床意義：</strong>永遠不要說「你錯過了行為發展的關鍵期」。要說明情緒反應仍可修改、設定實際的期待（著重時間而不是能達到的極限）、可能需要專業處理。給予希望能提高飼主參與與配合，也能降低你在診間的風險。</li>
+      </ul>
+    </div>
+
+    <div class="section" id="section-m8">
+      <div class="section-head"><div class="section-num">7</div><h2>迷思 8：疫苗打完兩週前不能出門 <span style="font-weight:400;font-size:.62em;opacity:.75;">Vaccination and socialisation</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Mills_L4_genetics.pdf#page=8" data-label="摘要 p.8">摘要 p.8–9</a></p>
+      <ul>
+        <li><strong>事實：</strong>這是過時的風險觀念。行為的最大風險期和疫苗未完成期幾乎完全重疊。目前 WSAVA 與獸醫行為專業建議支持在基礎疫苗完成前進行<strong>有管理的</strong>社會化——目標是控制暴露風險，而不是無限制的暴露。</li>
+        <li><strong>臨床意義：</strong>獸醫最適合平衡傳染病風險與行為發展風險。依犬小病毒等疾病風險與可用的社會化機會調整建議，考慮有控制地接觸：健康且已接種的成犬成貓、挑選過的幼犬幼貓、受控制的環境；可以抱著經過高風險地點；避免接觸來歷不明的犬貓族群。錯過這段時期的社會化可能增加一生的行為風險。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">我的備註</div><p>在台灣犬小病毒與犬瘟熱仍常見的環境下，實務做法可以是：家中與診所內有控制的接觸、在乾淨場地辦的幼犬課（要求同學接種至少一劑並健康）、抱著或推車出門體驗聲音與人群，避免公園、寵物公園與來歷不明的狗。</p></div>
+    </div>
+
+    <div class="section" id="section-m6">
+      <div class="section-head"><div class="section-num">8</div><h2>迷思 6：行為問題就是沒訓練好 <span style="font-weight:400;font-size:.62em;opacity:.75;">Not just poor training</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Mills_L4_genetics.pdf#page=6" data-label="摘要 p.6">摘要 p.6–7</a></p>
+      <ul>
+        <li><strong>事實：</strong>訓練會影響行為，但行為問題很少單純因為訓練不足或不好。很多來自和訓練無關的因素：身體與心理健康改變（後者可能來自不當暴露於壓力源、對壓力反應處理不當、環境不匹配與剝奪），以及對年齡或品種不合理的期待。許多不想要的行為源自適應性的情緒反應，而不是不服從。</li>
+        <li><strong>臨床意義：</strong>訓練史很少能解釋突然的行為改變、保定敏感或過度的情緒反應。歸咎「缺乏訓練」可能漏掉醫療問題與重要的管理因素，也增加飼主負擔、讓他們不敢求助，之後問題更嚴重、棄養或安樂死的風險更高。訓練應該在診斷評估之後，而不是取代它；先想動物為什麼這樣做，而不是怎麼讓牠停止。行為醫學著重「我們想要病患做什麼」，而不是「不想要什麼」。</li>
+      </ul>
+      <p><strong>自省問題（節錄）：</strong>這是情緒激發的問題，還是缺乏引導（訓練不足）？我們要的是行為良好的動物，還是服從的動物？</p>
+    </div>
+
+    <div class="section" id="section-m7">
+      <div class="section-head"><div class="section-num">9</div><h2>迷思 7：要讓狗知道誰是老大 <span style="font-weight:400;font-size:.62em;opacity:.75;">Dominance and "alpha"</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Mills_L4_genetics.pdf#page=7" data-label="摘要 p.7">摘要 p.7–8</a></p>
+      <ul>
+        <li><strong>事實：</strong>以支配解釋關係常把「領導」和動物行為學上的「支配」混為一談，也沒認識到<strong>攻擊代表社會群體不穩定</strong>。領導是指誰決定群體在某時做什麼；犬的研究顯示領導地位和個體擁有的親和關係數目較相關，而不是衝突數目。社會群體建立在親和而非敵對上。攻擊表現常代表誰該優先不清楚——也就是缺乏正常的階層。支配不需要靠攻擊主動宣示（它的演化是為了減少競爭的傷害），而是個體為了避免衝突主動讓出優先權。</li>
+        <li>用操控甚至暴力建立「alpha 地位」不只不人道，科學上也是錯的，會增加壓力、破壞人狗關係、可能提高攻擊風險。安全、可預測的關係比強迫更能促進學習。</li>
+        <li><strong>相關迷思：「讓成犬教訓幼犬學規矩」</strong>——合適的成犬能提供社會學習，但依賴成犬「糾正」幼犬難以預測又可能有害，飼主說的「教育」可能包括威嚇、資源護衛、處罰與受傷風險，尤其讓幼犬和不熟的成犬接觸，還可能讓幼犬對陌生狗產生負面聯結。</li>
+        <li><strong>臨床意義：</strong>教育飼主現代動物行為學觀念：合作與共同活動形成社會連結；一致性、正增強、可預測性、互信。社會領導是提供安全、引導與清楚的因果關係，不是威嚇。不安全依附（與不一致的社會訊號有關）增加攻擊、分離相關問題等風險。</li>
+      </ul>
+    </div>
+
+    <div class="section" id="section-m9">
+      <div class="section-head"><div class="section-num">10</div><h2>迷思 9：從小就有的問題不會是疼痛 <span style="font-weight:400;font-size:.62em;opacity:.75;">Pain in young animals</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Mills_L4_genetics.pdf#page=9" data-label="摘要 p.9">摘要 p.9–11</a></p>
+      <ul>
+        <li><strong>事實：</strong>這反映一種普遍的診斷偏誤，若動物以前看過診並被判定健康會更嚴重（「我之前沒發現疼痛，所以那時沒有」）。疼痛可在任何年齡影響行為，包括最早的發育階段：先天異常、發育性骨科疾病、遺傳性神經疾病、發炎、牙齒、腸胃、皮膚與感官異常都可能出現在幼犬幼貓。</li>
+        <li>除了直接組織創傷，疼痛很少產生單一明確的行為表現，而是改變動物的情緒狀態、動機優先順序與應付日常的能力。疼痛的幼年動物可能被貼上焦慮、反應性、固執難教、攻擊、過動、社會化不良的標籤，但這些可能是對持續不適的適應性反應。</li>
+        <li>疼痛也干擾注意力與學習，造成即使疼痛治好後仍持續的次發性學習問題，需要另外處理。早期疼痛可能影響發展軌跡（壓力反應、情緒調節、行為彈性）；幸好行為終生可塑，治療疼痛加上適當的行為介入常有明顯改善。</li>
+        <li>慢性疼痛常被代償：細微步態改變、姿勢、肌肉緊繃、活動減少、活動模式改變比尋找明顯疼痛反應更有參考價值。檢查時「很能忍」可能是緊迫誘發的止痛、情境壓抑，或檢查沒重現會痛的動作。</li>
+        <li><strong>臨床意義：</strong>幼年動物的行為問題一定要考慮潛在醫療問題。看診是人工情境下的一個快照，飼主在家觀察了上千種動作與情境。整合飼主觀察、行為病史、步態評估（最好是在家拍的影片）、理學檢查與適當影像——但疼痛永遠無法完全排除：「沒有證據不代表不存在」。</li>
+        <li><strong>要注意的個人偏誤：</strong>診斷錨定（「牠一直都這樣」）、品種刻板印象（「邊境牧羊犬就是怪」）、年齡偏誤（「太年輕不會關節炎」）、確認偏誤（「我檢查時牠不痛」）。</li>
+      </ul>
+      <p><strong>自省問題（節錄）：</strong>如果這隻動物大 6 歲，我會更積極查疼痛嗎？我是因為沒證明有疼痛，就斷定沒有嗎？</p>
+      <div class="alert alert-info"><div class="alert-label">本站相關</div><p>疼痛與行為的完整門診做法與檢核表見〈<a href="疼痛與行為問題.html">疼痛與行為問題</a>〉。</p></div>
+    </div>
+
+    <div class="section" id="section-m10">
+      <div class="section-head"><div class="section-num">11</div><h2>迷思 10：早期創傷造成 PTSD 與永久損傷 <span style="font-weight:400;font-size:.62em;opacity:.75;">Trauma is not destiny</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Mills_L4_genetics.pdf#page=11" data-label="摘要 p.11">摘要 p.11–12</a></p>
+      <ul>
+        <li><strong>事實：</strong>從小就有問題或救援來的動物常被假設有「創傷後壓力症候群」，但這個診斷有問題，且常只根據行為、沒有創傷確實發生的證據。動物的記憶是重建的而不是重播的，牠們並不是持續「重新經歷」過去；過去的經驗影響大腦如何預測與解讀現在的情境（預測處理架構）。治療應著重改變現在的期待與情緒預測，而不是「抹去」過去。早期不良經驗增加脆弱性，但不是必然、也不一定永久。</li>
+        <li><strong>臨床意義：</strong>假設不可逆損傷會讓人不去轉介、不查疼痛、不用實證治療；「受創」標籤可能成為診斷死胡同，忽略慢性疼痛、感官缺損、睡眠障礙或維持行為的現有環境因素。飼主可能過度保護、避免適當的正向經驗，或認為無法改善而棄養。要區分「經歷過創傷」和「有創傷相關疾患」。</li>
+        <li>與其問「什麼創傷事件造成這個？」，不如問「<strong>現在是什麼在維持這個情緒狀態？</strong>」——目前的健康、疼痛、環境可預測性、社會關係、學習史與應對機會，對預後的影響常比過去事件更大。</li>
+      </ul>
+    </div>
+
+    <div class="section" id="section-m11">
+      <div class="section-head"><div class="section-num">12</div><h2>迷思 11：Littermate syndrome <span style="font-weight:400;font-size:.62em;opacity:.75;">"Littermate syndrome"</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Mills_L4_genetics.pdf#page=12" data-label="摘要 p.12">摘要 p.12–13</a></p>
+      <ul>
+        <li><strong>說法：</strong>同窩或同齡的兩隻幼犬幼貓一起養，會發展出強烈且不健康的情緒共依存，導致嚴重分離焦慮、極度怕外人、無法和人建立連結。</li>
+        <li><strong>事實：</strong>沒有科學證據顯示身為手足或一起長大會造成這些必然的問題。看起來像這個「症候群」的情況，可能是在缺乏足夠資源與支持下同時照顧兩隻幼年動物，造成需求沒被照顧、社會化不足。這個標籤可能延誤並掩蓋嚴重遺傳疾病（如影響幼犬行為的溶小體儲積症）。專業繁殖者（尤其工作犬）常同時留同一窩的好幾隻；無數展示、運動與工作犬訓練師把手足養得很好，因為他們刻意把每隻當獨立個體對待、訓練與建立關係。</li>
+        <li><strong>臨床意義：</strong>不要診斷「littermate syndrome」，而是了解飼主的處境，評估幼年動物的情緒依附品質、氣質、獨立性、社交能力、訓練史與個別發展需求的滿足情況，針對找到的缺口處理。</li>
+      </ul>
+    </div>
+
+    <div class="section" id="section-m12">
+      <div class="section-head"><div class="section-num">13</div><h2>迷思 12：流浪動物都能／都不能變成好家寵 <span style="font-weight:400;font-size:.62em;opacity:.75;">Street animals</span></h2></div>
+      <p style="font-size:11.5px;color:var(--text3);margin:2px 0 8px 0;">📎 講義原文：<a class="fig-link" href="../../研討會講義/FASAVA2026/Mills_L4_genetics.pdf#page=14" data-label="摘要 p.14">摘要 p.14</a></p>
+      <ul>
+        <li><strong>事實：</strong>許多救援的流浪犬貓非常能適應家庭，但也有不少會掙扎，特別是沒有給牠們依自己步調適應的時間。有些發展史讓牠們傾向迴避、恐懼，或難以忍受被關在家中。越年輕、以前接觸人越多，成功適應的可能越高，但每隻的行為潛能不同。成功應該以福利定義，而不是符合人的期待。</li>
+        <li>把動物從街上帶走不一定是救牠脫離差的生活品質；當本國收容所裡還有很多更可能適應的動物時，這樣做在道德上也不一定站得住。</li>
+        <li><strong>臨床意義：</strong>幫飼主區分「復健／救援」與「福利」。有時最人道的目標不是養出一隻很親人的寵物，而是提供一個讓動物有良好福利的環境。</li>
+      </ul>
+      <p><strong>自省問題（節錄）：</strong>我們的目標是以福利為中心，還是一場道德運動？</p>
+    </div>
+
+    <div class="section" id="section-glossary">
+      <div class="section-head"><div class="section-num">14</div><h2>縮寫與名詞對照 <span style="font-weight:400;font-size:.62em;opacity:.75;">Glossary</span></h2></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>名詞</th><th>英文</th><th>中文／說明</th></tr></thead>
+        <tbody>
+          <tr><td>Epigenetics</td><td>—</td><td>表觀遺傳（經驗影響基因表現）</td></tr>
+          <tr><td>Temperament／Trait</td><td>—</td><td>氣質／特質（相對穩定的個體傾向）</td></tr>
+          <tr><td>Sensitive period</td><td>—</td><td>敏感期（可塑性較高，不是硬性截止）</td></tr>
+          <tr><td>Rage syndrome</td><td>—</td><td>狂怒症候群（定義不清）</td></tr>
+          <tr><td>Breed-specific legislation</td><td>—</td><td>品種限制法規</td></tr>
+          <tr><td>Life exercises</td><td>—</td><td>生活練習（改變回應環境方式的活動）</td></tr>
+          <tr><td>PTSD</td><td>Post-traumatic stress disorder</td><td>創傷後壓力症候群</td></tr>
+          <tr><td>Predictive processing</td><td>—</td><td>預測處理（大腦以過去經驗預測現在）</td></tr>
+          <tr><td>Littermate syndrome</td><td>—</td><td>同窩症候群（無科學證據）</td></tr>
+          <tr><td>Lysosomal storage disease</td><td>—</td><td>溶小體儲積症</td></tr>
+          <tr><td>WSAVA</td><td>World Small Animal Veterinary Association</td><td>世界小動物獸醫師協會</td></tr>
+          <tr><td>Secure base</td><td>—</td><td>安全基地（依附理論）</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="section" id="section-quiz">
+      <div class="section-head"><div class="section-num">15</div><h2>練習題 <span style="font-weight:400;font-size:.62em;opacity:.75;">Practice questions</span></h2></div>
+      <p class="section-desc">臨床情境題，先自己作答再展開答案。</p>
+      <div class="quiz-item"><span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q1. 飼主帶 10 週大幼犬來打第二劑疫苗，問「打完第三劑兩週前都不能出門對吧？」你怎麼建議？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">行為最大風險期和未完成疫苗期幾乎重疊，WSAVA 與行為專業建議在基礎疫苗完成前進行有管理的社會化：接觸健康且已接種的成犬、挑選過的幼犬、受控制的環境，可以抱著經過；避免來歷不明的犬群與高風險地點。依當地犬小病毒風險調整，給具體做法而不是只說「等」。</p></details></div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q2. 飼主說：「我的柴犬很兇，網路說是品種天性，沒救了。」你怎麼回應？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">遺傳影響傾向、不決定行為；品種內變異常大於品種間，品種不能預測個體。貼「遺傳」標籤會太早停止調查——要評估這隻狗的健康（尤其疼痛）、情緒狀態、學習史與環境，找出可以改變的部分。看行為，不看品種。</p></details></div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q3. 一隻 6 個月大的狗「從小就怕人、很難教」，之前兩次看診都正常。同事說「從小就這樣，不可能是痛」。你怎麼看？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">這是講者說的迷思 9：幼犬也可能有先天、發育性骨科、神經、牙齒、腸胃或皮膚問題造成的疼痛，而且常被代償、在診間被壓抑。疼痛會干擾注意力與學習，讓狗被貼上「難教」「焦慮」的標籤。要整合飼主觀察與在家影片、步態評估、必要的影像；並察覺自己的偏誤（年齡、錨定、確認偏誤）。</p></details></div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q4. 飼主同時養了兩隻同窩幼犬，訓練師說是「littermate syndrome」，建議送走一隻。你會怎麼處理？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">沒有科學證據支持這個症候群；問題通常來自同時照顧兩隻幼犬資源不足，造成個別需求沒被滿足、社會化不足。改為評估每隻的依附品質、氣質、獨立性、社交能力、訓練史，針對缺口處理（分開訓練、各自單獨相處時間等）。也要留意標籤可能掩蓋遺傳疾病（例如溶小體儲積症）。</p></details></div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-saq">問答題</span>
+        <div class="quiz-q">Q5. 飼主說：「我的救援狗一定是以前被打過，有 PTSD，所以怕男生。」你會把重點放在哪裡？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">不要停在推測的過去創傷（通常沒有證據），改問「現在是什麼在維持這個情緒狀態？」：疼痛、感官問題、睡眠、環境的可預測性、社會關係、學習史。動物的記憶是重建的，過去經驗影響牠對現在的預測，所以治療是改變現在的期待與情緒聯結。給予實際的希望：不良經驗是風險，不是命運。</p></details></div>
+    </div>
+
+    <div class="section" id="section-references">
+      <div class="section-head"><div class="section-num">16</div><h2>參考資料 <span style="font-weight:400;font-size:.62em;opacity:.75;">References</span></h2></div>
+      <p style="font-size:.9em;">講座摘要本身沒有附參考文獻。相關延伸閱讀可見同一位講者其他兩堂所附文獻：</p>
+      <ul style="font-size:.9em;line-height:1.8;">
+        <li>Mills DS, et al. Pain and problem behavior in cats and dogs. <i>Animals</i>. 2020;10(2):318.</li>
+        <li>Mills DS. A psychobiological framework for defining discrete emotions in animals. <i>Appl Anim Behav Sci</i>. 2025;286:106595.</li>
+        <li>Fatjó J, Bowen J. Making the case for multi-axis assessment of behavioural problems. <i>Animals</i>. 2020;10(3):383.</li>
+      </ul>
+    </div>
+
+    <footer class="note-footer">
+      本頁整理自 FASAVA 2026 台北 Daniel S. Mills 教授提交的講座摘要（無投影片、無錄音）；僅供院內教學複習使用，不作為正式診斷或用藥依據。
+    </footer>
+
+  </main>
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+  document.querySelectorAll('nav.toc a.toc-sub').forEach(x => x.classList.toggle('open', x.dataset.sec === id));
+}
+function goSub(hid) {
+  const el = document.getElementById(hid);
+  if (el) el.scrollIntoView({ block: 'start' });
+  document.querySelectorAll('nav.toc a.toc-sub').forEach(x => x.classList.toggle('active', x.id === 'nav-' + hid));
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+  const hio = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) document.querySelectorAll('nav.toc a.toc-sub').forEach(x => x.classList.toggle('active', x.id === 'nav-' + e.target.id)); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  document.querySelectorAll('.section h3[id^="h3-"]').forEach(h => hio.observe(h));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  abstract: '重點摘要',
+  m1: '迷思 1：「是遺傳的，所以沒辦法」',
+  m3: '迷思 3：「氣質是固定的」',
+  m4: '迷思 4：「媽媽就是這樣，一定是遺傳」',
+  m2: '迷思 2：幼犬幼貓是一張白紙',
+  m5: '迷思 5：社會化沒做好就無法挽回',
+  m8: '迷思 8：疫苗打完兩週前不能出門',
+  m6: '迷思 6：行為問題就是沒訓練好',
+  m7: '迷思 7：要讓狗知道誰是老大',
+  m9: '迷思 9：從小就有的問題不會是疼痛',
+  m10: '迷思 10：早期創傷造成 PTSD 與永久損傷',
+  m11: '迷思 11：Littermate syndrome',
+  m12: '迷思 12：流浪動物都能／都不能變成好家寵',
+  glossary: '縮寫與名詞對照',
+  quiz: '練習題',
+  references: '參考資料'
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js?v=5"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+<script src="../FASAVA2026/fasava-files.js?v=3"></script>
+<script src="../assets/fasava-sources.js?v=3"></script>
+<script src="../assets/pdf-panel.js?v=4"></script>
+
+</body>
+</html>

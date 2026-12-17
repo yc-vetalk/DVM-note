@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>豬病學：期末模擬考 - yc._vetalk</title>
+<link rel="stylesheet" href="../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/ah.css?v=4">
+<style>
+.pdf-link{color:inherit;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}
+.pdf-link:hover{color:var(--accent)}
+.exam-card .figure img{max-width:460px}
+.exam-card .quiz-type{white-space:nowrap}
+:root{--pdfw:46vw}
+#pdfPanel{position:fixed;top:0;right:0;bottom:0;width:var(--pdfw);z-index:900;display:none;flex-direction:column;background:var(--bg,#fff);border-left:1px solid var(--line,#ddd);box-shadow:-6px 0 18px rgba(0,0,0,.08)}
+body.pdf-open #pdfPanel{display:flex}
+body.pdf-open{padding-right:var(--pdfw)}
+#pdfPanel .pdfbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line,#ddd);font-size:.85rem;background:var(--bg-soft,#f7f4ef)}
+#pdfPanel .pdfbar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdfPanel .pdfbar button,#pdfPanel .pdfbar a{font:inherit;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:var(--fg,#333);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none}
+#pdfPanel iframe{flex:1;width:100%;border:0;background:#525659}
+#pdfDrag{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2}
+#pdfDrag::after{content:"";position:absolute;left:4px;top:50%;width:2px;height:48px;margin-top:-24px;border-radius:2px;background:var(--line,#bbb)}
+body.pdf-dragging iframe{pointer-events:none}
+body.pdf-dragging{user-select:none;cursor:col-resize}
+@media (max-width:900px){:root{--pdfw:100vw}body.pdf-open{padding-right:0}}
+</style>
+
+<style>/* 期末模擬考 */
+.mq-pts{font-size:var(--text-xs);color:var(--ink-3,#777);margin-left:.3em}
+.mq-tag{display:inline-block;font-size:var(--text-xs);padding:.05em .5em;border:1px solid var(--line,#ddd);border-radius:999px;margin-left:.3em}
+.mq-ref{font-size:.88em;margin-top:.4rem}
+.mq-rubric td.mq-num,.mq-num{white-space:nowrap;text-align:center;width:3em}
+.mq-toolbar{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0 1rem}
+.mq-toolbar button{font:inherit;font-size:.85rem;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:inherit;border-radius:6px;padding:3px 10px;cursor:pointer}
+</style>
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../../index.html">
+    <h1>yc._vetalk</h1>
+    <div class="subtitle">DVM Course Notes · 大一～大四</div>
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../../" data-current="大四"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../../index.html">網頁筆記首頁</a><span class="sep">›</span><a href="index.html">豬病學</a><span class="sep">›</span><span class="current">期末模擬考</span>
+    </div>
+    <div class="page-head">
+      <h1 class="page-title">豬病學期末模擬考 Final Mock Exam</h1>
+      <p class="page-subtitle">期末 5 份講義的兩份 100 分模擬卷：單選 30 題 × 2 分＋問答 4 題 × 10 分，照 108、111 學年考古題型；選擇題每個選項附對錯原因，問答附評分重點</p>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">科目</div><div class="meta-value">豬病學（大四上・期末模擬考）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">本學期葉光勝老師期末講義與本站第 9–11、14–15 週筆記；題型依期末考古 108、111 學年</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-17</div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">自編模擬題（不是考古題）</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 怎麼用這頁</a>
+    <div class="section-label" style="margin-top:8px;">模擬卷 A</div>
+    <a onclick="showSection('amcq')" id="nav-amcq"><span class="nav-icon">🅰️</span> 模擬卷 A：單選 30 題</a>
+    <a onclick="showSection('aessay')" id="nav-aessay"><span class="nav-icon">✏️</span> 模擬卷 A：問答 4 題</a>
+    <div class="section-label" style="margin-top:8px;">模擬卷 B</div>
+    <a onclick="showSection('bmcq')" id="nav-bmcq"><span class="nav-icon">🅱️</span> 模擬卷 B：單選 30 題</a>
+    <a onclick="showSection('bessay')" id="nav-bessay"><span class="nav-icon">✏️</span> 模擬卷 B：問答 4 題</a>
+    <div class="section-label" style="margin-top:8px;">對照</div>
+    <a onclick="showSection('map')" id="nav-map"><span class="nav-icon">🗺️</span> 題號與筆記對照</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>怎麼用這頁</h2></div>
+      
+<div class="overview"><div class="overview__title overview__title--kp">KEY POINTS</div><ul>
+<li>兩份 100 分模擬卷，題型照 108、111 學年葉光勝老師期末考：<strong>單選 30 題 × 2 分＋問答 4 題 × 10 分</strong>。範圍是期末 5 份講義（細菌 III、細菌 IV、生產醫學、營養與其他、寄生蟲與黴菌毒素）。</li>
+<li>問答題分兩種：<strong>重考型</strong>是考古兩年都出過的題目（胃潰瘍、咬尾、球蟲診斷、生物安全、MPS），老師很可能再考；<strong>新題</strong>是依講義強調處推測的管理、比較與公共衛生題。</li>
+<li>先遮住答案自己寫，再點開：選擇題<strong>每個選項都寫了對或錯的原因</strong>，問答題附<strong>評分重點與配分</strong>，可以照表自己給分。每題都連回對應的筆記章節。</li>
+<li>和<a href="期末國考.html">期末國考複習</a>（歷屆國考題）、<a href="期末考古.html">期末考古</a>（原卷）、<a href="自我測驗/index.html">自我測驗</a>（單章題庫）互補：這裡偏老師出題方式與跨章比較。</li>
+</ul></div>
+<h3>建議作答方式</h3>
+<ol>
+<li>第一次：卷 A 計時 100 分鐘（第 2、3 節），問答寫在紙上，寫完對答案、用評分重點給分。</li>
+<li>第二次：卷 B（第 4、5 節）。錯的題點「對應筆記」回去看。</li>
+<li>考前一天：只看兩卷問答的評分重點表，以及<a href="期末統整.html">期末統整</a>的數字速背。</li>
+</ol>
+<h3>每份講義出現在哪裡</h3>
+<div class="table-wrap"><table><thead><tr><th>講義</th><th>卷 A 單選</th><th>卷 B 單選</th><th>問答</th></tr></thead><tbody><tr><td><a href="week09_細菌性疾病III.html">第 9 週・細菌性疾病III</a></td><td class="mq-num">8</td><td class="mq-num">8</td><td>EA4、EB3、EB4</td></tr><tr><td><a href="week10_細菌性疾病IV.html">第 10 週・細菌性疾病IV</a></td><td class="mq-num">6</td><td class="mq-num">6</td><td>EA4</td></tr><tr><td><a href="week11_豬隻生產醫學.html">第 11 週・豬隻生產醫學</a></td><td class="mq-num">5</td><td class="mq-num">5</td><td>EA3、EB1、EB2</td></tr><tr><td><a href="week14_營養與其他原因疾病.html">第 14 週・營養與其他原因疾病</a></td><td class="mq-num">5</td><td class="mq-num">5</td><td>EA1、EB1</td></tr><tr><td><a href="week15_寄生蟲黴菌與黴菌毒素.html">第 15 週・寄生蟲黴菌與黴菌毒素</a></td><td class="mq-num">6</td><td class="mq-num">6</td><td>EA2</td></tr></tbody></table></div>
+<div class="alert alert-warn"><div class="alert-label">注意</div><p>這是自編模擬題，不是考古題，答案以講義為準；講義以外的背景標「補充」。108、111 學年考卷有生殖與屠宰衛生的題目，但本學期沒有這兩份講義，所以這裡沒有出題；需要時看 <a href="B06共筆補充.html#section-repro">B06 共筆補充</a>。</p></div>
+      <footer class="note-footer">題目為整理者依本學期講義與本站筆記自編的模擬題，不是考古題；考試範圍與答案以老師上課為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-amcq">
+      <div class="section-head"><div class="section-num">2</div><h2>模擬卷 A：單選 30 題</h2></div>
+      <p class="section-desc">每題 2 分，共 60 分。題目依講義順序排列；「問否定」的題目已在標籤註明。</p>
+<div class="toolbar mq-toolbar"><button type="button" onclick="mqToggle(this.closest('.section'),true)">本節全部顯示答案</button><button type="button" onclick="mqToggle(this.closest('.section'),false)">本節全部收起</button></div><div class="quiz-item" id="q-A01"><span class="quiz-type quiz-type-mcq">單選，問「否定」</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A01</strong>　有關豬黴漿菌肺炎（Mycoplasmal Pneumonia of Swine, MPS）的敘述，下列何者<strong>錯誤</strong>？</div>
+  <ul class="quiz-options"><li>(A) Penicillin 是治療首選</li><li>(B) 病原 <em>Mycoplasma hyopneumoniae</em> 沒有細胞壁</li><li>(C) 肺臟病變多在前腹側（cranioventral），呈梅干色實質化</li><li>(D) 感染率高、死亡率低，主要損失是生長慢與換肉率差</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 錯誤（本題答案）：penicillin 作用在細胞壁合成，黴漿菌沒有細胞壁，所以完全沒有感受性。<br>(B) 正確：黴漿菌沒有細胞壁，形狀不固定。<br>(C) 正確：前腹側實質化、病灶與正常組織界線清楚。<br>(D) 正確：感染率 30–90%，很少致死，經濟損失在生長與換肉率。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week09_細菌性疾病III.html#section-mps">第 9 週・細菌性疾病III</a></p></details>
+</div>
+<div class="quiz-item" id="q-A02"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A02</strong>　一群肥育豬出現貧血、蒼白、發燒、黃疸，耳朵發紺；血液 real-time PCR 陽性，但病原無法培養。最可能的病原是？</div>
+  <ul class="quiz-options"><li>(A) <em>Leptospira interrogans</em> serovar Pomona</li><li>(B) <em>Clostridium novyi</em></li><li>(C) <em>Mycoplasma hyorhinis</em></li><li>(D) <em>Mycoplasma suis</em></li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A) 錯誤：鉤端在豬以繁殖障礙為主，急性才有黃疸、血紅素尿；診斷用 MAT。<br>(B) 錯誤：<em>C. novyi</em> 是大豬、母豬猝死與 aerochocolate liver，不會慢性貧血。<br>(C) 錯誤：<em>M. hyorhinis</em> 造成 3–10 週齡多發性漿膜炎、關節炎、耳炎，不是貧血。<br>(D) 正確（本題答案）：<em>M. suis</em>（舊名 <em>Eperythrozoon suis</em>）附著紅血球 → 溶血性貧血、黃疸；不能培養，用 PCR 診斷，oxytetracycline 治療。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week09_細菌性疾病III.html#section-mycoother">第 9 週・細菌性疾病III</a></p></details>
+</div>
+<div class="quiz-item" id="q-A03"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A03</strong>　一窩約 3 日齡仔豬血便、整窩猝死，剖檢空腸出血壞死、腸壁有氣泡。這個場要預防下一窩再發，最合適的做法是？</div>
+  <ul class="quiz-options"><li>(A) 母豬飼料每噸加 CTC 600–800 g</li><li>(B) 仔豬出生後注射 iron dextran</li><li>(C) 母豬在分娩前 2–3 週注射 <em>C. perfringens</em> type C 類毒素</li><li>(D) 仔豬出生後口服 toltrazuril</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A) 錯誤：飼料加 CTC／OTC 600–800 g/ton 是鉤端螺旋體病沒疫苗時的預防。<br>(B) 錯誤：鐵劑預防缺鐵性貧血；注射不衛生反而可能造成 type A 肌壞死。<br>(C) 正確（本題答案）：type C 腸炎發病急、治療無效，靠母豬類毒素讓仔豬從初乳得到抗毒素（配種或懷孕中期，以及分娩前 2–3 週）。<br>(D) 錯誤：toltrazuril 是球蟲藥，球蟲是 7–11 日齡糊狀下痢，不是 3 日齡血便。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week09_細菌性疾病III.html#section-cpc">第 9 週・細菌性疾病III</a></p></details>
+</div>
+<div class="quiz-item" id="q-A04"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A04</strong>　新生仔豬特別容易得 <em>C. perfringens</em> type C 腸炎，和初乳含胰蛋白酶抑制物有關。type C 的哪一種毒素<strong>怕 trypsin</strong>？</div>
+  <ul class="quiz-options"><li>(A) α 毒素</li><li>(B) β 毒素</li><li>(C) ε 毒素</li><li>(D) ι 毒素</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯誤：α 毒素是所有型別都有的磷脂酶，type A 主要毒素。<br>(B) 正確（本題答案）：β 毒素會被 trypsin 分解；初乳中的胰蛋白酶抑制物讓它在新生仔豬腸內不被破壞（補充）。<br>(C) 錯誤：ε 毒素相反，是被 trypsin <strong>活化</strong>（type B、D，羊腸毒血症）。<br>(D) 錯誤：ι 毒素是 type E，和豬 type C 腸炎無關。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week09_細菌性疾病III.html#section-clos">第 9 週・細菌性疾病III</a></p></details>
+</div>
+<div class="quiz-item" id="q-A05"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A05</strong>　一頭體況良好的肥育母豬猝死，屍體很快腐敗，肝臟呈褐色多氣泡（aerochocolate liver）。最可能的病原是？</div>
+  <ul class="quiz-options"><li>(A) <em>Clostridium novyi</em></li><li>(B) <em>Clostridium chauvoei</em></li><li>(C) <em>Clostridium tetani</em></li><li>(D) <em>Clostridium septicum</em></li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 正確（本題答案）：<em>C. novyi</em> 造成大肥育豬、母豬猝死，特徵是 aerochocolate liver 與快速腐敗。<br>(B) 錯誤：<em>C. chauvoei</em> 是黑腿病（blackleg，肌肉），芽孢呈檸檬狀。<br>(C) 錯誤：<em>C. tetani</em> 是破傷風，豎耳、四肢僵直，不是肝病變。<br>(D) 錯誤：<em>C. septicum</em> 是傷口造成的惡性水腫，24 小時內死，病變在傷口附近肌肉筋膜。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week09_細菌性疾病III.html#section-histo">第 9 週・細菌性疾病III</a></p></details>
+</div>
+<div class="quiz-item" id="q-A06"><span class="quiz-type quiz-type-mcq">單選，問「否定」</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A06</strong>　有關豬鉤端螺旋體病（Leptospirosis）的敘述，下列何者<strong>錯誤</strong>？</div>
+  <ul class="quiz-options"><li>(A) 血清學常用顯微凝集試驗（MAT）</li><li>(B) 豬是 Pomona 血清群的維持宿主</li><li>(C) 菌住在腎臟與生殖道，經尿液排出</li><li>(D) 不會感染人</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A) 正確：MAT 是標準血清學方法，也可暗視野鏡檢。<br>(B) 正確：豬維持 Pomona、Australis 血清群。<br>(C) 正確：腎臟帶菌、尿液排菌是傳播關鍵。<br>(D) 錯誤（本題答案）：鉤端是職業性人畜共通病，養豬、屠宰人員經黏膜或皮膚傷口接觸感染豬尿而感染，重症為 Weil's disease。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week09_細菌性疾病III.html#section-lepto">第 9 週・細菌性疾病III</a></p></details>
+</div>
+<div class="quiz-item" id="q-A07"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A07</strong>　生長肥育豬出現黏液出血性下痢，剖檢病變只在大腸。有關這個病（豬赤痢）的敘述何者正確？</div>
+  <ul class="quiz-options"><li>(A) 3 週齡以下仔豬最常發病</li><li>(B) 糞便典型為黑色焦油樣</li><li>(C) 病原 <em>Brachyspira hyodysenteriae</em> 在血液瓊脂呈強 β 溶血，病變只在大腸</li><li>(D) 是重要的人畜共通病</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A) 錯誤：3 週齡以下少見，主要在生長肥育期。<br>(B) 錯誤：黑色焦油便代表上消化道出血（胃潰瘍、急性增生性腸病）；豬赤痢是鮮紅到暗紅混黏液（國考 115-2 #23 就考這個陷阱）。<br>(C) 正確（本題答案）：強 β 溶血的疏螺旋菌，病變限於盲腸、結腸、直腸。<br>(D) 錯誤：<em>B. hyodysenteriae</em> 不感染人。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week09_細菌性疾病III.html#section-sd">第 9 週・細菌性疾病III</a></p></details>
+</div>
+<div class="quiz-item" id="q-A08"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A08</strong>　1–7 日齡仔豬黃色糊狀到水樣下痢，剖檢結腸繫膜明顯水腫。最可能的病原是？</div>
+  <ul class="quiz-options"><li>(A) 傳染性胃腸炎病毒（TGEV）</li><li>(B) <em>Clostridioides</em>（<em>Clostridium</em>）<em>difficile</em></li><li>(C) <em>C. perfringens</em> type C</li><li>(D) 腸毒素型大腸桿菌（ETEC）</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯誤：TGE 是小腸絨毛萎縮、腸壁變薄透明，常伴嘔吐。<br>(B) 正確（本題答案）：<em>C. difficile</em> 新生仔豬大腸炎的特徵就是結腸繫膜水腫；toxin A 為腸毒素、B 為細胞毒素。<br>(C) 錯誤：type C 是約 3 日齡血便，病變在空腸出血壞死。<br>(D) 錯誤：ETEC 是小腸分泌性下痢，通常沒有明顯病變。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week09_細菌性疾病III.html#section-cpa">第 9 週・細菌性疾病III</a></p></details>
+</div>
+<div class="quiz-item" id="q-A09"><span class="quiz-type quiz-type-mcq">單選，問「否定」</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A09</strong>　有關增生性腸病（Proliferative Enteropathies, PE）病原 <em>Lawsonia intracellularis</em> 的敘述，下列何者<strong>錯誤</strong>？</div>
+  <ul class="quiz-options"><li>(A) 可在血液瓊脂上培養，用於常規診斷</li><li>(B) 目前沒有人類感染的紀錄</li><li>(C) 為革蘭氏陰性彎曲桿菌</li><li>(D) 絕對細胞內寄生</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 錯誤（本題答案）：無法用一般培養基培養，要用細胞培養；診斷靠病變、鍍銀染色、免疫染色或 PCR。<br>(B) 正確：人類從未發現，不是人畜共通。<br>(C) 正確：G(-) 彎曲狀桿菌。<br>(D) 正確：必須在活細胞內才能增殖（名字 intracellularis 就是細胞內）。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week10_細菌性疾病IV.html#section-pe">第 10 週・細菌性疾病IV</a></p></details>
+</div>
+<div class="quiz-item" id="q-A10"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A10</strong>　一頭肥育豬突然死亡、屍體蒼白，肛門有黑色血便；剖檢迴腸末端黏膜增厚，腸腔內有血塊。最可能的診斷是？</div>
+  <ul class="quiz-options"><li>(A) 胃潰瘍</li><li>(B) 沙門氏菌症</li><li>(C) 豬赤痢</li><li>(D) 增生性出血性腸病（Proliferative Hemorrhagic Enteropathy, PHE）</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A) 錯誤：胃潰瘍也會蒼白、黑便、猝死，但血塊在胃內，迴腸黏膜不會增厚。<br>(B) 錯誤：慢性沙門氏菌症是盲結腸鈕扣狀潰瘍，急性是敗血症。<br>(C) 錯誤：豬赤痢病變只在大腸，血便鮮紅混黏液，不會在迴腸形成血塊。<br>(D) 正確（本題答案）：PE 的急性出血型，迴腸末端與結腸增厚、腔內有成形血塊；大腸內容物變紅是從迴腸流下來的血。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week10_細菌性疾病IV.html#section-pelesion">第 10 週・細菌性疾病IV</a></p></details>
+</div>
+<div class="quiz-item" id="q-A11"><span class="quiz-type quiz-type-mcq">單選，問「否定」</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A11</strong>　有關豬鏈球菌（<em>Streptococcus suis</em>）的敘述，下列何者<strong>錯誤</strong>？</div>
+  <ul class="quiz-options"><li>(A) 好發於 5–10 週齡保育豬</li><li>(B) 人可經皮膚小傷口感染，造成化膿性腦膜炎、耳聾</li><li>(C) <em>S. suis</em> 的血清型是依細胞壁多醣（Lancefield 分群）來分</li><li>(D) 第 2 型最重要</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A) 正確：5–10 週齡（16 週以下）最多。<br>(B) 正確：養豬、屠宰、肉販、獸醫為高風險；耳聾合併前庭障礙。<br>(C) 錯誤（本題答案）：Lancefield 分群依細胞壁多醣；<em>S. suis</em> 的血清型依<strong>莢膜多醣</strong>（國考 114-2 #16）。<br>(D) 正確：第 2 型對豬與人都最重要。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week10_細菌性疾病IV.html#section-strep">第 10 週・細菌性疾病IV</a></p></details>
+</div>
+<div class="quiz-item" id="q-A12"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A12</strong>　母豬配種後 1–3 週出現血尿、膿尿，部分猝死，剖檢膀胱炎與腎盂腎炎。病原常由公豬包皮憩室帶菌。要減少這個問題最直接的做法是？</div>
+  <ul class="quiz-options"><li>(A) 飼料加鋅</li><li>(B) 改用人工授精</li><li>(C) 保育舍全進全出</li><li>(D) 母豬分娩前打類毒素</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯誤：鋅和角化不全有關。<br>(B) 正確（本題答案）：<em>Actinobaculum suis</em> 由帶菌公豬（6 月齡以上）在自然配種時傳給母豬；人工授精可切斷這條路。治療 ampicillin 20 mg/kg 長期 20 天（講義未寫途徑）。<br>(C) 錯誤：全進全出是保育豬呼吸道與腸道病的管理，和配種傳播無關。<br>(D) 錯誤：類毒素是梭菌的預防。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week10_細菌性疾病IV.html#section-asuis">第 10 週・細菌性疾病IV</a></p></details>
+</div>
+<div class="quiz-item" id="q-A13"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A13</strong>　某病原在冷藏溫度下仍能生長，人類感染主要來自未煮熟的豬肉，引起胃腸結腸炎。這個病原是？</div>
+  <ul class="quiz-options"><li>(A) <em>Yersinia enterocolitica</em></li><li>(B) <em>Burkholderia pseudomallei</em></li><li>(C) <em>Enterococcus</em> spp.</li><li>(D) <em>Campylobacter coli</em></li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 正確（本題答案）：<em>Y. enterocolitica</em> 是嗜冷菌，冷藏仍可生長；人類感染主要來自豬。<br>(B) 錯誤：類鼻疽菌經土壤、水感染，造成多器官膿瘍。<br>(C) 錯誤：腸球菌是 2–20 日齡仔豬下痢，不是重要的冷藏肉品病原。<br>(D) 錯誤：彎曲桿菌是豬腸道常在菌、食媒病原，但不是以嗜冷為特徵。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week10_細菌性疾病IV.html#section-yersinia">第 10 週・細菌性疾病IV</a></p></details>
+</div>
+<div class="quiz-item" id="q-A14"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A14</strong>　有關類鼻疽（Melioidosis）的敘述，下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 不會感染人</li><li>(B) 主要經由蚊子叮咬傳播</li><li>(C) 病原是 <em>Burkholderia mallei</em></li><li>(D) 豬多為不顯性感染，常在屠宰時發現多器官膿瘍</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A) 錯誤：人經食入、吸入、皮膚接觸土壤或水感染（Whitmore's disease）。<br>(B) 錯誤：病原存在土壤與水中，不是蟲媒。<br>(C) 錯誤：<em>B. mallei</em> 是鼻疽；類鼻疽是 <em>B. pseudomallei</em>（pseudo＝假，假性鼻疽）。<br>(D) 正確（本題答案）：豬多不顯性，屠宰時見多器官膿瘍；預防用乾淨或加氯的飲水。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week10_細菌性疾病IV.html#section-melio">第 10 週・細菌性疾病IV</a></p></details>
+</div>
+<div class="quiz-item" id="q-A15"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A15</strong>　依講義的豬隻類型定義，下列配對何者正確？</div>
+  <ul class="quiz-options"><li>(A) 肉豬後期：至 130 日齡、20–60 kg</li><li>(B) 哺乳豬：出生至 56 日齡、20 kg 以下</li><li>(C) 保育豬：離乳至 56 日齡、6–20 kg</li><li>(D) 肉豬前期：至 200 日齡、60–110 kg</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A) 錯誤：這是肉豬前期（至 130 日齡、20–60 kg）。<br>(B) 錯誤：哺乳豬是出生至 28 日齡、6 kg 以下。<br>(C) 正確（本題答案）。<br>(D) 錯誤：這是肉豬後期（至 200 日齡、60–110 kg）。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week11_豬隻生產醫學.html#section-intro">第 11 週・豬隻生產醫學</a></p></details>
+</div>
+<div class="quiz-item" id="q-A16"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A16</strong>　依講義，每頭仔豬出生後最初 24 小時至少要吃到多少初乳？</div>
+  <ul class="quiz-options"><li>(A) 50–100 g</li><li>(B) 200–250 g</li><li>(C) 500–600 g</li><li>(D) 1 kg 以上</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯誤：太少。<br>(B) 正確（本題答案）：24 小時內至少 200–250 g，愈早愈好（講義 p.8）。109 學年共筆寫「1 小時內 100 ml」，考試照講義。<br>(C) 錯誤：不是講義數字。<br>(D) 錯誤：不是講義數字。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week11_豬隻生產醫學.html#section-suckling">第 11 週・豬隻生產醫學</a></p></details>
+</div>
+<div class="quiz-item" id="q-A17"><span class="quiz-type quiz-type-mcq">單選，問「否定」</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A17</strong>　有關離乳日齡的規範，下列何者<strong>錯誤</strong>？</div>
+  <ul class="quiz-options"><li>(A) 越早離乳，離乳後生長停滯（postweaning growth check）越輕微</li><li>(B) 主要養豬國家多在 14–28 日齡離乳</li><li>(C) 歐盟原則上不早於 28 日齡，特定條件可提早到 21 日齡</li><li>(D) 台灣豬隻友善飼養指南規定不應低於 21 天</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 錯誤（本題答案）：越早離乳 growth check 越大，部分原因是腸胃道發育還不完整（p.23）。<br>(B) 正確（p.21）。<br>(C) 正確：最多提早 7 天。<br>(D) 正確。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week11_豬隻生產醫學.html#section-weaning">第 11 週・豬隻生產醫學</a></p></details>
+</div>
+<div class="quiz-item" id="q-A18"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A18</strong>　巡視保育舍時看到仔豬全部擠成一堆躺臥。這代表什麼？</div>
+  <ul class="quiz-options"><li>(A) 溫度適中</li><li>(B) 飼料不足</li><li>(C) 溫度太高</li><li>(D) 溫度太低</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A) 錯誤：溫度適中時均勻分散躺臥。<br>(B) 錯誤：躺臥型態主要反映溫度，不是判斷飼料的方法。<br>(C) 錯誤：太熱時豬會分散躲到欄的周圍、避開熱源。<br>(D) 正確（本題答案）：擠成一堆是在互相取暖，代表太冷。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week11_豬隻生產醫學.html#section-env">第 11 週・豬隻生產醫學</a></p></details>
+</div>
+<div class="quiz-item" id="q-A19"><span class="quiz-type quiz-type-mcq">單選，問「否定」</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A19</strong>　下列何者<strong>不是</strong>講義列的豬場生物安全六大要點之一？</div>
+  <ul class="quiz-options"><li>(A) 避免病原污染</li><li>(B) 注重醫療品質</li><li>(C) 例行剪齒與斷尾</li><li>(D) 注意豬隻健康及設置隔離區</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A) 正確：第 1 點（場內外隔離、消毒池、腳踏消毒槽）。<br>(B) 正確：第 2 點（醫療與疫苗保存衛生）。<br>(C) 錯誤（本題答案）：講義第 3 點是「注重現場操作衛生」；友善飼養指南原則上<strong>不剪齒、不剪尾</strong>，要先處理背後的管理與環境原因。<br>(D) 正確：第 6 點（每日巡視、隔離治療區）。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week11_豬隻生產醫學.html#section-biosec">第 11 週・豬隻生產醫學</a></p></details>
+</div>
+<div class="quiz-item" id="q-A20"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A20</strong>　下列哪一項措施可<strong>降低</strong>豬胃食道部潰瘍的風險？</div>
+  <ul class="quiz-options"><li>(A) 把飼料磨得更細</li><li>(B) 改用滾筒磨（roller mill）粗磨</li><li>(C) 上市前留置 24 小時斷料</li><li>(D) 飼糧以玉米、小麥為主</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯誤：顆粒太細 → 胃內容物變稀 → pH 梯度消失，增加風險。<br>(B) 正確（本題答案）：滾筒磨較不會產生細粉；槌磨機（hammer mill）較易致潰瘍。<br>(C) 錯誤：採食中斷是主要危險因子，屠宰場留置 24 小時的豬潰瘍明顯增加。<br>(D) 錯誤：玉米、小麥較易致潰瘍；燕麥、大麥有保護作用。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week14_營養與其他原因疾病.html#section-ulcer">第 14 週・營養與其他原因疾病</a></p></details>
+</div>
+<div class="quiz-item" id="q-A21"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A21</strong>　被咬尾的豬，最常見的續發後果是？</div>
+  <ul class="quiz-options"><li>(A) 膿血症（pyaemia）、脊椎膿瘍，導致後軀麻痺</li><li>(B) 桑葚心</li><li>(C) 角化不全</li><li>(D) 外陰紅腫</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 正確（本題答案）：尾巴膿瘍 → 膿血症 → 腎、肺膿瘍、椎體骨髓炎、化膿性關節炎、後肢癱瘓，屠體可能廢棄。<br>(B) 錯誤：桑葚心是維生素 E／硒缺乏。<br>(C) 錯誤：角化不全是相對缺鋅。<br>(D) 錯誤：外陰紅腫是 zearalenone。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week14_營養與其他原因疾病.html#section-tailbite">第 14 週・營養與其他原因疾病</a></p></details>
+</div>
+<div class="quiz-item" id="q-A22"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A22</strong>　2–4 月齡生長豬皮膚出現對稱性紅斑、結痂、厚痂龜裂，最可能和飼料中什麼有關？</div>
+  <ul class="quiz-options"><li>(A) 缺碘</li><li>(B) 缺維生素 A</li><li>(C) 黃麴毒素</li><li>(D) 鈣過高或植酸過多，造成相對缺鋅</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A) 錯誤：缺碘是新生仔豬無毛、黏液水腫、甲狀腺腫。<br>(B) 錯誤：缺維生素 A 是小眼症、夜盲。<br>(C) 錯誤：黃麴毒素主要傷肝、免疫抑制。<br>(D) 正確（本題答案）：角化不全（parakeratosis），鈣與植酸干擾鋅吸收；國考答「鋅」。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week14_營養與其他原因疾病.html#section-minerals">第 14 週・營養與其他原因疾病</a></p></details>
+</div>
+<div class="quiz-item" id="q-A23"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A23</strong>　有關豬的食鹽中毒，下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 主要病變是間質性肺炎</li><li>(B) 發現後應立即讓豬無限量大量飲水</li><li>(C) 其實多半是缺水（water deprivation）</li><li>(D) 腦部特徵炎症細胞是嗜中性球</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A) 錯誤：國考 113-2 #16，間質性肺炎「不是」特徵病變。<br>(B) 錯誤：應少量多次恢復飲水，突然大量喝水會加重腦水腫（補充）。<br>(C) 正確（本題答案）：講義的名稱就是 Salt poisoning／Water deprivation，要檢查水源與飲水系統。<br>(D) 錯誤：特徵是<strong>嗜酸性球</strong>腦膜腦炎（國考病理 101-2 #69）。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week14_營養與其他原因疾病.html#section-salt">第 14 週・營養與其他原因疾病</a></p></details>
+</div>
+<div class="quiz-item" id="q-A24"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A24</strong>　做母豬背壓試驗（back-pressure test）時，出現站立反應至少多久才判定為發情？</div>
+  <ul class="quiz-options"><li>(A) 3 秒</li><li>(B) 10 秒</li><li>(C) 1 分鐘</li><li>(D) 5 分鐘</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯誤。<br>(B) 正確（本題答案）：站立或脊椎前凸至少 10 秒；有公豬視覺與觸覺接觸時反應率 100%（無公豬 59%）。<br>(C) 錯誤。<br>(D) 錯誤。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week14_營養與其他原因疾病.html#section-maternal">第 14 週・營養與其他原因疾病</a></p></details>
+</div>
+<div class="quiz-item" id="q-A25"><span class="quiz-type quiz-type-mcq">單選，問「否定」</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A25</strong>　有關豬球蟲症（<em>Cystoisospora suis</em>）的敘述，下列何者<strong>錯誤</strong>？</div>
+  <ul class="quiz-options"><li>(A) 用一般抗生素治療效果很好</li><li>(B) 多發生在 7–11 日齡哺乳仔豬</li><li>(C) 卵囊有 hazy body，可和 <em>Eimeria</em> 區分</li><li>(D) Toltrazuril 是首選藥</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 錯誤（本題答案）：「抗生素無效的 7–14 日齡下痢」正是懷疑球蟲的線索。<br>(B) 正確。<br>(C) 正確：hazy body 在卵囊壁與孢子原體之間，豬的 <em>Eimeria</em> 都沒有。<br>(D) 正確：預防性或感染早期給予最有效。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week15_寄生蟲黴菌與黴菌毒素.html#section-cocci">第 15 週・寄生蟲黴菌與黴菌毒素</a></p></details>
+</div>
+<div class="quiz-item" id="q-A26"><span class="quiz-type quiz-type-mcq">單選，問「否定」</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A26</strong>　豬是弓蟲（<em>Toxoplasma gondii</em>）的中間宿主。下列哪一個階段<strong>不會</strong>在豬體內出現？</div>
+  <ul class="quiz-options"><li>(A) 速殖體（tachyzoite）</li><li>(B) 緩殖體（bradyzoite）</li><li>(C) 組織囊體（tissue cyst）</li><li>(D) 由糞便排出的卵囊（oocyst）</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A) 會：速殖體散布全身、造成組織壞死。<br>(B) 會：緩殖體在囊體內。<br>(C) 會：豬肉中的囊體是人的感染來源。<br>(D) 不會（本題答案）：只有貓科（終宿主）在腸內有性生殖、排出卵囊。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week15_寄生蟲黴菌與黴菌毒素.html#section-toxo">第 15 週・寄生蟲黴菌與黴菌毒素</a></p></details>
+</div>
+<div class="quiz-item" id="q-A27"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A27</strong>　經產母豬耳朵內側有厚痂，這種疥癬型態的意義是？</div>
+  <ul class="quiz-options"><li>(A) 代表疥癬已經痊癒</li><li>(B) 是錢癬的典型病灶</li><li>(C) 角化過度型（hyperkeratotic），是蟎的貯藏所與群內感染來源</li><li>(D) 過敏型，主要見於生長豬</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A) 錯誤：痂內有大量蟎。<br>(B) 錯誤：錢癬（<em>Microsporum nanum</em>）是圓形界線分明的斑。<br>(C) 正確（本題答案）：經產母豬的角化過度型；控制計畫要聚焦種豬群。<br>(D) 錯誤：過敏搔癢型主要在生長豬，皮膚起紅疹丘疹。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week15_寄生蟲黴菌與黴菌毒素.html#section-mange">第 15 週・寄生蟲黴菌與黴菌毒素</a></p></details>
+</div>
+<div class="quiz-item" id="q-A28"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A28</strong>　懷疑豬腎蟲（<em>Stephanurus dentatus</em>）感染，要找蟲卵應該檢查？</div>
+  <ul class="quiz-options"><li>(A) 糞便</li><li>(B) 尿液</li><li>(C) 血液抹片</li><li>(D) 鼻腔拭子</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯誤：蛔蟲卵才在糞便。<br>(B) 正確（本題答案）：成蟲在腎周囊腫，囊腫與輸尿管相通，蟲卵經膀胱隨尿排出（國考 113-2 #15）。<br>(C) 錯誤。<br>(D) 錯誤。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week15_寄生蟲黴菌與黴菌毒素.html#section-kidney">第 15 週・寄生蟲黴菌與黴菌毒素</a></p></details>
+</div>
+<div class="quiz-item" id="q-A29"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A29</strong>　女豬外陰紅腫、乳腺早熟，部分陰道脫出；母豬在發情週期中段吃到 3–10 ppm 會乏情。最可能的毒素是？</div>
+  <ul class="quiz-options"><li>(A) Zearalenone（F-2 toxin）</li><li>(B) Deoxynivalenol（DON）</li><li>(C) 黃麴毒素 B1</li><li>(D) 赭麴毒素 A</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 正確（本題答案）：<em>Fusarium graminearum</em> 產生，和動情素受體結合 → 類雌激素作用。<br>(B) 錯誤：DON 造成拒食、嘔吐。<br>(C) 錯誤：黃麴毒素標的是肝。<br>(D) 錯誤：赭麴毒素是腎毒素。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week15_寄生蟲黴菌與黴菌毒素.html#section-zea">第 15 週・寄生蟲黴菌與黴菌毒素</a></p></details>
+</div>
+<div class="quiz-item" id="q-A30"><span class="quiz-type quiz-type-mcq">單選，問「否定」</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>A30</strong>　下列黴菌毒素與主要標的器官的配對，何者<strong>錯誤</strong>？</div>
+  <ul class="quiz-options"><li>(A) 黃麴毒素 B1－肝</li><li>(B) 赭麴毒素 A、citrinin－腎</li><li>(C) 麥角生物鹼－血管收縮（尾耳蹄壞疽）</li><li>(D) Zearalenone－腎</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A) 正確：肝代謝成環氧化物，肝壞死、膽管增生、肝癌。<br>(B) 正確：真菌性腎毒素。<br>(C) 正確：另抑制泌乳素造成無乳。<br>(D) 錯誤（本題答案）：zearalenone 作用在動情素受體（生殖系統）。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week15_寄生蟲黴菌與黴菌毒素.html#section-myco">第 15 週・寄生蟲黴菌與黴菌毒素</a></p></details>
+</div>
+      <footer class="note-footer">題目為整理者依本學期講義與本站筆記自編的模擬題，不是考古題；考試範圍與答案以老師上課為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-aessay">
+      <div class="section-head"><div class="section-num">3</div><h2>模擬卷 A：問答 4 題</h2></div>
+      <p class="section-desc">每題 10 分，共 40 分，手寫。展開後是評分重點表。</p>
+<div class="toolbar mq-toolbar"><button type="button" onclick="mqToggle(this.closest('.section'),true)">本節全部顯示答案</button><button type="button" onclick="mqToggle(this.closest('.section'),false)">本節全部收起</button></div><div class="quiz-item" id="q-EA1"><span class="quiz-type quiz-type-saq">手寫（問答）</span> <span class="mq-pts">10 分</span> <span class="mq-tag">重考型（108、111 學年都考過）</span>
+  <div class="quiz-q"><strong>EA1</strong>　豬胃食道部潰瘍（gastric ulcer of the pars oesophagea）的危險因子可分為營養、畜舍與管理、其他三類，請各舉至少兩項，並說明「飼料太細」為什麼會造成潰瘍。（10 分）</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">評分重點（共 10 分）</div>
+  <div class="table-wrap"><table class="mq-rubric"><thead><tr><th>分</th><th>得分關鍵</th></tr></thead><tbody><tr><td class="mq-num">3</td><td>營養：飼料顆粒太細、製粒（pelleting）、玉米小麥（燕麥大麥有保護）、槌磨機（hammer mill）比滾筒磨易致潰瘍、缺纖維、維生素 E／硒缺乏、酸敗脂肪、斷料。至少兩項 3 分</td></tr><tr><td class="mq-num">2</td><td>畜舍與管理：圈飼、豬群規模、混群、過度擁擠、留置與運輸、餵飼方式（採食中斷）。至少兩項 2 分</td></tr><tr><td class="mq-num">2</td><td>其他：季節、併發疾病（PRRS＋PCV2）、分娩、遺傳（生長快、背脂薄）、生長激素、組織胺、<em>Helicobacter</em>。至少兩項 2 分</td></tr><tr><td class="mq-num">3</td><td>機制：顆粒太細 → 胃內容物稀、排空快 → 胃近端（中性）與遠端（酸性）的 pH 梯度消失 → 食道部暴露於胃酸 → 上皮增生角化（1–20 層變 60–80 層）、細胞不成熟、緊密連接破壞 → 糜爛 → 潰瘍</td></tr></tbody></table></div>
+  <p class="quiz-explain mq-ref">對應筆記：<a href="week14_營養與其他原因疾病.html#section-ulcer">第 14 週胃潰瘍</a>、<a href="week14_營養與其他原因疾病.html#section-exam">第 14 週問答骨架</a></p></details>
+</div>
+<div class="quiz-item" id="q-EA2"><span class="quiz-type quiz-type-saq">手寫（問答）</span> <span class="mq-pts">10 分</span> <span class="mq-tag">重考型（108、111 學年都考過）</span>
+  <div class="quiz-q"><strong>EA2</strong>　在豬隻球蟲症（<em>Cystoisospora suis</em>）的診斷上，請分別就臨床症狀、組織病理、糞便檢查三方面，說明可以看到哪些現象。（10 分）</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">評分重點（共 10 分）</div>
+  <div class="table-wrap"><table class="mq-rubric"><thead><tr><th>分</th><th>得分關鍵</th></tr></thead><tbody><tr><td class="mq-num">4</td><td>臨床：7–11 日齡哺乳仔豬（1–3 週）；黃到灰色、先糊狀後水樣下痢；仔豬身上沾糞、酸奶味；脫水、生長差；發病率高、死亡率不高；<strong>抗生素治療無效</strong></td></tr><tr><td class="mq-num">3</td><td>組織：空腸、迴腸絨毛萎縮與融合、腺窩增生、壞死性腸炎（嚴重時纖維素性偽膜）；上皮細胞內可見各期蟲體；黏膜抹片可見<strong>成對並排的第一型裂殖子</strong>（可和 <em>Eimeria</em> 區分）</td></tr><tr><td class="mq-num">3</td><td>糞檢：浮游法找卵囊；卵囊有 <strong>hazy body</strong>；孢子化後 2 個孢子囊 × 4 個孢子體；症狀出現後 2–3 天卵囊最多、糊狀便比水樣便多，下痢初期可能還找不到</td></tr></tbody></table></div>
+  <p class="quiz-explain mq-ref">對應筆記：<a href="week15_寄生蟲黴菌與黴菌毒素.html#section-cocci">第 15 週球蟲</a>、<a href="week15_寄生蟲黴菌與黴菌毒素.html#section-exam">第 15 週問答骨架</a></p></details>
+</div>
+<div class="quiz-item" id="q-EA3"><span class="quiz-type quiz-type-saq">手寫（問答）</span> <span class="mq-pts">10 分</span> <span class="mq-tag">新題（推測）</span>
+  <div class="quiz-q"><strong>EA3</strong>　為什麼說離乳是仔豬一生中壓力最集中的時期？請說明離乳的四類壓力、離乳後生長停滯（postweaning growth check）的意義，並列出至少四項減輕的管理措施。（10 分）</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">評分重點（共 10 分）</div>
+  <div class="table-wrap"><table class="mq-rubric"><thead><tr><th>分</th><th>得分關鍵</th></tr></thead><tbody><tr><td class="mq-num">4</td><td>四類壓力各 1 分：營養（液態乳換成乾燥固體飼料）、環境（溫度、飼養系統改變）、社會（和母豬分離、和非同窩仔豬混群）、物理（運輸、適應新的餵食與飲水系統）</td></tr><tr><td class="mq-num">2</td><td>Growth check：上述事件造成一段明確的生長虧損；維持所需 ME 要到離乳後第 3–5 天、10–14 天才恢復離乳前攝取；越早離乳越嚴重（腸胃道未成熟）</td></tr><tr><td class="mq-num">4</td><td>措施（每項 1 分，至少四項）：哺乳期給教槽料（7–10 日齡起、少量多次）；離乳日齡不要太早（台灣 ≥21 天、歐盟 ≥28 天）；提高離乳體重、分批離乳；離乳料用高消化性蛋白（如噴霧乾燥血漿）；少量多次給料、促進飲水（採食量由飲水量決定）；離乳時公母分飼、之後不再混欄；先調好環境溫度再換欄</td></tr></tbody></table></div>
+  <p class="quiz-explain mq-ref">對應筆記：<a href="week11_豬隻生產醫學.html#section-weaning">第 11 週離乳</a>、<a href="week11_豬隻生產醫學.html#section-nursery">第 11 週離乳後採食與飲水</a>、<a href="week11_豬隻生產醫學.html#section-suckling">第 11 週教槽料</a></p></details>
+</div>
+<div class="quiz-item" id="q-EA4"><span class="quiz-type quiz-type-saq">手寫（問答）</span> <span class="mq-pts">10 分</span> <span class="mq-tag">新題（比較題）</span>
+  <div class="quiz-q"><strong>EA4</strong>　請比較豬赤痢（swine dysentery）與增生性腸病（proliferative enteropathies），就病原特性、主要病變部位、糞便性狀、診斷方法、是否人畜共通五方面列表說明。（10 分）</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">評分重點（共 10 分）</div>
+  <div class="table-wrap"><table class="mq-rubric"><thead><tr><th>分</th><th>得分關鍵</th></tr></thead><tbody><tr><td class="mq-num">2</td><td>病原：<em>Brachyspira hyodysenteriae</em>，厭氧 G(-) 疏螺旋菌、強 β 溶血、每端 7–14 根鞭毛 vs <em>Lawsonia intracellularis</em>，G(-) 彎曲桿菌、<strong>絕對細胞內寄生</strong>、不能用一般培養基</td></tr><tr><td class="mq-num">2</td><td>部位：豬赤痢只在大腸（盲腸、結腸、直腸），黏膜充血、纖維素偽膜 vs 增生性腸病以迴腸末端為主（也到近端結腸），黏膜增厚、腺窩上皮增生 5–10 層以上</td></tr><tr><td class="mq-num">2</td><td>糞便：豬赤痢黏液出血性、鮮紅到暗紅 vs 增生性腸病慢性消瘦下痢、急性型（PHE）黑色血便、迴腸腔內血塊</td></tr><tr><td class="mq-num">2</td><td>診斷：豬赤痢大腸病變＋厭氧培養見 β 溶血螺旋體 vs 增生性腸病病變＋鍍銀染色或免疫染色見上皮細胞質內菌、PCR</td></tr><tr><td class="mq-num">2</td><td>人畜共通：兩者<strong>都不是</strong>。兩者都好發生長肥育期，tiamulin 都是常用藥</td></tr></tbody></table></div>
+  <p class="quiz-explain mq-ref">對應筆記：<a href="week09_細菌性疾病III.html#section-sd">第 9 週豬赤痢</a>、<a href="week10_細菌性疾病IV.html#section-pe">第 10 週增生性腸病</a>、<a href="week10_細菌性疾病IV.html#section-pelesion">第 10 週病變</a></p></details>
+</div>
+      <footer class="note-footer">題目為整理者依本學期講義與本站筆記自編的模擬題，不是考古題；考試範圍與答案以老師上課為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-bmcq">
+      <div class="section-head"><div class="section-num">4</div><h2>模擬卷 B：單選 30 題</h2></div>
+      <p class="section-desc">每題 2 分，共 60 分。</p>
+<div class="toolbar mq-toolbar"><button type="button" onclick="mqToggle(this.closest('.section'),true)">本節全部顯示答案</button><button type="button" onclick="mqToggle(this.closest('.section'),false)">本節全部收起</button></div><div class="quiz-item" id="q-B01"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B01</strong>　3–10 週齡保育豬發燒、跛行，剖檢多發性漿膜炎與關節炎。下列哪一種黴漿菌最符合？</div>
+  <ul class="quiz-options"><li>(A) <em>M. hyopneumoniae</em></li><li>(B) <em>M. hyorhinis</em></li><li>(C) <em>M. hyosynoviae</em></li><li>(D) <em>M. suis</em></li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯誤：只侵犯呼吸道纖毛。<br>(B) 正確（本題答案）：hyo-（豬）＋ rhis（鼻），住在上呼吸道，可造成多發性漿膜炎、關節炎、耳炎；要和 <em>Glaesserella parasuis</em> 鑑別。<br>(C) 錯誤：<em>M. hyosynoviae</em> 是初產女豬、大豬的關節炎，沒有漿膜炎。<br>(D) 錯誤：<em>M. suis</em> 造成貧血。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week09_細菌性疾病III.html#section-mycoother">第 9 週・細菌性疾病III</a></p></details>
+</div>
+<div class="quiz-item" id="q-B02"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B02</strong>　初產女豬與大豬急性跛行，關節滑膜絨毛肥大、血管翳，沒有漿膜炎。最可能的病原是？</div>
+  <ul class="quiz-options"><li>(A) <em>M. hyosynoviae</em></li><li>(B) <em>M. hyorhinis</em></li><li>(C) <em>Streptococcus suis</em></li><li>(D) <em>Clostridium tetani</em></li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 正確（本題答案）：synovia＝滑液，標的就是關節滑膜。<br>(B) 錯誤：<em>M. hyorhinis</em> 多在 3–10 週齡，常伴多發性漿膜炎。<br>(C) 錯誤：<em>S. suis</em> 的關節炎是化膿性，多在 5–10 週齡並常有腦膜炎。<br>(D) 錯誤：破傷風是僵直、痙攣，不是關節病變。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week09_細菌性疾病III.html#section-mycoother">第 9 週・細菌性疾病III</a></p></details>
+</div>
+<div class="quiz-item" id="q-B03"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B03</strong>　豬黴漿菌肺炎（MPS）最具特徵的組織病變是？</div>
+  <ul class="quiz-options"><li>(A) 肺泡內大量嗜酸性球</li><li>(B) 肺臟化膿性栓塞</li><li>(C) 肺泡壁玻璃樣膜</li><li>(D) 支氣管與血管周圍淋巴濾泡增生（cuffing）</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A) 錯誤：嗜酸性球腦膜腦炎是食鹽中毒，不是 MPS。<br>(B) 錯誤：化膿性栓塞是膿血症（例如咬尾續發）。<br>(C) 錯誤：不是 MPS 的特徵。<br>(D) 正確（本題答案）：支氣管周圍淋巴濾泡增生，伴纖毛受損、卡他性滲出。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week09_細菌性疾病III.html#section-mps">第 9 週・細菌性疾病III</a></p></details>
+</div>
+<div class="quiz-item" id="q-B04"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B04</strong>　仔豬注射鐵劑後數天，注射的後肢腫脹一路延伸到臍部、觸診有捻髮音（皮下氣體），患部抹片見大型 G+ 桿菌，部分死亡。最可能的原因是？</div>
+  <ul class="quiz-options"><li>(A) 破傷風</li><li>(B) <em>Mycoplasma hyosynoviae</em> 關節炎</li><li>(C) <em>C. perfringens</em> type A 造成的肌壞死</li><li>(D) 維生素 E／硒缺乏造成的鐵劑中毒</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A) 錯誤：破傷風是豎耳、四肢僵直。<br>(B) 錯誤：不是注射造成，也不會腫到臍部。<br>(C) 正確（本題答案）：注射不衛生 → type A（α 毒素）肌壞死，患肢腫到臍部；這是生物安全「注重醫療品質」的反例。<br>(D) 錯誤：維生素 E 缺乏母豬所生的仔豬注射鐵劑也會「注射腿水腫變色」（鐵劑注射毒血症），甚至大量死亡；但那是鐵中毒，不會有皮下氣體與大型 G+ 桿菌。這兩者要靠這兩點區分。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week09_細菌性疾病III.html#section-histo">第 9 週・細菌性疾病III</a></p></details>
+</div>
+<div class="quiz-item" id="q-B05"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B05</strong>　去勢後約一週，數頭仔豬耳朵豎直、四肢僵直、受刺激時痙攣。病原的芽孢有什麼特徵？</div>
+  <ul class="quiz-options"><li>(A) 芽孢呈螺旋狀</li><li>(B) 終端芽孢，菌體呈鼓槌狀</li><li>(C) 中央芽孢，菌體呈檸檬狀</li><li>(D) 沒有芽孢</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯誤：沒有這種芽孢。<br>(B) 正確（本題答案）：<em>C. tetani</em> 終端芽孢（drumstick），由去勢、臍帶傷口感染；tetanospasmin 抑制中樞抑制性神經元。<br>(C) 錯誤：檸檬狀芽孢是 <em>C. chauvoei</em>。<br>(D) 錯誤：梭菌都會產芽孢。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week09_細菌性疾病III.html#section-neuro">第 9 週・細菌性疾病III</a></p></details>
+</div>
+<div class="quiz-item" id="q-B06"><span class="quiz-type quiz-type-mcq">單選，問「否定」</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B06</strong>　有關鉤端螺旋體病對人的影響，下列何者<strong>錯誤</strong>？</div>
+  <ul class="quiz-options"><li>(A) 人主要因吃未煮熟的豬肉而感染</li><li>(B) 屬職業性人畜共通病，養豬、屠宰人員風險高</li><li>(C) 人主要經黏膜或皮膚傷口接觸感染豬的尿液而感染</li><li>(D) 嚴重時出現黃疸、腎衰竭（Weil's disease）</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 錯誤（本題答案）：吃未熟豬肉是弓蟲、耶氏菌的途徑；鉤端是接觸尿液。<br>(B) 正確。<br>(C) 正確。<br>(D) 正確：5–10% 病人出現黃疸腎衰竭。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week09_細菌性疾病III.html#section-lepto">第 9 週・細菌性疾病III</a></p></details>
+</div>
+<div class="quiz-item" id="q-B07"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B07</strong>　比較豬赤痢與增生性腸病，下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 增生性腸病的血便是鮮紅混大量黏液</li><li>(B) 兩者病變都只在大腸</li><li>(C) 兩者病原都可以用一般培養基輕易培養</li><li>(D) 兩者都不是人畜共通病</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A) 錯誤：PHE 是黑色血便（迴腸出血）；鮮紅混黏液是豬赤痢。<br>(B) 錯誤：增生性腸病以迴腸末端為主（加近端結腸），豬赤痢才只在大腸。<br>(C) 錯誤：<em>Lawsonia</em> 絕對細胞內寄生，不能用一般培養基；<em>Brachyspira</em> 要厭氧培養。<br>(D) 正確（本題答案）：兩者都是國考愛考的「不是人畜共通」。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week09_細菌性疾病III.html#section-sd">第 9 週・細菌性疾病III</a></p></details>
+</div>
+<div class="quiz-item" id="q-B08"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B08</strong>　下列哪一種梭菌病，豬的抵抗力很高、很少發生？</div>
+  <ul class="quiz-options"><li>(A) 惡性水腫</li><li>(B) 破傷風</li><li>(C) 肉毒中毒（botulism）</li><li>(D) <em>C. perfringens</em> type C 腸炎</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A) 錯誤：傷口後 24 小時內死亡，仍會發生。<br>(B) 錯誤：去勢、臍帶傷口常見。<br>(C) 正確（本題答案）：講義寫豬對肉毒抵抗力很高。<br>(D) 錯誤：新生仔豬重要疾病。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week09_細菌性疾病III.html#section-neuro">第 9 週・細菌性疾病III</a></p></details>
+</div>
+<div class="quiz-item" id="q-B09"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B09</strong>　要在組織切片中證實增生性腸病，最常用的方法是？</div>
+  <ul class="quiz-options"><li>(A) 血液瓊脂培養看 β 溶血</li><li>(B) 鍍銀染色或免疫染色，看到上皮細胞質內的彎曲菌</li><li>(C) 革蘭氏染色看到大型 G+ 桿菌</li><li>(D) Ziehl-Neelsen 抗酸染色</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯誤：<em>Lawsonia</em> 不能在血液瓊脂生長；β 溶血是豬赤痢。<br>(B) 正確（本題答案）：增生的腺窩上皮（可達 5–10 層以上）細胞質內有大量菌。<br>(C) 錯誤：大型 G+ 桿菌是梭菌。<br>(D) 錯誤：抗酸染色用於結核等分枝桿菌。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week10_細菌性疾病IV.html#section-pelesion">第 10 週・細菌性疾病IV</a></p></details>
+</div>
+<div class="quiz-item" id="q-B10"><span class="quiz-type quiz-type-mcq">單選，問「否定」</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B10</strong>　有關增生性腸病的治療與預防，下列何者<strong>錯誤</strong>？</div>
+  <ul class="quiz-options"><li>(A) 因為是細胞內菌，任何抗生素都無效，只能淘汰</li><li>(B) 可用 tiamulin 120 ppm 或 tylosin 100 ppm（飲水或飼料添加，PO；也可肌肉注射 IM）</li><li>(C) 療程約 14 天</li><li>(D) 有口服活菌疫苗可用</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 錯誤（本題答案）：tiamulin、tylosin 等可進入細胞的藥物有效。<br>(B) 正確（講義劑量）。<br>(C) 正確。<br>(D) 正確：口服單劑減毒活菌疫苗。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week10_細菌性疾病IV.html#section-petx">第 10 週・細菌性疾病IV</a></p></details>
+</div>
+<div class="quiz-item" id="q-B11"><span class="quiz-type quiz-type-mcq">單選，問「否定」</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B11</strong>　下列何者<strong>不是</strong>豬鏈球菌（<em>S. suis</em>）的毒力因子？</div>
+  <ul class="quiz-options"><li>(A) 莢膜多醣</li><li>(B) Suilysin（溶血素）</li><li>(C) Muramidase-released protein（MRP）</li><li>(D) 志賀毒素（Shiga toxin）</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A) 是：有莢膜的菌株毒力強。<br>(B) 是：在細胞膜打洞的溶血素。<br>(C) 是：講義列的毒力因子之一（另有 EF）。<br>(D) 不是（本題答案）：志賀毒素是 STEC（例如水腫病菌株、O157:H7）的毒素。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week10_細菌性疾病IV.html#section-strepcl">第 10 週・細菌性疾病IV</a></p></details>
+</div>
+<div class="quiz-item" id="q-B12"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B12</strong>　有關豬與彎曲桿菌（<em>Campylobacter</em>）的關係，下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 只感染豬，不感染人</li><li>(B) 主要經蚊子傳播</li><li>(C) 豬腸道常帶 <em>C. coli</em>，是人類食媒感染的潛在來源</li><li>(D) 是造成豬急性出血性腸炎的主要病原</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A) 錯誤：是人類最常見的食因性病原之一。<br>(B) 錯誤：食媒。<br>(C) 正確（本題答案）：豬多為常在菌；國考 113-2 #10，豬隻或豬屠體上最常分離到的是 <em>C. coli</em>。<br>(D) 錯誤：在豬是常在菌，重要性在於人的食媒感染。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week10_細菌性疾病IV.html#section-campy">第 10 週・細菌性疾病IV</a></p></details>
+</div>
+<div class="quiz-item" id="q-B13"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B13</strong>　2–20 日齡仔豬水樣到乳脂狀下痢，切片見 G+ 球菌黏附在小腸絨毛上。最可能的病原是？</div>
+  <ul class="quiz-options"><li>(A) <em>Klebsiella pneumoniae</em></li><li>(B) 腸球菌（<em>Enterococcus</em>）</li><li>(C) <em>Streptococcus suis</em></li><li>(D) <em>Staphylococcus hyicus</em></li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯誤：克雷伯菌是 G(-) 桿菌。<br>(B) 正確（本題答案）。<br>(C) 錯誤：<em>S. suis</em> 造成腦膜炎、關節炎，不是黏附絨毛的下痢。<br>(D) 錯誤：<em>S. hyicus</em> 是滲出性表皮炎（油膩豬病）。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week10_細菌性疾病IV.html#section-enterokleb">第 10 週・細菌性疾病IV</a></p></details>
+</div>
+<div class="quiz-item" id="q-B14"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B14</strong>　下列哪一群人感染豬鏈球菌的風險最高？</div>
+  <ul class="quiz-options"><li>(A) 養豬、屠宰、肉販與獸醫人員</li><li>(B) 一般吃熟豬肉的消費者</li><li>(C) 飼養貓的家庭</li><li>(D) 游泳池救生員</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 正確（本題答案）：經皮膚小傷口接觸病豬或生豬肉感染。<br>(B) 錯誤：煮熟可殺菌。<br>(C) 錯誤：貓和弓蟲有關。<br>(D) 錯誤：和接觸疫水有關的是鉤端，不是鏈球菌。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week10_細菌性疾病IV.html#section-strep">第 10 週・細菌性疾病IV</a></p></details>
+</div>
+<div class="quiz-item" id="q-B15"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B15</strong>　有關教槽料（creep feed）的敘述，下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 目的是取代母乳，讓仔豬盡早停止吸奶</li><li>(B) 一次放滿整個飼槽最省工</li><li>(C) 離乳後才開始給</li><li>(D) 約 7–10 日齡開始，薄薄一層、少量多次</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A) 錯誤：教槽料期間仍在吃奶。<br>(B) 錯誤：要保持新鮮、少量多次。<br>(C) 錯誤：離乳後給的是離乳料（starter diet）。<br>(D) 正確（本題答案）：目的是讓仔豬熟悉固體飼料、腸道提早適應。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week11_豬隻生產醫學.html#section-suckling">第 11 週・豬隻生產醫學</a></p></details>
+</div>
+<div class="quiz-item" id="q-B16"><span class="quiz-type quiz-type-mcq">單選，問「否定」</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B16</strong>　講義把離乳的壓力分成四類。下列何者<strong>不是</strong>其中之一？</div>
+  <ul class="quiz-options"><li>(A) 社會（和母豬分離、和非同窩仔豬混群）</li><li>(B) 物理（運輸、新的餵食飲水系統）</li><li>(C) 遺傳（品種改變）</li><li>(D) 營養（液態乳換成乾燥固體飼料）</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A) 是。<br>(B) 是。另一類是環境（溫度、飼養系統）。<br>(C) 不是（本題答案）。<br>(D) 是。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week11_豬隻生產醫學.html#section-weaning">第 11 週・豬隻生產醫學</a></p></details>
+</div>
+<div class="quiz-item" id="q-B17"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B17</strong>　離乳後，仔豬的代謝能（ME）攝取多久才能滿足維持需要、多久才恢復到離乳前的攝取量？</div>
+  <ul class="quiz-options"><li>(A) 第 1 天；第 3 天</li><li>(B) 第 3–5 天；第 10–14 天</li><li>(C) 第 10 天；第 28 天</li><li>(D) 第 21 天；第 56 天</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯誤。<br>(B) 正確（本題答案）：離乳後一週只有離乳前 ME 攝取的 60–70%，這段生長虧損就是 postweaning growth check。<br>(C) 錯誤。<br>(D) 錯誤。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week11_豬隻生產醫學.html#section-weaning">第 11 週・豬隻生產醫學</a></p></details>
+</div>
+<div class="quiz-item" id="q-B18"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B18</strong>　有關肥育豬的有效溫度，下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 風速 0.3 m/s 約相當於有效溫度下降 1°C</li><li>(B) 冷濕地面約相當於有效溫度上升 7–10°C</li><li>(C) 低於舒適區時豬的採食量會下降</li><li>(D) 每公斤脂肪需要的能量約是瘦肉的一半</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 正確（本題答案）。<br>(B) 錯誤：冷濕地面相當於<strong>下降</strong> 7–10°C。<br>(C) 錯誤：低於舒適區每 1°C 要多吃飼料來產熱。<br>(D) 錯誤：脂肪需要的能量是瘦肉的 3 倍。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week11_豬隻生產醫學.html#section-finisher">第 11 週・豬隻生產醫學</a></p></details>
+</div>
+<div class="quiz-item" id="q-B19"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B19</strong>　母豬乳頭不夠、需要寄養仔豬時，最重要的原則是？</div>
+  <ul class="quiz-options"><li>(A) 出生後立刻寄養，不必吃初乳</li><li>(B) 只寄養最弱小的仔豬，越晚越好</li><li>(C) 寄養時把不同日齡差很多的仔豬併在一起</li><li>(D) 先讓仔豬吃到自己母豬的初乳，再寄養</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A) 錯誤：錯過初乳吸收時限，仔豬沒有母源抗體。<br>(B) 錯誤：講義沒有「越晚越好」；寄養後仔豬數不要超過母豬有功能的乳頭數。<br>(C) 錯誤：講義寫體型要適當配對，盡量在同一產房、同一批次內調整，並盡量只寄養一次。<br>(D) 正確（本題答案）：先確保初乳（被動免疫）再寄養（講義 p.8–9）。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week11_豬隻生產醫學.html#section-suckling">第 11 週・豬隻生產醫學</a></p></details>
+</div>
+<div class="quiz-item" id="q-B20"><span class="quiz-type quiz-type-mcq">單選，問「否定」</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B20</strong>　有關維生素 E／硒缺乏，下列何者<strong>錯誤</strong>？</div>
+  <ul class="quiz-options"><li>(A) 可造成食因性肝病與白肌病</li><li>(B) 缺乏的仔豬對 iron dextran 中毒特別敏感</li><li>(C) 典型病變是新生仔豬無毛、甲狀腺腫</li><li>(D) 桑葚心多見於 2–16 週齡，常以猝死表現</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A) 正確：三個症候群。<br>(B) 正確。<br>(C) 錯誤（本題答案）：這是碘缺乏。<br>(D) 正確。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week14_營養與其他原因疾病.html#section-vite">第 14 週・營養與其他原因疾病</a></p></details>
+</div>
+<div class="quiz-item" id="q-B21"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B21</strong>　新生仔豬無毛、皮膚黏液水腫、甲狀腺腫大，最可能是母豬懷孕期缺乏？</div>
+  <ul class="quiz-options"><li>(A) 硒</li><li>(B) 碘</li><li>(C) 鐵</li><li>(D) 鋅</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯誤：缺硒是桑葚心、白肌病。<br>(B) 正確（本題答案）。<br>(C) 錯誤：缺鐵是仔豬貧血（小球性低染色性）。<br>(D) 錯誤：缺鋅是角化不全。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week14_營養與其他原因疾病.html#section-minerals">第 14 週・營養與其他原因疾病</a></p></details>
+</div>
+<div class="quiz-item" id="q-B22"><span class="quiz-type quiz-type-mcq">單選，問「否定」</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B22</strong>　下列維生素缺乏與表現的配對，何者<strong>錯誤</strong>？</div>
+  <ul class="quiz-options"><li>(A) 維生素 K－角化不全</li><li>(B) 泛酸－鵝步（goose stepping）</li><li>(C) Biotin－蹄壁出血、龜裂</li><li>(D) 維生素 B2－新生仔豬前肢皮下水腫</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 錯誤（本題答案）：Vit K 缺乏是皮下出血、血腫；角化不全是鋅。<br>(B) 正確。<br>(C) 正確（但外傷也會造成蹄部出血）。<br>(D) 正確。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week14_營養與其他原因疾病.html#section-othervit">第 14 週・營養與其他原因疾病</a></p></details>
+</div>
+<div class="quiz-item" id="q-B23"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B23</strong>　有關母豬咬仔（savaging）的敘述，下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 多見於第五胎以上的老母豬</li><li>(B) 提供稻草做窩會增加咬仔</li><li>(C) 咬仔與壓死只佔離乳前損失的極小部分</li><li>(D) 較常見於初產母豬，常只攻擊第一頭出生的仔豬</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A) 錯誤。<br>(B) 錯誤：稻草、麻布完成產窩可降低離乳前死亡。<br>(C) 錯誤：咬仔與壓死可佔離乳前損失的三分之一。<br>(D) 正確（本題答案）：疼痛與恐懼是原因之一；可按摩乳房、鎮靜，分娩完成前先把仔豬分開。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week14_營養與其他原因疾病.html#section-maternal">第 14 週・營養與其他原因疾病</a></p></details>
+</div>
+<div class="quiz-item" id="q-B24"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B24</strong>　有關豬胃食道部潰瘍的致病機制，下列敘述何者正確？</div>
+  <ul class="quiz-options"><li>(A) 上皮會萎縮變薄，最後只剩一層</li><li>(B) 主要原因是 <em>Helicobacter</em> 單獨感染</li><li>(C) 飼料太細 → 胃內容物變稀、排空快 → 胃近端與遠端之間的 pH 梯度消失</li><li>(D) 主要發生在胃底腺區</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A) 錯誤：上皮從 1–20 層增生到 60–80 層以上並角化，細胞不成熟、緊密連接破壞。<br>(B) 錯誤：<em>Helicobacter</em> 只是危險因子表中「其他」的一項。<br>(C) 正確（本題答案）：食道部暴露在胃酸中。<br>(D) 錯誤：胃食道部是食道開口周圍的無腺區；腺胃區糜爛多伴隨全身性疾病。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week14_營養與其他原因疾病.html#section-ulcer">第 14 週・營養與其他原因疾病</a></p></details>
+</div>
+<div class="quiz-item" id="q-B25"><span class="quiz-type quiz-type-mcq">單選，問「否定」</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B25</strong>　有關豬蛔蟲（<em>Ascaris suum</em>）的敘述，下列何者<strong>錯誤</strong>？</div>
+  <ul class="quiz-options"><li>(A) 蟲卵在環境中可存活約 15 年</li><li>(B) 成蟲寄生在肝臟膽管內產卵</li><li>(C) 幼蟲經肝、肺移行後吞回小腸</li><li>(D) 肝臟留下乳斑（milk spots）</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 正確。<br>(B) 錯誤（本題答案）：成蟲在小腸，40–53 天開始產卵、隨糞排出；偶爾跑進膽管造成阻塞與黃疸，但不是正常寄生部位。<br>(C) 正確。<br>(D) 正確：屠宰時常判廢棄。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week15_寄生蟲黴菌與黴菌毒素.html#section-ascaris">第 15 週・寄生蟲黴菌與黴菌毒素</a></p></details>
+</div>
+<div class="quiz-item" id="q-B26"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B26</strong>　在哺乳仔豬小腸黏膜抹片看到<strong>成對並排</strong>的第一型裂殖子，最可能是？</div>
+  <ul class="quiz-options"><li>(A) <em>Cystoisospora suis</em></li><li>(B) <em>Eimeria</em> spp.</li><li>(C) <em>Toxoplasma gondii</em></li><li>(D) <em>Lawsonia intracellularis</em></li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 正確（本題答案）：第一型裂殖體各產生 2 個並排（side-by-side）的裂殖子，可和 <em>Eimeria</em> 區分。<br>(B) 錯誤：豬的 <em>Eimeria</em> 少見，也沒有這個特徵。<br>(C) 錯誤：弓蟲在組織中是新月形速殖體。<br>(D) 錯誤：<em>Lawsonia</em> 是細菌。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week15_寄生蟲黴菌與黴菌毒素.html#section-cocci">第 15 週・寄生蟲黴菌與黴菌毒素</a></p></details>
+</div>
+<div class="quiz-item" id="q-B27"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B27</strong>　有關豬疥癬的診斷與控制，下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 主要經空氣傳播</li><li>(B) 控制計畫應以保育豬為主</li><li>(C) 疥癬蟎寄生在真皮層</li><li>(D) 在耳內側角化區刮皮，加 10% KOH 鏡檢</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A) 錯誤：直接接觸傳播（冬天擠在一起取暖、夏天擠在陰涼處）。<br>(B) 錯誤：要聚焦種豬群，嚴重感染的種豬淘汰。<br>(C) 錯誤：寄生在表皮，吃角質層、顆粒層、棘細胞層。<br>(D) 正確（本題答案）：也可放在深色紙上用肉眼看。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week15_寄生蟲黴菌與黴菌毒素.html#section-mange">第 15 週・寄生蟲黴菌與黴菌毒素</a></p></details>
+</div>
+<div class="quiz-item" id="q-B28"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B28</strong>　豬最常見的皮膚黴菌（錢癬）病原是？</div>
+  <ul class="quiz-options"><li>(A) <em>Candida albicans</em></li><li>(B) <em>Aspergillus flavus</em></li><li>(C) <em>Microsporum nanum</em></li><li>(D) <em>Trichophyton mentagrophytes</em></li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A) 錯誤：念珠菌是酵母菌，造成皮膚與胃食道部斑塊。<br>(B) 錯誤：產生黃麴毒素，不是錢癬。<br>(C) 正確（本題答案）：圓形、界線分明的斑。<br>(D) 錯誤：次常見，偏棕色乾裂病灶（共筆註明這題選它「其實也可以」，但最常見是 <em>M. nanum</em>）。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week15_寄生蟲黴菌與黴菌毒素.html#section-fungal">第 15 週・寄生蟲黴菌與黴菌毒素</a></p></details>
+</div>
+<div class="quiz-item" id="q-B29"><span class="quiz-type quiz-type-mcq">單選，問「否定」</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B29</strong>　有關 deoxynivalenol（DON，嘔吐毒素）對豬的影響，下列何者<strong>錯誤</strong>？</div>
+  <ul class="quiz-options"><li>(A) 較高劑量會嘔吐、生長下降</li><li>(B) 典型表現是神經症狀</li><li>(C) 豬是對 DON 最敏感的動物之一</li><li>(D) 主要造成採食減少或拒食</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 正確。<br>(B) 錯誤（本題答案）：國考 108-1 #8，神經症狀不是豬 DON 中毒的特徵。<br>(C) 正確。<br>(D) 正確。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week15_寄生蟲黴菌與黴菌毒素.html#section-ergot">第 15 週・寄生蟲黴菌與黴菌毒素</a></p></details>
+</div>
+<div class="quiz-item" id="q-B30"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">2 分</span>
+  <div class="quiz-q"><strong>B30</strong>　母豬吃到含麥角（<em>Claviceps purpurea</em>）的穀物，最可能出現下列哪一組表現？</div>
+  <ul class="quiz-options"><li>(A) 尾、耳、蹄壞疽，以及分娩後無乳</li><li>(B) 外陰紅腫、陰道脫出</li><li>(C) 肝壞死、膽管增生</li><li>(D) 嘔吐、拒食</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 正確（本題答案）：麥角生物鹼使血管收縮 → 肢端壞疽；抑制泌乳素 → 無乳。<br>(B) 錯誤：這是 zearalenone。<br>(C) 錯誤：這是黃麴毒素。<br>(D) 錯誤：這是 DON。</p><p class="quiz-explain mq-ref">對應筆記：<a href="week15_寄生蟲黴菌與黴菌毒素.html#section-ergot">第 15 週・寄生蟲黴菌與黴菌毒素</a></p></details>
+</div>
+      <footer class="note-footer">題目為整理者依本學期講義與本站筆記自編的模擬題，不是考古題；考試範圍與答案以老師上課為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-bessay">
+      <div class="section-head"><div class="section-num">5</div><h2>模擬卷 B：問答 4 題</h2></div>
+      <p class="section-desc">每題 10 分，共 40 分，手寫。</p>
+<div class="toolbar mq-toolbar"><button type="button" onclick="mqToggle(this.closest('.section'),true)">本節全部顯示答案</button><button type="button" onclick="mqToggle(this.closest('.section'),false)">本節全部收起</button></div><div class="quiz-item" id="q-EB1"><span class="quiz-type quiz-type-saq">手寫（問答）</span> <span class="mq-pts">10 分</span> <span class="mq-tag">重考型（108、111 學年都考過）</span>
+  <div class="quiz-q"><strong>EB1</strong>　請說明造成豬隻咬尾（tail biting）的原因、咬尾的後果，以及預防與處理的方法。（10 分）</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">評分重點（共 10 分）</div>
+  <div class="table-wrap"><table class="mq-rubric"><thead><tr><th>分</th><th>得分關鍵</th></tr></thead><tbody><tr><td class="mq-num">4</td><td>原因：本質是缺乏口部刺激（豬本來每天花 7 小時拱土）；誘因為擁擠、通風不良、飼料或飲水供應中斷、飼糧品質差、沒有稻草、品種、嗆鼻味與粉塵；被咬的尾巴搖動與血會吸引更多啃咬，使咬尾升級</td></tr><tr><td class="mq-num">2</td><td>後果：躁動、生長差；尾巴膿瘍 → 膿血症 → 腎肺膿瘍、椎體骨髓炎、化膿性關節炎、後軀麻痺；屠體廢棄</td></tr><tr><td class="mq-num">4</td><td>預防與處理：環境豐富化（玉米穗、土壤、可咀嚼物）；改善通風、溫度、飼養空間、飼槽與飲水設備；受傷的豬移出欄外、找出咬尾的豬分開；斷尾是業界常見做法但不是首選，歐盟不得例行斷尾、台灣友善飼養指南原則上不剪尾</td></tr></tbody></table></div>
+  <p class="quiz-explain mq-ref">對應筆記：<a href="week14_營養與其他原因疾病.html#section-tailbite">第 14 週咬尾</a>、<a href="week11_豬隻生產醫學.html#section-biosec">第 11 週生物安全</a></p></details>
+</div>
+<div class="quiz-item" id="q-EB2"><span class="quiz-type quiz-type-saq">手寫（問答）</span> <span class="mq-pts">10 分</span> <span class="mq-tag">重考型（111 學年考過）</span>
+  <div class="quiz-q"><strong>EB2</strong>　在豬場的層面，生物安全（biosecurity）須注意哪些事情？請依講義的六大要點，每點寫出至少一項具體做法。（10 分）</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">評分重點（共 10 分）</div>
+  <div class="table-wrap"><table class="mq-rubric"><thead><tr><th>分</th><th>得分關鍵</th></tr></thead><tbody><tr><td class="mq-num">2</td><td>避免病原污染：圍牆；管制鼠鳥貓狗與人車進出；車輛消毒、入口消毒池；豬舍間人員管制、腳踏消毒槽、換雨鞋</td></tr><tr><td class="mq-num">2</td><td>注重醫療品質：藥品室與醫療設備清潔；疫苗依規定使用與保存；注射衛生（反例：鐵劑注射後 type A 肌壞死）</td></tr><tr><td class="mq-num">2</td><td>注重現場操作衛生：去勢、剪尾、剪齒、剪耳號、打耳標時消毒並避開大血管；友善飼養原則上不剪齒、不剪尾</td></tr><tr><td class="mq-num">1</td><td>使用安全設備：分娩欄墊被、趕豬板；欄舍走道無銳角、地面無破損且不過滑</td></tr><tr><td class="mq-num">2</td><td>注意環境清潔：無嗆鼻臭味與氨味；水溝清潔、控制蚊蠅（蒼蠅可機械性傳播沙門氏菌）</td></tr><tr><td class="mq-num">1</td><td>注意豬隻健康及設置隔離區：每日巡視體表與動作；病弱豬盡快移到隔離治療區</td></tr></tbody></table></div>
+  <p class="quiz-explain mq-ref">對應筆記：<a href="week11_豬隻生產醫學.html#section-biosec">第 11 週生物安全</a></p></details>
+</div>
+<div class="quiz-item" id="q-EB3"><span class="quiz-type quiz-type-saq">手寫（問答）</span> <span class="mq-pts">10 分</span> <span class="mq-tag">重考型（108 學年考過 5 分）</span>
+  <div class="quiz-q"><strong>EB3</strong>　請說明豬黴漿菌肺炎（Mycoplasmal Pneumonia of Swine, MPS）的特性（5 分），並說明為什麼 penicillin 類抗生素對它無效、以及控制的重點（5 分）。（10 分）</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">評分重點（共 10 分）</div>
+  <div class="table-wrap"><table class="mq-rubric"><thead><tr><th>分</th><th>得分關鍵</th></tr></thead><tbody><tr><td class="mq-num">5</td><td>特性（每點約 1 分，寫到五點即滿分）：慢性呼吸道病；經空氣散播；所有年齡都可感染；感染率高（30–90%）、死亡率低；降低生長速度與換肉率；破壞呼吸道纖毛上皮 → 容易二次感染（合併他菌＝地方性肺炎）；病變在肺前腹側，支氣管周圍淋巴濾泡增生</td></tr><tr><td class="mq-num">3</td><td>Penicillin 無效：病原沒有細胞壁，β-lactam（penicillin、cephalosporin）的作用目標是細胞壁合成，所以完全沒有感受性</td></tr><tr><td class="mq-num">2</td><td>控制：改善環境與通風、減少擁擠與粉塵；疫苗；全進全出等飼養管理</td></tr></tbody></table></div>
+  <p class="quiz-explain mq-ref">對應筆記：<a href="week09_細菌性疾病III.html#section-mps">第 9 週 MPS</a>、<a href="week09_細菌性疾病III.html#section-myco">第 9 週黴漿菌是什麼</a></p></details>
+</div>
+<div class="quiz-item" id="q-EB4"><span class="quiz-type quiz-type-saq">手寫（問答）</span> <span class="mq-pts">10 分</span> <span class="mq-tag">新題（推測）</span>
+  <div class="quiz-q"><strong>EB4</strong>　某種豬場母豬流產、死產與弱仔增加，流產胎兒肝臟有壞死灶。若懷疑鉤端螺旋體病（leptospirosis），請說明傳播途徑、診斷方法、治療與預防，以及對場內工作人員的公共衛生意義。（10 分）</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">評分重點（共 10 分）</div>
+  <div class="table-wrap"><table class="mq-rubric"><thead><tr><th>分</th><th>得分關鍵</th></tr></thead><tbody><tr><td class="mq-num">3</td><td>傳播：菌住在腎臟與生殖道，經尿液排出；豬是 Pomona（及 Australis）血清群的維持宿主；引進帶菌種豬、接觸汙染環境與水、老鼠等保毒動物</td></tr><tr><td class="mq-num">2</td><td>診斷：血清學顯微凝集試驗（MAT）、暗視野鏡檢；病變如腎白斑（間質性腎炎）、胎兒肝壞死</td></tr><tr><td class="mq-num">3</td><td>治療與預防：streptomycin 25 mg/kg（講義未寫途徑）；疫苗；沒有疫苗時飼料每噸加 CTC 或 OTC 600–800 g；滅鼠、隔離保毒動物、做好生物安全</td></tr><tr><td class="mq-num">2</td><td>公共衛生：職業性人畜共通病（養豬、屠宰人員）；經黏膜或皮膚傷口接觸感染豬尿；發燒、結膜充血、肌痛，重症黃疸腎衰竭（Weil's disease）；處理流產物與尿液要戴手套護目（補充）</td></tr></tbody></table></div>
+  <p class="quiz-explain mq-ref">對應筆記：<a href="week09_細菌性疾病III.html#section-lepto">第 9 週鉤端螺旋體病</a></p></details>
+</div>
+      <footer class="note-footer">題目為整理者依本學期講義與本站筆記自編的模擬題，不是考古題；考試範圍與答案以老師上課為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-map">
+      <div class="section-head"><div class="section-num">6</div><h2>題號與筆記對照</h2></div>
+      
+<h3>依講義找題</h3>
+<div class="table-wrap"><table><thead><tr><th>講義</th><th>題數</th><th>題號</th></tr></thead><tbody><tr><td><a href="week09_細菌性疾病III.html">第 9 週・細菌性疾病III</a></td><td class="mq-num">19</td><td><a href="#q-A01">A01</a>、<a href="#q-A02">A02</a>、<a href="#q-A03">A03</a>、<a href="#q-A04">A04</a>、<a href="#q-A05">A05</a>、<a href="#q-A06">A06</a>、<a href="#q-A07">A07</a>、<a href="#q-A08">A08</a>、<a href="#q-B01">B01</a>、<a href="#q-B02">B02</a>、<a href="#q-B03">B03</a>、<a href="#q-B04">B04</a>、<a href="#q-B05">B05</a>、<a href="#q-B06">B06</a>、<a href="#q-B07">B07</a>、<a href="#q-B08">B08</a>、<a href="#q-EA4">EA4</a>、<a href="#q-EB3">EB3</a>、<a href="#q-EB4">EB4</a></td></tr><tr><td><a href="week10_細菌性疾病IV.html">第 10 週・細菌性疾病IV</a></td><td class="mq-num">13</td><td><a href="#q-A09">A09</a>、<a href="#q-A10">A10</a>、<a href="#q-A11">A11</a>、<a href="#q-A12">A12</a>、<a href="#q-A13">A13</a>、<a href="#q-A14">A14</a>、<a href="#q-B09">B09</a>、<a href="#q-B10">B10</a>、<a href="#q-B11">B11</a>、<a href="#q-B12">B12</a>、<a href="#q-B13">B13</a>、<a href="#q-B14">B14</a>、<a href="#q-EA4">EA4</a></td></tr><tr><td><a href="week11_豬隻生產醫學.html">第 11 週・豬隻生產醫學</a></td><td class="mq-num">13</td><td><a href="#q-A15">A15</a>、<a href="#q-A16">A16</a>、<a href="#q-A17">A17</a>、<a href="#q-A18">A18</a>、<a href="#q-A19">A19</a>、<a href="#q-B15">B15</a>、<a href="#q-B16">B16</a>、<a href="#q-B17">B17</a>、<a href="#q-B18">B18</a>、<a href="#q-B19">B19</a>、<a href="#q-EA3">EA3</a>、<a href="#q-EB1">EB1</a>、<a href="#q-EB2">EB2</a></td></tr><tr><td><a href="week14_營養與其他原因疾病.html">第 14 週・營養與其他原因疾病</a></td><td class="mq-num">12</td><td><a href="#q-A20">A20</a>、<a href="#q-A21">A21</a>、<a href="#q-A22">A22</a>、<a href="#q-A23">A23</a>、<a href="#q-A24">A24</a>、<a href="#q-B20">B20</a>、<a href="#q-B21">B21</a>、<a href="#q-B22">B22</a>、<a href="#q-B23">B23</a>、<a href="#q-B24">B24</a>、<a href="#q-EA1">EA1</a>、<a href="#q-EB1">EB1</a></td></tr><tr><td><a href="week15_寄生蟲黴菌與黴菌毒素.html">第 15 週・寄生蟲黴菌與黴菌毒素</a></td><td class="mq-num">13</td><td><a href="#q-A25">A25</a>、<a href="#q-A26">A26</a>、<a href="#q-A27">A27</a>、<a href="#q-A28">A28</a>、<a href="#q-A29">A29</a>、<a href="#q-A30">A30</a>、<a href="#q-B25">B25</a>、<a href="#q-B26">B26</a>、<a href="#q-B27">B27</a>、<a href="#q-B28">B28</a>、<a href="#q-B29">B29</a>、<a href="#q-B30">B30</a>、<a href="#q-EA2">EA2</a></td></tr></tbody></table></div>
+<h3>全部題號</h3>
+<div class="table-wrap"><table><thead><tr><th>題號</th><th>題型</th><th>對應筆記</th></tr></thead><tbody><tr><td><a href="#q-A01">A01</a></td><td>單選</td><td><a href="week09_細菌性疾病III.html#section-mps">第 9 週・細菌性疾病III</a></td></tr><tr><td><a href="#q-A02">A02</a></td><td>單選</td><td><a href="week09_細菌性疾病III.html#section-mycoother">第 9 週・細菌性疾病III</a></td></tr><tr><td><a href="#q-A03">A03</a></td><td>單選</td><td><a href="week09_細菌性疾病III.html#section-cpc">第 9 週・細菌性疾病III</a></td></tr><tr><td><a href="#q-A04">A04</a></td><td>單選</td><td><a href="week09_細菌性疾病III.html#section-clos">第 9 週・細菌性疾病III</a></td></tr><tr><td><a href="#q-A05">A05</a></td><td>單選</td><td><a href="week09_細菌性疾病III.html#section-histo">第 9 週・細菌性疾病III</a></td></tr><tr><td><a href="#q-A06">A06</a></td><td>單選</td><td><a href="week09_細菌性疾病III.html#section-lepto">第 9 週・細菌性疾病III</a></td></tr><tr><td><a href="#q-A07">A07</a></td><td>單選</td><td><a href="week09_細菌性疾病III.html#section-sd">第 9 週・細菌性疾病III</a></td></tr><tr><td><a href="#q-A08">A08</a></td><td>單選</td><td><a href="week09_細菌性疾病III.html#section-cpa">第 9 週・細菌性疾病III</a></td></tr><tr><td><a href="#q-A09">A09</a></td><td>單選</td><td><a href="week10_細菌性疾病IV.html#section-pe">第 10 週・細菌性疾病IV</a></td></tr><tr><td><a href="#q-A10">A10</a></td><td>單選</td><td><a href="week10_細菌性疾病IV.html#section-pelesion">第 10 週・細菌性疾病IV</a></td></tr><tr><td><a href="#q-A11">A11</a></td><td>單選</td><td><a href="week10_細菌性疾病IV.html#section-strep">第 10 週・細菌性疾病IV</a></td></tr><tr><td><a href="#q-A12">A12</a></td><td>單選</td><td><a href="week10_細菌性疾病IV.html#section-asuis">第 10 週・細菌性疾病IV</a></td></tr><tr><td><a href="#q-A13">A13</a></td><td>單選</td><td><a href="week10_細菌性疾病IV.html#section-yersinia">第 10 週・細菌性疾病IV</a></td></tr><tr><td><a href="#q-A14">A14</a></td><td>單選</td><td><a href="week10_細菌性疾病IV.html#section-melio">第 10 週・細菌性疾病IV</a></td></tr><tr><td><a href="#q-A15">A15</a></td><td>單選</td><td><a href="week11_豬隻生產醫學.html#section-intro">第 11 週・豬隻生產醫學</a></td></tr><tr><td><a href="#q-A16">A16</a></td><td>單選</td><td><a href="week11_豬隻生產醫學.html#section-suckling">第 11 週・豬隻生產醫學</a></td></tr><tr><td><a href="#q-A17">A17</a></td><td>單選</td><td><a href="week11_豬隻生產醫學.html#section-weaning">第 11 週・豬隻生產醫學</a></td></tr><tr><td><a href="#q-A18">A18</a></td><td>單選</td><td><a href="week11_豬隻生產醫學.html#section-env">第 11 週・豬隻生產醫學</a></td></tr><tr><td><a href="#q-A19">A19</a></td><td>單選</td><td><a href="week11_豬隻生產醫學.html#section-biosec">第 11 週・豬隻生產醫學</a></td></tr><tr><td><a href="#q-A20">A20</a></td><td>單選</td><td><a href="week14_營養與其他原因疾病.html#section-ulcer">第 14 週・營養與其他原因疾病</a></td></tr><tr><td><a href="#q-A21">A21</a></td><td>單選</td><td><a href="week14_營養與其他原因疾病.html#section-tailbite">第 14 週・營養與其他原因疾病</a></td></tr><tr><td><a href="#q-A22">A22</a></td><td>單選</td><td><a href="week14_營養與其他原因疾病.html#section-minerals">第 14 週・營養與其他原因疾病</a></td></tr><tr><td><a href="#q-A23">A23</a></td><td>單選</td><td><a href="week14_營養與其他原因疾病.html#section-salt">第 14 週・營養與其他原因疾病</a></td></tr><tr><td><a href="#q-A24">A24</a></td><td>單選</td><td><a href="week14_營養與其他原因疾病.html#section-maternal">第 14 週・營養與其他原因疾病</a></td></tr><tr><td><a href="#q-A25">A25</a></td><td>單選</td><td><a href="week15_寄生蟲黴菌與黴菌毒素.html#section-cocci">第 15 週・寄生蟲黴菌與黴菌毒素</a></td></tr><tr><td><a href="#q-A26">A26</a></td><td>單選</td><td><a href="week15_寄生蟲黴菌與黴菌毒素.html#section-toxo">第 15 週・寄生蟲黴菌與黴菌毒素</a></td></tr><tr><td><a href="#q-A27">A27</a></td><td>單選</td><td><a href="week15_寄生蟲黴菌與黴菌毒素.html#section-mange">第 15 週・寄生蟲黴菌與黴菌毒素</a></td></tr><tr><td><a href="#q-A28">A28</a></td><td>單選</td><td><a href="week15_寄生蟲黴菌與黴菌毒素.html#section-kidney">第 15 週・寄生蟲黴菌與黴菌毒素</a></td></tr><tr><td><a href="#q-A29">A29</a></td><td>單選</td><td><a href="week15_寄生蟲黴菌與黴菌毒素.html#section-zea">第 15 週・寄生蟲黴菌與黴菌毒素</a></td></tr><tr><td><a href="#q-A30">A30</a></td><td>單選</td><td><a href="week15_寄生蟲黴菌與黴菌毒素.html#section-myco">第 15 週・寄生蟲黴菌與黴菌毒素</a></td></tr><tr><td><a href="#q-B01">B01</a></td><td>單選</td><td><a href="week09_細菌性疾病III.html#section-mycoother">第 9 週・細菌性疾病III</a></td></tr><tr><td><a href="#q-B02">B02</a></td><td>單選</td><td><a href="week09_細菌性疾病III.html#section-mycoother">第 9 週・細菌性疾病III</a></td></tr><tr><td><a href="#q-B03">B03</a></td><td>單選</td><td><a href="week09_細菌性疾病III.html#section-mps">第 9 週・細菌性疾病III</a></td></tr><tr><td><a href="#q-B04">B04</a></td><td>單選</td><td><a href="week09_細菌性疾病III.html#section-histo">第 9 週・細菌性疾病III</a></td></tr><tr><td><a href="#q-B05">B05</a></td><td>單選</td><td><a href="week09_細菌性疾病III.html#section-neuro">第 9 週・細菌性疾病III</a></td></tr><tr><td><a href="#q-B06">B06</a></td><td>單選</td><td><a href="week09_細菌性疾病III.html#section-lepto">第 9 週・細菌性疾病III</a></td></tr><tr><td><a href="#q-B07">B07</a></td><td>單選</td><td><a href="week09_細菌性疾病III.html#section-sd">第 9 週・細菌性疾病III</a></td></tr><tr><td><a href="#q-B08">B08</a></td><td>單選</td><td><a href="week09_細菌性疾病III.html#section-neuro">第 9 週・細菌性疾病III</a></td></tr><tr><td><a href="#q-B09">B09</a></td><td>單選</td><td><a href="week10_細菌性疾病IV.html#section-pelesion">第 10 週・細菌性疾病IV</a></td></tr><tr><td><a href="#q-B10">B10</a></td><td>單選</td><td><a href="week10_細菌性疾病IV.html#section-petx">第 10 週・細菌性疾病IV</a></td></tr><tr><td><a href="#q-B11">B11</a></td><td>單選</td><td><a href="week10_細菌性疾病IV.html#section-strepcl">第 10 週・細菌性疾病IV</a></td></tr><tr><td><a href="#q-B12">B12</a></td><td>單選</td><td><a href="week10_細菌性疾病IV.html#section-campy">第 10 週・細菌性疾病IV</a></td></tr><tr><td><a href="#q-B13">B13</a></td><td>單選</td><td><a href="week10_細菌性疾病IV.html#section-enterokleb">第 10 週・細菌性疾病IV</a></td></tr><tr><td><a href="#q-B14">B14</a></td><td>單選</td><td><a href="week10_細菌性疾病IV.html#section-strep">第 10 週・細菌性疾病IV</a></td></tr><tr><td><a href="#q-B15">B15</a></td><td>單選</td><td><a href="week11_豬隻生產醫學.html#section-suckling">第 11 週・豬隻生產醫學</a></td></tr><tr><td><a href="#q-B16">B16</a></td><td>單選</td><td><a href="week11_豬隻生產醫學.html#section-weaning">第 11 週・豬隻生產醫學</a></td></tr><tr><td><a href="#q-B17">B17</a></td><td>單選</td><td><a href="week11_豬隻生產醫學.html#section-weaning">第 11 週・豬隻生產醫學</a></td></tr><tr><td><a href="#q-B18">B18</a></td><td>單選</td><td><a href="week11_豬隻生產醫學.html#section-finisher">第 11 週・豬隻生產醫學</a></td></tr><tr><td><a href="#q-B19">B19</a></td><td>單選</td><td><a href="week11_豬隻生產醫學.html#section-suckling">第 11 週・豬隻生產醫學</a></td></tr><tr><td><a href="#q-B20">B20</a></td><td>單選</td><td><a href="week14_營養與其他原因疾病.html#section-vite">第 14 週・營養與其他原因疾病</a></td></tr><tr><td><a href="#q-B21">B21</a></td><td>單選</td><td><a href="week14_營養與其他原因疾病.html#section-minerals">第 14 週・營養與其他原因疾病</a></td></tr><tr><td><a href="#q-B22">B22</a></td><td>單選</td><td><a href="week14_營養與其他原因疾病.html#section-othervit">第 14 週・營養與其他原因疾病</a></td></tr><tr><td><a href="#q-B23">B23</a></td><td>單選</td><td><a href="week14_營養與其他原因疾病.html#section-maternal">第 14 週・營養與其他原因疾病</a></td></tr><tr><td><a href="#q-B24">B24</a></td><td>單選</td><td><a href="week14_營養與其他原因疾病.html#section-ulcer">第 14 週・營養與其他原因疾病</a></td></tr><tr><td><a href="#q-B25">B25</a></td><td>單選</td><td><a href="week15_寄生蟲黴菌與黴菌毒素.html#section-ascaris">第 15 週・寄生蟲黴菌與黴菌毒素</a></td></tr><tr><td><a href="#q-B26">B26</a></td><td>單選</td><td><a href="week15_寄生蟲黴菌與黴菌毒素.html#section-cocci">第 15 週・寄生蟲黴菌與黴菌毒素</a></td></tr><tr><td><a href="#q-B27">B27</a></td><td>單選</td><td><a href="week15_寄生蟲黴菌與黴菌毒素.html#section-mange">第 15 週・寄生蟲黴菌與黴菌毒素</a></td></tr><tr><td><a href="#q-B28">B28</a></td><td>單選</td><td><a href="week15_寄生蟲黴菌與黴菌毒素.html#section-fungal">第 15 週・寄生蟲黴菌與黴菌毒素</a></td></tr><tr><td><a href="#q-B29">B29</a></td><td>單選</td><td><a href="week15_寄生蟲黴菌與黴菌毒素.html#section-ergot">第 15 週・寄生蟲黴菌與黴菌毒素</a></td></tr><tr><td><a href="#q-B30">B30</a></td><td>單選</td><td><a href="week15_寄生蟲黴菌與黴菌毒素.html#section-ergot">第 15 週・寄生蟲黴菌與黴菌毒素</a></td></tr><tr><td><a href="#q-EA1">EA1</a></td><td>問答</td><td><a href="week14_營養與其他原因疾病.html#section-ulcer">第 14 週胃潰瘍</a>、<a href="week14_營養與其他原因疾病.html#section-exam">第 14 週問答骨架</a></td></tr><tr><td><a href="#q-EA2">EA2</a></td><td>問答</td><td><a href="week15_寄生蟲黴菌與黴菌毒素.html#section-cocci">第 15 週球蟲</a>、<a href="week15_寄生蟲黴菌與黴菌毒素.html#section-exam">第 15 週問答骨架</a></td></tr><tr><td><a href="#q-EA3">EA3</a></td><td>問答</td><td><a href="week11_豬隻生產醫學.html#section-weaning">第 11 週離乳</a>、<a href="week11_豬隻生產醫學.html#section-nursery">第 11 週離乳後採食與飲水</a>、<a href="week11_豬隻生產醫學.html#section-suckling">第 11 週教槽料</a></td></tr><tr><td><a href="#q-EA4">EA4</a></td><td>問答</td><td><a href="week09_細菌性疾病III.html#section-sd">第 9 週豬赤痢</a>、<a href="week10_細菌性疾病IV.html#section-pe">第 10 週增生性腸病</a>、<a href="week10_細菌性疾病IV.html#section-pelesion">第 10 週病變</a></td></tr><tr><td><a href="#q-EB1">EB1</a></td><td>問答</td><td><a href="week14_營養與其他原因疾病.html#section-tailbite">第 14 週咬尾</a>、<a href="week11_豬隻生產醫學.html#section-biosec">第 11 週生物安全</a></td></tr><tr><td><a href="#q-EB2">EB2</a></td><td>問答</td><td><a href="week11_豬隻生產醫學.html#section-biosec">第 11 週生物安全</a></td></tr><tr><td><a href="#q-EB3">EB3</a></td><td>問答</td><td><a href="week09_細菌性疾病III.html#section-mps">第 9 週 MPS</a>、<a href="week09_細菌性疾病III.html#section-myco">第 9 週黴漿菌是什麼</a></td></tr><tr><td><a href="#q-EB4">EB4</a></td><td>問答</td><td><a href="week09_細菌性疾病III.html#section-lepto">第 9 週鉤端螺旋體病</a></td></tr></tbody></table></div>
+      <footer class="note-footer">題目為整理者依本學期講義與本站筆記自編的模擬題，不是考古題；考試範圍與答案以老師上課為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  'abstract': '怎麼用這頁',
+  'amcq': '模擬卷 A：單選 30 題',
+  'aessay': '模擬卷 A：問答 4 題',
+  'bmcq': '模擬卷 B：單選 30 題',
+  'bessay': '模擬卷 B：問答 4 題',
+  'map': '題號與筆記對照',
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+
+</script>
+<div id="pdfPanel" aria-label="講義 PDF">
+  <div id="pdfDrag" title="拖曳調整寬度"></div>
+  <div class="pdfbar">
+    <strong id="pdfTitle">講義</strong>
+    <button type="button" id="pdfPrev" title="上一頁">‹</button>
+    <button type="button" id="pdfNext" title="下一頁">›</button>
+    <a id="pdfNewTab" href="#" target="_blank" rel="noopener" title="在新分頁開啟">↗</a>
+    <button type="button" id="pdfClose" title="關閉">✕</button>
+  </div>
+  <iframe id="pdfFrame" title="講義 PDF"></iframe>
+</div>
+<script>
+(function () {
+  var panel = document.getElementById('pdfPanel'), frame = document.getElementById('pdfFrame');
+  var cur = { file: '', page: 1 };
+  function show(file, page) {
+    cur.file = file; cur.page = page;
+    var url = file + '#page=' + page;
+    // 同一份 PDF 只改 #page 時 Safari 不會跳頁，先清空再載入
+    if (frame.dataset.file === file) { frame.src = 'about:blank'; setTimeout(function () { frame.src = url; }, 30); }
+    else { frame.src = url; frame.dataset.file = file; }
+    document.getElementById('pdfTitle').textContent = '講義 p.' + page;
+    document.getElementById('pdfNewTab').href = url;
+    document.body.classList.add('pdf-open');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.pdf-link, a.pdf-open-link');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    var m = a.getAttribute('href').match(/^(.*?)(?:#page=(\d+))?$/);
+    show(m[1], parseInt(m[2] || '1', 10));
+  });
+  document.getElementById('pdfClose').onclick = function () { document.body.classList.remove('pdf-open'); };
+  document.getElementById('pdfPrev').onclick = function () { if (cur.page > 1) show(cur.file, cur.page - 1); };
+  document.getElementById('pdfNext').onclick = function () { show(cur.file, cur.page + 1); };
+  var drag = document.getElementById('pdfDrag');
+  drag.addEventListener('mousedown', function (e) {
+    e.preventDefault(); document.body.classList.add('pdf-dragging');
+    function mv(ev) { var w = Math.min(Math.max(window.innerWidth - ev.clientX, 320), window.innerWidth - 360); document.documentElement.style.setProperty('--pdfw', w + 'px'); }
+    function up() { document.body.classList.remove('pdf-dragging'); removeEventListener('mousemove', mv); removeEventListener('mouseup', up);
+      try { localStorage.setItem('pdfw', getComputedStyle(document.documentElement).getPropertyValue('--pdfw')); } catch (_) {} }
+    addEventListener('mousemove', mv); addEventListener('mouseup', up);
+  });
+  try { var w = localStorage.getItem('pdfw'); if (w) document.documentElement.style.setProperty('--pdfw', w); } catch (_) {}
+})();
+</script>
+
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+
+<script>function mqToggle(sec, open){sec.querySelectorAll("details.quiz-reveal").forEach(d=>{d.open=open;});}</script>
+</body>
+</html>

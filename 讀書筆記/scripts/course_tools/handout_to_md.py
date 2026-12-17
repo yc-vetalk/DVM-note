@@ -26,6 +26,11 @@ for it in items:
             n = re.findall(r'^【看圖補記】.*$', body, re.M)
             if n: notes[int(pg)] = n
     dr = [len(p.get_drawings()) for p in d]
+    # 投影片模板的裝飾圖（同一位置在過半頁面重複出現）不算「含圖」
+    from collections import Counter
+    sig = lambda x: tuple(round(v) for v in x['bbox'])
+    cnt = Counter(s for p in d for s in {sig(x) for x in p.get_image_info()})
+    tpl = {s for s, c in cnt.items() if c > d.page_count / 2}
     base = statistics.median(dr) if dr else 0
     title = re.sub(r'^\d+_', '', md)
     out = [f'# {title}（講義文字擷取）\n',
@@ -38,7 +43,7 @@ for it in items:
         t = re.sub(r'[ \t]+', ' ', t)
         if len(t) < 8: t = '（本頁沒有可擷取的文字）'
         A = p.rect.width * p.rect.height
-        k = sum(1 for x in p.get_image_info() if 0.02 <= abs(pymupdf.Rect(x['bbox']) & p.rect) / A <= 0.95)
+        k = sum(1 for x in p.get_image_info() if sig(x) not in tpl and 0.02 <= abs(pymupdf.Rect(x['bbox']) & p.rect) / A <= 0.95)
         vec = dr[i] - base >= 5
         lines = [t] + notes.get(i + 1, [])
         if k or vec:

@@ -439,3 +439,98 @@ function initSiteNav(containerId, panelId) {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* ── 以下移植自 DVM-note/assets/nav.js（2026-12-14），讓兩站行為一致 ── */
+
+/* 圖片載入失敗時（公開網站上不收錄的教科書／講義截圖），改顯示佔位卡，
+   標出「這裡本來有圖」並保留說明文字；本機版圖片存在時不受影響。 */
+(function () {
+  function placeholder(img) {
+    if (img.dataset.missingHandled) return;
+    img.dataset.missingHandled = '1';
+    var fig = img.closest('.figure, .fig');
+    var cap = fig ? fig.querySelector('.figure-caption, figcaption') : null;
+    var src = fig ? fig.querySelector('.figure-source') : null;
+    var box = document.createElement('div');
+    box.className = 'figure-missing';
+    box.innerHTML =
+      '<div class="figure-missing__label">📖 此處有圖（教科書／講義截圖）</div>' +
+      '<div class="figure-missing__desc"></div>' +
+      '<div class="figure-missing__hint">版權因素未放上公開網站，請用本機版開啟查看' +
+      (src ? '（' + src.textContent.replace(/^來源[:：]\s*/, '') + '）' : '') + '</div>';
+    box.querySelector('.figure-missing__desc').textContent = img.alt || (cap ? cap.textContent : '');
+    img.replaceWith(box);
+  }
+  window.addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'IMG') placeholder(t);
+  }, true);
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('img').forEach(function (img) {
+      if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) {
+        var probe = new Image();               // SVG 的 naturalWidth 可能是 0，重新載入一次確認真的失敗
+        probe.onerror = function () { placeholder(img); };
+        probe.src = img.src;
+      }
+    });
+  });
+})();
+
+/* 全站搜尋視窗（Spotlight 風格）：程式在 assets/spotlight.js，這裡只負責載入 */
+(function () {
+  var me = document.currentScript;
+  if (!me || window.__spotlight) return;
+  var s = document.createElement('script');
+  s.src = me.src.replace(/nav\.js(\?.*)?$/, 'spotlight.js');
+  document.head.appendChild(s);
+})();
+
+/* 講義 PDF 右側面板：頁面上有本站的 .pdf 連結（或 FASAVA 課表這種之後才產生連結的頁面）就載入 assets/pdf-panel.js；
+   已經直接用 <script> 載入的頁面由 pdf-panel.js 自己的 window.__ahPdfPanel 擋掉重複執行 */
+(function () {
+  var me = document.currentScript;
+  if (!me) return;
+  function go() {
+    if (window.__ahPdfPanel || window.__ahPdfPanelLoading) return;
+    var has = /\/FASAVA2026\//.test(decodeURIComponent(location.pathname)) ||
+      Array.prototype.some.call(document.querySelectorAll('a[href]'), function (a) {
+        var h = a.getAttribute('href');
+        return !/^[a-z][a-z0-9+.-]*:|^\/\//i.test(h) && /\.pdf(#|$)/i.test(h);
+      });
+    if (!has) return;
+    window.__ahPdfPanelLoading = true;
+    var s = document.createElement('script');
+    s.src = me.src.replace(/nav\.js(\?.*)?$/, 'pdf-panel.js');
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+
+/* 回到頂端：往下捲超過一個畫面後，右下角出現「↑」按鈕；點頁首空白處也會回到頂端 */
+(function () {
+  function init() {
+    if (document.getElementById('toTop')) return;
+    var st = document.createElement('style');
+    st.textContent =
+      '#toTop{position:fixed;right:16px;bottom:16px;z-index:880;width:44px;height:44px;border-radius:50%;border:1px solid var(--line,#ddd);' +
+      'background:var(--bg,#fff);color:var(--fg,#333);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15);' +
+      'opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}' +
+      '#toTop.show{opacity:.92;pointer-events:auto;transform:none}#toTop:hover{opacity:1}' +
+      '#toTop.lift{bottom:68px}' +
+      '@media (min-width:901px){body.pdf-open #toTop{right:calc(var(--pdfw,46vw) + 16px)}body.pv-open #toTop{right:calc(50vw + 16px)}}';
+    document.head.appendChild(st);
+    var b = document.createElement('button');
+    b.id = 'toTop'; b.type = 'button'; b.title = '回到頂端'; b.setAttribute('aria-label', '回到頂端'); b.textContent = '↑';
+    document.body.appendChild(b);
+    function top() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    b.onclick = top;
+    var hd = document.querySelector('body > header');
+    if (hd) hd.addEventListener('click', function (e) { if (e.target === hd) top(); });
+    function upd() {
+      b.classList.toggle('show', window.scrollY > window.innerHeight * 0.8);
+      b.classList.toggle('lift', !!document.querySelector('.anno-all, .pin-fab.show'));
+    }
+    window.addEventListener('scroll', upd, { passive: true }); upd();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();

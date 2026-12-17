@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>禽病學：疫苗與防治概念 - yc._vetalk</title>
+<link rel="stylesheet" href="../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/ah.css?v=5">
+<style>
+.pdf-link{color:inherit;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}
+.pdf-link:hover{color:var(--accent)}
+.exam-card .figure img{max-width:460px}
+.exam-card .quiz-type{white-space:nowrap}
+:root{--pdfw:46vw}
+#pdfPanel{position:fixed;top:0;right:0;bottom:0;width:var(--pdfw);z-index:900;display:none;flex-direction:column;background:var(--bg,#fff);border-left:1px solid var(--line,#ddd);box-shadow:-6px 0 18px rgba(0,0,0,.08)}
+body.pdf-open #pdfPanel{display:flex}
+body.pdf-open{padding-right:var(--pdfw)}
+#pdfPanel .pdfbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line,#ddd);font-size:.85rem;background:var(--bg-soft,#f7f4ef)}
+#pdfPanel .pdfbar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdfPanel .pdfbar button,#pdfPanel .pdfbar a{font:inherit;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:var(--fg,#333);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none}
+#pdfPanel iframe{flex:1;width:100%;border:0;background:#525659}
+#pdfDrag{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2}
+#pdfDrag::after{content:"";position:absolute;left:4px;top:50%;width:2px;height:48px;margin-top:-24px;border-radius:2px;background:var(--line,#bbb)}
+body.pdf-dragging iframe{pointer-events:none}
+body.pdf-dragging{user-select:none;cursor:col-resize}
+@media (max-width:900px){:root{--pdfw:100vw}body.pdf-open{padding-right:0}}
+</style>
+
+<style>/* 寬表格 */
+@media (min-width:1040px){.pagewrap{max-width:none}.pagebody{max-width:none}}
+.pagebody .table-wrap table th,.pagebody .table-wrap table td{padding:.5rem .6rem}
+</style>
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../../index.html">
+    <h1>yc._vetalk</h1>
+    <div class="subtitle">DVM Course Notes · 大一～大四</div>
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../../" data-current="大四"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../../index.html">網頁筆記首頁</a><span class="sep">›</span><a href="index.html">禽病學</a><span class="sep">›</span><span class="current">疫苗與防治概念</span>
+    </div>
+    <div class="page-head">
+      <h1 class="page-title">疫苗與防治概念 Vaccination &amp; Control Concepts</h1>
+      <p class="page-subtitle">活毒與死毒為什麼這樣打、接種計畫怎麼看，以及期末每個病為什麼這樣防</p>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">科目</div><div class="meta-value">禽病學（大四上・期末統整）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">本學期禽病學第 11、16、17、19–33 份講義筆記；機轉補充與推測另行標示</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-17</div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">跨筆記統整（含讀書討論）</div></div>
+    </div>
+  </div>
+</section>
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 怎麼用這頁</a>
+    <div class="section-label" style="margin-top:8px;">疫苗原理</div>
+    <a onclick="showSection('livekill')" id="nav-livekill"><span class="nav-icon">💉</span> 活毒與死毒：差在能不能複製</a>
+    <a onclick="showSection('prime')" id="nav-prime"><span class="nav-icon">📈</span> 先活後死：初次反應與二次反應</a>
+    <a onclick="showSection('spread')" id="nav-spread"><span class="nav-icon">🔄</span> 活毒會散毒、會經蛋：好處與風險</a>
+    <a onclick="showSection('program')" id="nav-program"><span class="nav-icon">🗓️</span> 看懂接種計畫：三個問題</a>
+    <div class="section-label" style="margin-top:8px;">防治地圖</div>
+    <a onclick="showSection('strategy')" id="nav-strategy"><span class="nav-icon">🧭</span> 防治策略的邏輯：七種手段</a>
+    <a onclick="showSection('diseases')" id="nav-diseases"><span class="nav-icon">📋</span> 期末各疾病防治總表</a>
+    <a onclick="showSection('sets')" id="nav-sets"><span class="nav-icon">🧩</span> 集合題：防治角度</a>
+    <div class="section-label" style="margin-top:8px;">練習</div>
+    <a onclick="showSection('exam')" id="nav-exam"><span class="nav-icon">📝</span> 相關國考題</a>
+    <a onclick="showSection('quiz')" id="nav-quiz"><span class="nav-icon">✏️</span> 練習題</a>
+    <div class="section-label" style="margin-top:8px;">相關頁面</div>
+    <a href="期末統整.html#section-vaccine"><span class="nav-icon">💉</span> 期末統整：疫苗時間表</a>
+    <a href="week17_疫苗與疫苗接種.html"><span class="nav-icon">📘</span> 第 17 份：疫苗與疫苗接種</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>怎麼用這頁</h2></div>
+      <p class="section-desc">這頁回答「為什麼」：疫苗為什麼這樣打、沒有疫苗的病為什麼那樣防。時間表與細節在期末統整。</p>
+
+      <div class="overview">
+        <div class="overview__title overview__title--kp">KEY POINTS</div>
+        <ol>
+          <li><strong>活毒與死毒的差別全部來自「能不能複製」</strong>：活毒會複製 → 黏膜免疫、會散毒、可能經蛋、有接種反應；死毒不複製 → 全身抗體高而整齊、不散毒、要逐隻注射（第 17 份 <a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=4">p.4</a>、<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=5">p.5</a>）。</li>
+          <li><strong>先活後死</strong>：活毒打底建立記憶細胞，死毒才能引出又高又久的二次反應；活毒不夠，死毒效果就差（第 16 份 <a class="pdf-link" href="pdf/禽類免疫系統.pdf#page=19">p.19</a>；第 19 份 <a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=45">p.45</a>、<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=47">p.47</a>）。</li>
+          <li><strong>活毒管入口（呼吸道），死毒管全身與蛋（輸卵管、母源抗體）</strong>；種禽的活毒要在開產前打完，避免經蛋傳給沒有母源抗體的小雞（第 19 份 <a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=45">p.45</a>；第 11 份 <a class="pdf-link" href="pdf/雞傳染性貧血.pdf#page=37">p.37</a>）。</li>
+          <li><strong>看接種計畫先問三件事</strong>：活毒、死毒各保護哪裡；這隻雞養多久、要保護什麼；產蛋期能不能打活毒。</li>
+          <li><strong>沒有疫苗的病，防治方法由「病原從哪裡來」決定</strong>：經蛋 → 乾淨種禽與孵化場；病媒 → 控制蚊、庫蠓；誘因 → 管球蟲、墊料、緊迫；毒素 → 管飼料。</li>
+        </ol>
+      </div>
+      <div class="alert alert-warn">
+        <div class="alert-label">補充說明</div>
+        <p>內容整理自本學期禽病學第 11、16、17、19–33 份講義筆記，每一點都附講義頁碼。標「補充」的是講義以外的背景（例如初次與二次反應的機轉、油劑佐劑），標「推測」的是我的判斷，不是講義內容也不是考古題。考試範圍以老師上課為準。</p>
+      </div>
+      <div class="alert alert-info">
+        <div class="alert-label">資訊</div>
+        <p>這頁和<a href="期末統整.html">期末統整</a>分工：各病疫苗的<strong>型別、週齡、途徑</strong>（時間表）、交叉保護、各病疫苗與產蛋，見<a href="期末統整.html#section-vaccine">期末統整第 4 節</a>；治療藥物見<a href="期末統整.html#section-treat">第 8 節</a>。這頁不重複時間表，只講背後的邏輯，並把期末每個病的防治方式依邏輯分類。</p>
+      </div>
+
+      <footer class="note-footer">本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-livekill">
+      <div class="section-head"><div class="section-num">2</div><h2>活毒與死毒：差在能不能複製</h2></div>
+      <p class="section-desc">活毒是減毒但還能在細胞內複製；死毒保留抗原性但不能複製。後面所有差別都從這一點來。</p>
+
+      <h3>基本比較<span class="lv lv-must">必考</span></h3>
+      <p>講義定義（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=4">p.4</a>）：活毒（減毒）疫苗「毒力低，但仍能在宿主細胞內複製」；死毒疫苗「保留抗原性，但不能複製」。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>活毒（減毒疫苗）</th><th>死毒（不活化疫苗）</th></tr></thead>
+          <tbody>
+            <tr><td>在體內複製</td><td><strong>會</strong></td><td>不會</td></tr>
+            <tr><td>抗原呈現</td><td>細胞內產生的內源抗原 → <strong>MHC I</strong> → 活化 <strong>Tc（CD8）</strong>（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=4">p.4</a>）</td><td>外源抗原，被吞噬 → <strong>MHC II</strong> → 活化 <strong>Th（CD4）</strong>（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=4">p.4</a>）</td></tr>
+            <tr><td>局部黏膜免疫</td><td><strong>有</strong>：「良好的局部免疫效果」（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=5">p.5</a>）</td><td>幾乎沒有</td></tr>
+            <tr><td>全身抗體</td><td>有，但不一定高、不一定整齊</td><td><strong>高而整齊</strong>；種雞可給小雞「高且一致的母源抗體」（第 19 份 <a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=46">p.46</a>）</td></tr>
+            <tr><td>給法</td><td>噴霧、飲水、點眼，<strong>可大量接種</strong>（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=5">p.5</a>）</td><td>肌肉或皮下注射，<strong>需要逐隻接種</strong>（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=5">p.5</a>）</td></tr>
+            <tr><td>多價</td><td>通常一兩種</td><td>常是多價：一針含數種抗原（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=5">p.5</a>）</td></tr>
+            <tr><td>散毒</td><td><strong>會</strong>，在雞群中循環（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=6">p.6</a>）</td><td><strong>不會</strong>（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=5">p.5</a>）</td></tr>
+            <tr><td>保存</td><td>脆弱：0.2 ppm 銅或 5 ppm 氯就會不活化病毒（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=36">p.36</a>）</td><td>較穩定（補充）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>毒性誰比較高？活毒<span class="lv lv-must">必考</span></h3>
+      <p>活毒會複製，所以風險都在它身上：</p>
+      <ol>
+        <li><strong>接種後反應</strong>：例如新城病活毒打完會打噴嚏、咳嗽；這代表疫苗「take」了，幾天內消退，但若同時有細菌或黴漿菌感染就要擔心（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=6">p.6</a>）。</li>
+        <li><strong>產蛋下降與蛋質變差</strong>：「只用活毒的計畫」缺點之一是「接種後反應，有可能引起產蛋下降及產蛋品質降低」（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=5">p.5</a>）。</li>
+        <li><strong>疫苗病毒在雞群中循環、甚至致病</strong>：講義舉 AE 與 H52（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=6">p.6</a>）。</li>
+        <li><strong>經蛋傳給小雞</strong>：雞傳染性貧血活毒疫苗「不可施打於小於 8 週齡（致病性）」、「產蛋中避免使用」（第 11 份 <a class="pdf-link" href="pdf/雞傳染性貧血.pdf#page=37">p.37</a>），見<a href="#section-spread">第 4 節</a>。</li>
+        <li><strong>毒力回歸</strong>：DVH 減毒疫苗「曾有毒力回歸現象」（第 21 份 <a class="pdf-link" href="pdf/水禽疾病一.pdf#page=39">p.39</a>）；美國家禽霍亂活菌苗「仍具部分病原性，台灣不能使用」（第 26 份 <a class="pdf-link" href="pdf/家禽霍亂.pdf#page=41">p.41</a>）。</li>
+      </ol>
+      <p>死毒也不是完全沒有缺點：油劑死毒疫苗注射後數週仍可見組織反應（第 19 份 <a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=47">p.47</a>）；水禽用油質疫苗副作用較強，建議用鋁膠（第 26 份 <a class="pdf-link" href="pdf/家禽霍亂.pdf#page=41">p.41</a>）；操作不小心可能注射到接種的人（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=5">p.5</a>）。</p>
+      <h3>保護力誰比較久？要看是哪一種免疫<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>活毒</th><th>死毒</th></tr></thead>
+          <tbody>
+            <tr><td>黏膜（呼吸道）免疫</td><td><strong>只有活毒做得到，但短</strong>：孵化場噴霧的免疫只維持 3–5 週、只到上呼吸道（第 19 份 <a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=53">p.53</a>）→ 產蛋期要補強</td><td>做不到</td></tr>
+            <tr><td>全身抗體</td><td>會下降，要反覆補強</td><td><strong>較持久</strong>：「活毒／死毒併用：免疫力較持久、可增強產蛋高峰期的免疫力」（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=5">p.5</a>）；前提是先用活毒打底</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>講義的比較表：只用活毒 vs 活毒／死毒併用（以 ND 為例）<span class="lv lv-know">理解</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>優點</th><th>缺點</th></tr></thead>
+          <tbody>
+            <tr><td><strong>只用活毒</strong></td><td>良好的局部免疫效果；增強交叉保護效果；增強較老產蛋雞群的免疫效果；可大量接種</td><td>必須在產蛋中的雞群使用活毒；接種後反應可能引起產蛋下降及蛋品質降低；產蛋高峰時免疫力較低（母體抗體不足）</td></tr>
+            <tr><td><strong>活毒／死毒併用</strong></td><td>免疫力較持久；不活化疫苗不會散毒；減少產蛋中雞群使用活毒；可增強產蛋高峰期免疫力；多價疫苗一針含數種抗原；每一隻雞都能接種到</td><td>增加接種成本；需要逐隻接種；操作不小心可能注射到人；產蛋後半段保護力可能下降</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:.9em;color:var(--fg-muted)">來源：第 17 份 <a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=5">p.5</a>（講義表格原文整理）。</p>
+
+      <footer class="note-footer">資料來源：《禽病學》第 11、17、19、21、26 份講義。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-prime">
+      <div class="section-head"><div class="section-num">3</div><h2>先活後死：初次反應與二次反應</h2></div>
+      <p class="section-desc">第一次接種主要是留下記憶細胞，第二次才把抗體拉過保護門檻。活毒負責第一次，死毒負責第二次。</p>
+
+      <h3>講義的圖<span class="lv lv-must">必考</span></h3>
+      <div class="figure"><img src="img/week16_禽類免疫系統/imm_p019.jpg" alt="蛋雞的初次與二次免疫反應：第一次接種後 IgM、IgG 都低，到不了保護門檻（紅色區），約 8 週掉回接近零；第二次接種" loading="lazy"><div class="figure-caption">蛋雞的初次與二次免疫反應：第一次接種後 IgM、IgG 都低，<strong>到不了保護門檻（紅色區）</strong>，約 8 週掉回接近零；第二次接種後 IgG（雞為 IgY）又快又高、<strong>遠超過門檻</strong>且維持很久，之後每年補強。</div><div class="figure-source">來源：第 16 份 <a class="pdf-link" href="pdf/禽類免疫系統.pdf#page=19">p.19</a>（講義引用 Vet Sci 8:47）</div></div>
+      <ul>
+        <li><strong>初次反應</strong>：慢、低、先 IgM 後 IgG，到不了保護門檻。</li>
+        <li><strong>二次反應</strong>：快、高、以 IgG 為主、維持久。</li>
+        <li>差別來自第一次接種留下的<strong>記憶 B 細胞與記憶 T 細胞</strong>：第二次遇到同一抗原，記憶細胞直接大量增殖，不用從頭來（補充）。</li>
+      </ul>
+      <h3>套到活毒＋死毒計畫<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>角色</th><th>為什麼適合</th></tr></thead>
+          <tbody>
+            <tr><td><strong>活毒</strong></td><td>第一次接種：<strong>打底（priming）</strong>，建立記憶細胞</td><td>會複製，抗原量在體內自己放大、持續好幾天；在細胞內複製，同時活化 CD4 與 CD8（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=4">p.4</a>）。是很強的「第一次見面」</td></tr>
+            <tr><td><strong>死毒</strong></td><td>第二次接種：<strong>加強（boost）</strong>，把抗體拉過門檻</td><td>抗原量大、每隻都打到；油劑佐劑在注射處慢慢釋放抗原（補充）。適合叫醒已經存在的記憶細胞</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>活毒打底不夠會怎樣<span class="lv lv-must">必考</span></h3>
+      <ol>
+        <li>有些雞噴霧、飲水沒吃到，或活毒效果差 → 體內沒有記憶細胞。</li>
+        <li>對這些雞，死毒變成「第一次接種」，只得到圖左那種<strong>低、短的初次反應</strong>。</li>
+        <li>整群抗體<strong>低又不整齊</strong> → 產蛋期保護不足；種雞給小雞的母源抗體也不夠、不整齊。</li>
+      </ol>
+      <p>講義原文：「小母雞注射活毒疫苗不足，會影響死毒疫苗的效果」（第 19 份 <a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=47">p.47</a>）。</p>
+      <h3>為什麼要間隔、要在產蛋前完成<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>死毒與最後一次活毒要隔 <strong>4–6 週以上</strong>（第 17 份 <a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=35">p.35</a>）；aMPV 寫<strong>至少 6 週、產蛋前完成</strong>，例如 8 週齡活毒、18 週齡死毒（第 19 份 <a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=45">p.45</a>）。</li>
+        <li>間隔的理由（補充）：記憶細胞要時間形成與成熟；對照 <a class="pdf-link" href="pdf/禽類免疫系統.pdf#page=19">p.19</a> 的圖，第二劑也是在第一劑的抗體退下來後才打。</li>
+        <li>產蛋前完成的理由：讓開產時抗體已經在高點，撐過產蛋高峰（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=5">p.5</a>），也讓蛋黃帶著母源抗體。</li>
+      </ul>
+      <details class="alert alert-warn study-note" style="font-size:.9em;line-height:1.65;margin:1rem 0">
+        <summary style="cursor:pointer;font-weight:700;color:var(--amber-700)">讀書補充Note - 先打死毒不行嗎？死毒不是也會產生抗體？</summary>
+        <h4>1. 先打死毒也會產生抗體</h4>
+        <ul>
+          <li>第一次打死毒同樣有初次反應、留下記憶細胞，只是抗體低、短，到不了保護門檻（<a class="pdf-link" href="pdf/禽類免疫系統.pdf#page=19">p.19</a> 圖左半）；再打一劑死毒就有二次反應。</li>
+          <li>所以「<strong>死毒＋死毒</strong>」本來就是一種做法，期末講義的細菌苗就是：
+            <ul>
+              <li>傳染性鼻炎：不活化疫苗 10–20 週齡兩次、間隔 4 週（第 28 份 <a class="pdf-link" href="pdf/傳染性鼻炎.pdf#page=22">p.22</a>）。</li>
+              <li>家禽霍亂：種鴨、蛋鴨 6–8 週齡一次、8–10 週齡補強（第 26 份 <a class="pdf-link" href="pdf/家禽霍亂.pdf#page=41">p.41</a>）。</li>
+              <li>MG 死菌苗：「較安全但需多次免疫」（第 31 份 <a class="pdf-link" href="pdf/黴漿菌症.pdf#page=43">p.43</a>）。</li>
+            </ul>
+          </li>
+          <li>「活毒不夠，死毒效果就差」（第 19 份 <a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=47">p.47</a>）指的是 aMPV、ND 這類計畫：<strong>死毒只在開產前打一劑</strong>，設計成加強；沒有活毒打底，這唯一一劑就只剩初次反應。</li>
+        </ul>
+        <h4>2. 為什麼呼吸道病毒用活毒打底，不用死毒</h4>
+        <ol>
+          <li><strong>死毒打底不保護呼吸道</strong>：育成期要擋的是從鼻腔、氣管進來的病毒，只有活毒建立黏膜免疫（第 19 份 <a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=44">p.44</a>）。</li>
+          <li><strong>小雞有母源抗體</strong>：3 週齡內的母源抗體影響全身免疫、不影響呼吸道局部免疫（第 19 份 <a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=47">p.47</a>）。死毒走全身免疫，太早打可能被干擾（推測）；活毒噴霧 1 日齡就能打。</li>
+          <li><strong>活毒的打底比較強</strong>（補充）：會複製、抗原量在體內放大，同時活化 CD4 與 CD8（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=4">p.4</a>）；死毒主要活化 CD4、走抗體路線。</li>
+          <li><strong>數量太多</strong>：活毒噴霧、飲水可大量接種；死毒要逐隻注射（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=5">p.5</a>），育成期反覆注射不實際。</li>
+        </ol>
+        <h4>3. 順序反過來（先死後活）會怎樣</h4>
+        <ul>
+          <li>國考 105-1 #26（里奧病毒）：「先不活化疫苗基礎免疫、再接種活毒，可獲最佳母源抗體」是<strong>錯誤</strong>敘述。</li>
+          <li>原因講義沒寫，推測：先打死毒，體內已有全身抗體，之後的活毒一進來就可能被中和、複製不起來，既刺激不到黏膜免疫，也拉不高抗體。和「太早打活毒會被母源抗體中和」是同一個道理（<a href="期末統整.html#section-general">期末統整第 3 節</a>）。</li>
+        </ul>
+        <h4>4. 一句話</h4>
+        <p>死毒當第一劑可以產生抗體，打兩劑也有二次反應（細菌苗常這樣）；呼吸道病毒選「先活後死」，是因為活毒同時守住呼吸道、不怕母源抗體、打底較強，死毒放最後把全身抗體拉到最高、撐過產蛋期。</p>
+      </details>
+      <div class="alert alert-warn">
+        <div class="alert-label">注意</div>
+        <p>國考 105-1 第 26 題（里奧病毒）：「種雞先以不活化疫苗基礎免疫後，再接種活毒疫苗可獲最佳母源抗體」是<strong>錯誤</strong>敘述（官方答案 D）。順序要先活毒打底、後死毒加強。</p>
+      </div>
+
+      <footer class="note-footer">資料來源：《禽病學》第 16、17、19 份講義；國考題見本站國考專區。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-spread">
+      <div class="section-head"><div class="section-num">4</div><h2>活毒會散毒、會經蛋：好處與風險</h2></div>
+      <p class="section-desc">活毒在雞身上複製，複製出來的病毒會排出去：在雞群裡是補打，在蛋裡是風險。</p>
+
+      <h3>為什麼活毒會在雞群擴散，死毒不會<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>活毒</strong>：疫苗病毒在呼吸道或腸道黏膜<strong>複製</strong> → 隨飛沫、糞便排出 → 同一棟的雞吸入、啄食，等於也接種了一次。講義稱為活毒疫苗在雞群中循環（Cycling of Live Vaccine，<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=6">p.6</a>）。</li>
+        <li><strong>死毒</strong>：注射的是不會複製的抗原，停在注射部位，<strong>沒有東西可以排出去</strong>（「不活化疫苗不會散毒」，<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=5">p.5</a>）。</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>好處</th><th>壞處</th></tr></thead>
+          <tbody>
+            <tr><td>噴霧、飲水沒打到的雞被同伴「補打」，整群免疫較一致：IBD、ND、IB、AE 循環後群體免疫好（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=6">p.6</a>）</td><td><strong>Rolling reaction</strong>：同一棟沒有一天內打完，疫苗病毒在已免疫與未免疫的雞之間輪流傳，反應起伏不停（第 19 份 <a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=47">p.47</a>）</td></tr>
+            <tr><td>雞傳染性貧血污染場，抗體力價可由野外毒自然補強（第 11 份 <a class="pdf-link" href="pdf/雞傳染性貧血.pdf#page=39">p.39</a>）</td><td>疫苗株本身可能致病：AE、H52（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=6">p.6</a>）；MD 循環後群體免疫差（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=6">p.6</a>）</td></tr>
+            <tr><td></td><td>活毒會排毒：水禽小病毒活毒接種後排毒 3 週（第 22 份 <a class="pdf-link" href="pdf/水禽疾病二.pdf#page=38">p.38</a>）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>散毒是一開始打活毒的原因嗎？不是主要原因<span class="lv lv-must">必考</span></h3>
+      <p>一開始打活毒的真正理由：</p>
+      <ol>
+        <li><strong>病從黏膜進來，入口要先守住</strong>：呼吸道病原從鼻腔、氣管入侵，只有活毒能建立黏膜免疫（第 19 份 <a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=44">p.44</a>）。</li>
+        <li><strong>小雞有母源抗體也能打</strong>：3 週齡以內的母源抗體會影響全身免疫，<strong>但不影響呼吸道局部免疫</strong>（第 19 份 <a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=47">p.47</a>），所以 1 日齡孵化場噴霧照樣有效。</li>
+        <li><strong>打底</strong>：死毒要先有活毒打底（<a href="#section-prime">第 3 節</a>）。</li>
+        <li><strong>數量多只能大量接種</strong>：噴霧、飲水一次幾萬隻（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=5">p.5</a>）。</li>
+      </ol>
+      <p>散毒是附帶的好處：補上沒打到的雞。</p>
+      <h3>活毒經蛋傳給小雞：為什麼危險<span class="lv lv-must">必考</span></h3>
+      <p>以雞傳染性貧血（CIA）為例，三件事疊在一起：</p>
+      <ol>
+        <li><strong>減毒是對大雞而言</strong>：CIA 活毒「不可施打於小於 8 週齡（致病性）」（第 11 份 <a class="pdf-link" href="pdf/雞傳染性貧血.pdf#page=37">p.37</a>）。</li>
+        <li><strong>小雞最脆弱</strong>：小於 2 週齡會出現嚴重症狀，1 日齡感受性最強（第 11 份 <a class="pdf-link" href="pdf/雞傳染性貧血.pdf#page=3">p.3</a>）。</li>
+        <li><strong>經蛋感染的小雞剛好沒有母源抗體</strong>：母雞產蛋中才打活毒，疫苗病毒可能比抗體先進到蛋裡（推測）。</li>
+      </ol>
+      <p>結果不只是死亡，更常見的是貧血、胸腺萎縮造成<strong>免疫抑制</strong>（第 11 份 <a class="pdf-link" href="pdf/雞傳染性貧血.pdf#page=4">p.4</a>），之後的疫苗效果都變差；帶毒小雞再把病毒帶到孵化場與其他雞。</p>
+      <h3>所以種禽的活毒要在開產前打完<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>病</th><th>時機</th><th>依據</th></tr></thead>
+          <tbody>
+            <tr><td>雞傳染性貧血（CIA）</td><td>8 週齡至開產前 4 週；產蛋中避免使用</td><td>第 11 份 <a class="pdf-link" href="pdf/雞傳染性貧血.pdf#page=37">p.37</a>；國考 104-2 #26（目的：避免疫苗病毒藉蛋傳給雛雞）、112-2 #38</td></tr>
+            <tr><td>家禽腦脊髓炎（AE）</td><td>種雞 8–16 週齡一次（飲水）</td><td>第 17 份講義（<a href="week17_疫苗與疫苗接種.html#section-program">疫苗計畫</a>）</td></tr>
+            <tr><td>里奧病毒（Reo）</td><td>活毒在產蛋前完成，以免疫苗病毒藉卵傳播</td><td>國考 105-1 #26 選項 B（正確敘述）</td></tr>
+            <tr><td>aMPV、ND</td><td>產蛋期不用活毒的計畫：死毒在產蛋前完成</td><td>第 19 份 <a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=45">p.45</a>、<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=46">p.46</a>；<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=5">p.5</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>打完後讓母雞有時間把抗體拉高，之後的蛋帶著母源抗體，小雞一出生就有保護：「<strong>打母雞（種雞），利用移行抗體保護小雞</strong>」（第 11 份 <a class="pdf-link" href="pdf/雞傳染性貧血.pdf#page=37">p.37</a>）。</p>
+
+      <footer class="note-footer">資料來源：《禽病學》第 11、17、19、22 份講義；國考題見本站國考專區。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-program">
+      <div class="section-head"><div class="section-num">5</div><h2>看懂接種計畫：三個問題</h2></div>
+      <p class="section-desc">用第 19 份 aMPV 的 8 個計畫當例子：先問保護哪裡、養多久、產蛋期能不能打活毒。</p>
+
+      <h3>圖怎麼看<span class="lv lv-know">理解</span></h3>
+      <ul>
+        <li><strong>橫軸</strong>：週齡（WEEKS-OF-AGE）。<strong>最左邊斜斜的 HATCHERY 格</strong>：1 日齡在孵化場接種。</li>
+        <li><strong>藍色方塊</strong>：活毒；<strong>橘色方塊</strong>：死毒。方塊內 1st、2nd…是第幾劑；<strong>Boost</strong> 是產蛋期補強（標 LAY 或 35–40 週）。</li>
+        <li><strong>方塊上方圖示</strong>：三顆水滴＝粗霧噴霧（coarse spray）、H₂O＝飲水、眼睛＝點眼、針筒＝肌肉或皮下注射。</li>
+      </ul>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem">
+      <div class="figure"><img src="img/week19_禽間質肺病毒感染症/amp_p048.jpg" alt="蛋雞計畫 2（全活毒）：1 日齡 → 6–8 週 → 約 14 週 → 產蛋期補強。" loading="lazy"><div class="figure-caption">蛋雞計畫 2（全活毒）：1 日齡 → 6–8 週 → 約 14 週 → 產蛋期補強。</div><div class="figure-source">來源：第 19 份 <a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=48">p.48</a></div></div>
+      <div class="figure"><img src="img/week19_禽間質肺病毒感染症/amp_p049.jpg" alt="蛋雞計畫 3（活毒＋死毒）：活毒 4–6 週、10–12 週，約 14 週注射死毒；產蛋期不用活毒。" loading="lazy"><div class="figure-caption">蛋雞計畫 3（活毒＋死毒）：活毒 4–6 週、10–12 週，約 14 週注射死毒；產蛋期不用活毒。</div><div class="figure-source">來源：第 19 份 <a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=49">p.49</a></div></div>
+      </div>
+      <h3>第一問：活毒、死毒各保護哪裡<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>活毒 → <strong>呼吸道</strong>（預防感染及呼吸道疾病）；死毒 → <strong>生殖道</strong>（全身性抗體保護輸卵管、維持產蛋率）（第 19 份 <a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=44">p.44</a>、<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=45">p.45</a>）。</li>
+        <li>機轉（補充）：活毒在上呼吸道黏膜複製，局部抗體與淋巴細胞<strong>在門口站崗</strong>；死毒產生的血中 IgY <strong>在體內巡邏</strong>，到得了輸卵管，也進得了蛋黃，但很難分泌到呼吸道表面。所以只打死毒，雞照樣會在呼吸道感染。</li>
+      </ul>
+      <h3>第二問：這隻雞養多久、要保護什麼<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>肉雞</th><th>蛋雞</th><th>種雞（肉種雞，broiler breeder）</th></tr></thead>
+          <tbody>
+            <tr><td>養多久</td><td>約 6 週上市</td><td>產蛋一年以上</td><td>產蛋一年以上</td></tr>
+            <tr><td>要保護</td><td>只有呼吸道</td><td>呼吸道＋產蛋</td><td>呼吸道＋產蛋＋<strong>小雞的母源抗體</strong></td></tr>
+            <tr><td>用什麼</td><td>只用活毒、打 1 次</td><td>活毒多次，可能加死毒</td><td>活毒多次，可能加死毒</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>第三問：產蛋期還打不打活毒（蛋雞、種雞）<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>A 派：全活毒</th><th>B 派：活毒打底＋產蛋前死毒</th></tr></thead>
+          <tbody>
+            <tr><td>計畫</td><td>蛋雞 2（<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=48">p.48</a>）、種雞 2（<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=50">p.50</a>）、種雞 3（<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=51">p.51</a>）</td><td>蛋雞／種雞 1（<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=46">p.46</a>）、蛋雞 3（<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=49">p.49</a>）、種雞 4（<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=52">p.52</a>）</td></tr>
+            <tr><td>做法</td><td>從小反覆打活毒，產蛋期再補一次（Boost）</td><td>育成期打 1–2 次活毒，開產前打一劑死毒，之後不打活毒</td></tr>
+            <tr><td>目的</td><td>產蛋前與產蛋期間的黏膜與全身免疫都維持住；種雞 3 適用<strong>高污染地區</strong>，打得更密</td><td>避免產蛋期用活毒；全身抗體高而一致；種雞子代得到<strong>高且整齊的母源抗體</strong>（p.46、p.52）</td></tr>
+            <tr><td>代價</td><td>產蛋期接種反應可能讓產蛋下降、蛋質變差（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=5">p.5</a>）</td><td>成本高、要逐隻注射；產蛋後半段保護力可能下降（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=5">p.5</a>）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>產蛋期為什麼要補強</strong>：黏膜免疫維持不久，孵化場噴霧的只有 3–5 週（<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=53">p.53</a>）；產蛋期一年以上，育成期打的活毒到產蛋中期已經減弱，要再刺激黏膜（推測）。計畫 1 的死毒是<strong>多價疫苗</strong>（ND、IB、EDS，可能含 IBD，<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=46">p.46</a>），開產前本來就要打這一針，順便涵蓋 aMPV（推測）。</p>
+      <h3>肉雞：看母源抗體高低<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>肉雞計畫 1</th><th>肉雞計畫 2</th></tr></thead>
+          <tbody>
+            <tr><td>適用</td><td>母源抗體<strong>低</strong></td><td>母源抗體<strong>中到高</strong></td></tr>
+            <tr><td>何時、怎麼打</td><td><strong>1 日齡</strong>孵化場粗霧噴霧</td><td>約 <strong>2 週齡</strong>粗霧噴霧或飲水</td></tr>
+            <tr><td>理由</td><td>刺激上呼吸道局部免疫；但孵化場免疫只維持 3–5 週、只到上呼吸道</td><td>雞大一點，母源抗體干擾少、免疫系統較成熟；打之前由母源抗體提供早期保護</td></tr>
+            <tr><td>來源</td><td><a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=53">p.53</a></td><td><a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=54">p.54</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>怎麼選（整理）<span class="lv lv-know">理解</span></h3>
+      <ul>
+        <li><strong>肉雞</strong>：看母源抗體（講義）。要知道高不高，可以驗小雞抗體力價（<a href="week18_雞血清抗體力價判讀.html#section-abstract">第 18 份：3–4 天齡測母源抗體</a>），或看種雞怎麼打：種雞有打死毒，小雞母源抗體通常高（推測）。</li>
+        <li><strong>蛋雞、種雞</strong>：先看野外病毒壓力（高 → 全活毒、打得密，種雞計畫 3），再看能不能接受產蛋期打活毒；種雞要給小雞整齊的母源抗體，傾向活毒＋死毒（推測，依講義計畫 1、4 的說明）。</li>
+        <li><strong>計畫編號與週數不必背</strong>；考的是原理：活毒管黏膜、死毒管全身、先活後死、產蛋前完成。肺病毒接種計畫在國考沒有考過（查本站國考專區）。</li>
+      </ul>
+
+      <footer class="note-footer">資料來源：《禽病學》第 17、18、19 份講義。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-strategy">
+      <div class="section-head"><div class="section-num">6</div><h2>防治策略的邏輯：七種手段</h2></div>
+      <p class="section-desc">每個病的防治方式不是亂背的：先問病原從哪裡來、有沒有藥、有沒有好疫苗。</p>
+
+      <h3>七種手段<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>手段</th><th>什麼時候用</th><th>期末代表</th></tr></thead>
+          <tbody>
+            <tr><td>① 打本身（主動免疫）</td><td>有好疫苗、保護對象就是這隻雞</td><td>aMPV、禽痘、傳染性鼻炎、MG、副傷寒活菌、球蟲</td></tr>
+            <tr><td>② 打種禽，靠移行抗體保護下一代</td><td>小雞出生頭幾週最危險，自己打來不及</td><td>水禽小病毒、DVH（種鴨）、大腸桿菌不活化苗、漿膜炎（種鴨）、aMPV 計畫 1／4</td></tr>
+            <tr><td>③ 直接給抗體（被動免疫）</td><td>雛禽最危險期很短、疫苗不夠好</td><td>DVH 卵黃抗體或高度免疫血清（保護 2–3 週）</td></tr>
+            <tr><td>④ 乾淨種禽、篩檢淘汰（根除）</td><td><strong>經蛋傳播</strong>＋帶原者藥物清不掉</td><td>雛白痢、家禽傷寒、MG、MS</td></tr>
+            <tr><td>⑤ 斷傳播：生物安全、隔離、病媒</td><td>水平傳播、帶原者、野鳥、病媒</td><td>家禽霍亂、鼻炎（帶原雞）、坦布蘇（蚊）、白冠病（庫蠓、蚋）、DVE（野生水禽）、披衣菌（野鳥、齧齒類）</td></tr>
+            <tr><td>⑥ 控誘因：管理、環境、飼料</td><td>病原是常在菌或環境菌，<strong>要有誘因才發病</strong></td><td>NE、UE（球蟲）、念珠菌（緊迫）、麴菌（墊料）、葡萄球菌（傷口）、黃麴毒素（飼料）、腹水症（通風）</td></tr>
+            <tr><td>⑦ 藥物：只能壓，要藥敏、要停藥期</td><td>細菌與原蟲；病毒病沒有藥</td><td>家禽霍亂、漿膜炎、鼻炎、大腸桿菌、MG（壓不清）、球蟲（輪替）、披衣菌（四環素 45 天）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>為什麼有些病沒有疫苗或疫苗沒用<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>原因</th><th>例子</th><th>依據</th></tr></thead>
+          <tbody>
+            <tr><td>血清型多、不互相保護</td><td>傳染性漿膜炎：21 型、幾乎無交叉保護，疫苗只含 1、2、5 型</td><td>第 27 份 <a class="pdf-link" href="pdf/傳染性漿膜炎.pdf#page=21">p.21</a></td></tr>
+            <tr><td>主動免疫效果不好</td><td>黑頭病：無疫苗</td><td>第 32 份 <a class="pdf-link" href="pdf/原蟲感染症.pdf#page=61">p.61</a></td></tr>
+            <tr><td>病毒增殖力價低，做不出死毒</td><td>DVH：無市售不活化疫苗</td><td>第 21 份 <a class="pdf-link" href="pdf/水禽疾病一.pdf#page=39">p.39</a></td></tr>
+            <tr><td>法規禁止</td><td>鴨瘟（DVE）：台灣禁止進口與使用疫苗</td><td>第 21 份 <a class="pdf-link" href="pdf/水禽疾病一.pdf#page=77">p.77</a></td></tr>
+            <tr><td>尚未核准</td><td>MS：MS-H 台灣未批准；HNEG：國內無疫苗</td><td>第 31 份 <a class="pdf-link" href="pdf/黴漿菌症.pdf#page=69">p.69</a>；第 22 份 <a class="pdf-link" href="pdf/水禽疾病二.pdf#page=53">p.53</a></td></tr>
+            <tr><td>不是感染</td><td>黃麴毒素、佝僂病、維生素 E／硒缺乏、腹水症</td><td>第 14 份 <a class="pdf-link" href="pdf/非傳染性疾病.pdf#page=12">p.12</a></td></tr>
+            <tr><td>病原本來就在身上或環境</td><td>念珠菌（正常菌叢）、NE 的 <em>C. perfringens</em>（存在不一定代表疾病）</td><td>第 13 份 <a class="pdf-link" href="pdf/黴菌感染症.pdf#page=39">p.39</a>；第 30 份 <a class="pdf-link" href="pdf/梭菌感染症.pdf#page=34">p.34</a></td></tr>
+            <tr><td>靠根除比靠疫苗好</td><td>雛白痢、家禽傷寒：台灣不用疫苗，靠種雞篩檢</td><td>第 24 份 <a class="pdf-link" href="pdf/沙門氏菌感染症.pdf#page=52">p.52</a>；國考 101-1 #30、111-2 #44</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>移行抗體什麼時候沒用<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>球蟲</strong>：「移行抗體無法保護小雞」，小雞要在數週齡內感染才得到免疫；主要是細胞性免疫（第 32 份 <a class="pdf-link" href="pdf/原蟲感染症.pdf#page=37">p.37</a>、<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=38">p.38</a>）。</li>
+        <li><strong>禽痘</strong>：主要靠細胞免疫，抗體效果低 → 評估疫苗看發痘率不看抗體（第 20 份 <a class="pdf-link" href="pdf/禽痘.pdf#page=49">p.49</a>）；第 17 份講義母源抗體保護力列「−」。</li>
+        <li>共同點（推測）：保護主要靠細胞免疫的病，媽媽給的抗體幫不上忙。</li>
+      </ul>
+
+      <footer class="note-footer">資料來源：《禽病學》第 13、14、17、20–33 份講義；國考題見本站國考專區。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-diseases">
+      <div class="section-head"><div class="section-num">7</div><h2>期末各疾病防治總表</h2></div>
+      <p class="section-desc">第 13–33 份講義每個病一列：有沒有疫苗、靠什麼防、為什麼這樣防。疫苗的週齡與途徑看期末統整第 4 節。</p>
+
+      <p>「邏輯」欄的編號對應<a href="#section-strategy">上一節的七種手段</a>。疫苗型別、週齡、途徑見<a href="期末統整.html#section-vaccine">期末統整第 4 節</a>；藥物與停藥期見<a href="期末統整.html#section-treat">第 8 節</a>。</p>
+      <h3>黴菌與非傳染性疾病<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>病</th><th>疫苗</th><th>主要防治方式（講義）</th><th>邏輯（對應第 6 節手段）</th></tr></thead>
+          <tbody>
+            <tr><td><a href="week13_黴菌感染症.html#section-aspcontrol"><strong>麴菌病</strong></a></td><td><strong>無</strong>；無有效治療</td><td>墊料乾燥（飼料槽、飲水器旁最易濕）、孵化設施清潔消毒、好發季節墊料以 nystatin＋硫酸銅處理（<a class="pdf-link" href="pdf/黴菌感染症.pdf#page=28">p.28</a>）</td><td>⑥ 黴菌來自環境與孵化場，治不好 → 不讓孢子長</td></tr>
+            <tr><td><a href="week13_黴菌感染症.html#section-cancontrol"><strong>念珠菌病</strong></a></td><td><strong>無</strong></td><td>生物安全、改善衛生、減少緊迫；含碘消毒；爆發時飲水 2000 倍硫酸銅（PO）；孵化器、蛋、墊料消毒（<a class="pdf-link" href="pdf/黴菌感染症.pdf#page=39">p.39</a>）</td><td>⑥ 正常菌叢失衡 → 拿掉失衡原因</td></tr>
+            <tr><td><a href="week14_非傳染性疾病.html#section-aflales"><strong>黃麴毒素中毒</strong></a></td><td><strong>無</strong>；無解毒劑</td><td>盡快移除汙染飼料、預防飼料汙染；可能免疫抑制 → 重新評估疫苗計畫（<a class="pdf-link" href="pdf/非傳染性疾病.pdf#page=12">p.12</a>）；診斷驗飼料（HPLC，<a class="pdf-link" href="pdf/非傳染性疾病.pdf#page=11">p.11</a>）</td><td>⑥ 是毒素不是感染 → 管飼料</td></tr>
+            <tr><td><a href="week14_非傳染性疾病.html#section-rickets"><strong>佝僂病</strong>、</a><a href="week14_非傳染性疾病.html#section-vite"><strong>維生素 E／硒缺乏</strong></a></td><td>—</td><td>矯正飼料中維生素 D3、鈣、磷，光照；補足維生素 E／硒（補充：講義未寫治療）</td><td>⑥ 營養病 → 改飼料</td></tr>
+            <tr><td><a href="week14_非傳染性疾病.html#section-ascites"><strong>腹水症</strong></a></td><td>—</td><td>降低飼養密度、通風、控制溫濕度</td><td>⑥ 缺氧誘發右心衰竭 → 改環境</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>病毒<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>病</th><th>疫苗</th><th>主要防治方式（講義）</th><th>邏輯（對應第 6 節手段）</th></tr></thead>
+          <tbody>
+            <tr><td><a href="week19_禽間質肺病毒感染症.html#section-control"><strong>禽間質肺病毒（aMPV）</strong></a></td><td><strong>有</strong> 活毒＋死毒</td><td>疫苗是主要方法；避免二次細菌感染；防治 IBV、NDV；通風（<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=44">p.44</a>）</td><td>① 無藥可治；活毒管呼吸道、死毒管生殖道</td></tr>
+            <tr><td><a href="week20_禽痘.html#section-vaccine"><strong>禽痘</strong></a></td><td><strong>有</strong> 活毒（翼膜）</td><td>驅蚊蟲；疫苗只有一個血清型、可交叉保護；評估看發痘率（<a class="pdf-link" href="pdf/禽痘.pdf#page=45">p.45</a>、<a class="pdf-link" href="pdf/禽痘.pdf#page=49">p.49</a>）</td><td>① 細胞免疫為主；⑤ 蚊媒</td></tr>
+            <tr><td><a href="week21_水禽疾病一.html#section-dvhdx"><strong>鴨病毒性肝炎（DVH）</strong></a></td><td><strong>有</strong> 減毒活毒（種鴨、雛鴨）；卵黃抗體</td><td>從乾淨種鴨場買小鴨、統進統出（<a class="pdf-link" href="pdf/水禽疾病一.pdf#page=43">p.43</a>）；卵黃抗體讓雛鴨撐過前 3 週（<a class="pdf-link" href="pdf/水禽疾病一.pdf#page=39">p.39</a>）</td><td>②③ 雛鴨前 3 週最危險；無介蛋傳播</td></tr>
+            <tr><td><a href="week21_水禽疾病一.html#section-dvesign"><strong>鴨瘟（DVE）</strong></a></td><td><strong>無</strong>（台灣禁用）</td><td>生物安全、隔離其他水禽（<a class="pdf-link" href="pdf/水禽疾病一.pdf#page=77">p.77</a>）</td><td>⑤ 野生水禽保毒、水源傳播</td></tr>
+            <tr><td><a href="week22_水禽疾病二.html#section-parvocontrol"><strong>水禽小病毒</strong></a></td><td><strong>有</strong> 種禽 GPV 活毒＋DPV 死毒</td><td>不由疫區引種禽或種蛋；不同來源的蛋不同孵化器；勿以耐過禽作種；隔離 20–30 天；勿混養（<a class="pdf-link" href="pdf/水禽疾病二.pdf#page=37">p.37</a>、<a class="pdf-link" href="pdf/水禽疾病二.pdf#page=38">p.38</a>）</td><td>② 垂直傳播＋雛禽 5 週內高死亡 → 種禽與孵化場</td></tr>
+            <tr><td><a href="week22_水禽疾病二.html#section-hneg"><strong>鵝出血性腎炎腸炎（HNEG）</strong></a></td><td><strong>無</strong>（國內無）</td><td>統進統出、勿混養鴨鵝、減少緊迫（<a class="pdf-link" href="pdf/水禽疾病二.pdf#page=53">p.53</a>）</td><td>⑤ 防水平與垂直傳播</td></tr>
+            <tr><td><a href="week22_水禽疾病二.html#section-tmuv"><strong>坦布蘇病毒</strong></a></td><td><strong>無</strong></td><td>病媒蚊防治、定期消毒、病禽隔離（<a class="pdf-link" href="pdf/水禽疾病二.pdf#page=63">p.63</a>）</td><td>⑤ 蚊媒</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>細菌<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>病</th><th>疫苗</th><th>主要防治方式（講義）</th><th>邏輯（對應第 6 節手段）</th></tr></thead>
+          <tbody>
+            <tr><td><a href="week23_葡萄球菌感染症.html#section-dx"><strong>葡萄球菌</strong></a></td><td>講義未列</td><td>生物安全；好墊料防受傷；孵化場與種蛋衛生；治療一定要藥敏（<a class="pdf-link" href="pdf/葡萄球菌感染症.pdf#page=18">p.18</a>）</td><td>⑥ 伺機菌，從傷口進</td></tr>
+            <tr><td><a href="week24_沙門氏菌感染症.html#section-control"><strong>雛白痢</strong>、</a><a href="week24_沙門氏菌感染症.html#section-typhoid"><strong>家禽傷寒</strong></a></td><td><strong>無</strong>（不靠疫苗）</td><td><em>Salmonella</em>-free 種雞、血清篩選、清除帶菌雞、蛋的消毒；<strong>不建議抗生素</strong>（<a class="pdf-link" href="pdf/沙門氏菌感染症.pdf#page=52">p.52</a>、<a class="pdf-link" href="pdf/沙門氏菌感染症.pdf#page=60">p.60</a>）</td><td>④ 經卵垂直；菌躲在巨噬細胞，藥清不掉</td></tr>
+            <tr><td><a href="week24_沙門氏菌感染症.html#section-paratyphoid"><strong>副傷寒</strong></a></td><td><strong>有</strong> 活菌苗（蛋雞、種雞，1 日齡飲水）</td><td>生物安全、清潔消毒；不建議抗生素（<a class="pdf-link" href="pdf/沙門氏菌感染症.pdf#page=73">p.73</a>、<a class="pdf-link" href="pdf/沙門氏菌感染症.pdf#page=74">p.74</a>）</td><td>① 定殖抑制、分泌型 IgA；公共衛生</td></tr>
+            <tr><td><a href="week25_家禽結核病.html#section-dx"><strong>家禽結核病</strong></a></td><td>講義未列</td><td>環境消毒清潔、生物安全（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=16">p.16</a>）；國考：疫苗不是最佳控制、治療效果差</td><td>⑤⑥ 環境中存活久</td></tr>
+            <tr><td><a href="week26_家禽霍亂.html#section-control"><strong>家禽霍亂</strong></a></td><td><strong>有</strong> 死菌（油質、鋁膠）；台灣 PlpE 次單位</td><td>避免與帶原者接觸、不混養不同年齡與物種、隔離豬狗貓；治療前藥敏（<a class="pdf-link" href="pdf/家禽霍亂.pdf#page=40">p.40</a>–<a class="pdf-link" href="pdf/家禽霍亂.pdf#page=42">42</a>）</td><td>①⑤ 帶原者是來源；選對血清型</td></tr>
+            <tr><td><a href="week27_傳染性漿膜炎.html#section-control"><strong>傳染性漿膜炎（RA）</strong></a></td><td><strong>有</strong> 活菌、死菌（1、2、5 型）</td><td>生物安全、避免擁擠與冷熱緊迫；藥敏（<a class="pdf-link" href="pdf/傳染性漿膜炎.pdf#page=20">p.20</a>–<a class="pdf-link" href="pdf/傳染性漿膜炎.pdf#page=22">22</a>）</td><td>①② 21 型無交叉保護 → 疫苗效果有限</td></tr>
+            <tr><td><a href="week28_傳染性鼻炎.html#section-control"><strong>傳染性鼻炎</strong></a></td><td><strong>有</strong> 不活化（10–20 週兩次）</td><td>不買來源不明的雞、不混養、清潔消毒空欄 2–3 週；erythromycin、oxytetracycline 要藥敏（<a class="pdf-link" href="pdf/傳染性鼻炎.pdf#page=21">p.21</a>–<a class="pdf-link" href="pdf/傳染性鼻炎.pdf#page=23">23</a>）</td><td>①⑤ 帶原雞是根源；限同血清型</td></tr>
+            <tr><td><a href="week29_大腸桿菌症.html#section-control"><strong>大腸桿菌症</strong></a></td><td><strong>有</strong> 不活化（種雞）；活菌 BT-7</td><td>種蛋衛生、通風、無黴漿菌；抗藥性普遍 → 藥敏（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=35">p.35</a>、<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=36">p.36</a>）</td><td>②⑥ 繼發菌；經蛋（蛋殼汙染）</td></tr>
+            <tr><td><a href="week30_梭菌感染症.html#section-ue"><strong>潰瘍性腸炎（UE）</strong></a></td><td>講義未列</td><td>避免擁擠、控制球蟲；streptomycin、furazolidone 需藥敏（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=17">p.17</a>）</td><td>⑥ 誘因是球蟲</td></tr>
+            <tr><td><a href="week30_梭菌感染症.html#section-ne"><strong>壞死性腸炎（NE）</strong></a></td><td>講義未列</td><td>控制誘發因素（尤其球蟲）、環境清潔；penicillin、bacitracin 有效（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=33">p.33</a>、<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=34">p.34</a>）</td><td>⑥ 常在菌 → 管誘因，不是消滅細菌</td></tr>
+            <tr><td><a href="week30_梭菌感染症.html#section-bot"><strong>肉毒中毒</strong></a></td><td>講義未列</td><td>生物安全、環境衛生、爆發時處理屍體；治療效果難確定（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=52">p.52</a>）</td><td>⑥ 毒素來自腐屍與環境</td></tr>
+            <tr><td><a href="week31_黴漿菌症.html#section-mgcontrol"><strong>MG</strong></a></td><td><strong>有</strong> 死菌；活菌 F、6/85、TS-11</td><td><em>Mycoplasma</em>-free 種禽、all in all out、減少緊迫與氨氣；藥物可阻止介蛋但清不掉（<a class="pdf-link" href="pdf/黴漿菌症.pdf#page=40">p.40</a>–<a class="pdf-link" href="pdf/黴漿菌症.pdf#page=44">44</a>）</td><td>④① 帶原＋介卵 → 種禽</td></tr>
+            <tr><td><a href="week31_黴漿菌症.html#section-ms"><strong>MS</strong></a></td><td><strong>無</strong>（台灣未核准）</td><td>無 MS 種禽、雛雞單一來源、不混齡；治療種雞效果不佳（<a class="pdf-link" href="pdf/黴漿菌症.pdf#page=68">p.68</a>、<a class="pdf-link" href="pdf/黴漿菌症.pdf#page=69">p.69</a>）</td><td>④ 介卵</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>原蟲與披衣菌<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>病</th><th>疫苗</th><th>主要防治方式（講義）</th><th>邏輯（對應第 6 節手段）</th></tr></thead>
+          <tbody>
+            <tr><td><a href="week32_原蟲感染症.html#section-coccontrol"><strong>球蟲症</strong></a></td><td><strong>有</strong> 活蟲（控制劑量、早熟株），需含 4 種</td><td>墊料濕度、避免免疫抑制、抗球蟲藥；移行抗體無效；蛋雞平飼期用藥即可（<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=34">p.34</a>–<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=38">38</a>）</td><td>①⑥⑦ 種間無交叉、細胞免疫</td></tr>
+            <tr><td><a href="week32_原蟲感染症.html#section-bhlesion"><strong>黑頭病</strong></a></td><td><strong>無</strong></td><td>控制盲腸蟲、不與火雞混養、日曬乾燥；高汙染場用藥（<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=61">p.61</a>）</td><td>⑤ 盲腸蟲蟲卵是載體；雞帶原傳給火雞</td></tr>
+            <tr><td><a href="week32_原蟲感染症.html#section-leucotx"><strong>白冠病</strong></a></td><td><strong>無</strong></td><td>控制庫蠓、蚋；飼料添加藥物需處方與停藥期（<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=81">p.81</a>）</td><td>⑤ 必經吸血昆蟲</td></tr>
+            <tr><td><a href="week33_禽披衣菌病.html#section-dxctrl"><strong>禽披衣菌病</strong></a></td><td><strong>無</strong></td><td>避免野鳥與齧齒類、飼料添加四環素（PO）、運輸前後 0.5% 氯四環素 45 天、疫區鳥類檢疫（<a class="pdf-link" href="pdf/禽披衣菌病.pdf#page=16">p.16</a>）</td><td>⑤⑦ 細胞內寄生、潛伏感染遇緊迫發病</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <footer class="note-footer">資料來源：《禽病學》第 13、14、19–33 份講義筆記（各列附頁碼）。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-sets">
+      <div class="section-head"><div class="section-num">8</div><h2>集合題：防治角度</h2></div>
+      <p class="section-desc">考「下列哪些」的題目最常從這幾組出。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>問法</th><th>期末範圍的答案</th><th>依據</th></tr></thead>
+          <tbody>
+            <tr><td>沒有疫苗（或台灣不用）</td><td>麴菌病、念珠菌病、黃麴毒素中毒；DVE（禁用）、HNEG（國內無）、坦布蘇；雛白痢、家禽傷寒（不靠疫苗）；MS（未核准）；黑頭病、白冠病；披衣菌</td><td>各病講義；<a href="week14_非傳染性疾病.html#section-aflales">第 14 份</a>、<a href="week21_水禽疾病一.html#section-dvesign">第 21 份</a>、<a href="week22_水禽疾病二.html#section-tmuv">第 22 份</a>、<a href="week24_沙門氏菌感染症.html#section-control">第 24 份</a>、<a href="week31_黴漿菌症.html#section-ms">第 31 份</a>、<a href="week32_原蟲感染症.html#section-leucotx">第 32 份</a>、<a href="week33_禽披衣菌病.html#section-dxctrl">第 33 份</a></td></tr>
+            <tr><td>講義沒有列疫苗</td><td>葡萄球菌、家禽結核病、UE、NE、肉毒中毒</td><td>第 23、25、30 份講義</td></tr>
+            <tr><td>打種禽、靠移行抗體保護下一代</td><td>水禽小病毒、DVH（種鴨）、大腸桿菌（不活化苗）、傳染性漿膜炎（種鴨活菌苗，保護雛鴨 2–3 週）、aMPV（計畫 1、4）</td><td><a class="pdf-link" href="pdf/水禽疾病二.pdf#page=38">p.38</a>、<a class="pdf-link" href="pdf/水禽疾病一.pdf#page=42">p.42</a>、<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=35">p.35</a>、<a class="pdf-link" href="pdf/傳染性漿膜炎.pdf#page=21">p.21</a>、<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=46">p.46</a></td></tr>
+            <tr><td>移行抗體沒有用或保護力「−」</td><td>球蟲（移行抗體無法保護）；禽痘、MG（第 17 份母源抗體保護 −）</td><td><a class="pdf-link" href="pdf/原蟲感染症.pdf#page=37">p.37</a>；第 17 份講義</td></tr>
+            <tr><td>會經蛋傳播 → 重點在種禽、種蛋、孵化場</td><td>雛白痢、家禽傷寒、<em>S.</em> Arizonae（火雞）、大腸桿菌（蛋殼汙染）、MG、MS、水禽小病毒、HNEG、披衣菌（火雞、雞、鴨）</td><td><a href="week24_沙門氏菌感染症.html#section-control">第 24 份</a>、<a href="week29_大腸桿菌症.html#section-control">第 29 份</a>、<a href="week31_黴漿菌症.html#section-ms">第 31 份</a>、<a href="week22_水禽疾病二.html#section-parvocontrol">第 22 份</a>、<a class="pdf-link" href="pdf/禽披衣菌病.pdf#page=8">p.8</a>；國考 107-1 #25</td></tr>
+            <tr><td><strong>不</strong>經蛋傳播</td><td>aMPV、DVH、傳染性鼻炎、傳染性漿膜炎（國考：介蛋不是主要途徑）；鴨瘟自然病例無垂直傳播</td><td><a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=19">p.19</a>；第 21 份講義；<a class="pdf-link" href="pdf/傳染性鼻炎.pdf#page=9">p.9</a>；國考 103-1 #21、109-1 #35</td></tr>
+            <tr><td>不建議或無法用抗生素根除</td><td>雛白痢、家禽傷寒、副傷寒（不建議）；MG、MS（壓得住、清不掉）；NE（管誘因比殺菌重要）</td><td><a class="pdf-link" href="pdf/沙門氏菌感染症.pdf#page=52">p.52</a>、<a class="pdf-link" href="pdf/沙門氏菌感染症.pdf#page=73">p.73</a>；<a class="pdf-link" href="pdf/黴漿菌症.pdf#page=42">p.42</a>、<a class="pdf-link" href="pdf/黴漿菌症.pdf#page=69">p.69</a>；<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=34">p.34</a></td></tr>
+            <tr><td>治療前一定要藥敏</td><td>葡萄球菌、家禽霍亂、傳染性漿膜炎、傳染性鼻炎、大腸桿菌、UE</td><td><a class="pdf-link" href="pdf/葡萄球菌感染症.pdf#page=18">p.18</a>、<a class="pdf-link" href="pdf/家禽霍亂.pdf#page=42">p.42</a>、<a class="pdf-link" href="pdf/傳染性漿膜炎.pdf#page=22">p.22</a>、<a class="pdf-link" href="pdf/傳染性鼻炎.pdf#page=23">p.23</a>、<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=36">p.36</a>、<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=17">p.17</a></td></tr>
+            <tr><td>疫苗保護只限同血清型（或交叉保護差）</td><td>傳染性鼻炎、傳染性漿膜炎、大腸桿菌（同源血清群）、家禽霍亂（要選對 1、3、4 型）、球蟲（種間無交叉）</td><td><a class="pdf-link" href="pdf/傳染性鼻炎.pdf#page=22">p.22</a>、<a class="pdf-link" href="pdf/傳染性漿膜炎.pdf#page=21">p.21</a>、<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=35">p.35</a>、<a class="pdf-link" href="pdf/家禽霍亂.pdf#page=41">p.41</a>、<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=37">p.37</a></td></tr>
+            <tr><td>交叉保護好</td><td>aMPV A、B 亞型；水禽小病毒鵝株與鴨株；禽痘（一個血清型）</td><td><a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=44">p.44</a>；第 22 份講義；<a class="pdf-link" href="pdf/禽痘.pdf#page=45">p.45</a></td></tr>
+            <tr><td>控制病媒</td><td>禽痘（蚊）、坦布蘇（蚊）、白冠病（庫蠓、蚋）</td><td><a class="pdf-link" href="pdf/禽痘.pdf#page=45">p.45</a>、<a class="pdf-link" href="pdf/水禽疾病二.pdf#page=63">p.63</a>、<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=81">p.81</a>；國考 115-2 #26</td></tr>
+            <tr><td>評估疫苗不看抗體</td><td>禽痘（看發痘率，翼膜 7–10 天看 take）</td><td><a class="pdf-link" href="pdf/禽痘.pdf#page=49">p.49</a>；國考 97-1 #36</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <footer class="note-footer">資料來源：《禽病學》第 17、19–33 份講義；國考題見本站國考專區。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-exam">
+      <div class="section-head"><div class="section-num">9</div><h2>相關國考題</h2></div>
+      <p class="section-desc">肺病毒接種計畫沒有考過；考的是同樣的原理換別的病。答案為考選部官方答案。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>題號</th><th>問什麼</th><th>官方答案</th><th>對應原理</th></tr></thead>
+          <tbody>
+            <tr><td>105-1 #26</td><td>里奧病毒免疫敘述何者錯誤</td><td>(D)「先不活化疫苗基礎免疫、再接種活毒，可獲最佳母源抗體」</td><td>順序反了：要先活毒打底、後死毒加強（第 3 節）</td></tr>
+            <tr><td>104-2 #26</td><td>雞傳染性貧血活毒疫苗要在種雞產蛋前 4 週打的主要原因</td><td>(A) 避免疫苗病毒藉蛋傳染雛雞而發病</td><td>活毒經蛋傳給沒有母源抗體的小雞（第 4 節）</td></tr>
+            <tr><td>112-2 #38</td><td>雞傳染性貧血活毒疫苗給種雞的最佳時機</td><td>(D) 8 週齡～開產前 4 週</td><td>小於 8 週齡對雞有致病性；產蛋中不打</td></tr>
+            <tr><td>109-2 #26</td><td>新城病不活化疫苗最適當的給法</td><td>(C) 皮下／肌肉注射</td><td>死毒不複製，要注射</td></tr>
+            <tr><td>114-2 #32</td><td>新城病活毒哪種給法最確實、群體抗體最好</td><td>(A) 點眼</td><td>點眼 &gt; 噴霧 &gt; 飲水（第 17 份 p.7）</td></tr>
+            <tr><td>114-2 #22</td><td>雞球蟲減毒活蟲疫苗的主要減毒方式</td><td>(C) 選殖早熟型株</td><td>早熟株生活史短、傷害低</td></tr>
+            <tr><td>115-2 #26</td><td>白冠病最有效且合法的預防</td><td>(C) 控制傳播媒介庫蠓及蚋</td><td>無疫苗；必經吸血昆蟲</td></tr>
+            <tr><td>109-2 #23</td><td>何者不是 MG 活毒疫苗株</td><td>(D) SB1</td><td>F、6/85、TS-11 都是 MG 活菌苗</td></tr>
+            <tr><td>101-1 #30</td><td>目前不用疫苗預防的家禽細菌病</td><td>(A) <em>S.</em> Pullorum</td><td>雛白痢靠種雞篩檢淘汰</td></tr>
+            <tr><td>111-2 #44</td><td>台灣雛白痢控制何者錯誤</td><td>(A) 至 2022 年使用菌苗預防，控制效果非常良好</td><td>台灣不靠菌苗</td></tr>
+            <tr><td>99-2 #19</td><td>建立無雛白痢種雞場最有效</td><td>(B) 由原種雞場或原原種雞場引進無雛白痢種禽</td><td>根除：從源頭用乾淨種禽</td></tr>
+            <tr><td>107-1 #42</td><td>育成無雛白痢雞群最有效</td><td>(B) 淘汰感染母雞群</td><td>經卵傳播 → 淘汰帶菌種雞</td></tr>
+            <tr><td>107-1 #25</td><td>下列哪些會藉卵傳染</td><td>(D) 雛白痢、大腸桿菌症</td><td>家禽霍亂、傳染性鼻炎不經蛋</td></tr>
+            <tr><td>103-1 #21</td><td>哪種禽類細菌不會藉蛋傳播</td><td>(B) <em>Av. paragallinarum</em></td><td>傳染性鼻炎靠帶原雞、空氣傳播</td></tr>
+            <tr><td>104-1 #75</td><td>野生鳥類分枝桿菌症何者錯誤</td><td>(D) 施打疫苗為目前最佳的控制方式</td><td>結核沒有用疫苗控制；治療療程長、效果差</td></tr>
+            <tr><td>97-1 #36</td><td>評估禽痘疫苗效力的簡易方法</td><td>(A) 檢查接種部位是否有結節產生</td><td>細胞免疫為主，看 take 不看抗體</td></tr>
+            <tr><td>102-2 #30</td><td>雞和火雞最常用的禽痘疫苗接種方式</td><td>(C) 翼膜接種</td><td>禽痘疫苗特有途徑</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:.9em;color:var(--fg-muted)">題目原文與逐選項詳解見<a href="期末國考.html">期末國考複習</a>與本站國考專區。</p>
+
+      <footer class="note-footer">資料來源：考選部歷屆試題（本站國考專區，獸醫傳染病學）。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-quiz">
+      <div class="section-head"><div class="section-num">10</div><h2>練習題</h2></div>
+      <p class="section-desc">12 題：選擇 11、簡答 1。答案預設隱藏，點開才看。</p>
+      <div class="quiz-item">
+        <div class="quiz-q">1. 活毒疫苗與死毒疫苗最根本的差別是什麼？</div>
+        <ul class="quiz-options"><li>(A) 活毒含佐劑，死毒不含</li><li>(B) 活毒能在宿主細胞內複製，死毒不能</li><li>(C) 活毒只能注射，死毒只能飲水</li><li>(D) 活毒只引起抗體反應，死毒只引起細胞免疫</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=4">p.4</a> 活毒「毒力低但仍能在宿主細胞內複製」，死毒「保留抗原性但不能複製」。(A) 錯：佐劑（油劑、鋁膠）用在死毒。(C) 錯：反了，活毒走噴霧、飲水、點眼，死毒注射。(D) 錯：活毒經 MHC I 活化 CD8（細胞免疫），死毒經 MHC II 活化 CD4（以抗體為主），<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=4">p.4</a>。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">2. aMPV 的疫苗計畫中，死毒疫苗主要保護哪裡？</div>
+        <ul class="quiz-options"><li>(A) 上呼吸道黏膜</li><li>(B) 生殖道（輸卵管），維持產蛋率</li><li>(C) 消化道</li><li>(D) 眼結膜</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：第 19 份 <a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=44">p.44</a>、<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=45">p.45</a> 死毒產生全身性抗體，保護輸卵管、維持產蛋率。(A) 錯：呼吸道是活毒負責。(C)(D) 講義沒有這樣寫。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">3. 「小母雞注射活毒疫苗不足，會影響死毒疫苗的效果」，最適當的解釋是？</div>
+        <ul class="quiz-options"><li>(A) 活毒會中和死毒抗原</li><li>(B) 沒有活毒打底建立記憶細胞，死毒只能引起低而短的初次反應</li><li>(C) 死毒必須和活毒混合使用</li><li>(D) 活毒不足時死毒會致病</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：第 16 份 <a class="pdf-link" href="pdf/禽類免疫系統.pdf#page=19">p.19</a> 初次反應低、到不了保護門檻，二次反應才高而持久；活毒負責打底（第 19 份 <a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=47">p.47</a>）。(A) 錯：講義沒有此說法。(C) 錯：兩者要間隔 4–6 週以上（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=35">p.35</a>）。(D) 錯：死毒不會複製、不會致病。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">4. aMPV 死毒與活毒至少要間隔多久，並在何時前完成？</div>
+        <ul class="quiz-options"><li>(A) 1 週，1 日齡前</li><li>(B) 2 週，上市前</li><li>(C) 6 週，產蛋前</li><li>(D) 不需間隔，產蛋期間</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(C) 對：第 19 份 <a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=45">p.45</a>「至少間隔 6 週，並在產蛋前完成，例如 8 週齡活毒、18 週齡死毒」。(A)(B) 時間太短。(D) 錯：蛋雞、種雞計畫 1 就是為了避免產蛋期間用活毒（<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=46">p.46</a>）。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">5. 為什麼 1 日齡孵化場噴霧活毒，即使小雞有母源抗體仍有效？</div>
+        <ul class="quiz-options"><li>(A) 母源抗體在 1 日齡就消失了</li><li>(B) 3 週齡以內的母源抗體影響全身免疫，但不影響呼吸道局部免疫</li><li>(C) 噴霧疫苗不會刺激任何免疫</li><li>(D) 噴霧疫苗是死毒</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：第 19 份 <a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=47">p.47</a>。(A) 錯：母源抗體 3–4 週齡才幾乎歸零（第 16 份講義）。(C) 錯：噴霧刺激上呼吸道局部免疫（<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=53">p.53</a>）。(D) 錯：噴霧給的是活毒。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">6. 雞傳染性貧血活毒疫苗不可在產蛋中使用，主要原因是？</div>
+        <ul class="quiz-options"><li>(A) 會降低疫苗效價</li><li>(B) 疫苗病毒可能經蛋傳給雛雞，雛雞缺乏母源抗體且對病毒敏感</li><li>(C) 會干擾 ND 疫苗</li><li>(D) 會造成腹水症</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：第 11 份 <a class="pdf-link" href="pdf/雞傳染性貧血.pdf#page=37">p.37</a> 小於 8 週齡有致病性、產蛋中避免使用；1 日齡感受性最強（<a class="pdf-link" href="pdf/雞傳染性貧血.pdf#page=3">p.3</a>）；國考 104-2 #26 答「避免疫苗病毒藉蛋傳染雛雞而發病」。(A)(C)(D) 講義都沒有這樣寫。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">7. 下列何者「不是」活毒疫苗在雞群中循環（散毒）造成的問題？</div>
+        <ul class="quiz-options"><li>(A) 同一棟未在一天內接種完，引起 rolling reaction</li><li>(B) AE、H52 疫苗株造成疾病</li><li>(C) 油劑注射後數週的組織反應</li><li>(D) 疫苗病毒傳到未免疫的雞</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(C) 對（不是散毒問題）：油劑組織反應是死毒注射的副作用（<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=47">p.47</a>），死毒不會散毒。(A) 是：<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=47">p.47</a>。(B) 是：<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=6">p.6</a>。(D) 是：散毒本身的結果。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">8. 下列哪一組都是「打種禽、靠移行抗體保護下一代」的期末疾病？</div>
+        <ul class="quiz-options"><li>(A) 球蟲、禽痘</li><li>(B) 水禽小病毒、DVH</li><li>(C) 白冠病、坦布蘇</li><li>(D) 黃麴毒素、腹水症</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：水禽小病毒種禽疫苗給雛禽移行抗體（<a class="pdf-link" href="pdf/水禽疾病二.pdf#page=38">p.38</a>）；DVH 種鴨接種以移行抗體保護雛鴨（<a class="pdf-link" href="pdf/水禽疾病一.pdf#page=42">p.42</a>）。(A) 錯：球蟲移行抗體無效（<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=37">p.37</a>）、禽痘主要靠細胞免疫。(C) 錯：兩者都沒有疫苗。(D) 錯：非傳染性。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">9. 雛白痢在台灣主要的控制方式是？</div>
+        <ul class="quiz-options"><li>(A) 雛雞全面接種菌苗</li><li>(B) 飼料長期添加抗生素</li><li>(C) 無雛白痢種雞、血清篩檢淘汰帶菌雞</li><li>(D) 益生菌取代所有措施</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(C) 對：第 24 份 <a class="pdf-link" href="pdf/沙門氏菌感染症.pdf#page=52">p.52</a>；國考 99-2 #19、107-1 #42。(A) 錯：國考 111-2 #44 指「至 2022 年使用菌苗預防」是錯的；101-1 #30 答不用疫苗。(B) 錯：不建議抗生素，菌躲在巨噬細胞、停藥後仍排菌。(D) 錯：講義沒有這樣寫。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">10. 傳染性漿膜炎疫苗效果有限，最主要原因是？</div>
+        <ul class="quiz-options"><li>(A) 病原是病毒</li><li>(B) 血清型眾多且型間幾乎沒有交叉保護</li><li>(C) 沒有任何疫苗</li><li>(D) 只能經蛋傳播</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：第 27 份 <a class="pdf-link" href="pdf/傳染性漿膜炎.pdf#page=21">p.21</a> 21 型、無交叉保護；疫苗只含 1、2、5 型。(A) 錯：<em>Riemerella anatipestifer</em> 是細菌。(C) 錯：有活菌與死菌苗。(D) 錯：國考 109-1 #35「介蛋傳染為主要途徑」是錯誤敘述。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">11. 為什麼 NE（壞死性腸炎）的防治重點是控制球蟲，而不是消滅 <em>C. perfringens</em>？</div>
+        <ul class="quiz-options"><li>(A) <em>C. perfringens</em> 對所有抗生素都有抗藥性</li><li>(B) <em>C. perfringens</em> 存在不一定代表疾病，NE 需要球蟲等誘因同時存在</li><li>(C) 球蟲是 NE 的病原</li><li>(D) NE 有很好的疫苗</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：第 30 份 <a class="pdf-link" href="pdf/梭菌感染症.pdf#page=33">p.33</a>、<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=34">p.34</a>「C. perfringens 的存在不一定代表疾病」、「策略側重管理誘發因素，而不是消除細菌」。(A) 錯：講義說對 penicillin、bacitracin 反應良好。(C) 錯：病原是 <em>C. perfringens</em>，球蟲是誘因。(D) 錯：講義未列疫苗。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">12. 簡答：說明蛋雞、種雞的 aMPV 接種，「全活毒（含產蛋期補強）」與「活毒打底＋產蛋前死毒」兩種策略的目的與代價。</div>
+        
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">參考答案</div><p class="quiz-explain">全活毒：產蛋前與產蛋期間都刺激黏膜與全身免疫，高污染地區打得更密（第 19 份 <a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=48">p.48</a>、<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=50">p.50</a>、<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=51">p.51</a>）；代價是產蛋期接種反應可能讓產蛋下降、蛋質變差（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=5">p.5</a>）。活毒＋死毒：避免產蛋期用活毒，全身抗體高而一致，種雞子代得到高且整齊的母源抗體（<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=46">p.46</a>、<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=52">p.52</a>）；代價是成本高、逐隻注射、產蛋後半段保護力可能下降（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=5">p.5</a>）。兩種都要遵守：活毒先打底，死毒與活毒至少隔 6 週、產蛋前完成（<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=45">p.45</a>）。</p></details>
+      </div>
+      <footer class="note-footer">資料來源：《禽病學》第 11、16、17、19–33 份講義；國考題見本站國考專區。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  abstract: '怎麼用這頁',
+  livekill: '活毒與死毒：差在能不能複製',
+  prime: '先活後死：初次反應與二次反應',
+  spread: '活毒會散毒、會經蛋：好處與風險',
+  program: '看懂接種計畫：三個問題',
+  strategy: '防治策略的邏輯：七種手段',
+  diseases: '期末各疾病防治總表',
+  sets: '集合題：防治角度',
+  exam: '相關國考題',
+  quiz: '練習題',
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+</script>
+<div id="pdfPanel" aria-label="講義 PDF">
+  <div id="pdfDrag" title="拖曳調整寬度"></div>
+  <div class="pdfbar">
+    <strong id="pdfTitle">講義</strong>
+    <button type="button" id="pdfPrev" title="上一頁">‹</button>
+    <button type="button" id="pdfNext" title="下一頁">›</button>
+    <a id="pdfNewTab" href="#" target="_blank" rel="noopener" title="在新分頁開啟">↗</a>
+    <button type="button" id="pdfClose" title="關閉">✕</button>
+  </div>
+  <iframe id="pdfFrame" title="講義 PDF"></iframe>
+</div>
+<script>
+(function () {
+  var panel = document.getElementById('pdfPanel'), frame = document.getElementById('pdfFrame');
+  var cur = { file: '', page: 1 };
+  function show(file, page) {
+    cur.file = file; cur.page = page;
+    var url = file + '#page=' + page;
+    // 同一份 PDF 只改 #page 時 Safari 不會跳頁，先清空再載入
+    if (frame.dataset.file === file) { frame.src = 'about:blank'; setTimeout(function () { frame.src = url; }, 30); }
+    else { frame.src = url; frame.dataset.file = file; }
+    document.getElementById('pdfTitle').textContent = '講義 p.' + page;
+    document.getElementById('pdfNewTab').href = url;
+    document.body.classList.add('pdf-open');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.pdf-link, a.pdf-open-link');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    var m = a.getAttribute('href').match(/^(.*?)(?:#page=(\d+))?$/);
+    show(m[1], parseInt(m[2] || '1', 10));
+  });
+  document.getElementById('pdfClose').onclick = function () { document.body.classList.remove('pdf-open'); };
+  document.getElementById('pdfPrev').onclick = function () { if (cur.page > 1) show(cur.file, cur.page - 1); };
+  document.getElementById('pdfNext').onclick = function () { show(cur.file, cur.page + 1); };
+  var drag = document.getElementById('pdfDrag');
+  drag.addEventListener('mousedown', function (e) {
+    e.preventDefault(); document.body.classList.add('pdf-dragging');
+    function mv(ev) { var w = Math.min(Math.max(window.innerWidth - ev.clientX, 320), window.innerWidth - 360); document.documentElement.style.setProperty('--pdfw', w + 'px'); }
+    function up() { document.body.classList.remove('pdf-dragging'); removeEventListener('mousemove', mv); removeEventListener('mouseup', up);
+      try { localStorage.setItem('pdfw', getComputedStyle(document.documentElement).getPropertyValue('--pdfw')); } catch (_) {} }
+    addEventListener('mousemove', mv); addEventListener('mouseup', up);
+  });
+  try { var w = localStorage.getItem('pdfw'); if (w) document.documentElement.style.setProperty('--pdfw', w); } catch (_) {}
+})();
+</script>
+
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+
+</body>
+</html>

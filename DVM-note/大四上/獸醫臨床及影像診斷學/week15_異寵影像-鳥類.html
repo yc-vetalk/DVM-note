@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>獸醫臨床及影像診斷學：異寵影像（二）鳥類 X 光、造影、超音波與 CT - yc._vetalk</title>
+<link rel="stylesheet" href="../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/ah.css?v=4">
+<style>
+.pdf-link{color:inherit;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}
+.pdf-link:hover{color:var(--accent)}
+.exam-card .figure img{max-width:460px}
+.exam-card .quiz-type{white-space:nowrap}
+:root{--pdfw:46vw}
+#pdfPanel{position:fixed;top:0;right:0;bottom:0;width:var(--pdfw);z-index:900;display:none;flex-direction:column;background:var(--bg,#fff);border-left:1px solid var(--line,#ddd);box-shadow:-6px 0 18px rgba(0,0,0,.08)}
+body.pdf-open #pdfPanel{display:flex}
+body.pdf-open{padding-right:var(--pdfw)}
+#pdfPanel .pdfbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line,#ddd);font-size:.85rem;background:var(--bg-soft,#f7f4ef)}
+#pdfPanel .pdfbar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdfPanel .pdfbar button,#pdfPanel .pdfbar a{font:inherit;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:var(--fg,#333);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none}
+#pdfPanel iframe{flex:1;width:100%;border:0;background:#525659}
+#pdfDrag{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2}
+#pdfDrag::after{content:"";position:absolute;left:4px;top:50%;width:2px;height:48px;margin-top:-24px;border-radius:2px;background:var(--line,#bbb)}
+body.pdf-dragging iframe{pointer-events:none}
+body.pdf-dragging{user-select:none;cursor:col-resize}
+@media (max-width:900px){:root{--pdfw:100vw}body.pdf-open{padding-right:0}}
+</style>
+
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../../index.html">
+    <h1>yc._vetalk</h1>
+    <div class="subtitle">DVM Course Notes · 大一～大四</div>
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../../" data-current="大四"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../../index.html">網頁筆記首頁</a><span class="sep">›</span><a href="index.html">獸醫臨床及影像診斷學</a><span class="sep">›</span><span class="current">異寵影像（二）鳥類</span>
+    </div>
+    <div class="page-head">
+      <h1 class="page-title">異寵影像（二）鳥類 Avian Diagnostic Imaging</h1>
+      <p class="page-subtitle">鳥類 X 光的擺位與判讀順序（心肝葫蘆形、氣囊）、外傷（肝臟移位、骨折、大型鳥分段拍攝）、肌胃砂礫與重金屬、產蛋與髓質骨、缺鈣、消化道造影的另一種用途（標出消化道）、公鳥睪丸腫瘤、腺胃擴張的客觀測量、鳥類超音波的窗口、心臟超音波、生殖道超音波與 CT 血管攝影</p>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">科目</div><div class="meta-value">獸醫臨床及影像診斷學（大四上・課堂）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">課程講義〈Diagnostic image of exotic animals〉鳥類部分：余品奐助理教授（Yu, Pin-Huan D.V.M. PhD）p.47–101＋上課錄音（2026-12-10，從 p.65 起錄；p.47–64 沒有錄到）＋你的 GoodNotes 手寫筆記＋文獻補充</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-10</div></div>
+      <div class="meta-item"><div class="meta-label">講義 PDF</div><div class="meta-value"><a class="pdf-open-link" href="pdf/異寵影像Exotic.pdf#page=1">在右側開啟講義</a></div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">完整筆記</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 大方向與重點摘要</a>
+    <div class="section-label" style="margin-top:8px;">X 光</div>
+    <a onclick="showSection('radiography')" id="nav-radiography"><span class="nav-icon">📸</span> 擺位與適應症</a>
+    <a onclick="showSection('reading')" id="nav-reading"><span class="nav-icon">🧭</span> 判讀順序</a>
+    <a onclick="showSection('trauma')" id="nav-trauma"><span class="nav-icon">🩹</span> 外傷病例</a>
+    <a onclick="showSection('grit')" id="nav-grit"><span class="nav-icon">🪨</span> 肌胃砂礫與重金屬</a>
+    <a onclick="showSection('calcium')" id="nav-calcium"><span class="nav-icon">🥚</span> 產蛋、髓質骨與缺鈣</a>
+    <a onclick="showSection('contrast')" id="nav-contrast"><span class="nav-icon">🧪</span> 消化道造影</a>
+    <a onclick="showSection('pdd')" id="nav-pdd"><span class="nav-icon">📏</span> 腺胃擴張</a>
+    <div class="section-label" style="margin-top:8px;">超音波與 CT</div>
+    <a onclick="showSection('usg')" id="nav-usg"><span class="nav-icon">🔊</span> 超音波與心臟超音波</a>
+    <a onclick="showSection('ct')" id="nav-ct"><span class="nav-icon">🌀</span> CT 血管攝影</a>
+    <div class="section-label" style="margin-top:8px;">複習</div>
+    <a onclick="showSection('exam')" id="nav-exam"><span class="nav-icon">🎯</span> 考試方向</a>
+    <a onclick="showSection('quiz')" id="nav-quiz"><span class="nav-icon">📝</span> 練習題</a>
+    <a onclick="showSection('refs')" id="nav-refs"><span class="nav-icon">📚</span> 參考資料</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <!-- ABSTRACT -->
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>大方向與重點摘要</h2></div>
+      <div class="overview">
+        <div class="overview__title overview__title--kp">KEY POINTS</div>
+        <dl>
+          <dt>這章在講什麼</dt>
+          <dd>鳥類的影像學：<strong>X 光是最重要的第一線工具</strong>，怎麼拍（擺位、保定）、怎麼讀（心肝葫蘆形、氣囊、骨骼、消化道），以及常見病例（外傷、產蛋與難產、缺鈣、睪丸腫瘤、腺胃擴張）；造影劑在鳥身上的<strong>另一種用途</strong>；超音波的窗口與限制；CT 血管攝影診斷動脈粥狀硬化。</dd>
+          <dt>為什麼重要</dt>
+          <dd>鳥的體腔是一整個腔（沒有橫膈），器官擠在一起、互相重疊，<strong>X 光上常分不出是誰變大</strong>；但只要擺得正、知道正常的樣子，很多疾病（外傷、難產、發情、腫瘤）都能從 X 光直接看出線索。老師上課用一連串台大動物醫院的病例帶大家判讀。</dd>
+          <dt>這章要抓的重點</dt>
+          <dd>
+            <ol>
+              <li><a href="#section-radiography">擺位</a>：需要鎮靜或麻醉；VD 時<strong>胸骨（龍骨）要與脊椎重疊</strong>；兩側<strong>鎖骨、烏喙骨</strong>要重疊對稱（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=49">p.49–59</a>）。</li>
+              <li><a href="#section-reading">判讀順序</a>：老師說<strong>第一眼先看「心肝葫蘆形」</strong>（心臟與肝臟在 VD 上合成的沙漏狀輪廓）和氣囊；葫蘆形不見＝有東西變大或移位。</li>
+              <li><a href="#section-trauma">外傷</a>：<strong>肝臟移位</strong>（肝與心之間的韌帶斷裂，肝「飄走」，同側葫蘆形消失、出現空氣）＋骨折，都是外傷證據；大型鳥（例如 2 kg 的大冠鷲）要<strong>分段拍完全身與翅膀</strong>（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=65">p.65–71</a>）。</li>
+              <li><a href="#section-grit">肌胃</a>：雜食、草食鳥的肌胃（砂囊）有小石頭是正常的；<strong>比石頭更亮的金屬顆粒</strong>才是重金屬中毒（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=70">p.70</a>）。</li>
+              <li><a href="#section-calcium">產蛋與鈣</a>：蛋把氣囊與葫蘆形擠掉；<strong>發情母鳥的長骨髓腔變得均質一片亮（髓質骨）</strong>；<strong>難產是急診</strong>，蛋通常不會在體內超過 24 小時；缺鈣的鳥則是胸骨薄得像紙板（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=72">p.72–75</a>）。</li>
+              <li><a href="#section-contrast">造影</a>：在鳥身上主要是<strong>把消化道「標出來」</strong>，排除後才知道變大的是肝、腺胃還是性腺（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=76">p.76–84</a>）。</li>
+              <li><a href="#section-pdd">腺胃擴張</a>：腺胃高度／龍骨高度 <strong>0.200–0.476 沒有擴張、0.522–1.632 有擴張</strong>；擴張只是描述，<strong>不等於鳥博納病毒</strong>，要 PCR 確認（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=85">p.85–92</a>）。</li>
+              <li><a href="#section-usg">超音波</a>：窗口很小——<strong>胸骨後方到泄殖腔前方</strong>；短胸骨短肋骨的鳥（鴿、雞）多一個<strong>肋骨旁窗口</strong>；同一操作者測量差異可達 <strong>20%</strong>（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=93">p.93–98</a>）。</li>
+              <li><a href="#section-ct">CT</a>：<strong>動脈粥狀硬化靠 CT 血管攝影</strong>，超音波只看得到靠近心臟的大血管（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=99">p.99–100</a>）。</li>
+            </ol>
+          </dd>
+          <dt>容易混淆</dt>
+          <dd><strong>髓質骨（發情、雌激素）骨頭變亮</strong> vs <strong>缺鈣骨頭變暗變薄</strong>：兩者都是在「抽鈣」，但一個是把鈣存進髓腔準備做蛋殼、一個是飲食缺鈣。<strong>公鳥</strong>出現髓質骨＝雌激素過多，想<strong>睪丸腫瘤</strong>。<strong>腺胃擴張 ≠ PDD</strong>：重金屬、腺胃炎、黴菌都會讓腺胃變大。<strong>肌胃裡的亮點</strong>：石頭密度正常、金屬密度不正常。</dd>
+          <dt>考試可能怎麼問<br><span style="font-weight:400; font-size:.85em;">（推測；期末考古尚未取得）</span></dt>
+          <dd>看圖判讀：葫蘆形與氣囊、肝臟移位、骨折、蛋與髓質骨、缺鈣、造影後的鑑別；腺胃比值的量法與數字；超音波窗口；CT 血管攝影可看到哪幾條大血管（老師提到要知道看得到哪幾根大血管、是哪些血管）。詳見<a href="#section-exam">考試方向</a>。</dd>
+        </dl>
+        <div class="lv-legend"><span><span class="lv lv-must">必考</span>要能寫出來</span><span><span class="lv lv-know">理解</span>懂原理，不必逐字背</span><span><span class="lv lv-skim">看過</span>知道有這件事就好</span></div>
+      </div>
+      <div class="alert alert-warn">
+        <div class="alert-label">補充說明</div>
+        <p>內容以老師講義為主體；「<strong>老師上課說</strong>」藍框來自上課錄音（自動轉寫後整理，錄音從 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=65">p.65</a> 外傷病例開始，<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=47">p.47–64</a> 的擺位與正常解剖沒有錄到）；「你的筆記」是你在 GoodNotes 上的手寫。「讀書補充Note」黃框是講義沒寫但臨床重要的問題；標示「補充」的段落是查文獻加上的，出處列在<a href="#section-refs">參考資料</a>。病例 X 光上的病歷號、飼主姓名與日期已遮蓋。考試範圍以老師上課為準。</p>
+      </div>
+      <footer class="note-footer">資料來源：課程講義〈Diagnostic image of exotic animals〉<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=47">p.47–101</a>（余品奐老師）與上課錄音。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- RADIOGRAPHY -->
+    <div class="section" id="section-radiography">
+      <div class="section-head"><div class="section-num">2</div><h2>鳥類 X 光：適應症、保定與擺位（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=48">p.48–59</a>）</h2></div>
+      <ul>
+        <li>目標（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=48">p.48</a>）：影像是鳥類疾病診斷的重要幫手；怎麼取得好影像；常見疾病的表現；適應症與限制。</li>
+        <li>X 光用來診斷<strong>骨骼與內臟</strong>的異常；三個關鍵：<strong>保定（麻醉或物理保定）、曝光條件、擺位</strong>（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=49">p.49</a>）。</li>
+        <li><strong>適應症</strong>：疾病篩檢、<strong>第一線</strong>診斷。<strong>限制</strong>：體型極大或極小、器官重疊（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=50">p.50</a>）。</li>
+        <li>擺位：<strong>VD</strong>（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=56">p.56</a>）與<strong>側位</strong>（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=58">p.58</a>），用膠帶把翅膀與腳固定在片匣上。</li>
+      </ul>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p049.jpg" alt="【是什麼】鳥類 X 光的保定（貓頭鷹）。【看什麼】左：翅膀展開固定；右：頭部。【所以呢】保定、曝光、擺位三者缺一不可。" loading="lazy"><div class="figure-caption">【是什麼】鳥類 X 光的保定（貓頭鷹）。【看什麼】左：翅膀展開固定；右：頭部。【所以呢】保定、曝光、擺位三者缺一不可。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=49">p.49</a></div></div>
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p055.jpg" alt="【是什麼】鳥的器官投影在 X 光上（A VD、B 側位，Beaufrère 2016）。【看什麼】彩色區塊標出心、肝、腺" loading="lazy"><div class="figure-caption">【是什麼】鳥的器官投影在 X 光上（A VD、B 側位，Beaufrère 2016）。【看什麼】彩色區塊標出心、肝、腺胃、肌胃、腸道、腎臟在兩個視角的位置。【所以呢】先在腦中有這張圖，才看得出哪裡多了或少了東西。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=55">p.55</a></div></div>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p053.jpg" alt="【是什麼】鳥的腹側觀解剖。【看什麼】嗉囊、氣管、鳴管、心臟、左右肝葉、肌胃、十二指腸、胰臟、泄殖腔。【所以呢】心臟與兩側" loading="lazy"><div class="figure-caption">【是什麼】鳥的腹側觀解剖。【看什麼】嗉囊、氣管、鳴管、心臟、左右肝葉、肌胃、十二指腸、胰臟、泄殖腔。【所以呢】心臟與兩側肝葉上下相接，就是 X 光上「心肝葫蘆形」的來源。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=53">p.53</a></div></div>
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p054.jpg" alt="【是什麼】鳥的側面解剖。【看什麼】肺在背側、腹氣囊、腎臟在背側後方、腺胃與肌胃、十二指腸迴、胸骨（龍骨）。【所以呢】側位" loading="lazy"><div class="figure-caption">【是什麼】鳥的側面解剖。【看什麼】肺在背側、腹氣囊、腎臟在背側後方、腺胃與肌胃、十二指腸迴、胸骨（龍骨）。【所以呢】側位上肺固定在背側，腎臟嵌在綜荐骨下方。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=54">p.54</a></div></div>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p056.jpg" alt="【是什麼】VD 擺位。【看什麼】鳥仰躺，翅膀左右展開、腳往後拉，用膠帶固定。" loading="lazy"><div class="figure-caption">【是什麼】VD 擺位。【看什麼】鳥仰躺，翅膀左右展開、腳往後拉，用膠帶固定。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=56">p.56</a></div></div>
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p058.jpg" alt="【是什麼】側位擺位。【看什麼】右側躺，兩翅往背側拉、腳往後拉。" loading="lazy"><div class="figure-caption">【是什麼】側位擺位。【看什麼】右側躺，兩翅往背側拉、腳往後拉。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=58">p.58</a></div></div>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p057.jpg" alt="【是什麼】非洲灰鸚鵡正常 VD 與編號。【看什麼】講義圖說：1 氣管、2 頭臂動脈與主動脈、3 肺、4 胸氣囊、5 肝、" loading="lazy"><div class="figure-caption">【是什麼】非洲灰鸚鵡正常 VD 與編號。【看什麼】講義圖說：1 氣管、2 頭臂動脈與主動脈、3 肺、4 胸氣囊、5 肝、6 腸、7 嗉囊（8–13 講義沒有列出）。【所以呢】你的筆記：肝臟跟前胃重疊的區域要注意。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=57">p.57</a></div></div>
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p059.jpg" alt="【是什麼】非洲灰鸚鵡正常側位與編號。【看什麼】1 氣管、2 食道、3 肺、4 主動脈、5 性腺、6 腎臟、7 嗉囊、8 " loading="lazy"><div class="figure-caption">【是什麼】非洲灰鸚鵡正常側位與編號。【看什麼】1 氣管、2 食道、3 肺、4 主動脈、5 性腺、6 腎臟、7 嗉囊、8 頭臂動脈、9 肺動脈、10 肺靜脈、11 心臟、12 脾臟、13 肝臟、14 肌胃、15 以後講義截斷。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=59">p.59</a></div></div>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p060.jpg" alt="【是什麼】正常 VD（講義未附說明）。【看什麼】兩側肩部與翅膀對稱、龍骨與脊椎重疊、心肝葫蘆形清楚、兩側氣囊黑而對稱。" loading="lazy"><div class="figure-caption">【是什麼】正常 VD（講義未附說明）。【看什麼】兩側肩部與翅膀對稱、龍骨與脊椎重疊、心肝葫蘆形清楚、兩側氣囊黑而對稱。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=60">p.60</a></div></div>
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p061.jpg" alt="【是什麼】正常側位（講義未附說明）。【看什麼】背側蜂巢狀的肺、心臟、肝臟、氣囊。" loading="lazy"><div class="figure-caption">【是什麼】正常側位（講義未附說明）。【看什麼】背側蜂巢狀的肺、心臟、肝臟、氣囊。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=61">p.61</a></div></div>
+      </div>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <p>（講胸骨時）在 VD 上，<strong>胸骨要在正中央、跟脊椎骨重疊在一起</strong>；兩側是胸肌，就像吃雞排時胸肉鋪開的樣子。側照時是「肌肉、骨頭、肌肉」。所以 VD 上正中間如果看不到胸骨，或側照胸骨那一塊不見，就要想到胸骨的問題（見<a href="#section-calcium">缺鈣</a>病例）。</p>
+      </div>
+      <details class="alert alert-warn study-note" style="font-size:.9em;line-height:1.65;margin:1rem 0">
+        <summary style="cursor:pointer;font-weight:700;color:var(--amber-700)">讀書補充Note - 為什麼鳥拍 X 光幾乎都要鎮靜或麻醉？</summary>
+        <ol>
+          <li><strong>擺正</strong>：鳥的器官重疊得很嚴重，稍微旋轉就會誤判；清醒的鳥會掙扎，拍不出左右對稱的片子。</li>
+          <li><strong>安全</strong>：強制保定（特別是仰躺壓胸）會限制鳥的呼吸——鳥<strong>沒有橫膈</strong>，靠胸骨與肋骨的上下移動帶動氣囊換氣，壓住胸骨就等於壓住呼吸；緊迫也可能造成猝死。</li>
+          <li><strong>常用</strong>：<strong>isoflurane 吸入麻醉</strong>（面罩誘導），誘導與恢復都快。</li>
+          <li><strong>例外</strong>：需要<strong>重複拍照的造影</strong>（例如消化道造影每隔一段時間拍一張）不可能每次都麻醉，老師說「這隻鳥一定會被麻到死掉」，只能清醒保定拍（見<a href="#section-contrast">造影</a>）。</li>
+        </ol>
+        <p style="color:var(--fg-muted,#777)">（補充：一般鳥類醫學教科書；講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=49">p.49</a>、<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=101">p.101</a> 寫多數情況需要鎮靜或麻醉。）</p>
+      </details>
+      <div class="alert alert-info"><div class="alert-label">國考相關</div>
+        <p><strong>藥理 103-1#17</strong>：下列藥物，何者可使用於犬、貓、鳥、馬而無任何動物禁忌，且最適合使用於顱內壓上升時之麻醉？(A) ketamine (B) halothane (C) isoflurane (D) methoxyflurane</p>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A) 錯：ketamine 會升高顱內壓，單獨使用肌肉僵硬。(B) 錯：halothane 有心律不整與肝毒性風險，現已少用。(C) 對：isoflurane 是鳥類吸入麻醉的首選，誘導與恢復快，代謝少。(D) 錯：methoxyflurane 有腎毒性，已不使用。本頁關聯：鳥類 X 光需要鎮靜或麻醉時，最常用 isoflurane。</p></details>
+      </div>
+    </div>
+
+    <!-- READING -->
+    <div class="section" id="section-reading">
+      <div class="section-head"><div class="section-num">3</div><h2>鳥類 X 光的判讀順序（整理）</h2></div>
+      <p class="section-desc">講義沒有列出完整的判讀流程；以下依老師上課的判讀順序＋一般鳥類影像學整理。</p>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <p>「我們再回到剛剛說判斷 X 光時候的順序：<strong>第一眼先看心跟肝的這個葫蘆形</strong>，有嗎？」接著看<strong>氣囊</strong>有沒有、對不對稱，再看骨骼與其他器官。葫蘆形不見、氣囊不見，代表<strong>一定有團塊把大家都壓扁了</strong>——可能是器官變大，也可能是一顆蛋。</p>
+      </div>
+      <details class="alert alert-warn study-note" style="font-size:.9em;line-height:1.65;margin:1rem 0" open>
+        <summary style="cursor:pointer;font-weight:700;color:var(--amber-700)">讀書補充Note - 鳥類 X 光的正常判讀流程</summary>
+        <p><strong>一、先確認這張片能不能判讀</strong></p>
+        <div class="table-wrap"><table>
+          <thead><tr><th style="width:14%;">視角</th><th>擺位標準</th><th>怎麼確認擺正</th></tr></thead>
+          <tbody>
+            <tr><td>VD</td><td>仰躺；兩翼對稱往外拉開，兩腳往尾側拉直</td><td><strong>龍骨與脊椎完全重疊</strong>，兩側<strong>鎖骨、烏喙骨</strong>、肩關節對稱（老師：重疊得好，每邊只看得到一個 cortex）</td></tr>
+            <tr><td>側位</td><td>多為右側躺；兩翼往背側拉，兩腳往尾側拉</td><td><strong>兩側髖臼、兩側肩關節各自重疊</strong>，兩側肋骨重疊</td></tr>
+          </tbody>
+        </table></div>
+        <p><strong>二、依系統逐一看（VD 與側位各一遍）</strong></p>
+        <ol>
+          <li><strong>心肝葫蘆形（VD）</strong>：上方心臟、下方兩葉肝臟，中間有<strong>腰身</strong>。腰身消失 → 肝腫大、心臟變大、腺胃擴大（老師：前胃剛好在肝臟後面，前胃變大也會讓肝臟看起來很大），或外傷造成肝臟移位。</li>
+          <li><strong>氣囊與肺</strong>：氣囊正常是<strong>透亮的黑色</strong>，是體腔的天然對比；肺固定在背側肋骨之間，呈<strong>蜂巢狀</strong>。氣囊不見 → 有團塊或液體佔據；氣囊內出現線條或結節 → 氣囊炎（黴菌常見，補充）。</li>
+          <li><strong>骨骼</strong>：頭骨、頸椎、翼骨、綜荐骨、腿骨找骨折與溶骨；<strong>皮質與髓腔</strong>的對比（正常皮質亮、髓腔暗，肱骨是含氣骨）；產蛋母鳥的髓質骨；缺鈣的骨頭變薄變暗。</li>
+          <li><strong>消化道</strong>：嗉囊（胸廓入口前）、腺胃（側位上肝臟背側、肌胃前方，量腺胃比值）、肌胃（常有砂礫）、腸、泄殖腔。</li>
+          <li><strong>脾臟</strong>：側位上腺胃與肌胃交界的背側，小圓形；脾腫大想披衣菌、分枝桿菌（補充）。</li>
+          <li><strong>泌尿生殖</strong>：腎臟在側位背側、嵌在綜荐骨下；性腺在腎臟頭端；有沒有蛋、蛋殼礦化程度。</li>
+          <li><strong>心血管</strong>：心臟大小（補充：VD 上心臟寬約胸腔寬的一半到六成，依物種）；老年鸚鵡大血管鈣化（動脈粥狀硬化）。</li>
+        </ol>
+        <p><strong>三、最後總結</strong>：整體體腔細節（變差想腹水、卵黃性腹膜炎、大團塊）、器官有沒有被推移（例如肌胃被往下推＝團塊從背側來）、不正常的不透射物（金屬、蛋、礦化）。</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th style="width:20%;"></th><th>狗貓</th><th>鳥</th></tr></thead>
+          <tbody>
+            <tr><td>胸腹分界</td><td>有橫膈</td><td><strong>沒有橫膈</strong>，一個體腔（coelom）</td></tr>
+            <tr><td>對比來源</td><td>腹腔脂肪、肺</td><td><strong>氣囊</strong></td></tr>
+            <tr><td>肺</td><td>會張縮、有肺紋理型態</td><td><strong>固定</strong>、蜂巢狀</td></tr>
+            <tr><td>骨骼</td><td>實心</td><td>部分<strong>含氣骨</strong>；產蛋母鳥有<strong>髓質骨</strong></td></tr>
+          </tbody>
+        </table></div>
+        <p style="color:var(--fg-muted,#777)">（補充：Beaufrère 2016、Krautwald-Junghanns 鳥類影像學；講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=56">p.56–59</a> 只有擺位與編號解剖，第一眼看葫蘆形是老師上課說的。）</p>
+      </details>
+    </div>
+
+    <!-- TRAUMA -->
+    <div class="section" id="section-trauma">
+      <div class="section-head"><div class="section-num">4</div><h2>病例判讀（一）外傷：肝臟移位與骨折（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=62">p.62–71</a>）</h2></div>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <ul>
+          <li>（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=65">p.65</a>）這隻鳥<strong>一側的葫蘆形不見了</strong>：在有創傷的鳥很常出現——<strong>肝跟心中間的韌帶被撞斷，肝臟飄走</strong>（還在體腔裡，只是不在原來的位置）。看它不見的位置，跟骨折的位置是不是<strong>同一側</strong>？是。所以這一側有創傷。<strong>肝臟移位是 trauma 的經典 X 光病變。</strong></li>
+          <li>（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=66">p.66</a>）這隻肝臟旁邊有<strong>好厚的空氣</strong>：正常肝臟跟心臟之間是黏在一起的，不會有很多空氣；這裡有空氣是因為肝臟已經移位，所以也是撞到的證據。</li>
+          <li>（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=66">p.66</a>）這張<strong>鎖骨跟烏喙骨重疊得非常好</strong>——兩邊疊在一起，只看得到一個 cortex，這才是好的擺位。</li>
+          <li>兩隻鳥一隻翅膀斷、一隻股骨斷，<strong>肝臟移位的位置都在骨折同側</strong>：骨折也好、肝臟移位也好，都是 trauma 的證據。野鳥救傷中心的鳥很常這樣。</li>
+          <li>股骨在側位上會跟內臟重疊，<strong>不容易看出骨折</strong>，VD 就看得很明顯。</li>
+        </ul>
+      </div>
+      <p>你的筆記（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=65">p.65–66</a>）：心、肝葫蘆形——這邊的葫蘆形不見了；肝、心中間的韌帶被撞爆了，肝會飄走；肝臟旁邊有好厚的空氣，本來應該肝、心黏得很緊；鎖骨、烏喙骨有非常重疊＝好的位置。</p>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p062.jpg" alt="【是什麼】側位病例（講義未附說明）。【看什麼】體腔內臟器輪廓與氣囊。【所以呢】與 p.63 為同一隻鳥（同一天拍攝）。" loading="lazy"><div class="figure-caption">【是什麼】側位病例（講義未附說明）。【看什麼】體腔內臟器輪廓與氣囊。【所以呢】與 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=63">p.63</a> 為同一隻鳥（同一天拍攝）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=62">p.62</a></div></div>
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p063.jpg" alt="【是什麼】同一隻鳥的側位，畫有測量線（講義未附說明）。【看什麼】腺胃區域畫了兩條線。【所以呢】推測是示範腺胃的測量（見腺" loading="lazy"><div class="figure-caption">【是什麼】同一隻鳥的側位，畫有測量線（講義未附說明）。【看什麼】腺胃區域畫了兩條線。【所以呢】推測是示範腺胃的測量（見<a href="#section-pdd">腺胃擴張</a>）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=63">p.63</a></div></div>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p064.jpg" alt="【是什麼】外傷病例側位：翅膀骨折，已裝外固定器（講義未附說明）。【看什麼】肱骨區有外固定支架與骨釘。" loading="lazy"><div class="figure-caption">【是什麼】外傷病例側位：翅膀骨折，已裝外固定器（講義未附說明）。【看什麼】肱骨區有外固定支架與骨釘。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=64">p.64</a></div></div>
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p065.jpg" alt="【是什麼】同一隻鳥的 VD。【看什麼】一側（骨折同側）的心肝葫蘆形消失、肝臟不在原位。【所以呢】老師：肝與心之間的韌帶撞" loading="lazy"><div class="figure-caption">【是什麼】同一隻鳥的 VD。【看什麼】一側（骨折同側）的心肝葫蘆形消失、肝臟不在原位。【所以呢】老師：肝與心之間的韌帶撞斷、肝臟移位＝外傷證據。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=65">p.65</a></div></div>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p066.jpg" alt="【是什麼】另一隻外傷鳥的側位。【看什麼】肝臟周圍有一層厚厚的空氣。【所以呢】正常肝心緊貼，中間出現空氣＝肝臟已移位。" loading="lazy"><div class="figure-caption">【是什麼】另一隻外傷鳥的側位。【看什麼】肝臟周圍有一層厚厚的空氣。【所以呢】正常肝心緊貼，中間出現空氣＝肝臟已移位。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=66">p.66</a></div></div>
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p067.jpg" alt="【是什麼】同一隻鳥的 VD。【看什麼】鎖骨、烏喙骨重疊良好（擺位好），一側葫蘆形不清楚。你的筆記：鎖骨下氣囊。" loading="lazy"><div class="figure-caption">【是什麼】同一隻鳥的 VD。【看什麼】鎖骨、烏喙骨重疊良好（擺位好），一側葫蘆形不清楚。你的筆記：鎖骨下氣囊。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=67">p.67</a></div></div>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p068.jpg" alt="【是什麼】大冠鷲（約 2 kg）的 VD，只拍到軀幹。【看什麼】翅膀遠端沒有拍進來。【所以呢】老師：主訴是「飛不起來」，" loading="lazy"><div class="figure-caption">【是什麼】大冠鷲（約 2 kg）的 VD，只拍到軀幹。【看什麼】翅膀遠端沒有拍進來。【所以呢】老師：主訴是「飛不起來」，你不把翅膀拍完，怎麼知道牠為什麼飛不起來？</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=68">p.68</a></div></div>
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p069.jpg" alt="【是什麼】同一隻大冠鷲補拍的翅膀（左翼）。【看什麼】翼骨可見曾經骨折、尚未完全癒合的骨痂。【所以呢】大型鳥一張片拍不下全" loading="lazy"><div class="figure-caption">【是什麼】同一隻大冠鷲補拍的翅膀（左翼）。【看什麼】翼骨可見曾經骨折、尚未完全癒合的骨痂。【所以呢】大型鳥一張片拍不下全身，要<strong>拍好幾張拼起來</strong>，每一張都要擺正。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=69">p.69</a></div></div>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p070.jpg" alt="【是什麼】側位：股骨骨折（講義未附說明）。【看什麼】股骨與體腔內臟重疊，骨折不明顯。" loading="lazy"><div class="figure-caption">【是什麼】側位：股骨骨折（講義未附說明）。【看什麼】股骨與體腔內臟重疊，骨折不明顯。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=70">p.70</a></div></div>
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p071.jpg" alt="【是什麼】同一隻鳥的 VD。【看什麼】股骨骨折在 VD 上很清楚、斷端往側邊位移。【所以呢】側位看不清楚的骨折，換 VD" loading="lazy"><div class="figure-caption">【是什麼】同一隻鳥的 VD。【看什麼】股骨骨折在 VD 上很清楚、斷端往側邊位移。【所以呢】側位看不清楚的骨折，換 VD 就看得到——一定要拍兩個視角。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=71">p.71</a></div></div>
+      </div>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <p>大冠鷲的主訴是飛不起來，研究生只拍了軀幹就來問「不知道為什麼飛不起來」。<strong>小鳥一張片可以拍下全身、連翅膀；大鳥一個 view 拍不下</strong>，要拍好幾張 VD 把全身都看過才可以判斷。補拍翅膀後才發現這裡曾經骨折、還沒有完全癒合。</p>
+      </div>
+    </div>
+
+    <!-- GRIT -->
+    <div class="section" id="section-grit">
+      <div class="section-head"><div class="section-num">5</div><h2>肌胃砂礫 vs 重金屬（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=70">p.70</a> 錄音）</h2></div>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <p>不是吃肉的鳥（雜食、草食），我們常會在身體裡看到很多亮點，甚至看到花生殼之類的。這些都在<strong>肌胃</strong>裡——肌胃又叫<strong>砂囊</strong>，有很厚的肌肉層，鳥會吃小石頭放在肚子裡，加上肌肉收縮與砂子摩擦，把食物磨碎幫助消化。<strong>這些亮亮的東西都是可以接受的。</strong>臨床病理講過鸚鵡的重金屬中毒：<strong>重金屬顆粒太亮，已經不是石頭的密度</strong>，那就不正常。</p>
+      </div>
+      <p>你的筆記：亮亮的——雜食性的鳥、肌胃（砂囊）的部分，看到這些都不是異物。</p>
+      <details class="alert alert-warn study-note" style="font-size:.9em;line-height:1.65;margin:1rem 0">
+        <summary style="cursor:pointer;font-weight:700;color:var(--amber-700)">讀書補充Note - 鸚鵡重金屬中毒（鉛、鋅）的 X 光怎麼看？看不到金屬就能排除嗎？</summary>
+        <ol>
+          <li><strong>X 光表現</strong>：肌胃或腸道內出現<strong>比骨頭還亮、邊緣銳利</strong>的金屬密度顆粒；砂礫則是石頭密度、大小較一致。有時可見腺胃擴張（重金屬是腺胃擴張的鑑別之一，講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=88">p.88</a>）。</li>
+          <li><strong>看不到不能排除</strong>：金屬可能已經被磨碎吸收，或以鋅為主（鍍鋅籠子、玩具）顆粒很小；臨床懷疑時要驗<strong>血中鉛或鋅濃度</strong>。</li>
+          <li><strong>常見來源</strong>：鍍鋅籠網、窗簾鉛墜、油漆、首飾、鑰匙。</li>
+          <li><strong>臨床</strong>：神經症狀（抽搐、運動失調）、消化道症狀、血尿或血紅素尿（亞馬遜鸚鵡）、多喝多尿。治療用螯合劑（例如 CaEDTA 肌肉注射 IM），大顆金屬可用內視鏡或灌洗取出。</li>
+        </ol>
+        <p style="color:var(--fg-muted,#777)">（補充：一般鳥類醫學教科書。以老師上課為準。）</p>
+      </details>
+    </div>
+
+    <!-- CALCIUM -->
+    <div class="section" id="section-calcium">
+      <div class="section-head"><div class="section-num">6</div><h2>病例判讀（二）產蛋、髓質骨、缺鈣（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=72">p.72–75</a>）</h2></div>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <ul>
+          <li>（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=72">p.72–73</a>）同學回答得很標準：<strong>氣囊的結構消失、心肝的葫蘆形消失</strong>——一定有團塊把大家都壓扁了。下面一個大大圓圓、外面一圈亮亮的，是<strong>一顆蛋</strong>：蛋的形狀、外面比較亮（蛋殼比較硬）、裡面均質。</li>
+          <li>再看骨頭：前面那些鳥的長骨（尺骨、橈骨、脛骨）<strong>皮質骨很亮、很明顯，髓質不會亮</strong>；這一隻<strong>皮質和髓質一樣均質</strong>。這是鳥在<strong>發情</strong>的時候，為了形成蛋殼，把鈣質運送到子宮殼腺——又一個證據告訴我們牠在發情。</li>
+          <li><strong>蛋生不出來是急診</strong>：蛋會壓迫所有器官。<strong>蛋通常不會在身體裡待超過 24 小時</strong>，殼一形成就要生出來。這顆是正常大小的蛋，不是太大才難產——鳥的蛋本來就佔體腔這麼大的比例。</li>
+          <li>（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=74">p.74</a>）正常沒發情的骨頭：<strong>皮質骨＋中間的骨小樑</strong>，因為要飛行，中間是中空、輕量化設計；<strong>肱骨是氣骨，裡面是空氣，也是呼吸系統的一部分</strong>。發情時骨小樑不見、髓腔被<strong>富含鈣質的髓質骨</strong>填滿（那裡血液循環很豐富，鈣質可以隨時被血液抽出來送去做蛋殼），X 光上就整片均質的亮。</li>
+          <li>（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=75">p.75</a>）這隻 VD 上原本應該是心臟的位置黑黑的——是心臟變暗嗎？看側位：不是心臟問題，是<strong>胸骨變得比較不亮、變得很薄</strong>；尺骨也比較不亮。這是一隻<strong>嚴重缺鈣</strong>的鳥：胸骨薄到<strong>像紙板一樣，可以折</strong>。身體一樣在抽骨頭裡的鈣，但原因不一樣：前一隻是<strong>發情</strong>在抽鈣，這一隻是<strong>飲食缺鈣</strong>，身體抽骨頭的鈣來維持血鈣。</li>
+        </ul>
+      </div>
+      <p>你的筆記：氣囊型態消失、心肝葫蘆形也消失、下面一圈是蛋（外面蛋殼比較亮）、器官變大／有團塊推擠到正常器官；正常皮質骨很明顯、髓質不會亮，但這隻皮髓質一樣均質＝發情期的鳥骨頭的變化，把鈣質運送給蛋；蛋生不出來是急診，蛋通常不會在身體裡待超過 24 小時。<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=75">p.75</a>：胸骨變得比較不亮、薄，尺骨比較不亮，胸骨薄到像紙板一樣；這裡也在被抽鈣，但不是因為發情，是因為飲食缺鈣。</p>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p072.jpg" alt="【是什麼】母鳥 VD（12 歲）。【看什麼】體腔下方一個大圓形、外緣一圈亮的構造（蛋）；氣囊消失、葫蘆形消失；長骨皮質與" loading="lazy"><div class="figure-caption">【是什麼】母鳥 VD（12 歲）。【看什麼】體腔下方一個大圓形、外緣一圈亮的構造（蛋）；氣囊消失、葫蘆形消失；長骨皮質與髓質一樣均質。【所以呢】蛋＋髓質骨＝發情產蛋中。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=72">p.72</a></div></div>
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p073.jpg" alt="【是什麼】同一隻鳥側位。【看什麼】蛋佔據大半個體腔，內臟細節全部看不到；長骨均質變亮。【所以呢】蛋在體內超過 24 小時" loading="lazy"><div class="figure-caption">【是什麼】同一隻鳥側位。【看什麼】蛋佔據大半個體腔，內臟細節全部看不到；長骨均質變亮。【所以呢】蛋在體內超過 24 小時就要擔心難產（急診）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=73">p.73</a></div></div>
+      </div>
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p074.jpg" alt="【是什麼】鳥類的鈣代謝（產蛋母鳥）。【看什麼】左：產蛋雞肱骨橫切面——a 正常含氣的髓腔、b 髓腔被髓質骨填滿；右：鈣的" loading="lazy"><div class="figure-caption">【是什麼】鳥類的鈣代謝（產蛋母鳥）。【看什麼】左：產蛋雞肱骨橫切面——a 正常含氣的髓腔、b 髓腔被髓質骨填滿；右：鈣的流向（紅箭頭）——從骨膜與髓腔沉積到髓質骨，再被抽出送往蛋殼。【所以呢】講義：蛋殼鈣化時，腸道吸收鈣增加（依賴 1,25-二羥維生素 D，可達 70%），並吸收髓質骨這個高度不穩定的鈣庫。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=74">p.74</a></div></div>
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p075.jpg" alt="【是什麼】嚴重缺鈣的鳥（VD 與側位）。【看什麼】VD 上原本心臟位置黑黑一片；側位可見胸骨很淡、很薄，尺骨不亮。【所以" loading="lazy"><div class="figure-caption">【是什麼】嚴重缺鈣的鳥（VD 與側位）。【看什麼】VD 上原本心臟位置黑黑一片；側位可見胸骨很淡、很薄，尺骨不亮。【所以呢】老師：不是心臟問題，是胸骨薄到像紙板——飲食缺鈣。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=75">p.75</a></div></div>
+      <details class="alert alert-warn study-note" style="font-size:.9em;line-height:1.65;margin:1rem 0">
+        <summary style="cursor:pointer;font-weight:700;color:var(--amber-700)">讀書補充Note - 你筆記問的「Hyper...」：髓質骨、多骨性骨質增生、缺鈣怎麼分？</summary>
+        <p><strong>1. 名詞</strong></p>
+        <ul>
+          <li><strong>髓質骨（medullary bone）</strong>：產蛋母鳥在雌激素作用下，於長骨髓腔內沉積的一種特殊骨組織，是蛋殼鈣的儲存庫。</li>
+          <li><strong>多骨性骨質增生（polyostotic hyperostosis）</strong>：X 光上<strong>多根骨頭</strong>的髓腔都被髓質骨填滿、整片變亮。生理性發生在發情母鳥；<strong>病理性</strong>見於雌激素過高——母鳥的卵巢囊腫或腫瘤、<strong>公鳥的睪丸腫瘤</strong>（老師的胖虎病例）。你筆記的「Hyper...?」就是這個 hyperostosis。</li>
+        </ul>
+        <p><strong>2. 三者比較</strong></p>
+        <div class="table-wrap"><table>
+          <thead><tr><th style="width:18%;"></th><th>發情母鳥</th><th>公鳥睪丸腫瘤</th><th>飲食缺鈣</th></tr></thead>
+          <tbody>
+            <tr><td>機制</td><td>雌激素 → 髓質骨沉積</td><td>腫瘤分泌雌激素 → 髓質骨沉積</td><td>血鈣低 → 副甲狀腺素 → 抽骨鈣</td></tr>
+            <tr><td>骨頭 X 光</td><td><strong>變亮</strong>、皮髓均質</td><td><strong>變亮</strong>、皮髓均質</td><td><strong>變暗變薄</strong>、皮質薄、可有病理性骨折與變形</td></tr>
+            <tr><td>其他</td><td>可見蛋、輸卵管變大</td><td>體腔背側團塊、公鳥出現雌性特徵（虎皮鸚鵡蠟膜變褐色）</td><td>胸骨薄如紙板；常見於只吃種子的鳥</td></tr>
+          </tbody>
+        </table></div>
+        <p><strong>3. 老師的重點</strong>：三者都在「抽鈣」，但原因不同——發情（生理）、腫瘤（雌激素過多）、飲食（缺鈣）。判讀時把<strong>性別</strong>、<strong>骨頭變亮或變暗</strong>、<strong>體腔有無團塊或蛋</strong>放在一起看。</p>
+        <p style="color:var(--fg-muted,#777)">（補充：一般鳥類影像學與內科教科書。錄音中老師也用 hyperostosis 描述，轉寫不清楚的地方以此整理。）</p>
+      </details>
+      <details class="alert alert-warn study-note" style="font-size:.9em;line-height:1.65;margin:1rem 0">
+        <summary style="cursor:pointer;font-weight:700;color:var(--amber-700)">讀書補充Note - 難產（蛋阻塞）時影像要看什麼？</summary>
+        <ol>
+          <li><strong>蛋的位置與數目</strong>：在輸卵管、子宮（殼腺）還是靠近泄殖腔；一顆還是多顆。</li>
+          <li><strong>蛋殼礦化程度</strong>：殼很薄或沒殼（軟殼蛋）常與缺鈣有關，X 光可能看不清楚 → 超音波。</li>
+          <li><strong>蛋的形狀與大小</strong>：變形、過大。</li>
+          <li><strong>骨骼</strong>：髓質骨（發情中）；缺鈣的鳥皮質薄。</li>
+          <li><strong>併發症</strong>：體腔細節變差（卵黃性腹膜炎、體腔積液）、蛋壓迫腎臟或坐骨神經（單側後肢無力）。</li>
+          <li><strong>處置</strong>：保溫、補液、補鈣（葡萄糖酸鈣，常用肌肉注射 IM 或皮下注射 SC）、催產；無效時經泄殖腔抽吸蛋內容物（ovocentesis）或手術。</li>
+        </ol>
+        <p style="color:var(--fg-muted,#777)">（補充：一般鳥類醫學教科書；老師上課強調難產是急診、蛋不會在體內超過 24 小時。）</p>
+      </details>
+    </div>
+
+    <!-- CONTRAST -->
+    <div class="section" id="section-contrast">
+      <div class="section-head"><div class="section-num">7</div><h2>造影劑在鳥身上的用途：把消化道標出來（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=76">p.76–84</a>）</h2></div>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <ul>
+          <li>鳥的體腔是一個大腔，很多器官疊在一起，分不出來到底是誰變大。所以造影劑在鳥的 X 光有<strong>另外一個角色</strong>：<strong>把消化道標亮起來，剩下的器官就可以排除</strong>。在狗貓我們用造影看阻塞、看通過時間；在鳥則是幫助我們知道「哪裡發生什麼事」。</li>
+          <li>（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=77">p.77</a>）嗉囊：鸚鵡、鴿子食道末端有很大的構造，用來儲存食物，叫<strong>嗉囊</strong>。同學常看不懂為什麼嗉囊有兩個——<strong>其實只有一個</strong>，是一整個大囊袋垂到兩側最低的位置，看起來像兩個。</li>
+          <li>（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=78">p.78–81</a>）這隻葫蘆形不見了，是心大還是肝大？光看分不出來。<strong>前胃剛好在肝臟後面</strong>，VD 上前胃變大也會讓肝臟看起來很大，因為疊在一起。造影後：<strong>前胃很小、沒有凸出來，所以是肝變大</strong>。</li>
+          <li>這隻是<strong>沒有麻醉</strong>拍的：要做 GI study，不可能麻醉拍一張、醒來、30 分鐘後再麻醉、一個半小時後再麻醉——這隻鳥一定會被麻到死掉。所以某些情況下只能保定拍（小朋友不可以學）。</li>
+          <li>（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=82">p.82–84</a>）胖虎：從 X 光看，三角形變了、一定有東西變大；等造影劑走到腸子時拍一張，<strong>腸子全部亮起來，團塊沒有亮——一定不是消化道</strong>；不是消化道、腎臟在正常位置，就只能是<strong>性腺</strong>。這隻有麻醉，因為我們只需要後段腸胃道的影像，麻醉兩次可以；前一隻要抓腺胃時期就要拍，時間不同、目標不同。</li>
+          <li>胖虎還有：<strong>骨頭在抽鈣</strong>，可是牠是<strong>公鳥</strong>（片子上標 M）。公鳥什麼時候會分泌太多雌激素？<strong>睪丸腫瘤</strong>。虎皮鸚鵡公鳥的<strong>蠟膜原本是藍色，這隻變褐色</strong>（雌性特徵）；體腔看不到葫蘆形與氣囊；<strong>肌胃的穀物被往下（腹側）推</strong>，所以團塊是從<strong>背側</strong>來的——背側有腎臟和性腺。分泌雌激素的不是只有 Sertoli 細胞瘤，其他睪丸腫瘤也可能。</li>
+        </ul>
+      </div>
+      <p>你的筆記：嗉囊其實只有一個，只是垂在兩邊比較低的地方；心、肝的曲線不見了，胃後面的東西也很重要（前胃 proventriculus），VD view 如果前胃很大也會讓肝臟看起來很大，但不知道是誰大誰小，所以要用顯影劑看；前胃沒有變大，是肝變大；某些情況下不允許麻醉拍 X 光，但是拍 GI 不可能三十分鐘麻一次，鳥會被拿到死掉；（胖虎）不是消化道、不是腎臟 → 只有可能是性腺 → 睪丸變大；這隻有麻醉，因為只要看到後段腸胃道的造影就好，所以麻醉 2 次 OK；氣囊不見、公的、在抽鈣、體腔有腫塊 → 睪丸腫瘤 → 出現雌性性徵 → 抽鈣。</p>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p077.jpg" alt="【是什麼】消化道造影 15 分鐘（VD）。【看什麼】胸廓入口兩側兩團白色鋇劑——是同一個嗉囊垂到兩側。" loading="lazy"><div class="figure-caption">【是什麼】消化道造影 15 分鐘（VD）。【看什麼】胸廓入口兩側兩團白色鋇劑——是同一個嗉囊垂到兩側。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=77">p.77</a></div></div>
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p078.jpg" alt="【是什麼】病例 VD（造影前）。【看什麼】心肝葫蘆形消失、體腔中段整片軟組織。【所以呢】是心大、肝大還是腺胃大？平片分不" loading="lazy"><div class="figure-caption">【是什麼】病例 VD（造影前）。【看什麼】心肝葫蘆形消失、體腔中段整片軟組織。【所以呢】是心大、肝大還是腺胃大？平片分不出來。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=78">p.78</a></div></div>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p079.jpg" alt="【是什麼】同一隻鳥側位（造影前）。【看什麼】體腔腹側大片軟組織，內臟細節不清。" loading="lazy"><div class="figure-caption">【是什麼】同一隻鳥側位（造影前）。【看什麼】體腔腹側大片軟組織，內臟細節不清。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=79">p.79</a></div></div>
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p080.jpg" alt="【是什麼】同一隻鳥造影 30 分鐘（VD）。【看什麼】嗉囊與腸道顯影，腺胃很小、沒有變大。【所以呢】葫蘆形消失是因為肝臟" loading="lazy"><div class="figure-caption">【是什麼】同一隻鳥造影 30 分鐘（VD）。【看什麼】嗉囊與腸道顯影，腺胃很小、沒有變大。【所以呢】葫蘆形消失是因為肝臟變大。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=80">p.80</a></div></div>
+      </div>
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p081.jpg" alt="【是什麼】同一隻鳥造影 30 分鐘側位。【看什麼】鋇劑在嗉囊、腺胃、肌胃與腸道；腺胃小；肝臟區域腫大。【所以呢】你的筆記" loading="lazy"><div class="figure-caption">【是什麼】同一隻鳥造影 30 分鐘側位。【看什麼】鋇劑在嗉囊、腺胃、肌胃與腸道；腺胃小；肝臟區域腫大。【所以呢】你的筆記：腫起來的肝臟。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=81">p.81</a></div></div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p082.jpg" alt="【是什麼】胖虎（公虎皮鸚鵡）的消化道造影側位兩張。【看什麼】左：平片體腔有團塊；右：造影後腸道亮起來，團塊沒有亮。【所以" loading="lazy"><div class="figure-caption">【是什麼】胖虎（公虎皮鸚鵡）的消化道造影側位兩張。【看什麼】左：平片體腔有團塊；右：造影後腸道亮起來，團塊沒有亮。【所以呢】團塊不是消化道 → 性腺。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=82">p.82</a></div></div>
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p083.jpg" alt="【是什麼】胖虎 VD。【看什麼】氣囊與葫蘆形消失、體腔中央大團塊、長骨均質變亮（抽鈣）。【所以呢】公鳥＋髓質骨＋背側團塊" loading="lazy"><div class="figure-caption">【是什麼】胖虎 VD。【看什麼】氣囊與葫蘆形消失、體腔中央大團塊、長骨均質變亮（抽鈣）。【所以呢】公鳥＋髓質骨＋背側團塊＝睪丸腫瘤分泌雌激素。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=83">p.83</a></div></div>
+      </div>
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p084.jpg" alt="【是什麼】胖虎側位。【看什麼】肌胃的穀物被往腹側推，團塊來自背側。" loading="lazy"><div class="figure-caption">【是什麼】胖虎側位。【看什麼】肌胃的穀物被往腹側推，團塊來自背側。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=84">p.84</a></div></div>
+      <details class="alert alert-warn study-note" style="font-size:.9em;line-height:1.65;margin:1rem 0">
+        <summary style="cursor:pointer;font-weight:700;color:var(--amber-700)">讀書補充Note - 鳥類消化道造影怎麼做？和狗貓有什麼不同？</summary>
+        <ol>
+          <li><strong>給藥</strong>：鋇劑用<strong>嗉囊管（gavage）經口灌入嗉囊</strong>（PO），常見劑量約 20–30 ml/kg（依文獻與物種）；懷疑穿孔時改用碘劑。</li>
+          <li><strong>拍片時間</strong>：一般在給藥後即刻、15、30 分鐘、1、2、4 小時（依物種），鳥的通過時間比狗貓快很多。</li>
+          <li><strong>目的</strong>：狗貓多是看阻塞與通過時間；<strong>鳥更常用來定位消化道，排除後判斷變大的是肝、腺胃、性腺還是腎</strong>（老師的重點）。</li>
+          <li><strong>麻醉的取捨</strong>：要拍多張就保定清醒拍；只需要特定時間點的一兩張，可以麻醉（例如胖虎只需後段腸道影像）。麻醉也會讓消化道蠕動變慢、改變通過時間。</li>
+        </ol>
+        <p style="color:var(--fg-muted,#777)">（補充：一般鳥類影像學教科書；劑量依各書不同，以老師上課為準。）</p>
+      </details>
+    </div>
+
+    <!-- PDD -->
+    <div class="section" id="section-pdd">
+      <div class="section-head"><div class="section-num">8</div><h2>腺胃擴張症（Proventricular Dilatation Disease, PDD）與腺胃比值（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=85">p.85–92</a>）</h2></div>
+      <ul>
+        <li>2008 年首次確認病原為<strong>鳥博納病毒（avian bornavirus）</strong>；傳播：<strong>糞便、口、鼻</strong>；死亡率<strong>近 100%</strong>（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=86">p.86</a>）。</li>
+        <li>臨床症狀（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=87">p.87</a>）：腺胃排空變慢或完全阻塞、<strong>腺胃擴張</strong>、<strong>回吐食物</strong>、<strong>糞便中有未消化的食物</strong>、餓死；神經症狀：無法飛行或站棲、失明。</li>
+        <li>鑑別診斷（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=88">p.88</a>）：
+          <ul>
+            <li>會讓腺胃擴張的疾病：生理性擴張、<strong>慢性鉛中毒</strong>、腺胃炎（黴菌、細菌）、肌胃炎（黴菌）、肌胃發育不良、角質層發育不良、阻塞（異物、腫瘤、狹窄、寄生蟲）。</li>
+            <li>造成麻痺性腸阻塞、下痢的情況：腸炎與上消化道疾病（細菌、病毒、黴菌、寄生蟲）、器官疾病、中毒、飲食改變。</li>
+            <li>神經疾病：血管、感染、外傷、中毒、代謝、腫瘤、退化、營養缺乏、特發性。</li>
+          </ul></li>
+      </ul>
+      <h3>腺胃比值的量法（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=90">p.90–91</a>）<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:12%;">代號</th><th>定義（側位）</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>胸骨背側緣，緊接在烏喙骨後方</td></tr>
+          <tr><td><strong>B</strong></td><td><strong>龍骨（胸骨稜）的背腹高度</strong>（講義病例 2.06 cm）</td></tr>
+          <tr><td>C</td><td>腺胃的長軸</td></tr>
+          <tr><td>D</td><td>從胸腰交界（TL junction）垂直於 C 畫到腺胃的線</td></tr>
+          <tr><td><strong>E</strong></td><td><strong>腺胃的高度</strong>（講義病例 1.44 cm）</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><strong>腺胃直徑／龍骨最大背腹高度＝E／B</strong>。</li>
+        <li><strong>沒有腺胃擴張：0.200–0.476</strong>；<strong>有腺胃擴張：0.522–1.632</strong>；講義病例 1.44／2.06＝<strong>0.699</strong> → 有擴張。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <ul>
+          <li>這個腺胃如果不測量，老實說沒辦法說大或不大——它在<strong>灰色地帶</strong>，不是一眼就看得出來的大，但也不能放心說正常。<strong>這種腺胃才需要客觀的測量數值。</strong></li>
+          <li>量法：鳥的腰椎與胸椎在這一段會<strong>癒合成一整塊骨</strong>（就像吃雞的時候那塊很難吃的骨頭），從這塊癒合骨最前端畫垂直線下來碰到腺胃；再沿腺胃的長軸畫第一條線、從起點畫垂直線，在腺胃最寬處量厚度。第二條線是<strong>延伸胸骨的內側</strong>，往胸肌的頂端畫垂直線，量龍骨高度。1.44 除以 2.06。</li>
+          <li>0.2–0.47 沒有大；0.52–1.6 有大；中間（0.476–0.522）沒有數字 cover，不過老師目前還沒遇過。這個 case 是 0.699，所以有擴張。</li>
+          <li><strong>一直強調：腺胃擴張不等於博納病毒</strong>。重金屬中毒、腺胃發炎、黴菌、博納病毒……太多事情可以讓腺胃在 X 光下看起來很大。所以<strong>不要再用「前胃擴張症」這個名字描述影像</strong>，這個數字只是描述腺胃有沒有變大；懷疑博納病毒要採樣做 <strong>PCR 或驗抗體</strong>，陽性才能說擴張是博納病毒造成的。</li>
+          <li>博納病毒本身其他老師（共同授課）已經教過，這裡不講。</li>
+        </ul>
+      </div>
+      <p>你的筆記（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=89">p.89</a>、<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=91">p.91</a>）：前胃；延伸胸骨內側。</p>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p089.jpg" alt="【是什麼】腺胃擴張（左，PDD）與健康鳥（右）側位。【看什麼】左圖腺胃大而充氣或充滿內容物；右圖腺胃小、氣囊清楚。" loading="lazy"><div class="figure-caption">【是什麼】腺胃擴張（左，PDD）與健康鳥（右）側位。【看什麼】左圖腺胃大而充氣或充滿內容物；右圖腺胃小、氣囊清楚。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=89">p.89</a></div></div>
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p090.jpg" alt="【是什麼】腺胃比值的量法。【看什麼】A 烏喙骨後方的胸骨背側緣、B 龍骨高度（2.06 cm）、C 腺胃長軸、D 從胸腰" loading="lazy"><div class="figure-caption">【是什麼】腺胃比值的量法。【看什麼】A 烏喙骨後方的胸骨背側緣、B 龍骨高度（2.06 cm）、C 腺胃長軸、D 從胸腰交界垂直 C 的線、E 腺胃高度（1.44 cm）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=90">p.90</a></div></div>
+      </div>
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p091.jpg" alt="【是什麼】腺胃比值的判讀。【看什麼】E／B：沒有擴張 0.200–0.476，有擴張 0.522–1.632，本例 0." loading="lazy"><div class="figure-caption">【是什麼】腺胃比值的判讀。【看什麼】E／B：沒有擴張 0.200–0.476，有擴張 0.522–1.632，本例 0.699。【所以呢】擴張只是描述，原因要另外確認。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=91">p.91</a></div></div>
+      <h3>診斷方法（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=92">p.92</a>）<span class="lv lv-know">理解</span></h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:22%;">方法</th><th>重點</th></tr></thead>
+        <tbody>
+          <tr><td><strong>尿糞 PCR</strong></td><td>病毒在<strong>尿中排出最多</strong>，但<strong>間歇性排毒</strong>；新鮮排泄物或泄殖腔拭子；無菌離心管 4°C 保存</td></tr>
+          <tr><td><strong>羽毛 PCR</strong></td><td><strong>可靠</strong>；拔下的廓羽羽根比泄殖腔拭子更可靠；4°C 或室溫保存</td></tr>
+          <tr><td>血液 PCR</td><td>目前不使用</td></tr>
+          <tr><td>剖檢 RT-PCR</td><td>神經組織（腦、脊髓、周邊神經）；<strong>眼球玻璃體是最穩定的病毒來源</strong></td></tr>
+          <tr><td>ELISA</td><td>敏感度與特異度都比糞便 PCR 低</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- USG -->
+    <div class="section" id="section-usg">
+      <div class="section-head"><div class="section-num">9</div><h2>鳥類超音波：窗口、限制、心臟與生殖道（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=93">p.93–98</a>）</h2></div>
+      <ul>
+        <li>適應症（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=93">p.93</a>）：<strong>生殖活動</strong>、<strong>肝臟評估</strong>、<strong>心臟超音波</strong>。限制：<strong>掃描窗口小</strong>（氣囊、胸骨擋住）、羽毛、缺乏實證資料。</li>
+        <li>探頭擺放：VD 方向從胸骨後方往前掃（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=94">p.94–95</a>）；<strong>肋骨旁入路（paracostal approach）</strong>（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=96">p.96</a>）。</li>
+        <li>老鷹心臟超音波研究（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=97">p.97</a>）：測量值<strong>不可靠</strong>，除非左心室由<strong>同一個人</strong>測量；心臟形態測量的臨床意義可能有限；要由<strong>同一個人</strong>操作，且與初次測量<strong>相差至少 20%</strong> 才算有變化。</li>
+        <li>生殖道（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=98">p.98</a>）：可看到卵巢上的濾泡與已排卵的卵（Krautwald-Junghanns 2015）。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <ul>
+          <li>鳥的胸骨是一整片擋在身體前面，不能像小動物那樣要看心臟就壓在心臟上、要看肝臟就壓在肝臟上。鳥的超音波窗口很小：<strong>胸骨的尾端到泄殖腔前面一點點</strong>沒有骨頭覆蓋的地方。從這裡掃，探頭只能調整角度往前打，才看得到心臟、肝臟。</li>
+          <li>要找心臟、肝臟時會先<strong>禁食</strong>，腸子比較沒有食物，比較不會有一堆食物顆粒影響。</li>
+          <li>鳥分<strong>長胸骨</strong>與<strong>短胸骨</strong>：短胸骨的鳥（鴿、雞，你的筆記寫鷺科）胸骨很早就結束，從胸骨後面就能直接照到心臟。<strong>短肋骨</strong>的鳥在最後一根肋骨與股骨之間多一個<strong>肋骨旁（paracostal）窗口</strong>，可以直接掃到腎臟、性腺。<strong>鸚鵡是典型的長胸骨、長肋骨</strong>，沒有 paracostal 窗口，只有胸骨後窗口。</li>
+          <li>超音波碰到空氣會一直被反射，鳥的心臟、肝臟周圍包著一圈氣囊，所以空氣很干擾。但氣囊可以被探頭壓開；如果體腔變得超級大、把氣囊都壓扁了（像剛剛沒有氣囊的那張），掃起來就不會被空氣干擾。</li>
+          <li><strong>心臟超音波</strong>：鸚鵡可以活很久（有些到 30 歲），圈養下<strong>心血管疾病發生率很高</strong>，老師提到圈養鳥可能高達九成看得到心血管變化。原因是飲食：大部分圈養鸚鵡吃種子，<strong>每天吃種子就像每天吃鹹酥雞和麥當勞</strong>，又活三五十年，容易發生動脈粥狀硬化——就是人的老年病、肥胖病。猛禽圈養下吃很肥的老鼠或雞又不運動，也常見。</li>
+          <li>從胸骨後窗口往前打，探頭先碰到<strong>心尖 → 心室 → 心房 → 主動脈</strong>，可以看到簡單的<strong>四腔切面</strong>（左心室、右心室、左心房、右心房）。常見寵物鸚鵡已經建立各腔室與心壁厚度的參考值。</li>
+          <li>鴿子與雞是典型短胸骨的鳥，可以從 paracostal 掃，<strong>切面比較多、能診斷更多心臟病</strong>；胸骨後窗口只有兩個切面。</li>
+          <li>老鷹的 paper：同一個操作者對同一隻鳥重複掃，數值差異可達 <strong>20%</strong>。所以如果要說心臟病惡化，<strong>同一個操作者、同一隻動物，測量值要差到 20% 以上</strong>才比較有信心是有意義的改變。</li>
+          <li>生殖道：中間是卵黃（含水量低、比較亮），外面一圈含水量較高的是蛋白。這顆<strong>周圍已經有蛋白附上去，一定已經排卵</strong>（排卵後進入輸卵管膨大部，再到峽部、殼腺，依序組裝蛋白、殼膜、蛋殼）；旁邊另一顆是卵巢上等著排卵的<strong>優勢濾泡</strong>。鳥<strong>一次只排一顆卵</strong>（體腔裝不下兩顆蛋），排卵後約 <strong>24 小時</strong>變成蛋生出來，同時下一顆濾泡長大；一窩三到五顆蛋約一週內生完再開始孵。蛋雞每天生是因為基因選育。</li>
+        </ul>
+      </div>
+      <p>你的筆記：胸骨尾端到泄殖腔前面一點點的 window 可以掃；鳥的 window 很少，中間有很多內臟擋住（肝 → 心、腸胃道 → 腎）；短胸骨的鳥會比較好掃（鷺科）；短肋骨的鳥可以從肋骨結束的地方直接掃到腎臟；鳥可以活很久，可以看到很多心血管疾病（動脈硬化、心臟問題）；心尖 → 心室 → 心房 → 主動脈，簡單的四腔室 view；鴿子、雞是短胸骨的鳥嗎？paracostal view 可以診斷很多東西；同一個人、同一隻鳥、同一個心臟，差異有到 20%，因為切面小、操作難度高；測量值差異超過 20% 以上才可能說真的有惡化；另一顆優勢濾泡，等著要排卵。</p>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p093.jpg" alt="【是什麼】鳥類超音波：適應症與限制。【看什麼】右上：探頭從胸骨後方往前掃的示意（Zebisch 2004）；右下：超音波" loading="lazy"><div class="figure-caption">【是什麼】鳥類超音波：適應症與限制。【看什麼】右上：探頭從胸骨後方往前掃的示意（Zebisch 2004）；右下：超音波影像。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=93">p.93</a></div></div>
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p094.jpg" alt="【是什麼】腹背方向的探頭擺放示意（ventral dorsal projection）。【看什麼】探頭放在胸骨後方、往頭" loading="lazy"><div class="figure-caption">【是什麼】腹背方向的探頭擺放示意（ventral dorsal projection）。【看什麼】探頭放在胸骨後方、往頭側打，不同角度看到心臟（紅）與肝臟。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=94">p.94</a></div></div>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p095.jpg" alt="【是什麼】心臟超音波切面示意與影像。【看什麼】左：(a)(b) 兩種切面的腔室示意；右：從胸骨後窗口得到的四腔切面。" loading="lazy"><div class="figure-caption">【是什麼】心臟超音波切面示意與影像。【看什麼】左：(a)(b) 兩種切面的腔室示意；右：從胸骨後窗口得到的四腔切面。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=95">p.95</a></div></div>
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p096.jpg" alt="【是什麼】肋骨旁入路（paracostal approach）。【看什麼】探頭放在最後一根肋骨與腿之間的體側。【所以呢】" loading="lazy"><div class="figure-caption">【是什麼】肋骨旁入路（paracostal approach）。【看什麼】探頭放在最後一根肋骨與腿之間的體側。【所以呢】短胸骨、短肋骨的鳥（鴿、雞）才有這個窗口。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=96">p.96</a></div></div>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p097.jpg" alt="【是什麼】紅尾鵟（Buteo jamaicensis）經體腔、造影經體腔與經食道心臟超音波的比較研究（Beaufrère" loading="lazy"><div class="figure-caption">【是什麼】紅尾鵟（Buteo jamaicensis）經體腔、造影經體腔與經食道心臟超音波的比較研究（Beaufrère 等）。【所以呢】同一操作者差異可達 20%，連續追蹤要同一人、差異 &gt;20% 才算改變。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=97">p.97</a></div></div>
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p098.jpg" alt="【是什麼】生殖道超音波（Krautwald-Junghanns 2015）。【看什麼】1：卵黃（較亮）；2：外圈的蛋白（" loading="lazy"><div class="figure-caption">【是什麼】生殖道超音波（Krautwald-Junghanns 2015）。【看什麼】1：卵黃（較亮）；2：外圈的蛋白（已排卵）；右圖另一顆為卵巢上的優勢濾泡。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=98">p.98</a></div></div>
+      </div>
+      <details class="alert alert-warn study-note" style="font-size:.9em;line-height:1.65;margin:1rem 0">
+        <summary style="cursor:pointer;font-weight:700;color:var(--amber-700)">讀書補充Note - 為什麼圈養鸚鵡那麼多動脈粥狀硬化？哪些鳥特別容易？</summary>
+        <ol>
+          <li><strong>危險因子</strong>：高脂種子飲食（葵花子等）、缺乏運動、年紀大、母鳥（發情期雌激素升高血脂）、高膽固醇血症。</li>
+          <li><strong>好發物種</strong>：<strong>非洲灰鸚鵡、亞馬遜鸚鵡、玄鳳鸚鵡</strong>常被報告；猛禽圈養也常見。</li>
+          <li><strong>臨床</strong>：多半沒有症狀，<strong>猝死</strong>是常見表現；也可能出現運動不耐、呼吸困難、跛行（外周動脈）、神經症狀。</li>
+          <li><strong>影像</strong>：X 光上大血管（主動脈、頭臂動脈）<strong>變白、礦化</strong>（嚴重時才看得到）；<strong>CT 血管攝影</strong>能看血管壁與管腔狹窄（老師：超音波只看得到靠近心臟的大血管，其他要靠 CT）。</li>
+          <li><strong>預防</strong>：改成<strong>滋養丸（pellet）為主</strong>、種子為輔，多運動。</li>
+        </ol>
+        <p style="color:var(--fg-muted,#777)">（補充：一般鳥類心臟學文獻；老師上課提到的「九成」依錄音整理，原始數據講義未附。）</p>
+      </details>
+    </div>
+
+    <!-- CT -->
+    <div class="section" id="section-ct">
+      <div class="section-head"><div class="section-num">10</div><h2>電腦斷層（CT）與血管攝影（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=99">p.99–101</a>）</h2></div>
+      <ul>
+        <li>適應症：<strong>血管攝影（angiography）</strong>；限制：灌注流程（注射速率與劑量）、掃描參數尚待建立（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=99">p.99</a>）。</li>
+        <li>動脈期影像可見（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=100">p.100</a>）：<strong>上行主動脈、左／右肺動脈、頭臂動脈幹（左右）、腹主動脈</strong>。</li>
+        <li>結論（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=101">p.101</a>）：<strong>好的影像品質是正確診斷的關鍵</strong>；<strong>多數臨床情況需要鎮靜或麻醉</strong>；<strong>X 光是鳥類醫學最重要的診斷工具之一</strong>；<strong>CT 仍在起步階段</strong>。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">老師上課說</div>
+        <ul>
+          <li>鳥類常見的心血管疾病有兩大類：<strong>動脈粥狀硬化</strong>與<strong>心臟病</strong>，兩者診斷工具不一樣：<strong>CT 診斷動脈硬化</strong>；<strong>X 光、心臟超音波</strong>是診斷心臟腔室變化的主力。CT 也看不到腔室變化，兩者互相取代不了。</li>
+          <li>超音波只能看到很靠近心臟的血管（例如主動脈根部、肺動脈），離心臟遠一點的大血管沒辦法評估，所以鳥的動脈硬化通常用 <strong>CT 血管攝影</strong>，看血管壁厚度等。</li>
+          <li>「不會考那麼多，但你要知道<strong>可以看到幾根大血管、這些血管是誰</strong>。」（轉寫中「會考」與「不會考」語意不清，建議都準備）</li>
+          <li>總結：要拍得好通常要鎮靜，該對齊該重疊的要疊在一起才能正確診斷；例外是要重複拍照的造影。X 光可以幫忙補臨床病理的不足，有時甚至可以用特定病變診斷腫瘤性疾病。</li>
+        </ul>
+      </div>
+      <div class="grid-2">
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p099.jpg" alt="【是什麼】鳥類 CT。【看什麼】鳥放在 CT 檯上、麻醉監測。" loading="lazy"><div class="figure-caption">【是什麼】鳥類 CT。【看什麼】鳥放在 CT 檯上、麻醉監測。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=99">p.99</a></div></div>
+      <div class="figure"><img src="img/week15_異寵影像-鳥類/xb_p100.jpg" alt="【是什麼】CT 血管攝影動脈期。【看什麼】上行主動脈、左右肺動脈、頭臂動脈幹（左右）、腹主動脈各自顯影（藍色標示）。【所" loading="lazy"><div class="figure-caption">【是什麼】CT 血管攝影動脈期。【看什麼】上行主動脈、左右肺動脈、頭臂動脈幹（左右）、腹主動脈各自顯影（藍色標示）。【所以呢】要能說出看得到哪幾條大血管。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=100">p.100</a></div></div>
+      </div>
+    </div>
+
+    <!-- EXAM -->
+    <div class="section" id="section-exam">
+      <div class="section-head"><div class="section-num">11</div><h2>考試方向（推測，期末考古尚未取得）</h2></div>
+      <div class="alert alert-warn"><div class="alert-label">注意</div>
+        <p>以下依講義與老師上課（用病例問答方式帶判讀）<strong>推測</strong>，不是考古題，考試範圍以老師上課為準。</p></div>
+      <ul>
+        <li><strong>看圖判讀</strong>：心肝葫蘆形、氣囊、擺位好壞（龍骨與脊椎重疊、鎖骨烏喙骨重疊）；外傷（肝臟移位＋同側骨折）；蛋與髓質骨；缺鈣（胸骨薄）；肌胃砂礫 vs 金屬。</li>
+        <li>造影在鳥的用途：標出消化道以排除；為什麼有時不麻醉；嗉囊只有一個。</li>
+        <li>公鳥出現髓質骨的意義（睪丸腫瘤、雌激素）、團塊從背側來的判斷依據。</li>
+        <li>腺胃比值 E／B 的量法與數字；腺胃擴張 ≠ 博納病毒；確診方法（尿糞、羽毛 PCR）。</li>
+        <li>超音波的窗口（胸骨後、肋骨旁）、長／短胸骨鳥的差別；同一操作者 20% 誤差的意義。</li>
+        <li>心血管疾病兩大類與各自的診斷工具；CT 血管攝影看得到的大血管。</li>
+        <li>大型鳥要分段拍完全身。</li>
+      </ul>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="section" id="section-quiz">
+      <div class="section-head"><div class="section-num">12</div><h2>練習題 Practice Quiz</h2></div>
+      <p class="section-desc">12 題，答案預設隱藏；先自己寫再點開核對。</p>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q1. 判讀鳥類 VD X 光時，老師說第一眼要先看什麼？</div>
+        <ul class="quiz-options"><li>(A) 肺紋理型態</li><li>(B) 心臟與肝臟形成的葫蘆形（沙漏形）</li><li>(C) 腎臟大小</li><li>(D) 脊椎數目</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：鳥的肺固定、蜂巢狀，不套用哺乳類肺紋理。(B) 對：老師上課說第一眼先看心肝葫蘆形，不見了代表有團塊或移位。(C) 錯：腎臟在側位較好看，不是第一眼。(D) 錯：與判讀順序無關。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q2. 一隻野鳥翅膀骨折，VD 上骨折同側的心肝葫蘆形消失、肝臟旁有空氣，最可能代表？</div>
+        <ul class="quiz-options"><li>(A) 肝腫大</li><li>(B) 外傷造成肝臟移位</li><li>(C) 腺胃擴張</li><li>(D) 正常變異</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：肝腫大是葫蘆形腰身消失、肝輪廓變大，不會出現肝旁空氣。(B) 對：肝與心之間的韌帶撞斷、肝臟移位，與骨折同側，都是 trauma 的證據（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=65">p.65–66</a> 錄音）。(C) 錯：腺胃擴張要在側位量比值。(D) 錯：正常肝心緊貼、兩側對稱。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q3. 鸚鵡 X 光肌胃內有多顆石頭密度的小亮點，最適當的判讀？</div>
+        <ul class="quiz-options"><li>(A) 一定是重金屬中毒</li><li>(B) 砂礫（grit），雜食草食鳥常見，可以接受</li><li>(C) 腎結石</li><li>(D) 蛋殼碎片</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：重金屬比石頭更亮、已不是石頭密度才算異常。(B) 對：肌胃（砂囊）會存小石頭幫忙磨碎食物（錄音）。(C) 錯：腎臟在背側綜荐骨下方，不在肌胃。(D) 錯：位置與形態都不符。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q4. 一隻母鳥長骨的皮質與髓腔變得一樣均質、整片變亮，最可能代表？</div>
+        <ul class="quiz-options"><li>(A) 缺鈣</li><li>(B) 發情產蛋期的髓質骨</li><li>(C) 骨髓炎</li><li>(D) 正常未發情的骨頭</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：缺鈣是骨頭變暗變薄。(B) 對：雌激素使髓腔沉積富含鈣的髓質骨，供蛋殼使用（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=72">p.72–74</a>）。(C) 錯：骨髓炎是局部溶骨與骨膜反應。(D) 錯：正常皮質亮、髓腔暗（中空、輕量化）。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q5. 一隻「公」虎皮鸚鵡出現多骨性骨質增生、蠟膜由藍變褐、體腔背側團塊把肌胃往腹側推，最可能？</div>
+        <ul class="quiz-options"><li>(A) 正常發情</li><li>(B) 睪丸腫瘤分泌雌激素</li><li>(C) 肝腫大</li><li>(D) 缺鈣</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：公鳥不會無緣無故出現雌性特徵。(B) 對：胖虎病例（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=82">p.82–84</a> 錄音），造影排除消化道、團塊來自背側（性腺）。(C) 錯：肝在腹側，且不會造成雌性特徵。(D) 錯：缺鈣骨頭變暗。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q6. 在鳥類，消化道造影常被用來做什麼（老師強調的另一種用途）？</div>
+        <ul class="quiz-options"><li>(A) 只用來看腸阻塞</li><li>(B) 把消化道標出來，排除後判斷變大的是哪個器官</li><li>(C) 看腎功能</li><li>(D) 看心臟大小</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：這是狗貓較常見的用途，鳥也可用但不是重點。(B) 對（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=76">p.76–84</a> 錄音）。(C) 錯：腎功能要用排泄性造影或血檢。(D) 錯：與消化道造影無關。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q7. 消化道造影時鳥常在清醒保定下拍攝，主要原因？</div>
+        <ul class="quiz-options"><li>(A) 麻醉會讓鋇劑變白</li><li>(B) 需要多次拍攝，反覆麻醉風險太高</li><li>(C) 清醒拍片品質較好</li><li>(D) 鳥不能麻醉</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：無此效應。(B) 對：老師：30 分鐘麻一次，鳥會被麻到死掉。(C) 錯：清醒拍品質通常較差，是不得已。(D) 錯：鳥多數 X 光都建議麻醉（isoflurane）。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q8. 腺胃比值（腺胃高度／龍骨背腹高度）為 0.699，下列敘述何者正確？</div>
+        <ul class="quiz-options"><li>(A) 腺胃正常</li><li>(B) 腺胃擴張，確診為鳥博納病毒感染</li><li>(C) 腺胃擴張，需進一步檢查原因（例如 PCR）</li><li>(D) 落在灰色地帶</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A) 錯：正常 0.200–0.476。(B) 錯：老師強調腺胃擴張不等於博納病毒。(C) 對：0.522–1.632 為擴張（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=91">p.91</a>），原因要另外確認。(D) 錯：灰色地帶是 0.476–0.522。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q9. 鳥博納病毒檢測，下列何者較可靠？</div>
+        <ul class="quiz-options"><li>(A) 血液 PCR</li><li>(B) 拔下的廓羽羽根 PCR</li><li>(C) ELISA</li><li>(D) X 光</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：講義寫目前不使用。(B) 對：羽毛 PCR reliable，比泄殖腔拭子可靠（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=92">p.92</a>）。(C) 錯：敏感度與特異度都比糞便 PCR 低。(D) 錯：X 光只能描述腺胃大小。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q10. 鸚鵡做腹部或心臟超音波，最主要的窗口是？</div>
+        <ul class="quiz-options"><li>(A) 肋間</li><li>(B) 胸骨尾端到泄殖腔前方的區域</li><li>(C) 肋骨旁（paracostal）</li><li>(D) 背側</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：氣囊與肋骨擋住。(B) 對（錄音）。(C) 錯：鸚鵡是長胸骨、長肋骨，沒有 paracostal 窗口，那是鴿、雞等短胸骨短肋骨鳥的。(D) 錯：背側有肺與綜荐骨。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-mcq">選擇題</span>
+        <div class="quiz-q">Q11. 依老鷹心臟超音波研究，要判定心臟測量值真的有惡化，條件是？</div>
+        <ul class="quiz-options"><li>(A) 任何操作者、差異 &gt;5%</li><li>(B) 同一操作者、差異至少 20%</li><li>(C) 不同操作者、差異 &gt;10%</li><li>(D) 心臟超音波無法追蹤</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A)(C) 錯：測量變異很大，不同人更不可靠。(B) 對（<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=97">p.97</a>）。(D) 錯：可以追蹤，但要注意誤差。</p></details>
+      </div>
+      <div class="quiz-item"><span class="quiz-type quiz-type-short">簡答題</span>
+        <div class="quiz-q">Q12. 鳥類兩大類心血管疾病各用什麼影像工具診斷？為什麼？</div>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">參考答案</div><p class="quiz-explain"><strong>動脈粥狀硬化 → CT 血管攝影</strong>：超音波只看得到靠近心臟的大血管，遠端大血管要靠 CT 看管壁與管腔。<strong>心臟病（腔室變化）→ X 光與心臟超音波</strong>：CT 看不到腔室變化。兩者不能互相取代（錄音、<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=99">p.99–100</a>）。</p></details>
+      </div>
+    </div>
+
+    <!-- REFS -->
+    <div class="section" id="section-refs">
+      <div class="section-head"><div class="section-num">13</div><h2>參考資料（補充內容出處）</h2></div>
+      <ul>
+        <li>課程講義〈Diagnostic image of exotic animals〉<a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=47">p.47–101</a>，余品奐助理教授；上課錄音（2026-12-10，自動轉寫後整理）；你的 GoodNotes 手寫筆記。</li>
+        <li>Beaufrère H. Avian diagnostic imaging（講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=55">p.55</a> 引用，2016）。</li>
+        <li>Krautwald-Junghanns ME, et al. <em>Diagnostic Imaging of Exotic Pets: Birds, Small Mammals, Reptiles</em>（講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=98">p.98</a> 引用）。</li>
+        <li>Zebisch K, et al. 2004（鳥類超音波，講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=93">p.93</a> 引用）。</li>
+        <li>Beaufrère H, et al. Comparison of transcoelomic, contrast transcoelomic, and transesophageal echocardiography in anesthetized red-tailed hawks (<em>Buteo jamaicensis</em>)（講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=97">p.97</a>）。</li>
+        <li>Doneley B. <em>Avian Medicine and Surgery in Practice</em>, 2016（PDD 臨床症狀，講義 <a class="pdf-link" href="pdf/異寵影像Exotic.pdf#page=87">p.87</a>）。</li>
+        <li>國考題：獸醫藥理學 103-1#17。</li>
+      </ul>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  abstract: '大方向與重點摘要',
+  radiography: '擺位與適應症',
+  reading: '判讀順序',
+  trauma: '外傷病例',
+  grit: '肌胃砂礫與重金屬',
+  calcium: '產蛋、髓質骨與缺鈣',
+  contrast: '消化道造影',
+  pdd: '腺胃擴張',
+  usg: '超音波與心臟超音波',
+  ct: 'CT 血管攝影',
+  exam: '考試方向',
+  quiz: '練習題',
+  refs: '參考資料',
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+</script>
+<div id="pdfPanel" aria-label="講義 PDF">
+  <div id="pdfDrag" title="拖曳調整寬度"></div>
+  <div class="pdfbar">
+    <strong id="pdfTitle">講義</strong>
+    <button type="button" id="pdfPrev" title="上一頁">‹</button>
+    <button type="button" id="pdfNext" title="下一頁">›</button>
+    <a id="pdfNewTab" href="#" target="_blank" rel="noopener" title="在新分頁開啟">↗</a>
+    <button type="button" id="pdfClose" title="關閉">✕</button>
+  </div>
+  <iframe id="pdfFrame" title="講義 PDF"></iframe>
+</div>
+<script>
+(function () {
+  var panel = document.getElementById('pdfPanel'), frame = document.getElementById('pdfFrame');
+  var cur = { file: '', page: 1 };
+  function show(file, page) {
+    cur.file = file; cur.page = page;
+    var url = file + '#page=' + page;
+    // 同一份 PDF 只改 #page 時 Safari 不會跳頁，先清空再載入
+    if (frame.dataset.file === file) { frame.src = 'about:blank'; setTimeout(function () { frame.src = url; }, 30); }
+    else { frame.src = url; frame.dataset.file = file; }
+    document.getElementById('pdfTitle').textContent = '講義 p.' + page;
+    document.getElementById('pdfNewTab').href = url;
+    document.body.classList.add('pdf-open');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.pdf-link, a.pdf-open-link');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    var m = a.getAttribute('href').match(/^(.*?)(?:#page=(\d+))?$/);
+    show(m[1], parseInt(m[2] || '1', 10));
+  });
+  document.getElementById('pdfClose').onclick = function () { document.body.classList.remove('pdf-open'); };
+  document.getElementById('pdfPrev').onclick = function () { if (cur.page > 1) show(cur.file, cur.page - 1); };
+  document.getElementById('pdfNext').onclick = function () { show(cur.file, cur.page + 1); };
+  var drag = document.getElementById('pdfDrag');
+  drag.addEventListener('mousedown', function (e) {
+    e.preventDefault(); document.body.classList.add('pdf-dragging');
+    function mv(ev) { var w = Math.min(Math.max(window.innerWidth - ev.clientX, 320), window.innerWidth - 360); document.documentElement.style.setProperty('--pdfw', w + 'px'); }
+    function up() { document.body.classList.remove('pdf-dragging'); removeEventListener('mousemove', mv); removeEventListener('mouseup', up);
+      try { localStorage.setItem('pdfw', getComputedStyle(document.documentElement).getPropertyValue('--pdfw')); } catch (_) {} }
+    addEventListener('mousemove', mv); addEventListener('mouseup', up);
+  });
+  try { var w = localStorage.getItem('pdfw'); if (w) document.documentElement.style.setProperty('--pdfw', w); } catch (_) {}
+})();
+</script>
+
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+
+</body>
+</html>

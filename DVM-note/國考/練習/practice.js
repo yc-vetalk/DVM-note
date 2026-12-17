@@ -1,4 +1,4 @@
-/* 國考題庫練習系統：?s=考科&m=read|exam|practice（&p=年-次）
+/* 國考題庫練習系統：?s=考科&m=read|exam|practice（&p=年-次；依章節讀可加 &u=單元名稱、&k=關鍵字，給筆記頁連回題庫用）
    資料：data/<考科>.js（由 讀書筆記/scripts/exam_scraper/bank.py site 產生，勿手改）
    紀錄：localStorage「vetbank:<考科>」，可匯出／匯入 JSON（手機與電腦不會自動同步） */
 (function () {
@@ -39,8 +39,15 @@
     '獸醫實驗診斷學': codeConf(['L01', 'L02', 'L03', 'L04', 'L05', 'L06', 'L07', 'L08', 'L09', 'L10', 'L11'],
       { L01: '檢體與總論', L02: '血液學', L03: '蛋白脂質醣', L04: '肝膽與酵素', L05: '消化', L06: '肌肉', L07: '泌尿', L08: '內分泌', L09: '體液電解質酸鹼', L10: '細胞學', L11: '其他' },
       c => c, { L02a: '紅血球與貧血', L02b: '白血球', L02c: '止血與凝血', L02d: '血型與輸血' }),
-    '獸醫普通疾病學': codeConf(['G1', 'G2', 'G3'], { G1: '大動物內外科', G2: '小動物內外科', G3: '產科與繁殖' }, c => c.split('-')[1] || '',
-      { 內: '內科', 外: '外科', 麻: '麻醉', 影: '影像', 營: '營養代謝中毒', 防: '預防醫學' }),
+    // 普通疾病學（規格第 9 節）：G1 大動物／G2 小動物／G3 產科／技術篇 → 讀書單元（物種群・系統）；未標的題依試卷區塊自動分
+    '獸醫普通疾病學': {
+      g1: ['G2', 'G1', 'G3', '技術', '未分章'], g1name: { G1: '大動物', G2: '小動物', G3: '產科與繁殖', 技術: '技術篇（麻醉、影像）' },
+      g2: [], dyn: true, g2label: '單元', g2name: {},
+      group(q) {
+        if (q.tg) { const c = q.tg.ch.split(';')[0].split('-'); return [c[0], c.slice(1).join('・'), false]; }
+        return [q.ablk || '未分章', '', true];
+      },
+    },
     '獸醫公共衛生學': codeConf(['H1', 'H2', 'H3', 'H4', 'H5'], { H1: '流行病學', H2: '公衛行政', H3: '畜產品衛生', H4: '人畜共通', H5: '環境衛生' }, c => c,
       { H1a: '研究設計與指標', H1b: '診斷試驗', H1c: '統計與抽樣', H1d: '疫學調查', H3a: '乳', H3b: '肉與屠宰', H3c: '蛋', H3d: '水產品', H3e: '食品中毒與殘留' }),
   });
@@ -48,12 +55,15 @@
   const C = CONF[SUBJ] || DEF;
   const SP_ORDER = ['犬', '貓', '牛', '羊', '豬', '馬', '禽', '兔齧齒', '特寵', '水產', '人', '通論'];
   const spOf = q => q.tg ? q.tg.sp : (q.asp || []);   // 標籤優先，沒有標籤用程式自動判斷
+  const MARKS = ['注意', '外科', '麻醉', '影像'];   // 注意＝整理者標的爭議題（官方答案與新文獻不同、題目用字有問題），原因寫在詳解
+  const mkMatch = (q, f) => !f.mk.size || !!(q.tg && q.tg.mk && q.tg.mk.some(x => f.mk.has(x)));
+  const g2List = cnt => C.g2.length ? C.g2 : (C.dyn ? Object.keys(cnt).filter(Boolean).sort((a, b) => a.localeCompare(b, 'zh-Hant')) : []);
 
   // ---------- 紀錄 ----------
   const KEY = 'vetbank:' + SUBJ;
   let S = {};
   try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
-  S.q = S.q || {}; S.star = S.star || {}; S.exams = S.exams || [];
+  S.q = S.q || {}; S.star = S.star || {}; S.note = S.note || {}; S.exams = S.exams || [];   // note：自己寫的筆記 {x: 文字, t: 時間}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   function record(id, ok) {
     const r = S.q[id] || { c: 0, w: 0, s: 0 };
@@ -68,6 +78,8 @@
     if (st === 'done') return !!S.q[id];
     if (st === 'wrong') return inWrong(id);
     if (st === 'star') return !!S.star[id];
+    if (st === 'note') return !!S.note[id];
+    if (st === 'mine') return !!(S.star[id] || S.note[id]);
     return true;
   }
 
@@ -101,7 +113,28 @@
       if (q.eq) d.append(el('p', { class: 'pk-muted' }, '同 ' + label(q.eq) + '（詳解共用）'));
     } else d.append(el('p', { class: 'pk-muted' }, '這題還沒有詳解，之後會補上。'));
     if (q.tg && q.tg.kw) d.append(el('div', { class: 'kw' }, '關鍵詞：' + q.tg.kw.replace(/;/g, '、')));
+    if (q.lk) d.append(noteLinks(q.lk, '相關筆記'));
+    d.append(myNote(q));
     return d;
+  }
+  // 自己的筆記：存在這個瀏覽器（S.note），跟著匯出／匯入
+  function myNote(q) {
+    const cur = S.note[q.id];
+    const ta = el('textarea', { class: 'pk-note', rows: '3', placeholder: '寫下自己的注意事項、記憶點或疑問（自動儲存）' });
+    ta.value = cur ? cur.x : '';
+    ta.addEventListener('input', () => {
+      const v = ta.value.trim();
+      if (v) S.note[q.id] = { x: ta.value, t: Date.now() }; else delete S.note[q.id];
+      clearTimeout(ta._t); ta._t = setTimeout(save, 400);
+    });
+    const d = el('details', { class: 'pk-mynote' }, [el('summary', {}, cur ? '我的筆記' : '＋ 寫自己的筆記'), ta]);
+    if (cur) d.open = true;
+    return d;
+  }
+  // 題目 ↔ 筆記連結（國考專區/連結/<科>.tsv，由 bank.py site 寫進資料）；另開分頁，不打斷作答
+  function noteLinks(ls, title) {
+    return el('div', { class: 'pk-links' }, [el('span', { class: 'lbl' }, title + '：')].concat(
+      ls.map(([h, n]) => el('a', { href: h, target: '_blank', rel: 'noopener' }, n))));
   }
   // 作答狀態標籤：未做過／上次答對／上次答錯／錯題本，加上次數與最後日期
   function statusTag(id) {
@@ -120,10 +153,12 @@
     if (g1 && !bare && g1 !== '未分章') m.append(el('span', { class: 'pk-tag' + (auto ? ' auto' : '') }, (auto ? '自動分類：' : '') + g1n + (g2 && !auto ? '・' + (C.g2name[g2] || g2) : '')));
     if (!q.tg && q.asp && !bare && !q.auto) m.append(el('span', { class: 'pk-tag auto' }, '自動物種：' + q.asp.join('、')));
     if (q.tg && !bare) {
+      (q.tg.mk || []).forEach(x => m.append(el('span', { class: 'pk-tag ' + (x === '注意' ? 'warn' : 'nt'), title: x === '注意' ? '有爭議或易混淆，看詳解說明' : '' }, x === '注意' ? '⚠ 注意' : x)));
       if (q.tg.ty) m.append(el('span', { class: 'pk-tag' }, q.tg.ty));
       if (q.tg.nt && !['非法定', '待查'].includes(q.tg.nt)) m.append(el('span', { class: 'pk-tag nt' }, q.tg.nt + '動物傳染病'));
     }
     m.append(statusTag(q.id));
+    if (S.note[q.id]) m.append(el('span', { class: 'pk-tag mine' }, '有我的筆記'));
     const star = el('button', { class: 'pk-star' + (S.star[q.id] ? ' on' : ''), title: '標記這題', type: 'button' }, S.star[q.id] ? '★' : '☆');
     star.addEventListener('click', () => { if (S.star[q.id]) delete S.star[q.id]; else S.star[q.id] = 1; save(); star.className = 'pk-star' + (S.star[q.id] ? ' on' : ''); star.textContent = S.star[q.id] ? '★' : '☆'; });
     m.append(star);
@@ -201,7 +236,7 @@
   function stSelect(Q, onChange) {
     const s = el('select', { class: 'pk-select' });
     const n = st => Q.filter(q => stMatch(q.id, st)).length;
-    [['all', '全部題目'], ['new', `還沒做過（${n('new')}）`], ['done', `做過的（${n('done')}）`], ['wrong', `錯題本（${n('wrong')}）`], ['star', `星號標記（${n('star')}）`]].forEach(([v, t]) => s.append(el('option', { value: v }, t)));
+    [['all', '全部題目'], ['new', `還沒做過（${n('new')}）`], ['done', `做過的（${n('done')}）`], ['wrong', `錯題本（${n('wrong')}）`], ['star', `星號標記（${n('star')}）`], ['note', `我寫了筆記（${n('note')}）`], ['mine', `我標注的（星號或筆記，${n('mine')}）`]].forEach(([v, t]) => s.append(el('option', { value: v }, t)));
     s.addEventListener('change', () => onChange(s.value));
     return s;
   }
@@ -210,8 +245,13 @@
   // ---------- 模式一：依章節讀 ----------
   function modeRead(Q) {
     const g1c = countBy(Q, q => C.group(q)[0]), g2c = countBy(Q, q => C.group(q)[1]);
-    const f = { g1: new Set([(C.g1.length ? C.g1 : Object.keys(g1c)).find(k => g1c[k]) || '']), g2: new Set(), sp: new Set(), kw: '', onlyE: false, y0: 0, y1: 999, st: 'all' };
+    const f = { g1: new Set([(C.g1.length ? C.g1 : Object.keys(g1c)).find(k => g1c[k]) || '']), g2: new Set(), mk: new Set(), sp: new Set(), kw: '', onlyE: false, y0: 0, y1: 999, st: 'all' };
+    const pu = P.get('u'), pk = (P.get('k') || '').trim();
+    if (pu && g2c[pu]) { f.g2.add(pu); f.g1 = new Set(Q.filter(q => C.group(q)[1] === pu).map(q => C.group(q)[0])); }
+    if (pk) f.kw = pk.toLowerCase();
+    const UL = (window.QLINKS || {})[SUBJ] || {};
     const panel = el('div', { class: 'pk-panel' });
+    const unitBox = el('div');
     const list = el('div');
     let shown = 0, cur = [];
     const more = el('button', { class: 'pk-btn pk-more', type: 'button' }, '載入更多');
@@ -227,6 +267,7 @@
         if (f.g1.size && !f.g1.has(g1)) return false;
         if (f.g2.size && !f.g2.has(g2)) return false;
         if (f.sp.size && !spOf(q).some(x => f.sp.has(x))) return false;
+        if (!mkMatch(q, f)) return false;
         if (f.onlyE && !q.e) return false;
         if (!inYears(q, f)) return false;
         if (!stMatch(q.id, f.st)) return false;
@@ -234,18 +275,25 @@
         return true;
       });
       const [a, b] = [C.g2, C.g1];
-      cur.sort((x, y) => (a.indexOf(C.group(x)[1]) - a.indexOf(C.group(y)[1])) || (yearOf(y.id) - yearOf(x.id)) || x.id.localeCompare(y.id, undefined, { numeric: true }));
-      list.innerHTML = ''; shown = 0;
-      list.append(el('p', { class: 'pk-muted' }, `共 ${cur.length} 題（同章節內依病原分組，新年份在前）。點選項作答，或展開「直接看答案」。`));
+      const g2o = q => { const g = C.group(q)[1]; const i = a.indexOf(g); return i >= 0 ? String(i).padStart(3, '0') : g; };
+      const dz = q => (q.tg && q.tg.kw ? q.tg.kw.split(';')[0] : '\uffff');   // 單元內同一個病排在一起（關鍵詞第一個＝疾病）
+      cur.sort((x, y) => g2o(x).localeCompare(g2o(y), 'zh-Hant') || dz(x).localeCompare(dz(y), 'zh-Hant') || (yearOf(y.id) - yearOf(x.id)) || x.id.localeCompare(y.id, undefined, { numeric: true }));
+      list.innerHTML = ''; shown = 0; unitBox.innerHTML = '';
+      const chs = new Set(cur.map(q => q.tg ? q.tg.ch.split(';')[0] : ''));   // 只選到一個單元時，列出整個單元的筆記
+      if (f.g2.size === 1 && chs.size === 1 && UL[[...chs][0]]) unitBox.append(noteLinks(UL[[...chs][0]], '這個單元的筆記'));
+      list.append(el('p', { class: 'pk-muted' }, `共 ${cur.length} 題（同章節內依${C.g2label || '病原'}分組，同一個病排在一起，新年份在前）。點選項作答，或展開「直接看答案」。`));
       page();
     }
     panel.append(el('h2', {}, '選章節'));
     if (C.g1.length) panel.append(el('div', { class: 'pk-row' }, el('span', { class: 'lbl' }, CONF[SUBJ] === C && SUBJ === '獸醫傳染病學' ? '動物／章' : '章（可複選）')), chips(C.g1, f.g1, g1c, C.g1name, run));
     else panel.append(chips(Object.keys(g1c).sort(), f.g1, g1c, null, run));
-    if (C.g2.length) panel.append(el('div', { class: 'pk-row' }, el('span', { class: 'lbl' }, '病原（可不選）')), chips(C.g2, f.g2, g2c, C.g2name, run));
+    const g2vals = g2List(g2c);
+    if (g2vals.length) panel.append(el('div', { class: 'pk-row' }, el('span', { class: 'lbl' }, (C.g2label || '病原') + '（可不選）')), chips(g2vals, f.g2, g2c, C.g2name, run));
     const spc = countBy(Q, spOf);
     panel.append(el('div', { class: 'pk-row' }, [el('span', { class: 'lbl' }, '物種（可不選）'), chips(SP_ORDER, f.sp, spc, null, run)]));
-    const kw = el('input', { class: 'pk-input', type: 'search', placeholder: '關鍵字（題目、選項、詳解）' });
+    const mkc = countBy(Q, q => q.tg && q.tg.mk || []);
+    if (Object.keys(mkc).length) panel.append(el('div', { class: 'pk-row' }, [el('span', { class: 'lbl' }, '標記（可不選）'), chips(MARKS, f.mk, mkc, null, run)]));
+    const kw = el('input', { class: 'pk-input', type: 'search', placeholder: '關鍵字（題目、選項、詳解）', value: pk });
     kw.addEventListener('input', () => { f.kw = kw.value.trim().toLowerCase(); clearTimeout(kw._t); kw._t = setTimeout(run, 250); });
     panel.append(el('div', { class: 'pk-row' }, [el('span', { class: 'lbl' }, '作答狀態'), stSelect(Q, v => { f.st = v; run(); })]));
     const oe = el('label', {}, [el('input', { type: 'checkbox' }), ' 只看有詳解的題']);
@@ -253,7 +301,7 @@
     panel.append(el('div', { class: 'pk-row' }, [el('span', { class: 'lbl' }, '年份'), yearRange(Q, f, run)]));
     panel.append(el('div', { class: 'pk-row' }, [kw, oe]));
     if (Q.some(q => q.auto)) panel.append(el('p', { class: 'pk-muted' }, '虛線框的「自動分類」是程式依題目關鍵字先分的，寫詳解時會逐題確認並補上病原分類。'));
-    ROOT.append(panel, list, more);
+    ROOT.append(panel, unitBox, list, more);
     run();
   }
 
@@ -306,7 +354,7 @@
 
   // ---------- 模式三：練習 ----------
   function modePractice(Q) {
-    const f = { g1: new Set(), g2: new Set(), sp: new Set(), sy: new Set(), ty: new Set(), nt: new Set(), st: 'all', y0: 0, y1: 999, img: false, kw: '', n: 20, order: 'rand' };
+    const f = { g1: new Set(), g2: new Set(), mk: new Set(), sp: new Set(), sy: new Set(), ty: new Set(), nt: new Set(), st: 'all', y0: 0, y1: 999, img: false, kw: '', n: 20, order: 'rand' };
     const panel = el('div', { class: 'pk-panel' });
     const hit = el('b', {}, '0');
     const start = el('button', { class: 'pk-btn primary', type: 'button' }, '開始練習');
@@ -317,6 +365,7 @@
         if (f.g2.size && !f.g2.has(g2)) return false;
         const t = q.tg;
         if (f.sp.size && !spOf(q).some(x => f.sp.has(x))) return false;
+        if (!mkMatch(q, f)) return false;
         if (f.sy.size && !(t && t.sy.some(x => f.sy.has(x)))) return false;
         if (f.ty.size && !(t && f.ty.has(t.ty))) return false;
         if (f.nt.size && !(t && f.nt.has(t.nt))) return false;
@@ -324,6 +373,7 @@
         if (f.img && !q.img) return false;
         if (f.st !== 'exp' && !stMatch(q.id, f.st)) return false;
         if (f.st === 'exp' && !q.e) return false;
+        if ((f.st === 'note' || f.st === 'mine') && !stMatch(q.id, f.st)) return false;
         if (f.kw && !textOf(q).includes(f.kw)) return false;
         return true;
       });
@@ -333,8 +383,11 @@
     const row = (name, node) => el('div', { class: 'pk-row' }, [el('span', { class: 'lbl' }, name), node]);
     panel.append(el('h2', {}, '練習範圍'));
     if (C.g1.length) panel.append(row(SUBJ === '獸醫傳染病學' ? '動物／章' : '章', chips(C.g1, f.g1, countBy(Q, q => C.group(q)[0]), C.g1name, upd)));
-    if (C.g2.length) panel.append(row('病原', chips(C.g2, f.g2, countBy(Q, q => C.group(q)[1]), C.g2name, upd)));
+    const pg2c = countBy(Q, q => C.group(q)[1]), pg2 = g2List(pg2c);
+    if (pg2.length) panel.append(row(C.g2label || '病原', chips(pg2, f.g2, pg2c, C.g2name, upd)));
     panel.append(row('物種', chips(SP_ORDER, f.sp, countBy(Q, spOf), null, upd)));
+    const pmk = countBy(Q, q => q.tg && q.tg.mk || []);
+    if (Object.keys(pmk).length) panel.append(row('標記', chips(MARKS, f.mk, pmk, null, upd)));
     if (tagged.length < Q.length) panel.append(el('p', { class: 'pk-muted' }, `物種：已寫標籤的題用標籤，其餘由程式依題幹自動判斷（題幹沒提到物種的歸「通論」），可能有誤。${tagged.length ? `以下系統、題型、通報只篩得到已寫標籤的題（目前 ${tagged.length} 題）。` : ''}`));
     if (tagged.length) {
       panel.append(row('系統', chips(Object.keys(countBy(tagged, q => q.tg.sy)).sort(), f.sy, countBy(tagged, q => q.tg.sy), null, upd)));
@@ -344,7 +397,7 @@
     }
     panel.append(row('年份', yearRange(Q, f, upd)));
     const st = el('select', { class: 'pk-select' });
-    [['all', '全部題目'], ['new', `還沒做過（${Q.filter(q => !S.q[q.id]).length}）`], ['done', `做過的（${Q.filter(q => S.q[q.id]).length}）`], ['wrong', `錯題本（${Q.filter(q => inWrong(q.id)).length}）`], ['star', `星號標記（${Q.filter(q => S.star[q.id]).length}）`], ['exp', '有詳解的題']].forEach(([v, t]) => st.append(el('option', { value: v }, t)));
+    [['all', '全部題目'], ['new', `還沒做過（${Q.filter(q => !S.q[q.id]).length}）`], ['done', `做過的（${Q.filter(q => S.q[q.id]).length}）`], ['wrong', `錯題本（${Q.filter(q => inWrong(q.id)).length}）`], ['star', `星號標記（${Q.filter(q => S.star[q.id]).length}）`], ['note', `我寫了筆記（${Q.filter(q => S.note[q.id]).length}）`], ['mine', `我標注的（${Q.filter(q => S.star[q.id] || S.note[q.id]).length}）`], ['exp', '有詳解的題']].forEach(([v, t]) => st.append(el('option', { value: v }, t)));
     st.addEventListener('change', () => { f.st = st.value; upd(); });
     const im = el('label', {}, [el('input', { type: 'checkbox' }), ' 只做看圖題']);
     im.firstChild.addEventListener('change', e => { f.img = e.target.checked; upd(); });
@@ -424,6 +477,7 @@
           for (const [k, v] of Object.entries(j.data || {})) {
             let cur = {}; try { cur = JSON.parse(localStorage.getItem(k)) || {}; } catch (e) {}
             cur.q = cur.q || {}; cur.star = Object.assign(cur.star || {}, v.star || {});
+            cur.note = cur.note || {}; for (const [id, x] of Object.entries(v.note || {})) if (!cur.note[id] || (x.t || 0) > (cur.note[id].t || 0)) cur.note[id] = x;
             for (const [id, r] of Object.entries(v.q || {})) { if (!cur.q[id] || (r.t || 0) > (cur.q[id].t || 0)) { cur.q[id] = r; n++; } }
             const seen = new Set((cur.exams || []).map(x => x.t));
             cur.exams = (cur.exams || []).concat((v.exams || []).filter(x => !seen.has(x.t)));

@@ -124,6 +124,61 @@ const FASAVA_DAYS = [
    跑 python3 DVM-note/_scripts/build_fasava_files.py 重建 fasava-files.js。
    talks：官網列出的講題（有抄到才填）。 */
 const FASAVA_MATERIALS = {
+  'Eric Morissette': {
+    notes: [
+      { title: 'AI輔助臨床病理-原理採樣與病例（第 3、4 節）', url: '研討會/AI輔助臨床病理-原理採樣與病例.html', sessions: ['1101|D|3', '1101|D|4'] }
+    ]
+  },
+  'Daniel S Mills': {
+    notes: [
+      { title: '行為問題的門診處理與評估架構（第 1、3 節）', url: '研討會/行為問題的門診處理與評估架構.html', sessions: ['1102|C|1', '1102|C|3'] },
+      { title: '疼痛與行為問題（第 2 節）', url: '研討會/疼痛與行為問題.html', sessions: ['1102|C|2'] },
+      { title: '行為的遺傳與早期經驗迷思（第 4 節）', url: '研討會/行為的遺傳與早期經驗迷思.html', sessions: ['1102|C|4'] }
+    ]
+  },
+  'Ya-Pei Chang': {
+    notes: [
+      { title: '椎間盤疾病有什麼新知（第 1 節）', url: '研討會/椎間盤疾病有什麼新知.html', sessions: ['1102|G|1'] },
+      { title: '貓癲癇的診斷與治療新知（第 2 節）', url: '研討會/貓癲癇的診斷與治療新知.html', sessions: ['1102|G|2'] }
+    ]
+  },
+  'Etienne Côté': {
+    notes: [
+      { title: '貓心肌病的分類分期與擬表型（第 1 節）', url: '研討會/貓心肌病的分類分期與擬表型.html', sessions: ['1102|D|1'] },
+      { title: '貓心肌病的診斷（第 2 節）', url: '研討會/貓心肌病的診斷.html', sessions: ['1102|D|2'] },
+      { title: '貓心肌病的治療（第 3 節）', url: '研討會/貓心肌病的治療.html', sessions: ['1102|D|3'] },
+      { title: '貓心臟病例討論（第 4 節）', url: '研討會/貓心臟病例討論.html', sessions: ['1102|D|4'] }
+    ]
+  },
+  'Rita Ho': {
+    notes: [
+      { title: '從診斷到化療：家醫科的腫瘤照護（第 1 節）', url: '研討會/從診斷到化療-家醫科的腫瘤照護.html', sessions: ['1101|G|1'] },
+      { title: '犬貓淋巴癌的診斷與治療（第 2 節）', url: '研討會/犬貓淋巴癌的診斷與治療.html', sessions: ['1101|G|2'] },
+      { title: '破解犬貓肥大細胞瘤（第 3 節）', url: '研討會/破解犬貓肥大細胞瘤.html', sessions: ['1101|G|3'] },
+      { title: '看懂犬貓骨肉瘤（第 4 節）', url: '研討會/看懂犬貓骨肉瘤.html', sessions: ['1101|G|4'] }
+    ]
+  },
+  'Jon Bowen': {
+    notes: [
+      { title: '貓行為問題與費洛蒙（第 2 節）', url: '研討會/貓行為問題與費洛蒙.html', sessions: ['1101|C|2'] }
+    ]
+  },
+  'Jaume Fatjo': {
+    notes: [
+      { title: '犬行為問題與費洛蒙（第 1 節）', url: '研討會/犬行為問題與費洛蒙.html', sessions: ['1101|C|1'] }
+    ]
+  },
+  'Chi-Yen Wu': {
+    notes: [
+      { title: '皮膚結節、膿瘍與廔管的診斷思路（第 3 節）', url: '研討會/皮膚結節膿瘍與廔管的診斷思路.html', sessions: ['1101|B|3'] },
+      { title: '犬貓皮膚科急症（第 4 節）', url: '研討會/犬貓皮膚科急症.html', sessions: ['1101|B|4'] }
+    ]
+  },
+  'Hakhyun Kim': {
+    notes: [
+      { title: '犬慢性發炎性腸病的實務診治（第 1 節）', url: '研討會/犬慢性發炎性腸病的實務診治.html', sessions: ['1101|B|1'] }
+    ]
+  },
   'Bi-Ling Su': {
     notes: [
       { title: '犬貓糖尿病的轉型（第 3 節）', url: '研討會/犬貓糖尿病的轉型.html', sessions: ['1101|A|3'] }

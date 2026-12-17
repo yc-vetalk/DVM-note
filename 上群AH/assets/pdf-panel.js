@@ -214,7 +214,8 @@
   // 連結的 data-label 是「評估 p.12」這種格式，標題列只取前面的講義名稱
   function labelOf(a) {
     var l = a.getAttribute('data-label') || a.getAttribute('data-pdf') || '';
-    return l.replace(/\s*p\.\s*\d+.*$/, '').trim();
+    if (!l && !a.classList.contains('fig-link') && !a.classList.contains('pdf-link')) l = a.textContent;   // 講義按鈕：用按鈕文字當標題
+    return l.replace(/\s*p\.\s*\d+.*$/, '').replace(/[↗→⇗📄]/g, '').trim();
   }
   document.addEventListener('click', function (e) {
     // 公開網站上點到只在本機的錄音／原始逐字稿：說明原因，不要開出 404
@@ -225,11 +226,17 @@
       message('錄音與原始逐字稿只放在本機，沒有上傳到公開網站。<br><br>請在自己的電腦用「開啟筆記網站.command」開啟上群AH，再點一次這個連結。');
       return;
     }
-    var a = e.target.closest && e.target.closest('a.fig-link, a.pdf-link, a.pdf-open-link');
-    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    var m = (a.getAttribute('href') || '').match(/^(.*?)(?:#page=(\d+))?$/);
+    // 本站的 .pdf 連結一律在右側開（含 class="btn" target="_blank" 的講義按鈕、FASAVA 課表彈窗裡的講義）；
+    // 外部網站的 PDF（http/https 開頭）維持開新分頁：PDF.js 讀不到外站檔案，很多外站也不給嵌入
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || a.hasAttribute('download') || a.hasAttribute('data-no-panel')) return;
+    var href = a.getAttribute('href') || '';
+    if (/^[a-z][a-z0-9+.-]*:/i.test(href) || href.indexOf('//') === 0) return;
+    var m = href.match(/^(.*?)(?:#page=(\d+))?$/);
     if (!m || !/\.pdf$/i.test(m[1])) return;
     e.preventDefault(); e.stopImmediatePropagation();
+    var dlg = a.closest('dialog');
+    if (dlg && dlg.open) dlg.close();   // 彈出視窗在最上層，不關掉會蓋住右側面板
     if (activeLink) activeLink.classList.remove('active');
     activeLink = a; a.classList.add('active');
     show(m[1], parseInt(m[2] || '1', 10), labelOf(a));

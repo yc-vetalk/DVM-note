@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>豬病學：期末統整（跨講義對照表） - yc._vetalk</title>
+<link rel="stylesheet" href="../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/ah.css?v=4">
+<style>
+.pdf-link{color:inherit;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}
+.pdf-link:hover{color:var(--accent)}
+.exam-card .figure img{max-width:460px}
+.exam-card .quiz-type{white-space:nowrap}
+:root{--pdfw:46vw}
+#pdfPanel{position:fixed;top:0;right:0;bottom:0;width:var(--pdfw);z-index:900;display:none;flex-direction:column;background:var(--bg,#fff);border-left:1px solid var(--line,#ddd);box-shadow:-6px 0 18px rgba(0,0,0,.08)}
+body.pdf-open #pdfPanel{display:flex}
+body.pdf-open{padding-right:var(--pdfw)}
+#pdfPanel .pdfbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line,#ddd);font-size:.85rem;background:var(--bg-soft,#f7f4ef)}
+#pdfPanel .pdfbar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdfPanel .pdfbar button,#pdfPanel .pdfbar a{font:inherit;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:var(--fg,#333);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none}
+#pdfPanel iframe{flex:1;width:100%;border:0;background:#525659}
+#pdfDrag{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2}
+#pdfDrag::after{content:"";position:absolute;left:4px;top:50%;width:2px;height:48px;margin-top:-24px;border-radius:2px;background:var(--line,#bbb)}
+body.pdf-dragging iframe{pointer-events:none}
+body.pdf-dragging{user-select:none;cursor:col-resize}
+@media (max-width:900px){:root{--pdfw:100vw}body.pdf-open{padding-right:0}}
+</style>
+
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../../index.html">
+    <h1>yc._vetalk</h1>
+    <div class="subtitle">DVM Course Notes · 大一～大四</div>
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../../" data-current="大四"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../../index.html">網頁筆記首頁</a><span class="sep">›</span><a href="index.html">豬病學</a><span class="sep">›</span><span class="current">期末統整</span>
+    </div>
+    <div class="page-head">
+      <h1 class="page-title">豬病學期末統整：跨講義對照表</h1>
+      <p class="page-subtitle">期末 5 份講義的病一頁總表、四種黴漿菌、梭菌、仔豬與大豬下痢鑑別、人畜共通、黴菌毒素、寄生蟲生活史比較、數字速背與病原名稱字義；每列連回週次筆記</p>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">科目</div><div class="meta-value">豬病學（大四上・期末統整）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">本學期葉光勝老師期末講義（細菌 III、細菌 IV、生產醫學、營養與其他、寄生蟲與黴菌毒素）；字源為補充</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-17</div></div>
+      <div class="meta-item"><div class="meta-label">講義 PDF</div><div class="meta-value"><a class="pdf-open-link" href="pdf/細菌性疾病III.pdf#page=1">在右側開啟講義</a></div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">完整筆記</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 怎麼用這頁</a>
+    <div class="section-label" style="margin-top:8px;">疾病對照</div>
+    <a onclick="showSection('master')" id="nav-master"><span class="nav-icon">📋</span> 一頁總表</a>
+    <a onclick="showSection('myco')" id="nav-myco"><span class="nav-icon">🦠</span> 四種黴漿菌</a>
+    <a onclick="showSection('clos')" id="nav-clos"><span class="nav-icon">🧫</span> 梭菌對照</a>
+    <a onclick="showSection('diarrhea')" id="nav-diarrhea"><span class="nav-icon">💧</span> 下痢鑑別</a>
+    <a onclick="showSection('zoonosis')" id="nav-zoonosis"><span class="nav-icon">🧑‍⚕️</span> 人畜共通</a>
+    <a onclick="showSection('mycotox')" id="nav-mycotox"><span class="nav-icon">🌾</span> 黴菌毒素與寄生蟲</a>
+    <div class="section-label" style="margin-top:8px;">速背</div>
+    <a onclick="showSection('numbers')" id="nav-numbers"><span class="nav-icon">🔢</span> 數字速背</a>
+    <a onclick="showSection('names')" id="nav-names"><span class="nav-icon">🔤</span> 病原名稱字義</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <!-- ABSTRACT -->
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>怎麼用這頁</h2></div>
+      <div class="overview">
+        <div class="overview__title overview__title--kp">KEY POINTS</div>
+        <ul>
+          <li>期末範圍 5 份講義：<a href="week09_細菌性疾病III.html">細菌 III</a>（黴漿菌、梭菌、鉤端、豬赤痢）、<a href="week10_細菌性疾病IV.html">細菌 IV</a>（增生性腸病、鏈球菌、其他細菌）、<a href="week11_豬隻生產醫學.html">生產醫學</a>、<a href="week14_營養與其他原因疾病.html">營養與其他</a>、<a href="week15_寄生蟲黴菌與黴菌毒素.html">寄生蟲與黴菌毒素</a>。</li>
+          <li>這頁只放<strong>跨講義的對照</strong>：讀完各週筆記後用來比較、找混淆點。每張表的病名可點回該週筆記。</li>
+          <li>練題目：<a href="期末國考.html">期末國考複習</a>（418 題）、<a href="期末考古.html">期末考古</a>（108、111 學年）。期中範圍的病見<a href="疾病統整表.html">疾病統整表</a>。</li>
+          <li>表中數字一律照講義；「補充」是講義以外的延伸，字源是補充，查不到的標「未查證」。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- MASTER -->
+    <div class="section" id="section-master">
+      <div class="section-head"><div class="section-num">2</div><h2>期末範圍一頁總表</h2></div>
+      <style>@media(min-width:1040px){.pagewrap{max-width:none}.pagebody{max-width:none}}</style>
+      <div class="table-wrap"><table>
+        <thead><tr><th>疾病</th><th>病原</th><th>好發年齡</th><th>主要症狀</th><th>主要病變</th><th>診斷</th><th>治療／預防</th><th>人畜共通</th></tr></thead>
+        <tbody>
+          <tr><td><a href="week09_細菌性疾病III.html#section-mps">豬黴漿菌肺炎 MPS</a></td><td><em>M. hyopneumoniae</em></td><td>所有年齡</td><td>慢性乾咳、生長慢；高感染低死亡</td><td>前腹側實質化、支氣管周圍淋巴濾泡增生</td><td>病變、病原</td><td>環境＋疫苗；penicillin 無效</td><td>否</td></tr>
+          <tr><td><a href="week09_細菌性疾病III.html#section-mycoother">附紅血球體症</a></td><td><em>M. suis</em></td><td>—</td><td>貧血、蒼白、發燒、黃疸、耳發紺</td><td>溶血、脾腫大</td><td>real-time PCR（不能培養）</td><td>oxytetracycline；無疫苗</td><td>否</td></tr>
+          <tr><td><a href="week09_細菌性疾病III.html#section-cpc">梭菌 type C 腸炎</a></td><td><em>C. perfringens</em> C</td><td>約 3 日齡</td><td>血便、整窩猝死</td><td>空腸出血壞死、腸壁氣泡</td><td>病變＋大型 G+ 桿菌</td><td>治療無效；母豬 type C 類毒素</td><td>否</td></tr>
+          <tr><td><a href="week09_細菌性疾病III.html#section-cpa">type A／<em>C. difficile</em></a></td><td><em>C. perfringens</em> A；<em>C. difficile</em></td><td>第一週</td><td>糊狀下痢（無血）；黃色便</td><td>小腸薄壁充氣；結腸繫膜水腫</td><td>病變、毒素</td><td>—</td><td><em>C. difficile</em> 可感染人</td></tr>
+          <tr><td><a href="week09_細菌性疾病III.html#section-histo">組織毒性梭菌</a></td><td><em>C. septicum</em>、type A、<em>C. novyi</em></td><td>傷口；大豬母豬</td><td>急死、腫脹</td><td>惡性水腫、肌壞死、aerochocolate liver</td><td>病變</td><td>—</td><td>否</td></tr>
+          <tr><td><a href="week09_細菌性疾病III.html#section-neuro">破傷風</a></td><td><em>C. tetani</em></td><td>幼豬（去勢、臍帶）</td><td>豎耳、四肢僵直、痙攣</td><td>無特殊</td><td>臨床</td><td>傷口衛生</td><td>—</td></tr>
+          <tr><td><a href="week09_細菌性疾病III.html#section-lepto">鉤端螺旋體病</a></td><td><em>Leptospira</em>（Pomona）</td><td>繁殖母豬</td><td>流產、死產、弱仔；急性黃疸血紅素尿</td><td>腎白斑（間質性腎炎）、胎兒肝壞死</td><td>MAT、暗視野</td><td>streptomycin 25 mg/kg＋疫苗；飼料 CTC／OTC 600–800 g/ton；滅鼠</td><td><strong>是</strong>（職業病）</td></tr>
+          <tr><td><a href="week09_細菌性疾病III.html#section-sd">豬赤痢</a></td><td><em>B. hyodysenteriae</em></td><td>生長肥育</td><td>黏液出血性下痢</td><td>只在大腸、偽膜</td><td>β 溶血螺旋體</td><td>tiamulin 等；疫苗角色小</td><td>否</td></tr>
+          <tr><td><a href="week10_細菌性疾病IV.html#section-pe">增生性腸病</a></td><td><em>Lawsonia intracellularis</em></td><td>生長肥育</td><td>消瘦下痢；急性型血便猝死</td><td>迴腸末端黏膜增厚；PHE 腔內血塊</td><td>鍍銀染色細胞內菌</td><td>tiamulin 120／tylosin 100 ppm 14 天；口服活毒疫苗</td><td>否</td></tr>
+          <tr><td><a href="week10_細菌性疾病IV.html#section-strep">豬鏈球菌症</a></td><td><em>S. suis</em> 第 2 型</td><td>5–10 週齡</td><td>高燒、急死、腦膜炎、跛行</td><td>化膿性腦膜炎、關節炎、漿膜炎、心內膜炎</td><td>臨床＋培養</td><td>penicillin 注射；全進全出</td><td><strong>是</strong>（皮膚傷口、耳聾）</td></tr>
+          <tr><td><a href="week10_細菌性疾病IV.html#section-asuis"><em>A. suis</em> 泌尿道感染</a></td><td><em>Actinobaculum suis</em></td><td>配種後 1–3 週母豬</td><td>血尿、膿尿、猝死</td><td>膀胱炎、腎盂腎炎</td><td>臨床＋厭氧培養</td><td>ampicillin 20 mg/kg 20 天；人工授精</td><td>否</td></tr>
+          <tr><td><a href="week10_細菌性疾病IV.html#section-melio">類鼻疽</a></td><td><em>B. pseudomallei</em></td><td>—</td><td>多不顯性</td><td>屠宰豬多器官膿瘍</td><td>培養</td><td>乾淨或加氯飲水</td><td><strong>是</strong></td></tr>
+          <tr><td><a href="week14_營養與其他原因疾病.html#section-ulcer">胃潰瘍</a></td><td>多因子</td><td>3–6 月齡；分娩母豬</td><td>蒼白、黑便、猝死</td><td>胃食道部潰瘍、胃內血塊</td><td>剖檢</td><td>飼料勿太細、避免斷料</td><td>—</td></tr>
+          <tr><td><a href="week14_營養與其他原因疾病.html#section-vite">Vit E／硒缺乏</a></td><td>營養</td><td>2–16 週齡（MHD）</td><td>猝死</td><td>桑葚心、食因性肝病、白肌病</td><td>病變</td><td>補 Vit E 與硒</td><td>—</td></tr>
+          <tr><td><a href="week14_營養與其他原因疾病.html#section-salt">食鹽中毒</a></td><td>缺水</td><td>—</td><td>口渴、痙攣、頭頂牆角</td><td>嗜酸性球腦膜腦炎</td><td>病理</td><td>少量多次恢復飲水（補充）</td><td>—</td></tr>
+          <tr><td><a href="week15_寄生蟲黴菌與黴菌毒素.html#section-cocci">球蟲症</a></td><td><em>Cystoisospora suis</em></td><td>7–11 日齡</td><td>黃灰糊狀到水樣下痢</td><td>絨毛萎縮、空迴腸偽膜</td><td>卵囊 hazy body；成對裂殖子</td><td>toltrazuril；分娩欄清潔</td><td>否</td></tr>
+          <tr><td><a href="week15_寄生蟲黴菌與黴菌毒素.html#section-toxo">弓蟲症</a></td><td><em>Toxoplasma gondii</em></td><td>任何年齡</td><td>多不顯性；流產</td><td>多器官壞死</td><td>血清學、壓印抹片</td><td>pyrimethamine／TMP＋磺胺；禁貓、滅鼠</td><td><strong>是</strong></td></tr>
+          <tr><td><a href="week15_寄生蟲黴菌與黴菌毒素.html#section-mange">疥癬</a></td><td><em>Sarcoptes scabiei</em> var. <em>suis</em></td><td>母豬（角化）；生長豬（過敏）</td><td>搔癢、磨蹭</td><td>耳內結痂、皮膚增厚</td><td>耳內刮皮、KOH</td><td>ivermectin；種豬群為主</td><td>—</td></tr>
+          <tr><td><a href="week15_寄生蟲黴菌與黴菌毒素.html#section-kidney">豬腎蟲</a></td><td><em>Stephanurus dentatus</em></td><td>種豬年齡</td><td>不明顯</td><td>肝瘢痕、腎周囊腫</td><td>剖檢</td><td>避免潮濕陰涼地</td><td>否</td></tr>
+          <tr><td><a href="week15_寄生蟲黴菌與黴菌毒素.html#section-ascaris">豬蛔蟲</a></td><td><em>Ascaris suum</em></td><td>生長豬</td><td>生長差、咳嗽、腹式呼吸</td><td>乳斑肝、肺出血</td><td>糞便浮游、乳斑肝</td><td>驅蟲</td><td><strong>是</strong></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- MYCO -->
+    <div class="section" id="section-myco">
+      <div class="section-head"><div class="section-num">3</div><h2>四種豬黴漿菌：一菌一系統</h2></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>菌種</th><th>標的</th><th>病</th><th>好發</th><th>國考常見說法</th></tr></thead>
+        <tbody>
+          <tr><td><em>M. hyopneumoniae</em></td><td>呼吸道纖毛</td><td>黴漿菌性肺炎；合併他菌＝地方性肺炎</td><td>所有年齡</td><td>梅干色前腹側病變、penicillin 無感受性、高感染低死亡</td></tr>
+          <tr><td><em>M. hyorhinis</em></td><td>漿膜、關節、耳</td><td>多發性漿膜炎、關節炎、耳炎</td><td>3–10 週齡（國考 106-1 #4）</td><td>與 <em>G. parasuis</em> 同為多發性漿膜炎病原</td></tr>
+          <tr><td><em>M. hyosynoviae</em></td><td>關節滑膜</td><td>關節炎</td><td>初產女豬、大豬</td><td>滑膜絨毛肥大、血管翳</td></tr>
+          <tr><td><em>M. suis</em></td><td>紅血球</td><td>附紅血球體症</td><td>—</td><td>舊名 <em>Eperythrozoon</em>（不是立克次體）；貧血；oxytetracycline</td></tr>
+        </tbody>
+      </table></div>
+      <p>連回：<a href="week09_細菌性疾病III.html#section-mycoother">第 9 週四種黴漿菌一張表</a>。和禽病學比較：雞 MG 呼吸道、MS 滑膜，見<a href="../禽病學/week31_黴漿菌症.html">禽病學黴漿菌症</a>。</p>
+    </div>
+
+    <!-- CLOS -->
+    <div class="section" id="section-clos">
+      <div class="section-head"><div class="section-num">4</div><h2>豬的梭菌對照</h2></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>菌</th><th>群</th><th>病</th><th>日齡／對象</th><th>腸段或部位</th><th>毒素</th><th>關鍵字</th></tr></thead>
+        <tbody>
+          <tr><td><em>C. perfringens</em> type C</td><td>腸道</td><td>出血性壞死性腸炎</td><td>約 3 日齡</td><td>空腸（可到盲腸近端結腸）</td><td>β</td><td>血便、腸壁氣泡、母豬類毒素</td></tr>
+          <tr><td><em>C. perfringens</em> type A</td><td>腸道／組織</td><td>腸炎；肌壞死</td><td>第一週；注射鐵劑</td><td>小腸（無血）；肌肉</td><td>α</td><td>正常菌叢、很少致死；患肢腫到臍部</td></tr>
+          <tr><td><em>C. difficile</em></td><td>腸道</td><td>新生仔豬大腸炎</td><td>1–7 日齡</td><td>大腸＋結腸繫膜水腫</td><td>toxin A（腸毒素）、B（細胞毒素）</td><td>黃色糊便；可感染人</td></tr>
+          <tr><td><em>C. septicum</em></td><td>組織</td><td>惡性水腫</td><td>傷口</td><td>肌肉筋膜</td><td>α</td><td>24 小時內死</td></tr>
+          <tr><td><em>C. novyi</em></td><td>組織</td><td>猝死</td><td>大肥育豬、母豬</td><td>肝</td><td>α（TcnA，葡萄糖基轉移酶）</td><td>aerochocolate liver、快速腐敗</td></tr>
+          <tr><td><em>C. chauvoei</em></td><td>組織</td><td>黑腿病（國內俗稱氣腫疽）</td><td>—</td><td>肌肉</td><td>—</td><td>檸檬狀芽孢</td></tr>
+          <tr><td><em>C. tetani</em></td><td>神經</td><td>破傷風</td><td>去勢、臍帶傷口</td><td>中樞抑制神經元</td><td>tetanospasmin</td><td>終端芽孢鼓槌狀、豎耳僵直</td></tr>
+          <tr><td><em>C. botulinum</em></td><td>神經</td><td>肉毒</td><td>—</td><td>神經肌肉接合</td><td>BoNT</td><td>豬抵抗力很高</td></tr>
+        </tbody>
+      </table></div>
+      <div class="alert alert-info"><div class="alert-label">毒素記法</div><p><em>C. perfringens</em> 依 α、β、ε、ι 組合分 A–E 型；<strong>被 trypsin 活化的是 ε</strong>（羊腸毒血症，type B、D）；<strong>β 反而怕 trypsin</strong>，所以初乳含胰蛋白酶抑制物的新生仔豬最容易得 type C（補充）。</p></div>
+    </div>
+
+    <!-- DIARRHEA -->
+    <div class="section" id="section-diarrhea">
+      <div class="section-head"><div class="section-num">5</div><h2>下痢鑑別：用日齡與腸段分（期中＋期末）</h2></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>日齡</th><th>病</th><th>腸段</th><th>糞便</th><th>關鍵病變</th><th>範圍</th></tr></thead>
+        <tbody>
+          <tr><td>0–3 日</td><td><em>C. perfringens</em> type C</td><td>空腸</td><td><strong>血便</strong></td><td>出血壞死、腸壁氣泡</td><td>期末 W9</td></tr>
+          <tr><td>0–7 日</td><td><em>C. perfringens</em> type A</td><td>小腸</td><td>乳脂狀糊便，無血</td><td>薄壁充氣</td><td>期末 W9</td></tr>
+          <tr><td>1–7 日</td><td><em>C. difficile</em></td><td>大腸</td><td>黃色糊到水樣</td><td>結腸繫膜水腫</td><td>期末 W9</td></tr>
+          <tr><td>0–7 日（新生）</td><td>ETEC 大腸桿菌</td><td>小腸</td><td>水樣</td><td>無明顯病變（分泌性）</td><td>期中 W6</td></tr>
+          <tr><td>任何（仔豬最重）</td><td>TGE／PED</td><td>小腸</td><td>水樣、嘔吐</td><td>絨毛萎縮、腸壁透明</td><td>期中 W5</td></tr>
+          <tr><td>2–20 日</td><td>腸球菌</td><td>空迴腸</td><td>水樣到乳脂狀</td><td>G+ 球菌黏附絨毛</td><td>期末 W10</td></tr>
+          <tr><td><strong>7–14 日</strong></td><td><strong>球蟲</strong></td><td>空迴腸</td><td>黃灰糊狀、酸奶臭</td><td>絨毛萎縮、偽膜；抗生素無效</td><td>期末 W15</td></tr>
+          <tr><td>離乳後</td><td>離乳後大腸桿菌症、水腫病</td><td>小腸</td><td>水樣；水腫病神經症狀</td><td>胃壁、眼瞼水腫</td><td>期中 W6</td></tr>
+          <tr><td>保育到肥育</td><td>沙門氏菌症</td><td>盲腸結腸（也到小腸）</td><td>黃色、可帶血</td><td>鈕扣狀潰瘍（慢性）</td><td>期中 W7</td></tr>
+          <tr><td>生長肥育</td><td><strong>豬赤痢</strong></td><td><strong>只在大腸</strong></td><td>黏液出血性、鮮紅暗紅</td><td>纖維素偽膜</td><td>期末 W9</td></tr>
+          <tr><td>生長肥育</td><td><strong>增生性腸病</strong></td><td>迴腸末端＋近端結腸</td><td>消瘦下痢；PHE 黑色血便</td><td>黏膜增厚、腔內血塊</td><td>期末 W10</td></tr>
+          <tr><td>3–6 月齡</td><td><strong>胃潰瘍</strong>（非下痢）</td><td>胃食道部</td><td><strong>黑色焦油便</strong></td><td>胃內血塊、屍體蒼白</td><td>期末 W14</td></tr>
+        </tbody>
+      </table></div>
+      <div class="alert alert-danger"><div class="alert-label">血便顏色</div><p><strong>黑色焦油便＝上消化道出血</strong>（胃潰瘍、急性增生性腸病）；<strong>鮮紅混黏液＝大腸出血</strong>（豬赤痢）。國考 115-2 #23「豬赤痢常見黑色焦油樣下痢便」是錯的。腸道中英名稱見期中<a href="疾病統整表.html">疾病統整表</a>的「腸道中英對照」。</p></div>
+    </div>
+
+    <!-- ZOONOSIS -->
+    <div class="section" id="section-zoonosis">
+      <div class="section-head"><div class="section-num">6</div><h2>期末範圍的人畜共通（講義有寫）</h2></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>病原</th><th>人的感染途徑</th><th>人的表現</th><th>來源頁</th></tr></thead>
+        <tbody>
+          <tr><td><em>Leptospira</em></td><td>黏膜或皮膚傷口接觸感染豬尿（養豬、屠宰）</td><td>發燒、結膜充血、肌痛；5–10% 黃疸腎衰竭（Weil's disease）</td><td><a href="week09_細菌性疾病III.html#section-lepto">W9</a></td></tr>
+          <tr><td><em>S. suis</em>（第 2 型）</td><td>皮膚小傷口（養豬、屠宰、肉販、獸醫）</td><td>化膿性腦膜炎、<strong>耳聾</strong>合併前庭障礙</td><td><a href="week10_細菌性疾病IV.html#section-strep">W10</a></td></tr>
+          <tr><td><em>B. pseudomallei</em></td><td>食入、吸入、皮膚接觸土壤水</td><td>類鼻疽（Whitmore's disease），多器官膿瘍</td><td><a href="week10_細菌性疾病IV.html#section-melio">W10</a></td></tr>
+          <tr><td><em>Campylobacter</em>（<em>C. jejuni</em>、<em>C. coli</em>）</td><td>食媒</td><td>腸胃炎；豬是常在菌、潛在來源</td><td><a href="week10_細菌性疾病IV.html#section-campy">W10</a></td></tr>
+          <tr><td><em>Yersinia enterocolitica</em></td><td>食媒：<strong>未熟豬肉</strong>；冷藏仍可生長</td><td>胃腸結腸炎</td><td><a href="week10_細菌性疾病IV.html#section-yersinia">W10</a></td></tr>
+          <tr><td><em>C. difficile</em></td><td>國考稱「也可引起人類腸炎」</td><td>腸炎</td><td><a href="week09_細菌性疾病III.html#section-cpa">W9</a></td></tr>
+          <tr><td><em>Toxoplasma gondii</em></td><td>未熟肉（≥63°C，絞肉 ≥71°C）、貓糞卵囊</td><td>先天感染、眼病</td><td><a href="week15_寄生蟲黴菌與黴菌毒素.html#section-toxo">W15</a></td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>不是</strong>人畜共通（國考愛考）：豬赤痢（<em>B. hyodysenteriae</em> 不感染人，講義 W9）、增生性腸病（人類從未發現，W10）、球蟲。法定分類：鉤端螺旋體病乙類；鼻疽乙類（類鼻疽不在表上）。</p>
+    </div>
+
+    <!-- MYCOTOX -->
+    <div class="section" id="section-mycotox">
+      <div class="section-head"><div class="section-num">7</div><h2>黴菌毒素與寄生蟲比較</h2></div>
+      <h3>黴菌毒素</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>毒素</th><th>產生菌</th><th>標的</th><th>豬的表現</th><th>國考關鍵字</th></tr></thead>
+        <tbody>
+          <tr><td>黃麴毒素 B1</td><td><em>A. flavus</em>、<em>A. parasiticus</em></td><td>肝</td><td>肝壞死、膽管增生、纖維化；免疫抑制</td><td>環氧化物、肝癌、B1 最毒</td></tr>
+          <tr><td>赭麴毒素 A、citrinin</td><td><em>A. ochraceus</em>、<em>Penicillium</em></td><td>腎</td><td>腎腫大蒼白</td><td>A 型最毒、腎毒素</td></tr>
+          <tr><td>麥角生物鹼</td><td><em>Claviceps purpurea</em></td><td>血管、泌乳素</td><td>尾耳蹄壞疽、無乳</td><td>菌核、黑麥、聖安東尼之火</td></tr>
+          <tr><td>DON</td><td><em>Fusarium</em></td><td>蛋白合成</td><td>拒食、嘔吐</td><td>嘔吐毒素；豬最敏感</td></tr>
+          <tr><td>T-2、DAS</td><td><em>Fusarium</em></td><td>皮膚黏膜</td><td>口腔胃腸潰瘍、免疫抑制</td><td>15°C、90% 濕度最有利</td></tr>
+          <tr><td>Zearalenone</td><td><em>F. graminearum</em></td><td>動情素受體</td><td>外陰紅腫、陰道脫、乳腺早熟、乏情</td><td>F-2、假發情</td></tr>
+        </tbody>
+      </table></div>
+      <h3>寄生蟲生活史比較</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th></th><th>豬蛔蟲</th><th>豬腎蟲</th><th>豬球蟲</th><th>弓蟲</th><th>疥癬</th></tr></thead>
+        <tbody>
+          <tr><td>感染方式</td><td>吃蟲卵</td><td>吃 L3、吃蚯蚓、經皮</td><td>吃孢子化卵囊</td><td>吃卵囊（貓糞）或組織囊體（鼠）</td><td>直接接觸</td></tr>
+          <tr><td>體內移行</td><td>肝 → 肺 → 吞回小腸</td><td>肝遊走 3 個月 → 腎周</td><td>小腸上皮內</td><td>全身組織</td><td>表皮內</td></tr>
+          <tr><td>排出</td><td>糞</td><td><strong>尿</strong></td><td>糞</td><td>（豬不排卵囊）</td><td>—</td></tr>
+          <tr><td>潛伏期</td><td><strong>40–53 天</strong></td><td><strong>9–12 個月</strong></td><td>約 5 天</td><td>—</td><td>成蟲到成蟲 10–15 天</td></tr>
+          <tr><td>肝病變</td><td>乳斑肝</td><td>大片瘢痕、膿瘍（也可乳斑樣）</td><td>—</td><td>壞死</td><td>—</td></tr>
+          <tr><td>環境</td><td>卵活 15 年</td><td>怕乾燥</td><td>卵囊耐消毒劑</td><td>卵囊耐環境</td><td>—</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- NUMBERS -->
+    <div class="section" id="section-numbers">
+      <div class="section-head"><div class="section-num">8</div><h2>數字速背（一律照講義）</h2></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>主題</th><th>數字</th><th>週</th></tr></thead>
+        <tbody>
+          <tr><td>MPS 感染率</td><td>30–90%；台灣豬群 25–93%、屠宰場 20–80%</td><td>W9</td></tr>
+          <tr><td>type C 好發</td><td>約 3 日齡；母豬類毒素在配種或懷孕中期，以及分娩前 2–3 週</td><td>W9</td></tr>
+          <tr><td>惡性水腫</td><td>常在 24 小時內死</td><td>W9</td></tr>
+          <tr><td>鉤端</td><td>&gt;300 血清型、24–26 血清群；streptomycin 25 mg/kg；CTC／OTC 600–800 g/ton 飼料</td><td>W9</td></tr>
+          <tr><td>豬赤痢</td><td>3 週齡以下少見；鞭毛每端 7–14 根</td><td>W9</td></tr>
+          <tr><td>增生性腸病</td><td>迴腸末端 50 cm＋近端結腸上 1/3；腺窩 5–10 層以上；tiamulin 120 ppm／tylosin 100 ppm 14 天</td><td>W10</td></tr>
+          <tr><td><em>S. suis</em></td><td>5–10 週齡（16 週以下）；42.5°C；4°C 水中 1–2 週、糞 8 天、灰塵 &lt;24 小時</td><td>W10</td></tr>
+          <tr><td><em>A. suis</em></td><td>公豬 6 月齡以上帶菌；配種後 1–3 週發病；ampicillin 20 mg/kg 20 天</td><td>W10</td></tr>
+          <tr><td>豬隻類型</td><td>哺乳 ≤28 日、6 kg；保育至 56 日、6–20 kg；前期至 130 日、20–60 kg；後期至 200 日、60–110 kg</td><td>W11</td></tr>
+          <tr><td>初乳</td><td>24 小時內每隻 200–250 g</td><td>W11</td></tr>
+          <tr><td>離乳</td><td>14–28 日；EU ≥28（可 21）；台灣 ≥21 天；ME 第 3–5 天才達維持、10–14 天恢復</td><td>W11</td></tr>
+          <tr><td>溫度</td><td>新生仔豬 34–38°C；保育 25–30；大豬母豬 10–21；風速 0.3 m/s ≈ −1°C；冷濕地面 −7～−10°C</td><td>W11</td></tr>
+          <tr><td>面積</td><td>保育 0.48／0.38、生長 0.65／0.55、肥育 0.95／0.75 m²（實心／條狀）</td><td>W11</td></tr>
+          <tr><td>混群</td><td>24 小時內打鬥、48 小時形成階層</td><td>W11、W14</td></tr>
+          <tr><td>胃潰瘍</td><td>3–6 月齡；屠宰場胃病變近 90%；淘汰母豬 60% 病變、10–15% 潰瘍；上皮 1–20 層 → 60–80 層</td><td>W14</td></tr>
+          <tr><td>鐵</td><td>乳汁只供每日需求約 15%</td><td>W14</td></tr>
+          <tr><td>鋅</td><td>角化不全 2–4 月齡</td><td>W14</td></tr>
+          <tr><td>桑葚心</td><td>2–16 週齡</td><td>W14</td></tr>
+          <tr><td>發情檢查</td><td>站立 ≥10 秒；公豬接觸 59% → 90% → 100%</td><td>W14</td></tr>
+          <tr><td>球蟲</td><td>7–11 日齡；分娩欄 32–35°C、12 小時孢子化；2 孢子囊 × 4 孢子體</td><td>W15</td></tr>
+          <tr><td>弓蟲烹調</td><td>整塊 ≥63°C（靜置 3 分）；絞肉 ≥71°C</td><td>W15</td></tr>
+          <tr><td>疥癬</td><td>0.5 mm；產卵 40–50；2–3 週後過敏</td><td>W15</td></tr>
+          <tr><td>腎蟲</td><td>20–45 mm；9–12 個月</td><td>W15</td></tr>
+          <tr><td>蛔蟲</td><td>15–30 cm；卵活 15 年；肝肺 2–7 天；回腸 10–15 天；40–53 天產卵</td><td>W15</td></tr>
+          <tr><td>Zearalenone</td><td>3–10 ppm 在週期中段 → 乏情</td><td>W15</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- NAMES -->
+    <div class="section" id="section-names">
+      <div class="section-head"><div class="section-num">9</div><h2>病原名稱字義：用拆字記學名（補充）</h2></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>學名</th><th>字根 → 字義</th><th>對應特徵</th></tr></thead>
+        <tbody>
+          <tr><td><em>Mycoplasma</em></td><td>myco-（菌）＋ plasma（成形之物）</td><td>沒有細胞壁、形狀不固定</td></tr>
+          <tr><td><em>hyopneumoniae</em>／<em>hyorhinis</em>／<em>hyosynoviae</em></td><td>hyo-（豬，希臘 hys）＋ pneumon（肺）／rhis（鼻）／synovia（滑液）</td><td>名字就是病變位置</td></tr>
+          <tr><td><em>Clostridium</em></td><td>klōstēr（紡錘）</td><td>產芽孢時菌體鼓起呈紡錘狀</td></tr>
+          <tr><td><em>perfringens</em></td><td>拉丁 perfringere（打破、穿透）</td><td>產氣使組織破裂（未查證細節）</td></tr>
+          <tr><td><em>septicum</em>／<em>tetani</em>／<em>chauvoei</em>／<em>novyi</em></td><td>敗血／破傷風（tetanos 拉緊）／Chauveau 人名／Novy 人名</td><td>tetanos＝肌肉繃緊</td></tr>
+          <tr><td><em>Leptospira interrogans</em></td><td>leptos（細）＋ spira（螺旋）；interrogans（問號）</td><td>細螺旋、末端彎成問號狀的鉤</td></tr>
+          <tr><td><em>Brachyspira hyodysenteriae</em></td><td>brachys（短）＋ spira；hyo-（豬）＋ dysenteria（赤痢）</td><td>疏螺旋、豬的赤痢</td></tr>
+          <tr><td><em>Lawsonia intracellularis</em></td><td>Lawson 人名；intra-cellularis（細胞內）</td><td>絕對細胞內寄生</td></tr>
+          <tr><td><em>Streptococcus suis</em></td><td>streptos（鏈）＋ kokkos（顆粒）；suis（豬的）</td><td>成鏈球菌</td></tr>
+          <tr><td><em>Actinobaculum suis</em></td><td>aktis（射線）＋ baculum（小桿）</td><td>分枝、不規則排列（中文字狀）</td></tr>
+          <tr><td><em>Burkholderia pseudomallei</em></td><td>Burkholder 人名；pseudo-（假）＋ malleus（鼻疽）</td><td>假性鼻疽＝類鼻疽</td></tr>
+          <tr><td><em>Campylobacter</em></td><td>kampylos（彎曲）＋ bakter（桿）</td><td>彎曲、海鷗狀</td></tr>
+          <tr><td><em>Cystoisospora suis</em></td><td>cystis（囊）＋ iso（相等）＋ spora（孢子）</td><td>兩個相等的孢子囊（2 × 4）</td></tr>
+          <tr><td><em>Toxoplasma gondii</em></td><td>toxon（弓）＋ plasma；gondi（北非齧齒類）</td><td>速殖體新月弓形</td></tr>
+          <tr><td><em>Sarcoptes scabiei</em></td><td>sarx（肉）＋ koptein（切）；scabies（疥）</td><td>在皮膚挖隧道</td></tr>
+          <tr><td><em>Stephanurus dentatus</em></td><td>stephanos（冠）＋ oura（尾）；dentatus（有齒）</td><td>口囊有齒冠（未查證細節）</td></tr>
+          <tr><td><em>Ascaris suum</em></td><td>askaris（腸蟲）；suum（豬的）</td><td>豬的蛔蟲</td></tr>
+          <tr><td><em>Claviceps purpurea</em></td><td>clava（棍棒）＋ ceps（頭）；purpurea（紫）</td><td>紫黑色棍棒狀菌核</td></tr>
+          <tr><td>zearalenone</td><td><em>Zea</em>（玉米屬）＋ resorcylic acid lactone ＋ -one</td><td>玉米黴菌毒素</td></tr>
+        </tbody>
+      </table></div>
+      <footer class="note-footer">資料來源：本學期葉光勝老師期末講義（頁碼見各週筆記）；字源為補充，標「未查證」者尚未核對。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  abstract: '怎麼用這頁',
+  master: '一頁總表',
+  myco: '四種黴漿菌',
+  clos: '梭菌對照',
+  diarrhea: '下痢鑑別',
+  zoonosis: '人畜共通',
+  mycotox: '黴菌毒素與寄生蟲',
+  numbers: '數字速背',
+  names: '病原名稱字義',
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+
+</script>
+<div id="pdfPanel" aria-label="講義 PDF">
+  <div id="pdfDrag" title="拖曳調整寬度"></div>
+  <div class="pdfbar">
+    <strong id="pdfTitle">講義</strong>
+    <button type="button" id="pdfPrev" title="上一頁">‹</button>
+    <button type="button" id="pdfNext" title="下一頁">›</button>
+    <a id="pdfNewTab" href="#" target="_blank" rel="noopener" title="在新分頁開啟">↗</a>
+    <button type="button" id="pdfClose" title="關閉">✕</button>
+  </div>
+  <iframe id="pdfFrame" title="講義 PDF"></iframe>
+</div>
+<script>
+(function () {
+  var panel = document.getElementById('pdfPanel'), frame = document.getElementById('pdfFrame');
+  var cur = { file: '', page: 1 };
+  function show(file, page) {
+    cur.file = file; cur.page = page;
+    var url = file + '#page=' + page;
+    // 同一份 PDF 只改 #page 時 Safari 不會跳頁，先清空再載入
+    if (frame.dataset.file === file) { frame.src = 'about:blank'; setTimeout(function () { frame.src = url; }, 30); }
+    else { frame.src = url; frame.dataset.file = file; }
+    document.getElementById('pdfTitle').textContent = '講義 p.' + page;
+    document.getElementById('pdfNewTab').href = url;
+    document.body.classList.add('pdf-open');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.pdf-link, a.pdf-open-link');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    var m = a.getAttribute('href').match(/^(.*?)(?:#page=(\d+))?$/);
+    show(m[1], parseInt(m[2] || '1', 10));
+  });
+  document.getElementById('pdfClose').onclick = function () { document.body.classList.remove('pdf-open'); };
+  document.getElementById('pdfPrev').onclick = function () { if (cur.page > 1) show(cur.file, cur.page - 1); };
+  document.getElementById('pdfNext').onclick = function () { show(cur.file, cur.page + 1); };
+  var drag = document.getElementById('pdfDrag');
+  drag.addEventListener('mousedown', function (e) {
+    e.preventDefault(); document.body.classList.add('pdf-dragging');
+    function mv(ev) { var w = Math.min(Math.max(window.innerWidth - ev.clientX, 320), window.innerWidth - 360); document.documentElement.style.setProperty('--pdfw', w + 'px'); }
+    function up() { document.body.classList.remove('pdf-dragging'); removeEventListener('mousemove', mv); removeEventListener('mouseup', up);
+      try { localStorage.setItem('pdfw', getComputedStyle(document.documentElement).getPropertyValue('--pdfw')); } catch (_) {} }
+    addEventListener('mousemove', mv); addEventListener('mouseup', up);
+  });
+  try { var w = localStorage.getItem('pdfw'); if (w) document.documentElement.style.setProperty('--pdfw', w); } catch (_) {}
+})();
+</script>
+
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+
+</body>
+</html>

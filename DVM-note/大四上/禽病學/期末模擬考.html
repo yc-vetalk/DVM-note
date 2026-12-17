@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>禽病學：期末模擬考 - yc._vetalk</title>
+<link rel="stylesheet" href="../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/ah.css?v=5">
+<style>
+.pdf-link{color:inherit;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}
+.pdf-link:hover{color:var(--accent)}
+.exam-card .figure img{max-width:460px}
+.exam-card .quiz-type{white-space:nowrap}
+:root{--pdfw:46vw}
+#pdfPanel{position:fixed;top:0;right:0;bottom:0;width:var(--pdfw);z-index:900;display:none;flex-direction:column;background:var(--bg,#fff);border-left:1px solid var(--line,#ddd);box-shadow:-6px 0 18px rgba(0,0,0,.08)}
+body.pdf-open #pdfPanel{display:flex}
+body.pdf-open{padding-right:var(--pdfw)}
+#pdfPanel .pdfbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line,#ddd);font-size:.85rem;background:var(--bg-soft,#f7f4ef)}
+#pdfPanel .pdfbar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdfPanel .pdfbar button,#pdfPanel .pdfbar a{font:inherit;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:var(--fg,#333);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none}
+#pdfPanel iframe{flex:1;width:100%;border:0;background:#525659}
+#pdfDrag{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2}
+#pdfDrag::after{content:"";position:absolute;left:4px;top:50%;width:2px;height:48px;margin-top:-24px;border-radius:2px;background:var(--line,#bbb)}
+body.pdf-dragging iframe{pointer-events:none}
+body.pdf-dragging{user-select:none;cursor:col-resize}
+@media (max-width:900px){:root{--pdfw:100vw}body.pdf-open{padding-right:0}}
+</style>
+
+<style>/* 期末模擬考 */
+.mq-pts{font-size:var(--text-xs);color:var(--ink-3,#777);margin-left:.3em}
+.mq-tag{display:inline-block;font-size:var(--text-xs);padding:.05em .5em;border:1px solid var(--line,#ddd);border-radius:999px;margin-left:.3em}
+.mq-ref{font-size:.88em;margin-top:.4rem}
+.mq-fig img{max-width:520px;width:100%}
+.mq-rubric td.mq-num,.mq-num{white-space:nowrap;text-align:center;width:3em}
+.mq-scene{border-left:3px solid var(--accent,#9a6b3f);padding:.6rem .9rem;margin:.6rem 0 1rem;background:var(--bg-soft,#f7f4ef)}
+.mq-scene__label{font-size:var(--text-xs);font-weight:700;letter-spacing:.05em;margin-bottom:.2rem}
+.mq-toolbar{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0 1rem}
+.mq-toolbar button{font:inherit;font-size:.85rem;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:inherit;border-radius:6px;padding:3px 10px;cursor:pointer}
+.mq-eg{text-decoration:underline dotted}
+</style>
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../../index.html">
+    <h1>yc._vetalk</h1>
+    <div class="subtitle">DVM Course Notes · 大一～大四</div>
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../../" data-current="大四"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../../index.html">網頁筆記首頁</a><span class="sep">›</span><a href="index.html">禽病學</a><span class="sep">›</span><span class="current">期末模擬考</span>
+    </div>
+    <div class="page-head">
+      <h1 class="page-title">禽病學期末模擬考 Final Mock Exam</h1>
+      <p class="page-subtitle">期末 21 份講義的模擬考卷：137 大題，選擇、集合、看圖、填空、問答、病例整合；照吳乃慧老師的題型出，偏跨章比較與手寫，每題附詳解或評分重點</p>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">科目</div><div class="meta-value">禽病學（大四上・期末模擬考）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">本學期禽病學第 13–33 份講義（吳乃慧、王金和老師）與本站筆記；題型依期中考古 109、111 學年</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-16</div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">自編模擬題（不是考古題）</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 怎麼用這頁</a>
+    <div class="section-label" style="margin-top:8px;">選擇題</div>
+    <a onclick="showSection('mcq-general')" id="nav-mcq-general"><span class="nav-icon">🐣</span> 選擇題：總論</a>
+    <a onclick="showSection('mcq-virus')" id="nav-mcq-virus"><span class="nav-icon">🦠</span> 選擇題：病毒、黴菌、營養</a>
+    <a onclick="showSection('mcq-bact')" id="nav-mcq-bact"><span class="nav-icon">🧫</span> 選擇題：細菌</a>
+    <a onclick="showSection('mcq-proto')" id="nav-mcq-proto"><span class="nav-icon">🔬</span> 選擇題：原蟲與披衣菌</a>
+    <a onclick="showSection('mcq-multi')" id="nav-mcq-multi"><span class="nav-icon">🧩</span> 多選集合題</a>
+    <div class="section-label" style="margin-top:8px;">手寫題</div>
+    <a onclick="showSection('figure')" id="nav-figure"><span class="nav-icon">🖼️</span> 看圖題</a>
+    <a onclick="showSection('fill')" id="nav-fill"><span class="nav-icon">✏️</span> 填空題（手寫）</a>
+    <a onclick="showSection('essay')" id="nav-essay"><span class="nav-icon">📝</span> 問答題（手寫）</a>
+    <a onclick="showSection('case')" id="nav-case"><span class="nav-icon">🏥</span> 病例整合題</a>
+    <div class="section-label" style="margin-top:8px;">對照</div>
+    <a onclick="showSection('map')" id="nav-map"><span class="nav-icon">🗺️</span> 題號與筆記對照</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>怎麼用這頁</h2></div>
+      
+<div class="overview"><div class="overview__title overview__title--kp">KEY POINTS</div><ul>
+<li>期末範圍第 13–33 份講義（21 份），共 <strong>137 大題</strong>：單選 61、多選集合題 13、看圖 21、填空 22（68 格）、問答 14、病例整合 6（24 小題），滿分合計 747 分。每份講義都至少出現 3 次（見最後一節）。</li>
+<li>題目偏「跨章比較、機轉與因果鏈、集合題、手寫」：和<a href="自我測驗/index.html">自我測驗</a>（單章記憶題）、<a href="期末國考.html">期末國考</a>（歷屆國考題）互補，不重複做單章背誦題。</li>
+<li>先遮住答案自己寫，再點開：選擇題<strong>每個選項都寫了對或錯的原因</strong>；手寫題附參考答案，問答題附<strong>評分重點與配分</strong>，可以自己對著給分。點 <span class="mq-eg">p.N</span> 會在右側開講義原頁。</li>
+<li>吳乃慧老師考卷的固定問法這裡都有：血清型與交叉保護（E1）、垂直 vs 水平傳播（E2、M1）、看圖認病、包涵體位置（V8、M8）、集合題（第 6 節）、比較題、因果鏈或生活史（E3–E6）、防治措施（E11）。</li>
+</ul></div>
+<h3>建議作答方式</h3>
+<ol>
+<li>第一次：照下面的「模擬卷 A」計時 100 分鐘，全部寫在紙上，寫完再對答案、用評分重點給分。</li>
+<li>第二次：做「模擬卷 B」，或直接把第 2–6 節的選擇題刷完，錯的題點「對應講義」回筆記看。</li>
+<li>考前一天：只看第 6 節集合題、第 7 節看圖題、第 9 節問答的評分重點表。</li>
+</ol>
+<h3>題型與配分</h3>
+<p>依期中考古 109、111 學年吳乃慧老師考卷的題型：選擇每題 3 分、填空每格 2 分、問答每題 7–15 分，填空與問答都要手寫。</p>
+<div class="table-wrap"><table><thead><tr><th>題型</th><th>本頁題數</th><th>配分</th><th>老師考卷大約</th></tr></thead><tbody>
+<tr><td>單選</td><td>61</td><td>每題 3 分</td><td>7 題、21 分</td></tr>
+<tr><td>多選集合題</td><td>13</td><td>每題 3 分（全對才給分）</td><td>（期中陳慧文老師有；吳老師以問答方式考）</td></tr>
+<tr><td>看圖題</td><td>21</td><td>4–6 分</td><td>填空題中 1–2 題</td></tr>
+<tr><td>填空</td><td>22（68 格）</td><td>每格 2 分</td><td>約 12 格、24 分</td></tr>
+<tr><td>問答</td><td>14</td><td>10–15 分</td><td>2–4 題、每題 7–15 分</td></tr>
+<tr><td>病例整合</td><td>6（24 小題）</td><td>12–20 分</td><td>本頁自加，練習把各章串起來</td></tr>
+</tbody></table></div>
+<h3>兩份 100 分模擬卷</h3>
+<p>從本頁挑題組成，題型比例接近老師的考卷；點題號直接跳到該題。</p>
+<div class="table-wrap"><table><thead><tr><th>卷</th><th>選擇</th><th>看圖</th><th>填空</th><th>問答</th><th>總分</th></tr></thead><tbody>
+<tr><td>A</td><td><a href="#q-G4">G4</a>、<a href="#q-V3">V3</a>、<a href="#q-V7">V7</a>、<a href="#q-B1">B1</a>、<a href="#q-B13">B13</a>、<a href="#q-P5">P5</a>、<a href="#q-M1">M1</a>（21 分）</td><td><a href="#q-F1">F1</a>、<a href="#q-F7">F7</a></td><td><a href="#q-L1">L1</a>、<a href="#q-L7">L7</a>、<a href="#q-L11">L11</a>、<a href="#q-L16">L16</a>（13 格）</td><td><a href="#q-E1">E1</a>、<a href="#q-E5">E5</a>、<a href="#q-E7">E7</a></td><td class="mq-num">101</td></tr>
+<tr><td>B</td><td><a href="#q-G2">G2</a>、<a href="#q-V8">V8</a>、<a href="#q-V12">V12</a>、<a href="#q-B4">B4</a>、<a href="#q-B10">B10</a>、<a href="#q-P6">P6</a>、<a href="#q-M4">M4</a>（21 分）</td><td><a href="#q-F9">F9</a>、<a href="#q-F13">F13</a></td><td><a href="#q-L2">L2</a>、<a href="#q-L8">L8</a>、<a href="#q-L12">L12</a>、<a href="#q-L18">L18</a>（13 格）</td><td><a href="#q-E2">E2</a>、<a href="#q-E3">E3</a>、<a href="#q-E9">E9</a></td><td class="mq-num">98</td></tr>
+</tbody></table></div>
+<h3>範圍對照</h3>
+<div class="table-wrap"><table><thead><tr><th>區塊</th><th>講義</th><th>老師</th><th>主要出現在</th></tr></thead><tbody>
+<tr><td>生產與免疫總論</td><td><a href="week15_家禽生產.html">第 15 份・家禽生產</a>、<a href="week16_禽類免疫系統.html">第 16 份・禽類免疫系統</a>、<a href="week17_疫苗與疫苗接種.html">第 17 份・疫苗與疫苗接種</a>、<a href="week18_雞血清抗體力價判讀.html">第 18 份・雞血清抗體力價判讀</a></td><td>王金和</td><td>第 2 節、E12、E14</td></tr>
+<tr><td>黴菌與非傳染性</td><td><a href="week13_黴菌感染症.html">第 13 份・黴菌感染症</a>、<a href="week14_非傳染性疾病.html">第 14 份・非傳染性疾病</a></td><td>吳乃慧</td><td>第 3 節、F11、F12、F18</td></tr>
+<tr><td>病毒病</td><td><a href="week19_禽間質肺病毒感染症.html">第 19 份・禽間質肺病毒感染症</a>、<a href="week20_禽痘.html">第 20 份・禽痘</a>、<a href="week21_水禽疾病一.html">第 21 份・水禽疾病一</a>、<a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a></td><td>吳乃慧</td><td>第 3 節、F5–F10、F17、E3、E7、E8</td></tr>
+<tr><td>細菌病</td><td><a href="week23_葡萄球菌感染症.html">第 23 份・葡萄球菌感染症</a>、<a href="week24_沙門氏菌感染症.html">第 24 份・沙門氏菌感染症</a>、<a href="week25_家禽結核病.html">第 25 份・家禽結核病</a>、<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a>、<a href="week27_傳染性漿膜炎.html">第 27 份・傳染性漿膜炎</a>、<a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a>、<a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a>、<a href="week30_梭菌感染症.html">第 30 份・梭菌感染症</a>、<a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a></td><td>吳乃慧</td><td>第 4 節、F13–F16、F19、F21、E1、E2、E9–E11、E13、C1、C2、C4</td></tr>
+<tr><td>原蟲與披衣菌</td><td><a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a>、<a href="week33_禽披衣菌病.html">第 33 份・禽披衣菌病</a></td><td>吳乃慧</td><td>第 5 節、F1–F4、E4–E6、C3、C5、C6</td></tr>
+</tbody></table></div>
+<div class="alert alert-warn"><div class="alert-label">注意</div><p>這是自編模擬題，不是考古題；王金和老師部分沒有期末考古，出題方向是依講義強調處推測。答案以講義為準，講義以外的背景標「補充」、自己的推論標「推測」。課表上的腺病毒與禽腦脊髓炎目前沒有期末講義，所以沒有出題。</p></div>
+      <footer class="note-footer">題目為整理者依本學期講義與本站筆記自編的模擬題，不是考古題；考試範圍與答案以老師上課為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-mcq-general">
+      <div class="section-head"><div class="section-num">2</div><h2>選擇題：總論</h2></div>
+      <p class="section-desc">第 15–18 份（王金和老師）：家禽生產、免疫系統、疫苗、抗體判讀，共 13 題；多數題目把總論和期末的病連在一起。</p>
+<div class="toolbar mq-toolbar"><button type="button" onclick="mqToggle(this.closest('.section'),true)">本節全部顯示答案</button><button type="button" onclick="mqToggle(this.closest('.section'),false)">本節全部收起</button></div><div class="quiz-item" id="q-G1"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>G1</strong>　關於雞的免疫器官，下列敘述何者正確？</div>
+  <ul class="quiz-options"><li>(A) 哈氏腺（Harderian gland）屬於初級淋巴器官</li><li>(B) 雞沒有淋巴結（lymph node），以分布在黏膜的淋巴組織取代</li><li>(C) 華氏囊（bursa of Fabricius）在 10 週齡就已完全消失</li><li>(D) 緊迫時異嗜球／淋巴球比（H/L ratio）會下降</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：初級淋巴器官是紅骨髓、華氏囊、胸腺；哈氏腺和脾、CALT、BALT、GALT 一樣是次級（點眼疫苗產生局部免疫的地方）。<br>(B) 對：<a class="pdf-link" href="pdf/禽類免疫系統.pdf#page=5">p.5</a>、<a class="pdf-link" href="pdf/禽類免疫系統.pdf#page=27">p.27</a>「雞沒有淋巴結，只有淋巴組織」。<br>(C) 錯：華氏囊 10 週齡後開始萎縮，<strong>23 週齡</strong>才消失；4 週齡約佔體重 0.42%、10 週齡 0.3%。<br>(D) 錯：緊迫時 H/L ratio <strong>上升</strong>。異嗜球（heterophil）相當於哺乳類的嗜中性球。</p><div class="alert alert-info"><div class="alert-label">重點</div><p>期中考過「primary lymphoid organs＝胸腺＋華氏囊」；期末第 16 份講義把<strong>紅骨髓</strong>也列為初級，手寫題三個都寫最保險。</p></div><p class="quiz-explain mq-ref">對應講義：<a href="week16_禽類免疫系統.html">第 16 份・禽類免疫系統</a></p></details>
+</div>
+<div class="quiz-item" id="q-G2"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>G2</strong>　有關雞的母源抗體（maternal antibody），下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) IgY 存在蛋白中，雛雞經吞入羊水吸收</li><li>(B) 卵黃中的 IgY 在胚胎第 7 天開始吸收，孵出前 3 天到孵出後 2 天吸收最多</li><li>(C) 母源抗體越高越好，所以可以提早接種活毒疫苗</li><li>(D) 一般肉雞的母源抗體要到 8–10 週齡才歸零</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：IgY 在<strong>卵黃</strong> → 雛雞血液；蛋白中的是 IgM、IgA → 羊水 → 腸道。<br>(B) 對：見<a href="week16_禽類免疫系統.html#section-maternal">禽類免疫系統・母源抗體</a>。<br>(C) 錯：太早打活毒疫苗會被母源抗體中和（<a class="pdf-link" href="pdf/禽類免疫系統.pdf#page=26">p.26</a>）；母源抗體下降與主動免疫上升之間的「保護缺口」才是接種時機的關鍵。<br>(D) 錯：3–4 週齡幾乎歸零；第 18 份講義寫肉雞不論母源抗體高低，3 週齡皆降為 0（<a class="pdf-link" href="pdf/雞血清抗體力價判讀.pdf#page=28">p.28</a>）。種雞 CAV 抗體 8 週齡才降陰是特例（<a class="pdf-link" href="pdf/雞血清抗體力價判讀.pdf#page=23">p.23</a>）。</p><p class="quiz-explain mq-ref">對應講義：<a href="week16_禽類免疫系統.html">第 16 份・禽類免疫系統</a>、<a href="week18_雞血清抗體力價判讀.html">第 18 份・雞血清抗體力價判讀</a></p></details>
+</div>
+<div class="quiz-item" id="q-G3"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>G3</strong>　死毒（不活化）疫苗的抗原，主要經由下列哪一條途徑誘發免疫？</div>
+  <ul class="quiz-options"><li>(A) 內源性抗原 → MHC class I → CD8 毒殺性 T 細胞</li><li>(B) 外源性抗原 → MHC class II → CD4 輔助性 T 細胞</li><li>(C) 外源性抗原 → MHC class I → CD4 輔助性 T 細胞</li><li>(D) 內源性抗原 → MHC class II → CD8 毒殺性 T 細胞</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：這是<strong>活毒</strong>疫苗：病毒在細胞內複製，成為內源性抗原，由 MHC I 呈現給 CD8（Tc）。<br>(B) 對：死毒不會在細胞內複製，被抗原呈現細胞吞入後經 MHC II 呈現給 CD4（Th），以體液免疫為主。見<a href="week17_疫苗與疫苗接種.html#section-immune">疫苗・活毒 vs 死毒</a>。<br>(C) 錯：MHC I 對應 CD8，不對應 CD4。<br>(D) 錯：MHC II 對應 CD4，不對應 CD8。</p><div class="alert alert-info"><div class="alert-label">重點</div><p>所以種雞常「先活毒、再死毒」：活毒打底（含局部與細胞免疫），死毒在開產前把抗體拉高並維持（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=37">p.37</a>）。</p></div><p class="quiz-explain mq-ref">對應講義：<a href="week17_疫苗與疫苗接種.html">第 17 份・疫苗與疫苗接種</a></p></details>
+</div>
+<div class="quiz-item" id="q-G4"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>G4</strong>　疫苗受母源抗體干擾的程度，由大到小排列何者正確？</div>
+  <ul class="quiz-options"><li>(A) IBD > ND > IB > ILT</li><li>(B) ILT > IB > ND > IBD</li><li>(C) ND > IBD > ILT > IB</li><li>(D) IB > ND > IBD > ILT</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 對：<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=30">p.30</a>、<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=32">p.32</a>。母源抗體保護力 IBD +++、ND ++、IB +、ILT −（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=29">p.29</a>）。<br>(B) 錯：順序完全相反；ILT 受影響最小。<br>(C) 錯：IBD 干擾最大，排第一。<br>(D) 錯：IB 在第 17 份講義寫「較不受干擾、可隨時免疫」（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=32">p.32</a>），不會排第一。</p><p class="quiz-explain mq-ref">對應講義：<a href="week17_疫苗與疫苗接種.html">第 17 份・疫苗與疫苗接種</a></p></details>
+</div>
+<div class="quiz-item" id="q-G5"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>G5</strong>　孵化場以噴霧法替 1 日齡雛雞接種 IB、ND 活毒疫苗，若霧粒調到約 5 µ，最可能出現什麼結果？</div>
+  <ul class="quiz-options"><li>(A) 疫苗停留在眼睛與上呼吸道，效果最好</li><li>(B) 霧粒深入氣囊，造成嚴重疫苗反應並繼發大腸桿菌敗血症</li><li>(C) 霧粒中的氯把疫苗病毒不活化</li><li>(D) 霧粒越小，母源抗體的干擾越大</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：停在上呼吸道是小雞該用的<strong>粗顆粒 &gt; 100 µ</strong>；大雞用細顆粒約 50 µ（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=12">p.12</a>）。<br>(B) 對：<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=12">p.12</a>「5 µ 會造成嚴重的疫苗反應並伴隨大腸桿菌敗血症」。氣囊清除能力差，正是大腸桿菌呼吸道源敗血症（氣囊病）的入口（<a href="week29_大腸桿菌症.html#section-systemic">大腸桿菌症・全身型</a>）。<br>(C) 錯：噴霧要用蒸餾水或去離子水；氯的問題（5 ppm 氯就會不活化病毒，<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=36">p.36</a>）和霧粒大小無關。<br>(D) 錯：母源抗體干擾和霧粒大小無關。</p><p class="quiz-explain mq-ref">對應講義：<a href="week17_疫苗與疫苗接種.html">第 17 份・疫苗與疫苗接種</a>、<a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a></p></details>
+</div>
+<div class="quiz-item" id="q-G6"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>G6</strong>　有關飲水免疫的準備，下列何者錯誤？</div>
+  <ul class="quiz-options"><li>(A) 加入疫苗前 20–30 分鐘，先在水中加 1/400 脫脂奶</li><li>(B) 免疫前 2 天停用飲水消毒劑</li><li>(C) 免疫前先停水 1–2 小時，讓雞口渴</li><li>(D) 自來水含少量氯（約 5 ppm）可以穩定疫苗病毒</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A) 對：脫脂奶中和氯離子、金屬離子（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=8">p.8</a>）。<br>(B) 對：見<a href="week17_疫苗與疫苗接種.html#section-water">疫苗・飲水免疫</a>。<br>(C) 對：讓雞在短時間內把疫苗水喝完。<br>(D) 錯（正解）：<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=36">p.36</a>「0.2 ppm 銅離子或 5 ppm 氯，病毒就會迅速被不活化」。</p><p class="quiz-explain mq-ref">對應講義：<a href="week17_疫苗與疫苗接種.html">第 17 份・疫苗與疫苗接種</a></p></details>
+</div>
+<div class="quiz-item" id="q-G7"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>G7</strong>　下列疫苗與接種途徑的配對，何者錯誤？</div>
+  <ul class="quiz-options"><li>(A) 禽痘活毒疫苗：翼膜穿刺（wing web）</li><li>(B) 雞球蟲疫苗：拌料（噴在飼料上）</li><li>(C) IBD 活毒疫苗：飲水</li><li>(D) 傳染性鼻炎不活化疫苗：點眼</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A) 對：<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=20">p.20</a>；接種後 7–10 天看局部發痘（take）（<a href="week20_禽痘.html#section-vaccine">禽痘・疫苗</a>）。<br>(B) 對：<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=21">p.21</a>。<br>(C) 對：飲水效果通常最差，IBD 是例外（經直腸到華氏囊）。<br>(D) 錯（正解）：傳染性鼻炎是不活化疫苗（鋁膠或油劑），10–20 週齡<strong>皮下或肌肉注射</strong>兩次、間隔 4 週（<a class="pdf-link" href="pdf/傳染性鼻炎.pdf#page=22">p.22</a>）。</p><p class="quiz-explain mq-ref">對應講義：<a href="week17_疫苗與疫苗接種.html">第 17 份・疫苗與疫苗接種</a>、<a href="week20_禽痘.html">第 20 份・禽痘</a>、<a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a>、<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-G8"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>G8</strong>　評估疫苗效果的方法，下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 禽痘：接種後 7–10 天檢查翼膜發痘（take）率</li><li>(B) aMPV：以 HI 試驗測抗體力價</li><li>(C) 雞球蟲：測雛雞的母源抗體力價</li><li>(D) 家禽霍亂：以 PCR 判斷疫苗血清型是否吻合</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 對：禽痘靠細胞免疫，評估效力看發痘率，不看抗體（<a class="pdf-link" href="pdf/禽痘.pdf#page=49">p.49</a>、<a class="pdf-link" href="pdf/禽痘.pdf#page=51">p.51</a>）；血清學很少用，最敏感的 ELISA 沒有商品化。<br>(B) 錯：aMPV 不凝集紅血球（<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=8">p.8</a>），不能用 HA／HI；可用 VN、ELISA，但陽轉慢。<br>(C) 錯：球蟲的移行抗體無法保護小雞（<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=37">p.37</a>），測了沒有意義。<br>(D) 錯：家禽霍亂是用 <strong>ELISA</strong> 評估疫苗效力（<a class="pdf-link" href="pdf/家禽霍亂.pdf#page=38">p.38</a>）；分型用間接血球凝集（莢膜）與 Heddleston 瓊脂擴散（菌體）。</p><p class="quiz-explain mq-ref">對應講義：<a href="week20_禽痘.html">第 20 份・禽痘</a>、<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a>、<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a>、<a href="week19_禽間質肺病毒感染症.html">第 19 份・禽間質肺病毒感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-G9"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>G9</strong>　依 OIE 公式，要以 95% 信心在預期盛行率 5% 的雞群中至少檢出一隻陽性；若檢驗敏感度（Se）只有 90%，至少要抽幾隻？</div>
+  <ul class="quiz-options"><li>(A) 29</li><li>(B) 59</li><li>(C) 65</li><li>(D) 149</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A) 錯：29 是盛行率 10%、Se 100% 時的樣本數。<br>(B) 錯：59 是 Se 100% 時的答案：ln 0.05 ／ ln 0.95 ≈ 58.4 → 59。<br>(C) 對：n ＝ ln α ／ ln(1 − p × Se) ＝ ln 0.05 ／ ln(1 − 0.045) ≈ −3 ／ −0.046 ≈ 65（<a class="pdf-link" href="pdf/雞血清抗體力價判讀.pdf#page=10">p.10</a>）。<br>(D) 錯：149 是盛行率約 2% 時的數字。</p><p class="quiz-explain mq-ref">對應講義：<a href="week18_雞血清抗體力價判讀.html">第 18 份・雞血清抗體力價判讀</a></p></details>
+</div>
+<div class="quiz-item" id="q-G10"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>G10</strong>　某種雞場遭 ND 強毒感染，整群 HI 力價都很高。依王金和老師對變異係數（CV）的看法，這時 CV 最可能：</div>
+  <ul class="quiz-options"><li>(A) 變大，因為強毒感染＝CV 大</li><li>(B) 變小，因為整群都高，SD 小、mean 大</li><li>(C) 不變，CV 與感染無關</li><li>(D) 無法計算，HI 不能算 CV</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：這就是老師說「有問題」的那句話（<a class="pdf-link" href="pdf/雞血清抗體力價判讀.pdf#page=19">p.19</a>）。<br>(B) 對：CV ＝ SD ／ mean；強毒傳播力強，大家都感染、都高，CV 反而更小（<a class="pdf-link" href="pdf/雞血清抗體力價判讀.pdf#page=19">p.19</a>）。CV 大比較像接種不均、免疫不良，或感染剛開始在群內擴散（推測）。<br>(C) 錯：CV 反映群體反應是否一致，當然會受感染影響。<br>(D) 錯：HI 可以算，只是要先把 2ⁿ 換成 n 再算 mean 與 SD（<a class="pdf-link" href="pdf/雞血清抗體力價判讀.pdf#page=17">p.17</a>）。</p><p class="quiz-explain mq-ref">對應講義：<a href="week18_雞血清抗體力價判讀.html">第 18 份・雞血清抗體力價判讀</a></p></details>
+</div>
+<div class="quiz-item" id="q-G11"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>G11</strong>　下列血清學的應用，何者正確？</div>
+  <ul class="quiz-options"><li>(A) 全血凝集試驗可在現場篩檢鴨群的雛白痢帶菌者</li><li>(B) aMPV 感染可用 HI 試驗檢測抗體</li><li>(C) 禽痘疫苗效力以 ELISA 抗體力價評估</li><li>(D) 沒有接種 Reo 疫苗的 5 週齡肉雞有 Reo 抗體，可作為野外感染的證據</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A) 錯：全血凝集<strong>不可用於火雞與鴨</strong>（偽陽性高）（<a class="pdf-link" href="pdf/沙門氏菌感染症.pdf#page=41">p.41</a>）。<br>(B) 錯：aMPV 不凝集紅血球（<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=8">p.8</a>）。<br>(C) 錯：看發痘率，且 ELISA 沒有商品（<a class="pdf-link" href="pdf/禽痘.pdf#page=49">p.49</a>）。<br>(D) 對：<a class="pdf-link" href="pdf/雞血清抗體力價判讀.pdf#page=24">p.24</a>；母源抗體 3 週齡已歸零（<a class="pdf-link" href="pdf/雞血清抗體力價判讀.pdf#page=28">p.28</a>），又沒打疫苗，剩下的來源只有野外感染。</p><div class="alert alert-info"><div class="alert-label">重點</div><p>判讀抗體的固定三步：先看週齡（排除母源抗體）→ 再看免疫紀錄（排除疫苗）→ 剩下的才是感染。</p></div><p class="quiz-explain mq-ref">對應講義：<a href="week18_雞血清抗體力價判讀.html">第 18 份・雞血清抗體力價判讀</a>、<a href="week19_禽間質肺病毒感染症.html">第 19 份・禽間質肺病毒感染症</a>、<a href="week20_禽痘.html">第 20 份・禽痘</a>、<a href="week24_沙門氏菌感染症.html">第 24 份・沙門氏菌感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-G12"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>G12</strong>　關於白肉雞的育種金字塔，下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) A、B 公系選的是產蛋性狀</li><li>(B) C、D 系就是蛋雞品系</li><li>(C) PS 種雞場用 A、B 系的公雞與 C、D 系的母雞配種</li><li>(D) 產蛋數、孵化率屬於高遺傳率性狀，容易靠選種改良</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A) 錯：A、B 公系選<strong>產肉</strong>性狀；C、D 母系才選產蛋性狀。<br>(B) 錯：C、D 是白肉雞的母系，只是選產蛋性狀，不是蛋雞（<a class="pdf-link" href="pdf/家禽生產.pdf#page=66">p.66</a>）。<br>(C) 對：PS 只用 A、B 的公雞、C、D 的母雞。見<a href="week15_家禽生產.html#section-broiler">家禽生產・白肉雞</a>。<br>(D) 錯：產蛋數、蛋大小、孵化率、受精率是<strong>低</strong>遺傳率；生長、飼料效率、產肉、存活率是高遺傳率（0.4–0.6）（<a class="pdf-link" href="pdf/家禽生產.pdf#page=16">p.16</a>）。</p><div class="alert alert-info"><div class="alert-label">重點</div><p>和期末細菌病連起來：垂直傳播的病（雛白痢、MG、MS）在 GP 或 PS 層出事，會沿金字塔一路放大到所有下游肉雞場，所以篩檢與淘汰都從種雞場做起。</p></div><p class="quiz-explain mq-ref">對應講義：<a href="week15_家禽生產.html">第 15 份・家禽生產</a></p></details>
+</div>
+<div class="quiz-item" id="q-G13"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>G13</strong>　有關孵化與胚內接種，下列何者錯誤？</div>
+  <ul class="quiz-options"><li>(A) 雞蛋孵化約 21 天、溫度 37.8 °C</li><li>(B) 孵化場動線為儲蛋室 → 孵化室 → 發生室 → 出雛室，單向流動</li><li>(C) 19–21 天的濕度（65–70%）比 8–18 天（50–55%）高</li><li>(D) in ovo 疫苗在孵化第 10 天打入尿囊腔</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A) 對：見<a href="week15_家禽生產.html#section-hatchery">家禽生產・孵化</a>。<br>(B) 對：單向流程避免出雛室的汙染回流。<br>(C) 對：濕度 1–7 天 60–65%、8–18 天 50–55%、19–21 天 65–70%。<br>(D) 錯（正解）：in ovo 在<strong>第 18 天</strong>移入發生器時，打入羊水或胚胎皮下（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=22">p.22</a>）；台灣沒有。</p><p class="quiz-explain mq-ref">對應講義：<a href="week15_家禽生產.html">第 15 份・家禽生產</a>、<a href="week17_疫苗與疫苗接種.html">第 17 份・疫苗與疫苗接種</a></p></details>
+</div>
+      <footer class="note-footer">題目為整理者依本學期講義與本站筆記自編的模擬題，不是考古題；考試範圍與答案以老師上課為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-mcq-virus">
+      <div class="section-head"><div class="section-num">3</div><h2>選擇題：病毒、黴菌、營養</h2></div>
+      <p class="section-desc">第 13、14、19–22 份：黴菌、非傳染性疾病、aMPV、禽痘、水禽病毒，共 17 題。</p>
+<div class="toolbar mq-toolbar"><button type="button" onclick="mqToggle(this.closest('.section'),true)">本節全部顯示答案</button><button type="button" onclick="mqToggle(this.closest('.section'),false)">本節全部收起</button></div><div class="quiz-item" id="q-V1"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>V1</strong>　關於禽間質肺病毒（avian metapneumovirus, aMPV），下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 可用 HA／HI 試驗檢測</li><li>(B) 台灣分離株為 B 亞型</li><li>(C) 可經種蛋垂直傳播</li><li>(D) 腫頭症候群（SHS）的頭部腫脹是病毒直接造成</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：aMPV 不凝集紅血球（<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=8">p.8</a>）。和 ND、AI 一樣是負股 RNA，但沒有 HA。<br>(B) 對：依 G、F 蛋白分 A、B、C、D 四亞型，台灣為 B 型；A、B 交叉保護好（<a href="week19_禽間質肺病毒感染症.html#section-virus">aMPV・病原</a>）。<br>(C) 錯：無垂直傳播（<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=19">p.19</a>）；水平、空氣傳播，24–48 小時可傳遍同場各舍。<br>(D) 錯：aMPV 破壞上呼吸道纖毛上皮後，<strong>E. coli 等細菌</strong>混合感染才造成頭部炎症（<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=31">p.31</a>、<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=41">p.41</a>）。</p><p class="quiz-explain mq-ref">對應講義：<a href="week19_禽間質肺病毒感染症.html">第 19 份・禽間質肺病毒感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-V2"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>V2</strong>　種雞的 aMPV 免疫計畫，下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 活毒疫苗保護生殖道、死毒疫苗保護呼吸道</li><li>(B) 活毒與死毒至少間隔 6 週，並在產蛋前完成（例：8 週齡活毒、18 週齡死毒）</li><li>(C) 產蛋期間發現抗體下降，可以補打活毒疫苗</li><li>(D) 3 週齡內母源抗體會干擾呼吸道局部免疫，所以 1 日齡不能噴霧</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：剛好相反：活毒保護<strong>呼吸道</strong>、死毒保護<strong>生殖道（輸卵管）</strong>。<br>(B) 對：<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=45">p.45</a>。<br>(C) 錯：蛋雞、種雞產蛋期間不用活毒（見期末統整疫苗表）。<br>(D) 錯：<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=47">p.47</a>「母源抗體會影響全身免疫反應，但不影響呼吸道的局部免疫反應」，所以肉雞計畫可以 1 日齡噴霧（<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=53">p.53</a>）。</p><div class="alert alert-info"><div class="alert-label">重點</div><p>另一個同一棟要一天內接種完的理由：避免 rolling reaction（<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=47">p.47</a>）。</p></div><p class="quiz-explain mq-ref">對應講義：<a href="week19_禽間質肺病毒感染症.html">第 19 份・禽間質肺病毒感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-V3"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>V3</strong>　剖檢一隻呼吸困難的蛋雞：喉頭與氣管有黃白色偽膜，<strong>不易剝落</strong>；組織切片見上皮增生，細胞內有嗜酸性<strong>細胞質內</strong>包涵體。最可能是：</div>
+  <ul class="quiz-options"><li>(A) 禽痘白喉型（diphtheritic form, wet pox）</li><li>(B) 傳染性喉頭氣管炎（infectious laryngotracheitis, ILT）</li><li>(C) 維生素 A 缺乏</li><li>(D) 念珠菌病（candidiasis）</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 對：痘病毒在細胞質複製 → 嗜酸性質內包涵體（Bollinger bodies）；白喉型偽膜不易剝落（<a class="pdf-link" href="pdf/禽痘.pdf#page=37">p.37</a>）。<br>(B) 錯：ILT 是疱疹病毒，包涵體在<strong>核內</strong>，偽膜<strong>易脫落</strong>（期中範圍）。<br>(C) 錯：維生素 A 缺乏沒有包涵體，組織是黏液腺單層柱狀上皮化生為複層扁平上皮。<br>(D) 錯：念珠菌病在嗉囊、口腔、食道，偽膜易剝落，組織看到菌絲＋酵母（偽菌絲）（<a href="week13_黴菌感染症.html#section-canlesion">念珠菌・病變</a>）。</p><p class="quiz-explain mq-ref">對應講義：<a href="week20_禽痘.html">第 20 份・禽痘</a>、<a href="week13_黴菌感染症.html">第 13 份・黴菌感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-V4"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>V4</strong>　關於禽痘（avian pox）的流行與傳播，下列何者錯誤？</div>
+  <ul class="quiz-options"><li>(A) 台灣是亞熱帶，全年都會發生</li><li>(B) 白喉型多見於冬季（乾燥、通風不良）</li><li>(C) 病毒可直接穿透健康完整的皮膚，不需要傷口</li><li>(D) 痂皮在環境中可存活數個月</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A) 對：<a class="pdf-link" href="pdf/禽痘.pdf#page=11">p.11</a>。<br>(B) 對：<a class="pdf-link" href="pdf/禽痘.pdf#page=11">p.11</a>。<br>(C) 錯（正解）：病毒經機械性傳到<strong>受傷</strong>的皮膚（蚊蟲叮咬、啄傷、鐵絲擦傷），健康皮膚不易感染；上呼吸道與口腔黏膜感受性高 → 白喉型（<a href="week20_禽痘.html#section-trans">禽痘・傳播</a>）。<br>(D) 對：病毒對乾燥抵抗力強（<a class="pdf-link" href="pdf/禽痘.pdf#page=12">p.12</a>）。</p><p class="quiz-explain mq-ref">對應講義：<a href="week20_禽痘.html">第 20 份・禽痘</a></p></details>
+</div>
+<div class="quiz-item" id="q-V5"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>V5</strong>　禽痘的實驗室診斷，下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 接種 9–11 日齡雞胚的絨毛尿囊膜（CAM），觀察痘斑（pock）</li><li>(B) 接種雞胚尿囊腔，觀察胚胎矮小捲曲</li><li>(C) 血清學（ELISA）是最常用的確診方法</li><li>(D) 氣管環器官培養（TOC），觀察纖毛停止</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 對：<a class="pdf-link" href="pdf/禽痘.pdf#page=36">p.36</a>、<a class="pdf-link" href="pdf/禽痘.pdf#page=38">p.38</a>（dropped CAM 法）。<br>(B) 錯：胚胎矮小捲曲是 IB 的尿囊腔接種（期中範圍）。<br>(C) 錯：禽痘血清學很少用，中和抗體力價低、ELISA 沒有商品。<br>(D) 錯：TOC 看纖毛停止是 aMPV 的分離法（<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=41">p.41</a>）。</p><p class="quiz-explain mq-ref">對應講義：<a href="week20_禽痘.html">第 20 份・禽痘</a>、<a href="week19_禽間質肺病毒感染症.html">第 19 份・禽間質肺病毒感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-V6"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>V6</strong>　關於鴨病毒性肝炎（duck viral hepatitis, DVH）與鴨病毒性腸炎（duck viral enteritis, DVE），下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 鴨瘟（duck plague）就是鴨病毒性肝炎</li><li>(B) DVH 潛伏期約 24 小時，只感染 6 週齡以內的雛鴨</li><li>(C) DVE 的病原是小 RNA 病毒（Picornaviridae）</li><li>(D) DVH 主要經種蛋垂直傳播</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：鴨瘟＝<strong>DVE</strong>（國考考過多次）。<br>(B) 對：1 週內死亡率 95%、3 週內 50%、4 週以上很少死（<a href="week21_水禽疾病一.html#section-dvhepi">DVH・流行</a>）。<br>(C) 錯：DVE 是疱疹病毒（Anatid herpesvirus 1）；小 RNA 病毒是 DVH 的 DHAV。<br>(D) 錯：DVH 沒有介蛋傳播（<a class="pdf-link" href="pdf/水禽疾病一.pdf#page=15">p.15</a>）；耐過鴨糞便排毒 8 週以上，魚池的魚可帶毒（<a class="pdf-link" href="pdf/水禽疾病一.pdf#page=16">p.16</a>）。</p><p class="quiz-explain mq-ref">對應講義：<a href="week21_水禽疾病一.html">第 21 份・水禽疾病一</a></p></details>
+</div>
+<div class="quiz-item" id="q-V7"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>V7</strong>　一個成鴨場突然大量死亡，剖檢見小腸環狀帶出血；取肝臟與心血抹片，看到兩端濃染的短桿菌。最可能是：</div>
+  <ul class="quiz-options"><li>(A) 鴨病毒性腸炎（DVE，鴨瘟）</li><li>(B) 家禽霍亂（fowl cholera, FC）</li><li>(C) 鴨病毒性肝炎（DVH）</li><li>(D) 傳染性漿膜炎（Riemerella anatipestifer, RA）</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：DVE 也有環狀帶出血（<a class="pdf-link" href="pdf/水禽疾病一.pdf#page=63">p.63</a>），但它是病毒，抹片不會看到細菌；DVE 要找嗜酸性核內包涵體、食道與泄殖腔偽膜。<br>(B) 對：鴨的家禽霍亂腸道環狀帶出血明顯（<a class="pdf-link" href="pdf/家禽霍亂.pdf#page=24">p.24</a>），肝與心血抹片兩端濃染（<a class="pdf-link" href="pdf/家禽霍亂.pdf#page=4">p.4</a>）；台灣以鴨最常爆發（<a class="pdf-link" href="pdf/家禽霍亂.pdf#page=14">p.14</a>）。<br>(C) 錯：DVH 是 6 週齡內雛鴨、角弓反張、肝出血，不是成鴨。<br>(D) 錯：RA 雖然也兩端濃染，但打的是 1–8 週幼鴨，病變是心外膜、肝包膜、氣囊的<strong>纖維素性漿膜炎</strong>，種鴨少見。</p><div class="alert alert-info"><div class="alert-label">重點</div><p>鴨的「環狀帶出血」要同時想鴨瘟（病毒）與家禽霍亂（細菌）；抹片、包涵體、抗生素反應可以分開兩者。</p></div><p class="quiz-explain mq-ref">對應講義：<a href="week21_水禽疾病一.html">第 21 份・水禽疾病一</a>、<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a>、<a href="week27_傳染性漿膜炎.html">第 27 份・傳染性漿膜炎</a></p></details>
+</div>
+<div class="quiz-item" id="q-V8"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>V8</strong>　下列疾病與包涵體的配對，何者正確？</div>
+  <ul class="quiz-options"><li>(A) 水禽小病毒：心肌與小腸腺窩上皮的嗜鹼性核內包涵體</li><li>(B) 鵝出血性腎炎腸炎（HNEG）：嗜酸性核內包涵體</li><li>(C) 鴨病毒性腸炎（DVE）：嗜酸性細胞質內包涵體</li><li>(D) 禽痘：嗜鹼性核內包涵體</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 對：<a class="pdf-link" href="pdf/水禽疾病二.pdf#page=25">p.25</a>。<br>(B) 錯：HNEG <strong>沒有包涵體</strong>，這正是它和小病毒的區別。<br>(C) 錯：DVE（疱疹病毒）是嗜酸性<strong>核內</strong>包涵體（肝細胞、膽囊、食道腸道上皮）。<br>(D) 錯：禽痘是嗜酸性<strong>細胞質內</strong>（Bollinger bodies）。</p><p class="quiz-explain mq-ref">對應講義：<a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a>、<a href="week21_水禽疾病一.html">第 21 份・水禽疾病一</a>、<a href="week20_禽痘.html">第 20 份・禽痘</a></p></details>
+</div>
+<div class="quiz-item" id="q-V9"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>V9</strong>　水禽小病毒感染症（Derzsy's disease）的防治措施，下列何者錯誤？</div>
+  <ul class="quiz-options"><li>(A) 不由疫區引進種禽</li><li>(B) 不同來源的種蛋使用不同的孵化器</li><li>(C) 耐過的鵝、鴨已有抗體，可以留作種禽</li><li>(D) 種禽 28 日齡後肌肉注射，產蛋前 2–4 週再接種一次</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A) 對：見<a href="week22_水禽疾病二.html#section-parvocontrol">小病毒・防治</a>。<br>(B) 對：大部分雛鵝嚴重爆發是垂直傳播造成，孵化器內感染約 1 週內大量死亡（<a class="pdf-link" href="pdf/水禽疾病二.pdf#page=13">p.13</a>）。<br>(C) 錯（正解）：耐過鴨鵝與種鵝會成為<strong>帶毒者</strong>，不能當種禽。<br>(D) 對：台灣 GPV 活毒＋DPV 死毒，兩者間隔至少 3 週，產蛋前一個月完成。</p><p class="quiz-explain mq-ref">對應講義：<a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a></p></details>
+</div>
+<div class="quiz-item" id="q-V10"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>V10</strong>　關於鵝出血性腎炎腸炎（hemorrhagic nephritis enteritis of geese, HNEG），下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 病原是鵝小病毒（GPV）</li><li>(B) 好發 4–10 週齡鵝、冬天；慢性型可見內臟與關節痛風</li><li>(C) 國內已有活毒疫苗可用</li><li>(D) 心肌有嗜鹼性核內包涵體即可確診</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：病原是鵝出血性多瘤病毒（GHPV，Gammapolyomavirus，無封套環狀 dsDNA）。<br>(B) 對：見<a href="week22_水禽疾病二.html#section-hneg">HNEG</a>；腎腫大蒼白、間質性腎炎。<br>(C) 錯：國內沒有疫苗、也沒有治療；統進統出、不混養鴨鵝、減少緊迫。<br>(D) 錯：HNEG 無包涵體；PCR 最常用。急性型血便容易誤診為鵝病毒性腸炎（小病毒）（<a class="pdf-link" href="pdf/水禽疾病二.pdf#page=45">p.45</a>）。</p><p class="quiz-explain mq-ref">對應講義：<a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a></p></details>
+</div>
+<div class="quiz-item" id="q-V11"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>V11</strong>　2019 年台灣首例：29 週齡北京鴨產蛋率驟降、高熱、綠色下痢、神經症狀，剖檢卵巢卵泡出血、變性、破裂。此病原屬於：</div>
+  <ul class="quiz-options"><li>(A) 黃病毒科（Flaviviridae）</li><li>(B) 小病毒科（Parvoviridae）</li><li>(C) 多瘤病毒科（Polyomaviridae）</li><li>(D) 疱疹病毒科（Herpesviridae）</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 對：坦布蘇病毒（Tembusu virus, TMUV），有封套 (+)ssRNA；蚊媒，無疫苗，靠防蚊、定期消毒、隔離病禽（<a class="pdf-link" href="pdf/水禽疾病二.pdf#page=55">p.55</a>、<a class="pdf-link" href="pdf/水禽疾病二.pdf#page=63">p.63</a>）。<br>(B) 錯：小病毒打 5 週齡內幼鵝幼鴨，成禽不發病。<br>(C) 錯：多瘤病毒是 HNEG，打 4–10 週齡鵝。<br>(D) 錯：疱疹病毒是 DVE（鴨瘟），也會產蛋下降，但特徵是全身出血、腸環狀帶出血、食道泄殖腔偽膜。</p><p class="quiz-explain mq-ref">對應講義：<a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a></p></details>
+</div>
+<div class="quiz-item" id="q-V12"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>V12</strong>　麴菌病（aspergillosis）與念珠菌病（candidiasis）的比較，下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 麴菌病是內源性伺機感染</li><li>(B) 念珠菌病常發生在長期使用抗菌劑或球蟲治療之後</li><li>(C) 只要肺組織培養出麴菌，就可以診斷為麴菌病</li><li>(D) 兩個病的硫酸銅都是加在飲水中</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：麴菌病是<strong>外源</strong>（吸入潮濕發霉墊料、飼料的孢子）；內源伺機的是念珠菌。<br>(B) 對：<a class="pdf-link" href="pdf/黴菌感染症.pdf#page=31">p.31</a>。<br>(C) 錯：麴菌在環境無所不在，沒有病變只有培養陽性，不應解釋為麴菌病（<a class="pdf-link" href="pdf/黴菌感染症.pdf#page=26">p.26</a>）。<br>(D) 錯：麴菌病是好發季節用 nystatin＋硫酸銅<strong>處理墊料</strong>（<a class="pdf-link" href="pdf/黴菌感染症.pdf#page=28">p.28</a>）；念珠菌病爆發時才是<strong>飲水</strong>加 2000 倍稀釋硫酸銅（<a class="pdf-link" href="pdf/黴菌感染症.pdf#page=39">p.39</a>）。</p><p class="quiz-explain mq-ref">對應講義：<a href="week13_黴菌感染症.html">第 13 份・黴菌感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-V13"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>V13</strong>　麴菌病與黃麴毒素中毒（aflatoxicosis）的比較，下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 兩者的病原都是 Aspergillus fumigatus</li><li>(B) 黃麴毒素的原形就有強烈毒性</li><li>(C) 鴨與火雞對黃麴毒素最敏感，雞最耐受</li><li>(D) 黃麴毒素主要造成肺與氣囊的肉芽腫</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A) 錯：麴菌病是 <em>A. fumigatus</em>；黃麴毒素由 <em>A. flavus</em>（B 群）、<em>A. parasiticus</em> 與 <em>P. puberulum</em>（B＋G 群）產生。<br>(B) 錯：原形無害，經肝臟代謝後才有毒（<a class="pdf-link" href="pdf/非傳染性疾病.pdf#page=5">p.5</a>）。<br>(C) 對：<a class="pdf-link" href="pdf/非傳染性疾病.pdf#page=5">p.5</a>；國考答一週齡雛鴨最敏感。<br>(D) 錯：肺氣囊肉芽腫是麴菌病；黃麴毒素打肝臟（脂肪變性、膽管增生）與腎。</p><p class="quiz-explain mq-ref">對應講義：<a href="week13_黴菌感染症.html">第 13 份・黴菌感染症</a>、<a href="week14_非傳染性疾病.html">第 14 份・非傳染性疾病</a></p></details>
+</div>
+<div class="quiz-item" id="q-V14"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>V14</strong>　一群肉雞生長不一、各種疫苗的抗體反應普遍不良，剖檢見肝臟黃色、萎縮，吃同一批飼料的鴨群也出問題，而且更嚴重。最優先的處置是：</div>
+  <ul class="quiz-options"><li>(A) 全群補打一次活毒疫苗</li><li>(B) 飼料送 HPLC 檢測，盡快移除汙染飼料，並重新評估疫苗計畫</li><li>(C) 投予黃麴毒素解毒劑</li><li>(D) 取肝臟做細菌與病毒分離</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：原因沒移除前，免疫抑制仍在，補打效果一樣差。<br>(B) 對：診斷靠飼料 HPLC（<a class="pdf-link" href="pdf/非傳染性疾病.pdf#page=11">p.11</a>）；黃麴毒素會免疫抑制、讓疫苗效果變差（<a class="pdf-link" href="pdf/非傳染性疾病.pdf#page=12">p.12</a>），所以要重新評估疫苗計畫。<br>(C) 錯：講義寫沒有解毒劑。<br>(D) 錯：黃麴毒素是毒素不是病原，分離找不到原因。</p><p class="quiz-explain mq-ref">對應講義：<a href="week14_非傳染性疾病.html">第 14 份・非傳染性疾病</a>、<a href="week17_疫苗與疫苗接種.html">第 17 份・疫苗與疫苗接種</a>、<a href="week18_雞血清抗體力價判讀.html">第 18 份・雞血清抗體力價判讀</a></p></details>
+</div>
+<div class="quiz-item" id="q-V15"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>V15</strong>　維生素 E／硒缺乏的表現，下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 腦軟化症好發 5 週齡以下（尤其 2–3 週齡），病變在小腦水腫、出血、液化壞死</li><li>(B) 白肌病的主要病變是副甲狀腺增生</li><li>(C) 維生素 E 缺乏會造成肋骨與脊椎交接處串珠狀腫大</li><li>(D) 腹水症是硒缺乏最典型的表現</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 對：<a class="pdf-link" href="pdf/非傳染性疾病.pdf#page=25">p.25</a>。<br>(B) 錯：副甲狀腺增生是鈣／D3 缺乏的佝僂病；白肌病是肌肉灰白壞死條紋，啄殼肌病變 → 孵化失敗（<a class="pdf-link" href="pdf/非傳染性疾病.pdf#page=26">p.26</a>）。<br>(C) 錯：肋骨串珠（rickets rosary）是佝僂病。<br>(D) 錯：腹水症是右心室衰竭（缺氧、CO2 過高、通風不良）。</p><p class="quiz-explain mq-ref">對應講義：<a href="week14_非傳染性疾病.html">第 14 份・非傳染性疾病</a></p></details>
+</div>
+<div class="quiz-item" id="q-V16"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>V16</strong>　腹水症（ascites syndrome）的機轉與好發，下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 左心衰竭 → 肺水腫 → 腹水，好發於產蛋高峰的蛋雞</li><li>(B) 缺氧 → 肺高壓 → 右心室衰竭 → 腹水，好發於上市前（5–6 週）白肉雞</li><li>(C) 細菌性腹膜炎造成的化膿性腹水</li><li>(D) 黃麴毒素造成肝硬化所致，所以又叫肝性腹水症</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：是右心，不是左心；也不是蛋雞。<br>(B) 對：又名肺高壓症候群，繼發於右心室衰竭（<a class="pdf-link" href="pdf/非傳染性疾病.pdf#page=30">p.30</a>），腹水淡黃色、右心室擴張（<a class="pdf-link" href="pdf/非傳染性疾病.pdf#page=31">p.31</a>）。<br>(C) 錯：腹水症是非傳染性的漏出液，不是化膿。<br>(D) 錯：黃麴毒素也可能有腹水（<a class="pdf-link" href="pdf/非傳染性疾病.pdf#page=8">p.8</a>），但不是腹水症這個病名的機轉。</p><p class="quiz-explain mq-ref">對應講義：<a href="week14_非傳染性疾病.html">第 14 份・非傳染性疾病</a></p></details>
+</div>
+<div class="quiz-item" id="q-V17"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>V17</strong>　關於佝僂病（rickets），下列何者錯誤？</div>
+  <ul class="quiz-options"><li>(A) 原因是維生素 D3、鈣、磷缺乏或不平衡</li><li>(B) 光照不足與消化道疾病也是誘因</li><li>(C) 磷缺乏時副甲狀腺增生，幾乎沒有血管侵入軟骨</li><li>(D) 病變包括胸骨彎曲、肋骨串珠、脛骨生長板增厚</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A) 對：見<a href="week14_非傳染性疾病.html#section-rickets">佝僂病</a>。<br>(B) 對：光照不足 → D3 合成不足；消化道病 → 吸收差。<br>(C) 錯（正解）：這是<strong>鈣／D3 缺乏</strong>；磷缺乏是副甲狀腺<strong>小</strong>、血管<strong>侵入</strong>軟骨（<a class="pdf-link" href="pdf/非傳染性疾病.pdf#page=14">p.14</a>）。<br>(D) 對：<a class="pdf-link" href="pdf/非傳染性疾病.pdf#page=17">p.17</a>–<a class="pdf-link" href="pdf/非傳染性疾病.pdf#page=21">p.21</a> 的照片。</p><p class="quiz-explain mq-ref">對應講義：<a href="week14_非傳染性疾病.html">第 14 份・非傳染性疾病</a></p></details>
+</div>
+      <footer class="note-footer">題目為整理者依本學期講義與本站筆記自編的模擬題，不是考古題；考試範圍與答案以老師上課為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-mcq-bact">
+      <div class="section-head"><div class="section-num">4</div><h2>選擇題：細菌</h2></div>
+      <p class="section-desc">第 23–31 份：葡萄球菌、沙門氏菌、結核、家禽霍亂、RA、傳染性鼻炎、大腸桿菌、梭菌、黴漿菌，共 21 題。</p>
+<div class="toolbar mq-toolbar"><button type="button" onclick="mqToggle(this.closest('.section'),true)">本節全部顯示答案</button><button type="button" onclick="mqToggle(this.closest('.section'),false)">本節全部收起</button></div><div class="quiz-item" id="q-B1"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>B1</strong>　雷氏桿菌（<em>Riemerella anatipestifer</em>, RA）與 <em>Pasteurella multocida</em> 都常在鴨分離到。下列哪一項可以用來區分兩者？</div>
+  <ul class="quiz-options"><li>(A) 革蘭氏染色結果</li><li>(B) 在 MacConkey 培養基上能否生長</li><li>(C) RA 不發酵醣類、明膠液化陽性；P. multocida 的 indole、ornithine 陽性</li><li>(D) 血液或組織抹片是否兩端濃染</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A) 錯：兩者都是革蘭氏陰性、無運動性桿菌。<br>(B) 錯：兩者都<strong>不長</strong> MacConkey。<br>(C) 對：生化鑑別表在家禽霍亂講義 <a class="pdf-link" href="pdf/家禽霍亂.pdf#page=39">p.39</a>。<br>(D) 錯：兩者都兩端濃染。</p><div class="alert alert-info"><div class="alert-label">重點</div><p>臨床上也可以看病型：RA 是幼鴨纖維素性漿膜炎＋神經症狀；家禽霍亂是出血性敗血症、成禽為主。</p></div><p class="quiz-explain mq-ref">對應講義：<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a>、<a href="week27_傳染性漿膜炎.html">第 27 份・傳染性漿膜炎</a></p></details>
+</div>
+<div class="quiz-item" id="q-B2"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>B2</strong>　關於家禽霍亂（fowl cholera, FC）的病原，下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 莢膜抗原分 A、B、C、D、E 五型</li><li>(B) 台灣主要的血清型為 1:A</li><li>(C) 菌體抗原分 21 型</li><li>(D) 可經種蛋垂直傳播</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：是 A、B、D、E、F（沒有 C），A 最常見。<br>(B) 對：<a class="pdf-link" href="pdf/家禽霍亂.pdf#page=8">p.8</a>；寫法 1:A 是菌體 1、莢膜 A。<br>(C) 錯：菌體抗原 16 型（Heddleston 瓊脂擴散）；21 型是 RA 的血清型數。<br>(D) 錯：家禽霍亂不經卵傳播（國考 107-1 #25）。</p><p class="quiz-explain mq-ref">對應講義：<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a></p></details>
+</div>
+<div class="quiz-item" id="q-B3"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>B3</strong>　家禽霍亂的帶原禽，細菌主要存在於哪裡？</div>
+  <ul class="quiz-options"><li>(A) 鼻腔</li><li>(B) 腸道（隨糞便大量排出）</li><li>(C) 卵巢</li><li>(D) 盲腸扁桃</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 對：<a class="pdf-link" href="pdf/家禽霍亂.pdf#page=14">p.14</a>；口、鼻、結膜分泌物汙染飼料飲水。<br>(B) 錯：<em>P. multocida</em> 無法在消化道增殖，極少在糞便出現（<a class="pdf-link" href="pdf/家禽霍亂.pdf#page=14">p.14</a>）。<br>(C) 錯：不經卵傳播。<br>(D) 錯：講義沒有這樣寫。</p><p class="quiz-explain mq-ref">對應講義：<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a></p></details>
+</div>
+<div class="quiz-item" id="q-B4"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>B4</strong>　下列疾病與講義所寫的抗菌藥使用原則，何者正確？</div>
+  <ul class="quiz-options"><li>(A) 雛白痢：以抗生素治療可以清除帶菌雞</li><li>(B) 大腸桿菌症：首選 tetracycline 類</li><li>(C) 家禽霍亂：雖是革蘭氏陰性菌，通常對 penicillin 敏感，但仍要做藥敏</li><li>(D) 敗血性雞黴漿菌（MG）：penicillin 效果最好</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A) 錯：不建議抗生素：菌躲在巨噬細胞內、用藥後仍排菌、還會殺死益生菌（<a class="pdf-link" href="pdf/沙門氏菌感染症.pdf#page=52">p.52</a>）。<br>(B) 錯：大腸桿菌抗藥性普遍（尤其 tetracyclines），不建議用抗生素（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=34">p.34</a>）。<br>(C) 對：<a class="pdf-link" href="pdf/家禽霍亂.pdf#page=42">p.42</a>；效果不佳時要分離、藥敏、分型。<br>(D) 錯：黴漿菌沒有細胞壁，作用在細胞壁的藥（β-lactam）無效（<a class="pdf-link" href="pdf/黴漿菌症.pdf#page=42">p.42</a>）；tiamulin、tylosin、tilmicosin 只能壓、停藥常復發。</p><p class="quiz-explain mq-ref">對應講義：<a href="week24_沙門氏菌感染症.html">第 24 份・沙門氏菌感染症</a>、<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a>、<a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a>、<a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a></p></details>
+</div>
+<div class="quiz-item" id="q-B5"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>B5</strong>　台灣使用傳染性漿膜炎（RA）疫苗，保護效果常有限，主要原因是：</div>
+  <ul class="quiz-options"><li>(A) RA 無法人工培養，疫苗品質不穩</li><li>(B) 血清型多（21 型）且幾乎無交叉保護，台灣常見的 6、10 型不在 1、2、5 型疫苗內</li><li>(C) 雛鴨的移行抗體太高，干擾疫苗</li><li>(D) 只有死菌疫苗，沒有活菌疫苗</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：RA 可在血液瓊脂（加 gentamicin、10% CO2）培養。<br>(B) 對：<a class="pdf-link" href="pdf/傳染性漿膜炎.pdf#page=6">p.6</a>、<a class="pdf-link" href="pdf/傳染性漿膜炎.pdf#page=21">p.21</a>。<br>(C) 錯：種鴨活菌苗的移行抗體反而是用來保護雛鴨 2–3 週。<br>(D) 錯：活菌、死菌都有；1 日齡噴霧或飲水活菌苗可保護到 42 日齡。</p><div class="alert alert-info"><div class="alert-label">重點</div><p>和傳染性鼻炎（只保護同血清型，台灣 C 型）、大腸桿菌（只保護同源血清群）、家禽霍亂（疫苗含 1、3、4 型）一起記：細菌苗多半只保護同血清型。</p></div><p class="quiz-explain mq-ref">對應講義：<a href="week27_傳染性漿膜炎.html">第 27 份・傳染性漿膜炎</a></p></details>
+</div>
+<div class="quiz-item" id="q-B6"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>B6</strong>　傳染性鼻炎（infectious coryza, IC）病原分離時，常把檢體塗在血液瓊脂上，再與哪一種菌交叉劃線、放入燭罐培養，以觀察衛星現象？</div>
+  <ul class="quiz-options"><li>(A) 葡萄球菌（<em>Staphylococcus</em>）</li><li>(B) 大腸桿菌（<em>E. coli</em>）</li><li>(C) <em>Pasteurella multocida</em></li><li>(D) <em>Riemerella anatipestifer</em></li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 對：<em>Av. paragallinarum</em> 需要 NAD（V 因子），葡萄球菌劃線旁提供 NAD，小菌落只長在劃線兩側（<a class="pdf-link" href="pdf/傳染性鼻炎.pdf#page=17">p.17</a>）；燭罐提供 CO2。<br>(B) 錯：不是用來提供 NAD 的菌。<br>(C) 錯：同上。<br>(D) 錯：同上；RA 本身培養需要 CO2 與 gentamicin。</p><p class="quiz-explain mq-ref">對應講義：<a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a></p></details>
+</div>
+<div class="quiz-item" id="q-B7"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>B7</strong>　關於傳染性鼻炎的流行病學，下列何者錯誤？</div>
+  <ul class="quiz-options"><li>(A) 雞是唯一的自然宿主</li><li>(B) 可經種蛋垂直傳播，應淘汰該種雞場的種蛋</li><li>(C) 多齡混養場的新進雞，常在 1–6 週內被場內帶原雞傳染</li><li>(D) 發病率高，死亡率低</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 對：<a class="pdf-link" href="pdf/傳染性鼻炎.pdf#page=8">p.8</a>；火雞可利查是 <em>Bordetella avium</em>。<br>(B) 錯（正解）：IC <strong>不經蛋</strong>傳播（<a class="pdf-link" href="pdf/傳染性鼻炎.pdf#page=9">p.9</a>）；主要來源是慢性帶原雞。<br>(C) 對：<a class="pdf-link" href="pdf/傳染性鼻炎.pdf#page=9">p.9</a>。<br>(D) 對：見<a href="week28_傳染性鼻炎.html#section-sign">傳染性鼻炎・症狀</a>。</p><p class="quiz-explain mq-ref">對應講義：<a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a></p></details>
+</div>
+<div class="quiz-item" id="q-B8"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>B8</strong>　傳染性鼻炎疫苗的使用，下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 以活菌苗點眼為主</li><li>(B) 不活化疫苗需約 10⁸ CFU/mL，10–20 週齡兩次、間隔 4 週，皮下或肌肉注射</li><li>(C) 一種血清型疫苗可保護 Page A、B、C 三型</li><li>(D) 1 日齡在孵化場噴霧最有效</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：是不活化疫苗（鋁膠或油劑）。<br>(B) 對：<a class="pdf-link" href="pdf/傳染性鼻炎.pdf#page=22">p.22</a>。<br>(C) 錯：保護只限同血清型；台灣以 C 型為主。<br>(D) 錯：講義的疫苗是 10–20 週齡注射。</p><p class="quiz-explain mq-ref">對應講義：<a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a></p></details>
+</div>
+<div class="quiz-item" id="q-B9"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>B9</strong>　關於禽病原性大腸桿菌症（colibacillosis），下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 細菌毒力比宿主易感性更決定是否發病</li><li>(B) 臍炎／卵黃囊感染最重要的來源是種蛋被糞便汙染，所以蛋要勤收並在產下 2 小時內燻蒸</li><li>(C) MacConkey 上為無色菌落</li><li>(D) 無鞭毛、無運動性</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：剛好相反：宿主易感性（屏障破壞、免疫抑制、過量暴露、緊迫）比細菌毒力重要（<a href="week29_大腸桿菌症.html#section-host">大腸桿菌・宿主</a>）。<br>(B) 對：見<a href="week29_大腸桿菌症.html#section-control">大腸桿菌・防治</a>。<br>(C) 錯：MacConkey <strong>粉紅</strong>（乳糖發酵）、EMB 暗綠金屬光澤（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=5">p.5</a>）；無色是沙門氏菌。<br>(D) 錯：多數有周鞭毛、會動。</p><p class="quiz-explain mq-ref">對應講義：<a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a></p></details>
+</div>
+<div class="quiz-item" id="q-B10"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>B10</strong>　一群肉雞 MG（<em>Mycoplasma gallisepticum</em>）抗體陽轉，約兩週後纖維素性氣囊炎、心包炎、肝包膜炎的病例明顯增加。最合理的解釋是：</div>
+  <ul class="quiz-options"><li>(A) MG 本身在第二週大量產生外毒素</li><li>(B) MG 感染後約 12–16 天，雞對 <em>E. coli</em> 的易感性上升，形成 CCRD</li><li>(C) 雞群開始對 MG 產生母源抗體</li><li>(D) MG 疫苗反應</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：講義沒有 MG 外毒素的說法。<br>(B) 對：<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=23">p.23</a>，易感性上升至少持續 30 天；MG＋<em>E. coli</em>＝複雜性慢性呼吸器病（CCRD）。<br>(C) 錯：母源抗體是母雞給的，不是雞群自己產生。<br>(D) 錯：題目沒有提到接種。</p><div class="alert alert-info"><div class="alert-label">重點</div><p>所以大腸桿菌症的防治包含「無黴漿菌雞群」；MG 的防治也要「避免共感染」。</p></div><p class="quiz-explain mq-ref">對應講義：<a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a>、<a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a></p></details>
+</div>
+<div class="quiz-item" id="q-B11"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>B11</strong>　成雞肝、盲腸、十二指腸與腸繫膜有多發性肉芽腫；結節抹片抗酸性染色陰性，培養出 MacConkey 粉紅色菌落。最可能是：</div>
+  <ul class="quiz-options"><li>(A) 家禽結核病</li><li>(B) Hjarre's disease（大腸桿菌肉芽腫）</li><li>(C) 麴菌病</li><li>(D) 雛白痢</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：結核結節抗酸染色<strong>陽性</strong>，培養要含蛋培養基 7 天到 3 週。<br>(B) 對：<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=24">p.24</a>；國考也考過「全身肉芽腫答 <em>E. coli</em>」。<br>(C) 錯：麴菌病的結節在肺、氣囊，可見菌絲。<br>(D) 錯：雛白痢是雛雞；成雞多無症狀或卵巢炎；沙門氏菌在 MacConkey 無色。</p><p class="quiz-explain mq-ref">對應講義：<a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a>、<a href="week25_家禽結核病.html">第 25 份・家禽結核病</a>、<a href="week13_黴菌感染症.html">第 13 份・黴菌感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-B12"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>B12</strong>　雛白痢（pullorum disease）與家禽傷寒（fowl typhoid）的比較，下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 兩者病原都有周鞭毛、會運動</li><li>(B) 雛白痢主要打 2–3 週內雛雞；家禽傷寒主要打成雞，肝臟腫大易碎、呈青銅色</li><li>(C) S. Pullorum 發酵葡萄糖不產氣；S. Gallinarum 產氣</li><li>(D) 鴨對雛白痢最敏感</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：兩者鞭毛失去功能，<strong>無運動性</strong>；有運動性的是副傷寒。<br>(B) 對：見<a href="week24_沙門氏菌感染症.html#section-typhoid">家禽傷寒</a>。<br>(C) 錯：剛好相反：Pullorum 葡萄糖產氣、ornithine 陽性；Gallinarum 不產氣、maltose 與 dulcitol 陽性、ornithine 陰性。<br>(D) 錯：鴨對雛白痢有抵抗力。</p><p class="quiz-explain mq-ref">對應講義：<a href="week24_沙門氏菌感染症.html">第 24 份・沙門氏菌感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-B13"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>B13</strong>　種雞群的雛白痢血清篩檢，下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 全血凝集試驗可用於火雞與鴨</li><li>(B) 先用全血或血清平板凝集初篩，陽性再用試管凝集確認</li><li>(C) 試管凝集的陽性結果是均勻混濁</li><li>(D) 篩檢對象主要是 1 日齡雛雞</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：不可用於火雞與鴨（<a class="pdf-link" href="pdf/沙門氏菌感染症.pdf#page=41">p.41</a>）。<br>(B) 對：<a class="pdf-link" href="pdf/沙門氏菌感染症.pdf#page=41">p.41</a>、<a class="pdf-link" href="pdf/沙門氏菌感染症.pdf#page=45">p.45</a>。<br>(C) 錯：陽性是顆粒狀白色沉積＋上清透明；均勻混濁是陰性（<a class="pdf-link" href="pdf/沙門氏菌感染症.pdf#page=48">p.48</a>–<a class="pdf-link" href="pdf/沙門氏菌感染症.pdf#page=49">p.49</a>）。<br>(D) 錯：篩的是種雞，找出帶菌者淘汰，切斷經卵巢的垂直傳播。</p><p class="quiz-explain mq-ref">對應講義：<a href="week24_沙門氏菌感染症.html">第 24 份・沙門氏菌感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-B14"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>B14</strong>　講義不建議用抗生素治療雛白痢與家禽傷寒，理由不包括下列何者？</div>
+  <ul class="quiz-options"><li>(A) 細菌可在巨噬細胞內存活</li><li>(B) 用藥後仍繼續排菌</li><li>(C) 會殺死腸道益生菌</li><li>(D) 沙門氏菌對所有抗生素天然抗藥</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A) 是理由：<a class="pdf-link" href="pdf/沙門氏菌感染症.pdf#page=52">p.52</a>；國考也考過「持續感染是因病原在脾臟巨噬細胞」。<br>(B) 是理由：<a class="pdf-link" href="pdf/沙門氏菌感染症.pdf#page=52">p.52</a>。<br>(C) 是理由：見<a href="week24_沙門氏菌感染症.html#section-control">沙門氏菌・控制</a>。<br>(D) 不是理由（正解）：講義沒有這樣說；問題是藥打不到細胞內的菌、停藥後仍帶菌。</p><p class="quiz-explain mq-ref">對應講義：<a href="week24_沙門氏菌感染症.html">第 24 份・沙門氏菌感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-B15"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>B15</strong>　一群種雞跛腳，跗關節腫大，關節穿刺為黃白色<strong>化膿性</strong>滲出物；血液瓊脂上長出 β 溶血菌落，凝固酶陽性。最可能是：</div>
+  <ul class="quiz-options"><li>(A) 葡萄球菌症（<em>S. aureus</em>）</li><li>(B) 滑液囊黴漿菌（<em>M. synoviae</em>, MS）</li><li>(C) 里奧病毒（avian reovirus）</li><li>(D) <em>S. epidermidis</em> 感染</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 對：凝固酶陽性＝致病（<a class="pdf-link" href="pdf/葡萄球菌感染症.pdf#page=4">p.4</a>）；多數 <em>S. aureus</em> β 溶血（<a class="pdf-link" href="pdf/葡萄球菌感染症.pdf#page=16">p.16</a>）。<br>(B) 錯：MS 的滑膜炎是灰黃色黏稠分泌物、<strong>不化膿</strong>，要用黴漿菌培養基（煎蛋樣菌落）。<br>(C) 錯：里奧病毒是腓腸肌腱炎（期中範圍），不會長細菌。<br>(D) 錯：<em>S. epidermidis</em> 凝固酶陰性，對家禽無致病性。</p><p class="quiz-explain mq-ref">對應講義：<a href="week23_葡萄球菌感染症.html">第 23 份・葡萄球菌感染症</a>、<a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a></p></details>
+</div>
+<div class="quiz-item" id="q-B16"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>B16</strong>　下列何者不是講義所列，讓葡萄球菌入侵家禽的誘因？</div>
+  <ul class="quiz-options"><li>(A) 斷喙、剪趾、剪冠</li><li>(B) 疫苗注射</li><li>(C) IBD、CIA、MD 造成的免疫抑制</li><li>(D) 飲水加氯消毒</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A) 是誘因：皮膚傷口（<a href="week23_葡萄球菌感染症.html#section-trans">葡萄球菌・傳播</a>）。<br>(B) 是誘因：注射造成的傷口。<br>(C) 是誘因：免疫抑制讓正常菌叢趁虛而入。<br>(D) 不是（正解）：飲水加氯是大腸桿菌症的防治措施。</p><p class="quiz-explain mq-ref">對應講義：<a href="week23_葡萄球菌感染症.html">第 23 份・葡萄球菌感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-B17"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>B17</strong>　關於家禽結核病（avian tuberculosis），下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 革蘭氏染色可清楚看到菌體</li><li>(B) 經口感染，肝、脾、小腸、骨髓出現堅硬黃白色結節；結節抹片做抗酸性染色</li><li>(C) 病程急，商用肉雞最常見</li><li>(D) 一般消毒劑即可輕易殺滅</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：細胞壁富含脂質與分枝桿菌酸，革蘭氏染不上（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=4">p.4</a>）。<br>(B) 對：經口感染（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=8">p.8</a>）；石炭酸複紅、酸性酒精洗不掉（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=4">p.4</a>）。<br>(C) 錯：慢性消瘦病，肉雞還沒發病就上市，所以商用肉雞少見。<br>(D) 錯：對熱、酸鹼、一般消毒劑抵抗力強；5% 石炭酸或日曬可殺滅（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=5">p.5</a>）。</p><p class="quiz-explain mq-ref">對應講義：<a href="week25_家禽結核病.html">第 25 份・家禽結核病</a></p></details>
+</div>
+<div class="quiz-item" id="q-B18"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>B18</strong>　潰瘍性腸炎（ulcerative enteritis, UE）與壞死性腸炎（necrotic enteritis, NE）的比較，下列何者屬於 UE？</div>
+  <ul class="quiz-options"><li>(A) 病變主要在空腸、迴腸，黏膜呈 Turkish towel 樣偽膜</li><li>(B) 鵪鶉最敏感；十二指腸深潰瘍可穿孔，肝臟有淺黃色壞死斑</li><li>(C) 病原為 <em>C. perfringens</em> type A、C、G</li><li>(D) 2–5 週齡白肉雞最常見，對 penicillin、bacitracin 反應良好</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：這是 NE（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=27">p.27</a>）。<br>(B) 對：UE＝鵪鶉病，<em>C. colinum</em>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=6">p.6</a>、<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=10">p.10</a>）。<br>(C) 錯：這是 NE 的病原；UE 是 <em>C. colinum</em>。<br>(D) 錯：這也是 NE（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=33">p.33</a>）；UE 是 streptomycin、furazolidone，需藥敏。</p><p class="quiz-explain mq-ref">對應講義：<a href="week30_梭菌感染症.html">第 30 份・梭菌感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-B19"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>B19</strong>　關於家禽肉毒中毒（botulism），下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 麻痺是由內毒素造成</li><li>(B) 由腳 → 翅 → 頸 → 眼瞼的弛緩性麻痺，剖檢沒有肉眼病變，以血清驗毒素確診</li><li>(C) 病原為 <em>C. tetani</em></li><li>(D) 家禽病例多為 A 型毒素</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：是<strong>外毒素</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=36">p.36</a>）；國考以「內毒素」為錯誤選項。<br>(B) 對：無肉眼與組織病變，培養細菌幫助不大，要驗毒素（血清首選、嗉囊、腸內容物）。<br>(C) 錯：是 <em>C. botulinum</em>（國考 112-2 考過）。<br>(D) 錯：家禽多為 <strong>C 型</strong>（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=36">p.36</a>）。</p><p class="quiz-explain mq-ref">對應講義：<a href="week30_梭菌感染症.html">第 30 份・梭菌感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-B20"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>B20</strong>　關於黴漿菌疫苗，下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 死菌苗可以降低產蛋雞的水平傳播</li><li>(B) 活菌苗的致病力 F 株 > 6/85、TS-11</li><li>(C) MS-H 疫苗已在台灣核准使用</li><li>(D) 6/85 株以點眼接種為主</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：<a class="pdf-link" href="pdf/黴漿菌症.pdf#page=43">p.43</a>「死菌疫苗無法降低產蛋雞水平傳播機率」，但可保護肉雞免於氣囊炎、保護蛋雞產蛋率。<br>(B) 對：<a class="pdf-link" href="pdf/黴漿菌症.pdf#page=44">p.44</a>；野外株強時可先用 F 株再換。<br>(C) 錯：台灣尚未批准（<a class="pdf-link" href="pdf/黴漿菌症.pdf#page=69">p.69</a>）。<br>(D) 錯：6/85 是噴霧；F 株才是點眼、點鼻、噴霧。</p><p class="quiz-explain mq-ref">對應講義：<a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a></p></details>
+</div>
+<div class="quiz-item" id="q-B21"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>B21</strong>　<em>M. synoviae</em>（MS）感染的種雞，介蛋傳播的機率在感染後何時最高？</div>
+  <ul class="quiz-options"><li>(A) 感染後 1 週</li><li>(B) 感染後 4–6 週</li><li>(C) 感染後 12–16 週</li><li>(D) 終生都一樣高</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯。<br>(B) 對：<a class="pdf-link" href="pdf/黴漿菌症.pdf#page=51">p.51</a>。<br>(C) 錯：「12–16」是 MG 感染後對 <em>E. coli</em> 易感性上升的<strong>天數</strong>，別混在一起。<br>(D) 錯：講義特別寫 4–6 週最高。</p><div class="alert alert-info"><div class="alert-label">重點</div><p>MS 比 MG 傳得更快（常 100%）；台灣沒有核准的 MS 疫苗，所以種雞來源與篩檢更重要。</p></div><p class="quiz-explain mq-ref">對應講義：<a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a></p></details>
+</div>
+      <footer class="note-footer">題目為整理者依本學期講義與本站筆記自編的模擬題，不是考古題；考試範圍與答案以老師上課為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-mcq-proto">
+      <div class="section-head"><div class="section-num">5</div><h2>選擇題：原蟲與披衣菌</h2></div>
+      <p class="section-desc">第 32、33 份：球蟲、黑頭病、白冠病、披衣菌，共 10 題。</p>
+<div class="toolbar mq-toolbar"><button type="button" onclick="mqToggle(this.closest('.section'),true)">本節全部顯示答案</button><button type="button" onclick="mqToggle(this.closest('.section'),false)">本節全部收起</button></div><div class="quiz-item" id="q-P1"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>P1</strong>　雞球蟲與主要寄生部位的配對，下列何者錯誤？</div>
+  <ul class="quiz-options"><li>(A) <em>E. tenella</em>：盲腸</li><li>(B) <em>E. acervulina</em>：十二指腸、小腸上段</li><li>(C) <em>E. necatrix</em>：小腸中段</li><li>(D) <em>E. brunetti</em>：盲腸</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A) 對：盲腸出血，台灣最常見、致病性最強（<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=9">p.9</a>）。<br>(B) 對：<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=5">p.5</a>。<br>(C) 對：漿膜面 salt and pepper（<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=29">p.29</a>）。<br>(D) 錯（正解）：<em>E. brunetti</em> 在<strong>直腸、小腸下段</strong>（<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=5">p.5</a>）。</p><p class="quiz-explain mq-ref">對應講義：<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-P2"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>P2</strong>　3 週齡平飼肉雞開始排鮮血便，第 2 天刮取盲腸黏膜鏡檢，最可能先看到：</div>
+  <ul class="quiz-options"><li>(A) 大量卵囊（oocyst）</li><li>(B) 裂殖體（schizont），內含逗號形裂殖子</li><li>(C) 血球內的紡錘形配子體</li><li>(D) 已芽孢化的卵囊</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：卵囊要約一週後才出現（<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=30">p.30</a>）。<br>(B) 對：<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=30">p.30</a>「一開始看裂殖體：拉血是裂殖體造成的」；國考 111-2 也考過第二代裂殖子釋出時血便。<br>(C) 錯：這是白冠病（<em>Leucocytozoon</em>）的血液抹片。<br>(D) 錯：芽孢化發生在體外（25–30 °C、潮濕、氧氣）。</p><p class="quiz-explain mq-ref">對應講義：<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-P3"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>P3</strong>　某肉雞場「同一批雞」在育雛期飼料添加 nicarbazin，中後期改用 ionophores；另一個場則是「每 6 個月」更換一次抗球蟲藥。這兩種做法依序稱為：</div>
+  <ul class="quiz-options"><li>(A) 輪換計畫；穿梭計畫</li><li>(B) 穿梭計畫；輪換計畫</li><li>(C) 兩者都是穿梭計畫</li><li>(D) 兩者都是輪換計畫</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：順序相反。<br>(B) 對：穿梭（shuttle）＝同一批雞中途換藥；輪換（rotation）＝同場依時間換藥（<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=36">p.36</a>，見<a href="week32_原蟲感染症.html#section-coccontrol">球蟲・防治</a>）。<br>(C) 錯：第二個是輪換。<br>(D) 錯：第一個是穿梭。</p><p class="quiz-explain mq-ref">對應講義：<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-P4"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>P4</strong>　關於雞球蟲的免疫與疫苗，下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 種雞免疫後的移行抗體可以保護雛雞</li><li>(B) 不同種球蟲之間交叉保護良好</li><li>(C) 疫苗應涵蓋 <em>E. tenella</em>、<em>E. acervulina</em>、<em>E. necatrix</em>、<em>E. maxima</em> 四種，可用早熟株（precocious strain）</li><li>(D) 雞球蟲也能感染火雞，所以可以用火雞球蟲苗</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A) 錯：移行抗體無法保護小雞（<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=37">p.37</a>）。<br>(B) 錯：免疫有種別特異性，不同種無交叉保護（<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=37">p.37</a>）。<br>(C) 對：<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=38">p.38</a>。<br>(D) 錯：雞球蟲只感染雞，高度宿主特異（<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=4">p.4</a>）。</p><p class="quiz-explain mq-ref">對應講義：<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-P5"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>P5</strong>　關於黑頭病（blackhead disease, histomoniasis），下列何者錯誤？</div>
+  <ul class="quiz-options"><li>(A) 火雞比雞嚴重，12 週齡以下死亡率較高</li><li>(B) 盲腸蟲（<em>Heterakis gallinarum</em>）是黑頭病的病原</li><li>(C) 雞常是無症狀帶原，不要把火雞與雞混養</li><li>(D) 只排除蚯蚓並不能防止盲腸蟲</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 對：<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=41">p.41</a>。<br>(B) 錯（正解）：病原是原蟲 <em>Histomonas meleagridis</em>；盲腸蟲只是攜帶者（國考 108-1 #33）。組織滴蟲在體外只活幾分鐘，躲在盲腸蟲卵裡才能存活（<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=44">p.44</a>）。<br>(C) 對：<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=47">p.47</a>、<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=61">p.61</a>。<br>(D) 對：盲腸蟲不經過蚯蚓也能完成生活史（<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=61">p.61</a>）。</p><p class="quiz-explain mq-ref">對應講義：<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-P6"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>P6</strong>　關於住血原蟲白冠病（leucocytozoonosis），下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 經糞口傳播，不需要病媒</li><li>(B) <em>L. caulleryi</em> 以糠蚊（<em>Culicoides</em>）傳播，二代裂殖體放出裂殖子造成出血；感染後 12–14 天最嚴重</li><li>(C) 台灣土雞最敏感</li><li>(D) 已有活毒疫苗可預防</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：必須經吸血昆蟲傳播（<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=63">p.63</a>）。<br>(B) 對：<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=66">p.66</a>、<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=69">p.69</a>。<br>(C) 錯：土種雞抵抗力較強，死亡率極低；小雞最嚴重（50–80%）（<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=68">p.68</a>）。<br>(D) 錯：無疫苗（<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=81">p.81</a>）。</p><p class="quiz-explain mq-ref">對應講義：<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-P7"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>P7</strong>　白冠病的藥物使用，下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) Clopidol 125 ppm 飼料添加，停藥期 5 天</li><li>(B) Pyrimethamine 使用後，蛋仍可正常上市</li><li>(C) Amprolium＋Ethopabate＋Sulphaquinoxaline 三合一預防，停藥期 3 天</li><li>(D) 主要以肌肉注射給藥</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 對：<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=81">p.81</a>；125 ppm＝每公噸飼料 125 g。<br>(B) 錯：pyrimethamine 1 ppm 需獸醫師處方，<strong>使用後蛋不可食用</strong>。<br>(C) 錯：停藥期 <strong>10 天</strong>（100＋5＋60 ppm）。<br>(D) 錯：都是飼料添加（PO）。</p><p class="quiz-explain mq-ref">對應講義：<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-P8"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>P8</strong>　一群火雞排硫磺黃色便，剖檢見盲腸增厚、內有乾酪樣栓子，肝臟表面有多個圓形、中央凹陷、邊界清楚的菊花狀壞死灶。最可能是：</div>
+  <ul class="quiz-options"><li>(A) 黑頭病</li><li>(B) 白冠病</li><li>(C) 急性家禽霍亂</li><li>(D) <em>E. tenella</em> 球蟲症</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 對：盲腸乾酪栓＋肝菊花狀（同心圓）壞死（<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=47">p.47</a>、<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=49">p.49</a>）。<br>(B) 錯：白冠病是肝散發出血斑與針尖到蠶豆大白點（<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=74">p.74</a>），而且是雞、夏天、喀血。<br>(C) 錯：家禽霍亂肝臟是多發性白色小壞死點，沒有盲腸乾酪栓。<br>(D) 錯：<em>E. tenella</em> 是盲腸出血、血塊，不會造成肝壞死。</p><p class="quiz-explain mq-ref">對應講義：<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a>、<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a></p></details>
+</div>
+<div class="quiz-item" id="q-P9"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>P9</strong>　關於鸚鵡披衣菌（<em>Chlamydia psittaci</em>），下列何者正確？</div>
+  <ul class="quiz-options"><li>(A) 可在 MacConkey 培養基上生長</li><li>(B) 在糞便與墊料可存活 30 天，但紫外線照射 3 分鐘即死亡</li><li>(C) 家禽中雞是最常感染的禽種</li><li>(D) 已有商品化疫苗</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯：絕對細胞內寄生，要用雞胚、小白鼠或細胞培養。<br>(B) 對：<a class="pdf-link" href="pdf/禽披衣菌病.pdf#page=3">p.3</a>。<br>(C) 錯：鴿子最常被感染（<a class="pdf-link" href="pdf/禽披衣菌病.pdf#page=4">p.4</a>）；家禽中主要在鴨、火雞，雞少見（<a class="pdf-link" href="pdf/禽披衣菌病.pdf#page=13">p.13</a>）。<br>(D) 錯：無疫苗；飼料添加四環素預防（<a class="pdf-link" href="pdf/禽披衣菌病.pdf#page=16">p.16</a>）。</p><p class="quiz-explain mq-ref">對應講義：<a href="week33_禽披衣菌病.html">第 33 份・禽披衣菌病</a></p></details>
+</div>
+<div class="quiz-item" id="q-P10"><span class="quiz-type quiz-type-mcq">單選</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>P10</strong>　<em>C. psittaci</em> 基因型與主要宿主的配對，何者錯誤？</div>
+  <ul class="quiz-options"><li>(A) 基因型 A：鸚鵡</li><li>(B) 基因型 B：鴿</li><li>(C) 基因型 C：水禽</li><li>(D) 基因型 D：雞</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A) 對：<a class="pdf-link" href="pdf/禽披衣菌病.pdf#page=6">p.6</a>。<br>(B) 對。<br>(C) 對。<br>(D) 錯（正解）：基因型 D 是<strong>火雞</strong>（火雞常見心包炎）。</p><p class="quiz-explain mq-ref">對應講義：<a href="week33_禽披衣菌病.html">第 33 份・禽披衣菌病</a></p></details>
+</div>
+      <footer class="note-footer">題目為整理者依本學期講義與本站筆記自編的模擬題，不是考古題；考試範圍與答案以老師上課為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-mcq-multi">
+      <div class="section-head"><div class="section-num">6</div><h2>多選集合題</h2></div>
+      <p class="section-desc">「下列哪些……」：選出所有符合的代號，全對才給分。共 13 題，跨整個期末範圍；詳解逐一寫出每個選項符不符合。</p>
+<div class="toolbar mq-toolbar"><button type="button" onclick="mqToggle(this.closest('.section'),true)">本節全部顯示答案</button><button type="button" onclick="mqToggle(this.closest('.section'),false)">本節全部收起</button></div><div class="quiz-item" id="q-M1"><span class="quiz-type quiz-type-mcq">多選（寫出所有代號）</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>M1</strong>　下列哪些疾病可經種蛋（垂直）傳播？</div>
+  <ul class="quiz-options"><li>(A) 雛白痢</li><li>(B) 家禽霍亂</li><li>(C) 滑液囊黴漿菌（MS）</li><li>(D) 水禽小病毒感染症</li><li>(E) 傳染性鼻炎</li><li>(F) 鴨病毒性肝炎（DVH）</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)(C)(D)</div><p class="quiz-explain">(A) 會：經卵巢傳播是主要途徑（<a class="pdf-link" href="pdf/沙門氏菌感染症.pdf#page=17">p.17</a>）。<br>(B) 不會：國考 107-1 #25。<br>(C) 會：介蛋傳播，感染後 4–6 週最高（<a class="pdf-link" href="pdf/黴漿菌症.pdf#page=51">p.51</a>）。<br>(D) 會：大部分雛鵝嚴重爆發是垂直傳播（<a class="pdf-link" href="pdf/水禽疾病二.pdf#page=13">p.13</a>）。<br>(E) 不會：不經蛋（<a class="pdf-link" href="pdf/傳染性鼻炎.pdf#page=9">p.9</a>）。<br>(F) 不會：沒有介蛋傳播（<a class="pdf-link" href="pdf/水禽疾病一.pdf#page=15">p.15</a>）。</p><div class="alert alert-info"><div class="alert-label">重點</div><p>其他會垂直的：家禽傷寒、副傷寒的 Enteritidis 與 Arizonae、MG、披衣菌（火雞、雞、鴨）。不會的：aMPV。</p></div><p class="quiz-explain mq-ref">對應講義：<a href="week24_沙門氏菌感染症.html">第 24 份・沙門氏菌感染症</a>、<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a>、<a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a>、<a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a>、<a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a>、<a href="week21_水禽疾病一.html">第 21 份・水禽疾病一</a></p></details>
+</div>
+<div class="quiz-item" id="q-M2"><span class="quiz-type quiz-type-mcq">多選（寫出所有代號）</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>M2</strong>　下列哪些是人畜共通、或講義明確提到有公共衛生風險的家禽疾病？</div>
+  <ul class="quiz-options"><li>(A) 家禽結核病</li><li>(B) 家禽披衣菌症（鸚鵡熱）</li><li>(C) 副傷寒（屠體、蛋汙染 → 食物中毒）</li><li>(D) 雞球蟲症</li><li>(E) 傳染性鼻炎</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)(B)(C)</div><p class="quiz-explain">(A) 是：<a class="pdf-link" href="pdf/家禽結核病.pdf#page=2">p.2</a>。<br>(B) 是：<a class="pdf-link" href="pdf/禽披衣菌病.pdf#page=2">p.2</a>。<br>(C) 是：副傷寒的主要問題就是公共衛生（<a class="pdf-link" href="pdf/沙門氏菌感染症.pdf#page=62">p.62</a>）。<br>(D) 不是：雞球蟲只感染雞。<br>(E) 不是：雞是唯一自然宿主。</p><div class="alert alert-info"><div class="alert-label">重點</div><p>另外：約 50% 的 <em>S. aureus</em> 菌株產腸毒素，可能造成食物中毒（<a class="pdf-link" href="pdf/葡萄球菌感染症.pdf#page=2">p.2</a>）；APEC 對人風險低。</p></div><p class="quiz-explain mq-ref">對應講義：<a href="week25_家禽結核病.html">第 25 份・家禽結核病</a>、<a href="week33_禽披衣菌病.html">第 33 份・禽披衣菌病</a>、<a href="week24_沙門氏菌感染症.html">第 24 份・沙門氏菌感染症</a>、<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a>、<a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a></p></details>
+</div>
+<div class="quiz-item" id="q-M3"><span class="quiz-type quiz-type-mcq">多選（寫出所有代號）</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>M3</strong>　下列哪些細菌在抹片上兩端濃染，而且不長 MacConkey？</div>
+  <ul class="quiz-options"><li>(A) <em>Pasteurella multocida</em></li><li>(B) <em>Riemerella anatipestifer</em></li><li>(C) <em>Salmonella</em> Pullorum</li><li>(D) <em>E. coli</em></li><li>(E) <em>Mycobacterium avium</em></li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)(B)</div><p class="quiz-explain">(A) 是：<a class="pdf-link" href="pdf/家禽霍亂.pdf#page=4">p.4</a>、<a class="pdf-link" href="pdf/家禽霍亂.pdf#page=6">p.6</a>。<br>(B) 是：見<a href="week27_傳染性漿膜炎.html#section-etiology">RA・病原</a>。<br>(C) 不是：MacConkey 長無色菌落。<br>(D) 不是：MacConkey 粉紅、均質染色。<br>(E) 不是：抗酸性，用含蛋培養基。</p><p class="quiz-explain mq-ref">對應講義：<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a>、<a href="week27_傳染性漿膜炎.html">第 27 份・傳染性漿膜炎</a>、<a href="week24_沙門氏菌感染症.html">第 24 份・沙門氏菌感染症</a>、<a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a>、<a href="week25_家禽結核病.html">第 25 份・家禽結核病</a></p></details>
+</div>
+<div class="quiz-item" id="q-M4"><span class="quiz-type quiz-type-mcq">多選（寫出所有代號）</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>M4</strong>　下列哪些疾病在台灣目前<strong>沒有</strong>可用的疫苗？</div>
+  <ul class="quiz-options"><li>(A) 鵝出血性腎炎腸炎（HNEG）</li><li>(B) 坦布蘇病毒感染症</li><li>(C) 滑液囊黴漿菌（MS）</li><li>(D) 傳染性鼻炎</li><li>(E) 住血原蟲白冠病</li><li>(F) 鴨病毒性腸炎（DVE）</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)(B)(C)(E)(F)</div><p class="quiz-explain">(A) 沒有：國內無疫苗。<br>(B) 沒有：靠防蚊。<br>(C) 沒有：MS-H 未核准（<a class="pdf-link" href="pdf/黴漿菌症.pdf#page=69">p.69</a>）。<br>(D) 有：不活化疫苗（<a class="pdf-link" href="pdf/傳染性鼻炎.pdf#page=22">p.22</a>）。<br>(E) 沒有：<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=81">p.81</a>。<br>(F) 沒有：國外有雞胚馴化活毒，但台灣禁止進口與使用（<a class="pdf-link" href="pdf/水禽疾病一.pdf#page=77">p.77</a>）。</p><div class="alert alert-info"><div class="alert-label">重點</div><p>另外黑頭病、披衣菌也沒有疫苗；雛白痢與家禽傷寒不靠疫苗，靠種雞篩檢淘汰。</p></div><p class="quiz-explain mq-ref">對應講義：<a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a>、<a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a>、<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a>、<a href="week33_禽披衣菌病.html">第 33 份・禽披衣菌病</a>、<a href="week21_水禽疾病一.html">第 21 份・水禽疾病一</a>、<a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a></p></details>
+</div>
+<div class="quiz-item" id="q-M5"><span class="quiz-type quiz-type-mcq">多選（寫出所有代號）</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>M5</strong>　下列哪些疾病會造成心包、肝包膜、氣囊或胸膜的纖維素性漿膜炎？</div>
+  <ul class="quiz-options"><li>(A) 大腸桿菌症</li><li>(B) 敗血性雞黴漿菌（MG）</li><li>(C) 肉毒中毒</li><li>(D) 黑頭病</li><li>(E) 家禽披衣菌症</li><li>(F) 傳染性漿膜炎（RA）</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)(B)(E)(F)</div><p class="quiz-explain">(A) 會：纖維素性心包炎、肝包膜炎（<a href="week29_大腸桿菌症.html#section-systemic">全身型</a>）。<br>(B) 會：乾酪樣氣囊炎、肝包膜炎、心包炎。<br>(C) 不會：沒有任何病變。<br>(D) 不會：病變在盲腸與肝實質。<br>(E) 會：纖維素性胸膜炎；火雞心包炎。<br>(F) 會：多發性漿膜炎就是它的名字。</p><div class="alert alert-info"><div class="alert-label">重點</div><p>看到纖維素性漿膜炎：雞先想 <em>E. coli</em>＋MG，鴨先想 RA。</p></div><p class="quiz-explain mq-ref">對應講義：<a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a>、<a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a>、<a href="week27_傳染性漿膜炎.html">第 27 份・傳染性漿膜炎</a>、<a href="week33_禽披衣菌病.html">第 33 份・禽披衣菌病</a>、<a href="week30_梭菌感染症.html">第 30 份・梭菌感染症</a>、<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-M6"><span class="quiz-type quiz-type-mcq">多選（寫出所有代號）</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>M6</strong>　下列哪些疾病會出現神經症狀？</div>
+  <ul class="quiz-options"><li>(A) 傳染性漿膜炎（RA）</li><li>(B) 肉毒中毒</li><li>(C) 鴨病毒性肝炎（DVH）</li><li>(D) 坦布蘇病毒感染症</li><li>(E) 白肌病</li><li>(F) 傳染性鼻炎</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)(B)(C)(D)</div><p class="quiz-explain">(A) 會：斜頸、頭頸震顫、共濟失調（<a class="pdf-link" href="pdf/傳染性漿膜炎.pdf#page=10">p.10</a>）。<br>(B) 會：弛緩性麻痺。<br>(C) 會：角弓反張、划水樣掙扎（<a class="pdf-link" href="pdf/水禽疾病一.pdf#page=22">p.22</a>）。<br>(D) 會：見<a href="week22_水禽疾病二.html#section-tmuv">坦布蘇</a>。<br>(E) 不會：白肌病是肌肉；同為維生素 E／硒缺乏的<strong>腦軟化症</strong>才有神經症狀。<br>(F) 不會：上呼吸道與臉部。</p><div class="alert alert-info"><div class="alert-label">重點</div><p>另外慢性家禽霍亂（斜頸）、副傷寒 <em>S.</em> Arizonae（雛火雞）、HNEG 急性型也有神經症狀。</p></div><p class="quiz-explain mq-ref">對應講義：<a href="week27_傳染性漿膜炎.html">第 27 份・傳染性漿膜炎</a>、<a href="week30_梭菌感染症.html">第 30 份・梭菌感染症</a>、<a href="week21_水禽疾病一.html">第 21 份・水禽疾病一</a>、<a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a>、<a href="week14_非傳染性疾病.html">第 14 份・非傳染性疾病</a>、<a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a></p></details>
+</div>
+<div class="quiz-item" id="q-M7"><span class="quiz-type quiz-type-mcq">多選（寫出所有代號）</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>M7</strong>　下列哪些會造成雞群免疫抑制、讓疫苗效果變差？</div>
+  <ul class="quiz-options"><li>(A) 黃麴毒素中毒</li><li>(B) 傳染性華氏囊病（IBD）</li><li>(C) 雞傳染性貧血（CIA）</li><li>(D) 傳染性鼻炎</li><li>(E) 腹水症</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)(B)(C)</div><p class="quiz-explain">(A) 會：<a class="pdf-link" href="pdf/非傳染性疾病.pdf#page=12">p.12</a>。<br>(B) 會：早期感染抑制免疫系統（<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=32">p.32</a>）；打華氏囊未成熟 B 細胞（期中）。<br>(C) 會：打胸腺 T 細胞前驅（期中）。<br>(D) 不會：講義沒有這樣寫。<br>(E) 不會：講義沒有這樣寫。</p><div class="alert alert-info"><div class="alert-label">重點</div><p>期末講義把免疫抑制當成很多病的「誘因」：葡萄球菌、壞疽性皮膚炎、潰瘍性腸炎、大腸桿菌、球蟲、披衣菌。</p></div><p class="quiz-explain mq-ref">對應講義：<a href="week14_非傳染性疾病.html">第 14 份・非傳染性疾病</a>、<a href="week16_禽類免疫系統.html">第 16 份・禽類免疫系統</a>、<a href="week17_疫苗與疫苗接種.html">第 17 份・疫苗與疫苗接種</a></p></details>
+</div>
+<div class="quiz-item" id="q-M8"><span class="quiz-type quiz-type-mcq">多選（寫出所有代號）</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>M8</strong>　下列哪些疾病有<strong>核內</strong>包涵體？</div>
+  <ul class="quiz-options"><li>(A) 鴨病毒性腸炎（DVE）</li><li>(B) 水禽小病毒感染症</li><li>(C) 禽痘</li><li>(D) 鵝出血性腎炎腸炎（HNEG）</li><li>(E) 傳染性喉頭氣管炎（ILT）</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)(B)(E)</div><p class="quiz-explain">(A) 有：嗜酸性核內（<a class="pdf-link" href="pdf/水禽疾病一.pdf#page=75">p.75</a>）。<br>(B) 有：嗜鹼性核內（<a class="pdf-link" href="pdf/水禽疾病二.pdf#page=25">p.25</a>）。<br>(C) 沒有：細胞質內（Bollinger bodies）。<br>(D) 沒有：無包涵體。<br>(E) 有：嗜酸性核內（期中，常和禽痘鑑別）。</p><p class="quiz-explain mq-ref">對應講義：<a href="week21_水禽疾病一.html">第 21 份・水禽疾病一</a>、<a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a>、<a href="week20_禽痘.html">第 20 份・禽痘</a></p></details>
+</div>
+<div class="quiz-item" id="q-M9"><span class="quiz-type quiz-type-mcq">多選（寫出所有代號）</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>M9</strong>　下列哪些疾病，火雞比雞嚴重或更敏感？</div>
+  <ul class="quiz-options"><li>(A) 家禽霍亂</li><li>(B) 黑頭病</li><li>(C) 敗血性雞黴漿菌（MG）</li><li>(D) 傳染性鼻炎</li><li>(E) 禽間質肺病毒（aMPV）</li><li>(F) 黃麴毒素中毒</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)(B)(C)(E)(F)</div><p class="quiz-explain">(A) 是：火雞 > 水禽 > 雞（<a class="pdf-link" href="pdf/家禽霍亂.pdf#page=12">p.12</a>）。<br>(B) 是：<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=41">p.41</a>。<br>(C) 是：火雞傳染性鼻竇炎比雞 CRD 重。<br>(D) 不是：雞是唯一自然宿主，人工感染不會感染火雞（<a class="pdf-link" href="pdf/傳染性鼻炎.pdf#page=8">p.8</a>）。<br>(E) 是：<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=18">p.18</a>。<br>(F) 是：鴨、火雞最敏感（<a class="pdf-link" href="pdf/非傳染性疾病.pdf#page=5">p.5</a>）。</p><p class="quiz-explain mq-ref">對應講義：<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a>、<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a>、<a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a>、<a href="week19_禽間質肺病毒感染症.html">第 19 份・禽間質肺病毒感染症</a>、<a href="week14_非傳染性疾病.html">第 14 份・非傳染性疾病</a>、<a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a></p></details>
+</div>
+<div class="quiz-item" id="q-M10"><span class="quiz-type quiz-type-mcq">多選（寫出所有代號）</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>M10</strong>　下列哪些細菌有運動性？</div>
+  <ul class="quiz-options"><li>(A) <em>S.</em> Pullorum</li><li>(B) <em>S.</em> Typhimurium</li><li>(C) <em>E. coli</em></li><li>(D) <em>P. multocida</em></li><li>(E) <em>R. anatipestifer</em></li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)(C)</div><p class="quiz-explain">(A) 沒有：鞭毛失去功能。<br>(B) 有：副傷寒有周邊鞭毛。<br>(C) 有：多數有周鞭毛。<br>(D) 沒有。<br>(E) 沒有。</p><p class="quiz-explain mq-ref">對應講義：<a href="week24_沙門氏菌感染症.html">第 24 份・沙門氏菌感染症</a>、<a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a>、<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a>、<a href="week27_傳染性漿膜炎.html">第 27 份・傳染性漿膜炎</a></p></details>
+</div>
+<div class="quiz-item" id="q-M11"><span class="quiz-type quiz-type-mcq">多選（寫出所有代號）</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>M11</strong>　下列哪些疾病的肝臟會出現壞死灶或結節？</div>
+  <ul class="quiz-options"><li>(A) 急性家禽霍亂</li><li>(B) 潰瘍性腸炎</li><li>(C) 黑頭病</li><li>(D) 家禽結核病</li><li>(E) <em>E. tenella</em> 球蟲症</li><li>(F) 肉毒中毒</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)(B)(C)(D)</div><p class="quiz-explain">(A) 會：多發性白色壞死點（<a class="pdf-link" href="pdf/家禽霍亂.pdf#page=29">p.29</a>）。<br>(B) 會：淺黃色壞死斑（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=10">p.10</a>）。<br>(C) 會：菊花狀壞死（<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=49">p.49</a>）。<br>(D) 會：堅硬黃白色結節。<br>(E) 不會：球蟲不造成肝壞死。<br>(F) 不會：無病變。</p><div class="alert alert-info"><div class="alert-label">重點</div><p>另外雛白痢（白色壞死點到灰白結節）、白冠病（出血斑與白點）也會。</p></div><p class="quiz-explain mq-ref">對應講義：<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a>、<a href="week30_梭菌感染症.html">第 30 份・梭菌感染症</a>、<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a>、<a href="week25_家禽結核病.html">第 25 份・家禽結核病</a>、<a href="week24_沙門氏菌感染症.html">第 24 份・沙門氏菌感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-M12"><span class="quiz-type quiz-type-mcq">多選（寫出所有代號）</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>M12</strong>　下列哪些疾病與球蟲症有關（球蟲是誘因，或常在球蟲治療後發生）？</div>
+  <ul class="quiz-options"><li>(A) 壞死性腸炎</li><li>(B) 潰瘍性腸炎</li><li>(C) 念珠菌病</li><li>(D) 肉毒中毒</li><li>(E) 腹水症</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)(B)(C)</div><p class="quiz-explain">(A) 是：球蟲造成腸黏膜損傷（<a href="week30_梭菌感染症.html#section-ne">NE</a>）。<br>(B) 是：常跟隨球蟲、CIA、IBD（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=6">p.6</a>）。<br>(C) 是：球蟲治療後（<a class="pdf-link" href="pdf/黴菌感染症.pdf#page=31">p.31</a>）。<br>(D) 不是：腐屍－蛆循環。<br>(E) 不是：缺氧與通風。</p><p class="quiz-explain mq-ref">對應講義：<a href="week30_梭菌感染症.html">第 30 份・梭菌感染症</a>、<a href="week13_黴菌感染症.html">第 13 份・黴菌感染症</a>、<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-M13"><span class="quiz-type quiz-type-mcq">多選（寫出所有代號）</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>M13</strong>　下列哪些病原的分離培養需要特殊條件（CO2、特殊培養基或活細胞）？</div>
+  <ul class="quiz-options"><li>(A) <em>Avibacterium paragallinarum</em></li><li>(B) <em>Riemerella anatipestifer</em></li><li>(C) <em>Mycobacterium avium</em></li><li>(D) <em>Chlamydia psittaci</em></li><li>(E) <em>E. coli</em></li><li>(F) <em>Staphylococcus aureus</em></li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)(B)(C)(D)</div><p class="quiz-explain">(A) 要：NAD、NaCl、CO2（<a class="pdf-link" href="pdf/傳染性鼻炎.pdf#page=4">p.4</a>）。<br>(B) 要：gentamicin、10% CO2（<a class="pdf-link" href="pdf/傳染性漿膜炎.pdf#page=24">p.24</a>）。<br>(C) 要：含蛋培養基、5–10% CO2，7 天到 3 週（<a class="pdf-link" href="pdf/家禽結核病.pdf#page=4">p.4</a>）。<br>(D) 要：雞胚、小白鼠或細胞培養。<br>(E) 不用：一般培養基即可。<br>(F) 不用：血液瓊脂 18–24 小時。</p><p class="quiz-explain mq-ref">對應講義：<a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a>、<a href="week27_傳染性漿膜炎.html">第 27 份・傳染性漿膜炎</a>、<a href="week25_家禽結核病.html">第 25 份・家禽結核病</a>、<a href="week33_禽披衣菌病.html">第 33 份・禽披衣菌病</a>、<a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a>、<a href="week23_葡萄球菌感染症.html">第 23 份・葡萄球菌感染症</a></p></details>
+</div>
+      <footer class="note-footer">題目為整理者依本學期講義與本站筆記自編的模擬題，不是考古題；考試範圍與答案以老師上課為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-figure">
+      <div class="section-head"><div class="section-num">7</div><h2>看圖題</h2></div>
+      <p class="section-desc">21 張講義圖片，先寫出病名與判斷依據再展開。會洩漏答案的投影片標題已裁掉，出處寫在答案裡。</p>
+<div class="toolbar mq-toolbar"><button type="button" onclick="mqToggle(this.closest('.section'),true)">本節全部顯示答案</button><button type="button" onclick="mqToggle(this.closest('.section'),false)">本節全部收起</button></div><div class="quiz-item" id="q-F1"><span class="quiz-type quiz-type-saq">手寫（看圖）</span> <span class="mq-pts">6 分</span>
+  <div class="quiz-q"><strong>F1</strong>　火雞的肝臟。(1) 最可能的疾病？(2) 描述你看到的肝臟病變。(3) 同一隻火雞的盲腸最可能看到什麼？</div>
+  <div class="figure mq-fig"><img src="img/期末模擬考/pz_p049.jpg" alt="看圖題 F1" loading="lazy"><div class="figure-source">來源：課程講義截圖（出處寫在答案裡）</div></div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">參考答案</div><p class="quiz-explain">(1) 黑頭病（blackhead disease, histomoniasis；<em>Histomonas meleagridis</em>）。(2) 肝臟多個圓形、邊界清楚、中央凹陷的菊花狀（同心圓、靶心狀）壞死灶。(3) 盲腸增厚，內有黃白色乾酪樣栓子（橫切面同心圓層狀）。</p><p class="quiz-explain"><a class="pdf-link" href="pdf/原蟲感染症.pdf#page=49">p.49</a>「主要病變在盲腸增厚與肝臟大區塊的壞死，肝臟表面有菊花狀的病變」；盲腸乾酪栓見 <a class="pdf-link" href="pdf/原蟲感染症.pdf#page=53">p.53</a>–<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=55">p.55</a>。期中考古 109 學年填空 2 就考過這張類型的肝臟。鑑別：白冠病是肝臟散發出血斑與針尖到蠶豆大白點；家禽霍亂是多發性白色小壞死點。</p><p class="quiz-explain mq-ref">圖片出處：第 32 份講義 <a class="pdf-link" href="pdf/原蟲感染症.pdf#page=49">p.49</a>；對應講義：<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-F2"><span class="quiz-type quiz-type-saq">手寫（看圖）</span> <span class="mq-pts">6 分</span>
+  <div class="quiz-q"><strong>F2</strong>　3–6 週齡平飼雞，墊料潮濕後排鮮血便。(1) 圖中是哪一段腸道？(2) 最可能的病原（寫到種）？(3) 若要和黑頭病區分，最重要的不同是什麼？</div>
+  <div class="figure mq-fig"><img src="img/期末模擬考/pz_p025.jpg" alt="看圖題 F2" loading="lazy"><div class="figure-source">來源：課程講義截圖（出處寫在答案裡）</div></div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">參考答案</div><p class="quiz-explain">(1) 盲腸（雙側腫大、出血、內有血塊）。(2) <em>Eimeria tenella</em>。(3) 球蟲是盲腸<strong>出血、血塊</strong>，不會造成肝臟壞死；黑頭病是盲腸<strong>增厚、乾酪栓</strong>，加上肝臟菊花狀壞死。</p><p class="quiz-explain"><a class="pdf-link" href="pdf/原蟲感染症.pdf#page=24">p.24</a>–<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=26">p.26</a>；<em>E. tenella</em> 在台灣最常見、致病性最強（<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=9">p.9</a>）。後期盲腸內容物會變稠、乳酪樣（<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=27">p.27</a>），不要和黑頭病的乾酪栓搞混，看肝臟就能分開。</p><p class="quiz-explain mq-ref">圖片出處：第 32 份講義 <a class="pdf-link" href="pdf/原蟲感染症.pdf#page=25">p.25</a>；對應講義：<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-F3"><span class="quiz-type quiz-type-saq">手寫（看圖）</span> <span class="mq-pts">4 分</span>
+  <div class="quiz-q"><strong>F3</strong>　病變在小腸中段：腸管膨大，漿膜面可見白點與紅色瘀斑，腸腔充滿血液。(1) 病原（寫到種）？(2) 這種漿膜外觀的名稱？</div>
+  <div class="figure mq-fig"><img src="img/期末模擬考/pz_p029.jpg" alt="看圖題 F3" loading="lazy"><div class="figure-source">來源：課程講義截圖（出處寫在答案裡）</div></div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">參考答案</div><p class="quiz-explain">(1) <em>Eimeria necatrix</em>。(2) Salt and pepper（病死雞的斑點轉為白色＋黑色）。</p><p class="quiz-explain"><a class="pdf-link" href="pdf/原蟲感染症.pdf#page=29">p.29</a>。<em>E. necatrix</em> 黏血便；<em>E. maxima</em> 也在小腸中段、會 ballooning，但沒有 salt and pepper（<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=22">p.22</a>）。prepatent period 最長的也是 <em>E. necatrix</em>（138 小時）。</p><p class="quiz-explain mq-ref">圖片出處：第 32 份講義 <a class="pdf-link" href="pdf/原蟲感染症.pdf#page=29">p.29</a>；對應講義：<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-F4"><span class="quiz-type quiz-type-saq">手寫（看圖）</span> <span class="mq-pts">6 分</span>
+  <div class="quiz-q"><strong>F4</strong>　台灣 7 月，小雞貧血、喀血、雞冠蒼白、排綠色稀糞。末梢血液抹片如圖。(1) 圖中 (A)、(B) 是什麼？(2) 最可能的疾病與病原？(3) 本病的傳播媒介？</div>
+  <div class="figure mq-fig"><img src="img/week32_原蟲感染症/pz_p067.jpg" alt="看圖題 F4" loading="lazy"><div class="figure-source">來源：課程講義截圖（出處寫在答案裡）</div></div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">參考答案</div><p class="quiz-explain">(1) 住血原蟲的配子體：(A) 寄生細胞被拉長成兩端尖的紡錘形；(B) 圓形配子體，宿主細胞核被推到一側。(2) 住血原蟲白冠病（leucocytozoonosis），<em>Leucocytozoon caulleryi</em>（台灣最強）。(3) 糠蚊（庫蠓，<em>Culicoides</em>）。</p><p class="quiz-explain"><a class="pdf-link" href="pdf/原蟲感染症.pdf#page=66">p.66</a>、<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=67">p.67</a>：配子體在末梢血液抹片容易檢出，尤其耐過後 3–5 天；真正造成出血的是組織中的<strong>二代裂殖體</strong>。國考把配子體寄生部位答紅血球（講義 p.65 寫血小板，兩者並列見筆記）。</p><p class="quiz-explain mq-ref">圖片出處：第 32 份講義 <a class="pdf-link" href="pdf/原蟲感染症.pdf#page=67">p.67</a>；對應講義：<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-F5"><span class="quiz-type quiz-type-saq">手寫（看圖）</span> <span class="mq-pts">6 分</span>
+  <div class="quiz-q"><strong>F5</strong>　雞冠與口角皮膚病灶的組織切片（H&E），箭頭所指的紅色構造。(1) 這是什麼？在細胞的哪個位置？(2) 最可能的疾病？(3) 寫出一個喉頭有偽膜、但包涵體位置不同的鑑別診斷。</div>
+  <div class="figure mq-fig"><img src="img/期末模擬考/pox_p033.jpg" alt="看圖題 F5" loading="lazy"><div class="figure-source">來源：課程講義截圖（出處寫在答案裡）</div></div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">參考答案</div><p class="quiz-explain">(1) 嗜酸性<strong>細胞質內</strong>包涵體（Bollinger bodies），表皮增生、細胞腫脹。(2) 禽痘（avian pox，皮膚型）。(3) 傳染性喉頭氣管炎（ILT）：嗜酸性<strong>核內</strong>包涵體、偽膜易脫落。</p><p class="quiz-explain"><a class="pdf-link" href="pdf/禽痘.pdf#page=32">p.32</a>、<a class="pdf-link" href="pdf/禽痘.pdf#page=33">p.33</a>、<a class="pdf-link" href="pdf/禽痘.pdf#page=37">p.37</a>。痘病毒在細胞質複製，所以包涵體在細胞質（<a class="pdf-link" href="pdf/禽痘.pdf#page=4">p.4</a>）。維生素 A 缺乏也會有偽膜樣病變，但沒有包涵體。期中考古 109 學年選擇 3「禽痘感染細胞可見核內包涵體」就是錯誤選項。</p><p class="quiz-explain mq-ref">圖片出處：第 20 份講義 <a class="pdf-link" href="pdf/禽痘.pdf#page=33">p.33</a>；對應講義：<a href="week20_禽痘.html">第 20 份・禽痘</a></p></details>
+</div>
+<div class="quiz-item" id="q-F6"><span class="quiz-type quiz-type-saq">手寫（看圖）</span> <span class="mq-pts">4 分</span>
+  <div class="quiz-q"><strong>F6</strong>　病毒分離的結果。(1) 病料接種在雞胚的哪個部位？用幾日齡的雞胚？(2) 白色病灶稱為什麼？最可能是哪一種病毒？</div>
+  <div class="figure mq-fig"><img src="img/期末模擬考/pox_p039.jpg" alt="看圖題 F6" loading="lazy"><div class="figure-source">來源：課程講義截圖（出處寫在答案裡）</div></div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">參考答案</div><p class="quiz-explain">(1) 絨毛尿囊膜（chorioallantoic membrane, CAM），9–11 日齡雞胚（dropped CAM 人工氣室法）。(2) 痘斑（pock）；禽痘病毒（Avipoxvirus）。</p><p class="quiz-explain"><a class="pdf-link" href="pdf/禽痘.pdf#page=36">p.36</a>、<a class="pdf-link" href="pdf/禽痘.pdf#page=38">p.38</a>、<a class="pdf-link" href="pdf/禽痘.pdf#page=39">p.39</a>。對照：IB 是尿囊腔接種看胚胎矮小捲曲；aMPV 用氣管環器官培養（TOC）或卵黃囊；DVH 用雞胚尿囊腔，胚胎肝綠色化。</p><p class="quiz-explain mq-ref">圖片出處：第 20 份講義 <a class="pdf-link" href="pdf/禽痘.pdf#page=39">p.39</a>；對應講義：<a href="week20_禽痘.html">第 20 份・禽痘</a></p></details>
+</div>
+<div class="quiz-item" id="q-F7"><span class="quiz-type quiz-type-saq">手寫（看圖）</span> <span class="mq-pts">6 分</span>
+  <div class="quiz-q"><strong>F7</strong>　一戶外飼養的成鴨群大量死亡、產蛋下降、畏光、陰莖脫垂，腸管外觀如圖。(1) 這種腸道病變稱為什麼？(2) 最可能的疾病與病原？(3) 鴨還有哪一個<strong>細菌</strong>病也會有這種病變？怎麼區分？</div>
+  <div class="figure mq-fig"><img src="img/期末模擬考/wfa_p068.jpg" alt="看圖題 F7" loading="lazy"><div class="figure-source">來源：課程講義截圖（出處寫在答案裡）</div></div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">參考答案</div><p class="quiz-explain">(1) 腸道環狀帶（annular bands）出血與潰瘍（鴨小腸有 4 個環狀淋巴組織帶）。(2) 鴨病毒性腸炎（duck viral enteritis, DVE，鴨瘟），Anatid herpesvirus 1。(3) 家禽霍亂（<em>P. multocida</em>）：肝、心血抹片可見兩端濃染短桿菌、抗生素有效；DVE 要找嗜酸性核內包涵體與食道、泄殖腔偽膜性潰瘍。</p><p class="quiz-explain"><a class="pdf-link" href="pdf/水禽疾病一.pdf#page=63">p.63</a>（鵝的病變呈鈕扣狀）、<a class="pdf-link" href="pdf/水禽疾病一.pdf#page=68">p.68</a>；家禽霍亂鴨腸環狀帶出血見 <a class="pdf-link" href="pdf/家禽霍亂.pdf#page=24">p.24</a>。台灣目前無法證明有 DVE，並禁止進口與使用其疫苗（<a class="pdf-link" href="pdf/水禽疾病一.pdf#page=77">p.77</a>）。</p><p class="quiz-explain mq-ref">圖片出處：第 21 份講義 <a class="pdf-link" href="pdf/水禽疾病一.pdf#page=68">p.68</a>；對應講義：<a href="week21_水禽疾病一.html">第 21 份・水禽疾病一</a>、<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a></p></details>
+</div>
+<div class="quiz-item" id="q-F8"><span class="quiz-type quiz-type-saq">手寫（看圖）</span> <span class="mq-pts">6 分</span>
+  <div class="quiz-q"><strong>F8</strong>　1 週齡雛鴨突然側臥、划水樣掙扎，數小時內死亡，死亡姿勢如圖。(1) 這種姿勢的名稱？(2) 最可能的疾病與病原？(3) 剖檢最典型的病變在哪個器官？為什麼至少要剖檢 10–20 隻？</div>
+  <div class="figure mq-fig"><img src="img/期末模擬考/wfa_p024.jpg" alt="看圖題 F8" loading="lazy"><div class="figure-source">來源：課程講義截圖（出處寫在答案裡）</div></div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">參考答案</div><p class="quiz-explain">(1) 角弓反張（opisthotonus）。(2) 鴨病毒性肝炎（duck viral hepatitis, DVH），DHAV（Picornaviridae, Avihepatovirus）。(3) 肝臟腫大、點狀到斑狀出血；因為不是每隻都有肝病變（<a class="pdf-link" href="pdf/水禽疾病一.pdf#page=25">p.25</a>）。</p><p class="quiz-explain"><a class="pdf-link" href="pdf/水禽疾病一.pdf#page=22">p.22</a>；潛伏期 24 小時、1 週內死亡率 95%。台灣種鴨場用卵黃抗體度過前 3 週（被動免疫約 2–3 週）。</p><p class="quiz-explain mq-ref">圖片出處：第 21 份講義 <a class="pdf-link" href="pdf/水禽疾病一.pdf#page=24">p.24</a>；對應講義：<a href="week21_水禽疾病一.html">第 21 份・水禽疾病一</a></p></details>
+</div>
+<div class="quiz-item" id="q-F9"><span class="quiz-type quiz-type-saq">手寫（看圖）</span> <span class="mq-pts">6 分</span>
+  <div class="quiz-q"><strong>F9</strong>　2 週齡雛鵝下痢、大量死亡，剖開小腸如圖。(1) 腸腔內的條狀物是什麼？(2) 最可能的疾病與病原？(3) 組織切片可在哪裡看到什麼包涵體？</div>
+  <div class="figure mq-fig"><img src="img/期末模擬考/wfb_p032.jpg" alt="看圖題 F9" loading="lazy"><div class="figure-source">來源：課程講義截圖（出處寫在答案裡）</div></div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">參考答案</div><p class="quiz-explain">(1) 纖維素性圓柱（纖維素性壞死性腸炎，壞死偽膜包住腸內容物）。(2) 水禽小病毒感染症（鵝病毒性腸炎，Derzsy's disease），鵝小病毒（GPV）。(3) 心肌與小腸腺窩上皮的<strong>嗜鹼性核內</strong>包涵體。</p><p class="quiz-explain"><a class="pdf-link" href="pdf/水禽疾病二.pdf#page=25">p.25</a>、<a class="pdf-link" href="pdf/水禽疾病二.pdf#page=32">p.32</a>。注意「鵝病毒性腸炎」是小病毒，「鴨病毒性腸炎」是鴨瘟（疱疹），名字很像。小病毒會垂直傳播，要回頭查種禽與孵化場。</p><p class="quiz-explain mq-ref">圖片出處：第 22 份講義 <a class="pdf-link" href="pdf/水禽疾病二.pdf#page=32">p.32</a>；對應講義：<a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a></p></details>
+</div>
+<div class="quiz-item" id="q-F10"><span class="quiz-type quiz-type-saq">手寫（看圖）</span> <span class="mq-pts">6 分</span>
+  <div class="quiz-q"><strong>F10</strong>　冬天，6 週齡鵝群有神經症狀、皮下出血、血便，部分死亡。剖檢腎臟如圖。(1) 描述腎臟病變。(2) 最可能的疾病與病原？(3) 它和水禽小病毒最簡單的組織學區別？</div>
+  <div class="figure mq-fig"><img src="img/week22_水禽疾病二/wfb_p049.jpg" alt="看圖題 F10" loading="lazy"><div class="figure-source">來源：課程講義截圖（出處寫在答案裡）</div></div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">參考答案</div><p class="quiz-explain">(1) 腎臟腫大、蒼白，表面白色尿酸鹽沉積（痛風）。(2) 鵝出血性腎炎腸炎（HNEG），鵝出血性多瘤病毒（GHPV）。(3) HNEG <strong>沒有包涵體</strong>；小病毒有嗜鹼性核內包涵體。</p><p class="quiz-explain"><a class="pdf-link" href="pdf/水禽疾病二.pdf#page=49">p.49</a>；好發 4–10 週齡鵝、冬天；急性血便容易誤診為鵝病毒性腸炎（<a class="pdf-link" href="pdf/水禽疾病二.pdf#page=45">p.45</a>）。國內沒有疫苗，靠統進統出、不混養鴨鵝。</p><p class="quiz-explain mq-ref">圖片出處：第 22 份講義 <a class="pdf-link" href="pdf/水禽疾病二.pdf#page=49">p.49</a>；對應講義：<a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a></p></details>
+</div>
+<div class="quiz-item" id="q-F11"><span class="quiz-type quiz-type-saq">手寫（看圖）</span> <span class="mq-pts">4 分</span>
+  <div class="quiz-q"><strong>F11</strong>　1 週齡雛火雞呼吸困難、張口呼吸。胸腔與氣囊如圖。(1) 最可能的疾病與病原？(2) 最可能的感染來源？</div>
+  <div class="figure mq-fig"><img src="img/week13_黴菌感染症/fun_p019.jpg" alt="看圖題 F11" loading="lazy"><div class="figure-source">來源：課程講義截圖（出處寫在答案裡）</div></div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">參考答案</div><p class="quiz-explain">(1) 麴菌病（aspergillosis），<em>Aspergillus fumigatus</em>：胸腔與氣囊散布白色粟粒狀結節、氣囊混濁增厚。(2) 吸入潮濕發霉墊料或飼料中的孢子（外源）。</p><p class="quiz-explain"><a class="pdf-link" href="pdf/黴菌感染症.pdf#page=19">p.19</a>；火雞、鴨、鵪鶉比雞敏感（<a class="pdf-link" href="pdf/黴菌感染症.pdf#page=13">p.13</a>）。只有培養陽性沒有病變不能診斷（<a class="pdf-link" href="pdf/黴菌感染症.pdf#page=26">p.26</a>）；沒有有效治療，好發季節墊料先用 nystatin＋硫酸銅處理（<a class="pdf-link" href="pdf/黴菌感染症.pdf#page=28">p.28</a>）。</p><p class="quiz-explain mq-ref">圖片出處：第 13 份講義 <a class="pdf-link" href="pdf/黴菌感染症.pdf#page=19">p.19</a>；對應講義：<a href="week13_黴菌感染症.html">第 13 份・黴菌感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-F12"><span class="quiz-type quiz-type-saq">手寫（看圖）</span> <span class="mq-pts">4 分</span>
+  <div class="quiz-q"><strong>F12</strong>　一群剛結束抗球蟲藥治療的雛雞，剖開嗉囊如圖。(1) 最可能的疾病與病原？(2) 爆發時講義建議的飲水處置？</div>
+  <div class="figure mq-fig"><img src="img/week13_黴菌感染症/fun_p035.jpg" alt="看圖題 F12" loading="lazy"><div class="figure-source">來源：課程講義截圖（出處寫在答案裡）</div></div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">參考答案</div><p class="quiz-explain">(1) 念珠菌病（candidiasis, crop mycosis），<em>Candida albicans</em>：嗉囊黏膜灰白至黃白色圓形突起與偽膜。(2) 飲水加 2000 倍稀釋硫酸銅（另有含碘消毒劑）。</p><p class="quiz-explain"><a class="pdf-link" href="pdf/黴菌感染症.pdf#page=31">p.31</a>、<a class="pdf-link" href="pdf/黴菌感染症.pdf#page=35">p.35</a>、<a class="pdf-link" href="pdf/黴菌感染症.pdf#page=39">p.39</a>。組織 PAS 可見菌絲＋偽菌絲（<a class="pdf-link" href="pdf/黴菌感染症.pdf#page=33">p.33</a>）。</p><p class="quiz-explain mq-ref">圖片出處：第 13 份講義 <a class="pdf-link" href="pdf/黴菌感染症.pdf#page=35">p.35</a>；對應講義：<a href="week13_黴菌感染症.html">第 13 份・黴菌感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-F13"><span class="quiz-type quiz-type-saq">手寫（看圖）</span> <span class="mq-pts">6 分</span>
+  <div class="quiz-q"><strong>F13</strong>　產蛋母雞臉腫、流鼻涕，鼻竇拭子塗在血液瓊脂上，中間劃一條另一種菌，燭罐 37 °C 培養後如圖。(1) 這種生長方式叫什麼？(2) 中間那條是什麼菌？為什麼要它？(3) 最可能的疾病與病原？</div>
+  <div class="figure mq-fig"><img src="img/week28_傳染性鼻炎/ic_p019.jpg" alt="看圖題 F13" loading="lazy"><div class="figure-source">來源：課程講義截圖（出處寫在答案裡）</div></div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">參考答案</div><p class="quiz-explain">(1) 衛星現象（satellitic growth）：小菌落只長在劃線兩側。(2) 葡萄球菌；它提供病原需要的 NAD（V 因子）。(3) 傳染性鼻炎（infectious coryza, IC），<em>Avibacterium paragallinarum</em>。</p><p class="quiz-explain"><a class="pdf-link" href="pdf/傳染性鼻炎.pdf#page=17">p.17</a>、<a class="pdf-link" href="pdf/傳染性鼻炎.pdf#page=19">p.19</a>；病原需要 NAD、NaCl、CO2（<a class="pdf-link" href="pdf/傳染性鼻炎.pdf#page=4">p.4</a>）。採樣要用棉棒深入鼻竇才是純菌（<a class="pdf-link" href="pdf/傳染性鼻炎.pdf#page=18">p.18</a>）。</p><p class="quiz-explain mq-ref">圖片出處：第 28 份講義 <a class="pdf-link" href="pdf/傳染性鼻炎.pdf#page=19">p.19</a>；對應講義：<a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a></p></details>
+</div>
+<div class="quiz-item" id="q-F14"><span class="quiz-type quiz-type-saq">手寫（看圖）</span> <span class="mq-pts">6 分</span>
+  <div class="quiz-q"><strong>F14</strong>　5 週齡肉雞，剖檢心臟與肝臟表面覆蓋白色滲出物。(1) 寫出病變名稱。(2) 在雞最先想到哪個病原？常合併哪一個病原？(3) 如果同樣病變出現在 3 週齡小鴨，要先想到什麼病？</div>
+  <div class="figure mq-fig"><img src="img/week29_大腸桿菌症/col_p029.jpg" alt="看圖題 F14" loading="lazy"><div class="figure-source">來源：課程講義截圖（出處寫在答案裡）</div></div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">參考答案</div><p class="quiz-explain">(1) 纖維素性心包炎與肝包膜炎（常伴氣囊炎）。(2) 大腸桿菌（APEC）；常合併 MG（<em>Mycoplasma gallisepticum</em>）→ CCRD。(3) 傳染性漿膜炎（<em>Riemerella anatipestifer</em>）。</p><p class="quiz-explain"><a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=29">p.29</a>；MG 感染後 12–16 天對 <em>E. coli</em> 易感（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=23">p.23</a>）。採樣要在病變處分離純菌，死後腸道菌擴散快，可採骨髓（<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=33">p.33</a>）。</p><p class="quiz-explain mq-ref">圖片出處：第 29 份講義 <a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=29">p.29</a>；對應講義：<a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a>、<a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a>、<a href="week27_傳染性漿膜炎.html">第 27 份・傳染性漿膜炎</a></p></details>
+</div>
+<div class="quiz-item" id="q-F15"><span class="quiz-type quiz-type-saq">手寫（看圖）</span> <span class="mq-pts">6 分</span>
+  <div class="quiz-q"><strong>F15</strong>　3 週齡白肉雞突然死亡增加，剖開空腸如 (C)，組織如 (D)。(1) 最可能的疾病與病原？(2) 黏膜這種外觀的俗稱？(3) 最重要的誘因？</div>
+  <div class="figure mq-fig"><img src="img/week30_梭菌感染症/clo_p031.jpg" alt="看圖題 F15" loading="lazy"><div class="figure-source">來源：課程講義截圖（出處寫在答案裡）</div></div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">參考答案</div><p class="quiz-explain">(1) 壞死性腸炎（necrotic enteritis, NE），<em>Clostridium perfringens</em>（type A、C、G）。(2) Turkish towel（土耳其毛巾）樣偽膜。(3) 球蟲造成腸黏膜損傷（另有高纖飼料、菌叢改變）。</p><p class="quiz-explain"><a class="pdf-link" href="pdf/梭菌感染症.pdf#page=27">p.27</a>、<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=31">p.31</a>；治療對 penicillin、bacitracin 反應良好，但更好的是控制球蟲等誘因（<a class="pdf-link" href="pdf/梭菌感染症.pdf#page=33">p.33</a>）。和潰瘍性腸炎（十二指腸深潰瘍、鵪鶉）區分。</p><p class="quiz-explain mq-ref">圖片出處：第 30 份講義 <a class="pdf-link" href="pdf/梭菌感染症.pdf#page=31">p.31</a>；對應講義：<a href="week30_梭菌感染症.html">第 30 份・梭菌感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-F16"><span class="quiz-type quiz-type-saq">手寫（看圖）</span> <span class="mq-pts">6 分</span>
+  <div class="quiz-q"><strong>F16</strong>　一隻 3 歲放養母雞吃得下卻越來越瘦、胸骨突出。剖檢腸管與肝臟如圖。(1) 最可能的疾病與病原？(2) 結節抹片用什麼染色？為什麼不用革蘭氏染色？(3) 這個病對人有什麼意義？</div>
+  <div class="figure mq-fig"><img src="img/week25_家禽結核病/tb_p011.jpg" alt="看圖題 F16" loading="lazy"><div class="figure-source">來源：課程講義截圖（出處寫在答案裡）</div></div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">參考答案</div><p class="quiz-explain">(1) 家禽結核病（avian tuberculosis），<em>Mycobacterium avium</em>：腸管漿膜與肝臟大量黃白色堅硬結節。(2) 抗酸性染色（石炭酸複紅，酸性酒精洗不掉）；細胞壁富含脂質與分枝桿菌酸，革蘭氏染不上。(3) 人畜共通。</p><p class="quiz-explain"><a class="pdf-link" href="pdf/家禽結核病.pdf#page=4">p.4</a>、<a class="pdf-link" href="pdf/家禽結核病.pdf#page=11">p.11</a>；經口感染，病變在肝、脾、小腸、骨髓。Hjarre's disease（大腸桿菌肉芽腫）也會全身肉芽腫，但抗酸染色陰性。</p><p class="quiz-explain mq-ref">圖片出處：第 25 份講義 <a class="pdf-link" href="pdf/家禽結核病.pdf#page=11">p.11</a>；對應講義：<a href="week25_家禽結核病.html">第 25 份・家禽結核病</a></p></details>
+</div>
+<div class="quiz-item" id="q-F17"><span class="quiz-type quiz-type-saq">手寫（看圖）</span> <span class="mq-pts">6 分</span>
+  <div class="quiz-q"><strong>F17</strong>　5 週齡肉雞頭部、眼周腫脹，少數斜頸。左為外觀，右為剝開頭部皮膚。(1) 寫出症候群名稱與原發病毒。(2) 皮下是什麼樣的物質？(3) 為什麼說頭腫「不是病毒直接造成的」？</div>
+  <div class="figure mq-fig"><img src="img/期末模擬考/amp_p037.jpg" alt="看圖題 F17" loading="lazy"><div class="figure-source">來源：課程講義截圖（出處寫在答案裡）</div></div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">參考答案</div><p class="quiz-explain">(1) 腫頭症候群（swollen head syndrome, SHS），禽間質肺病毒（aMPV）。(2) 黃色膠樣至乾酪樣物（皮下水腫）。(3) aMPV 破壞上呼吸道纖毛上皮 → 黏液纖毛清除受損 → <em>E. coli</em> 等細菌二次感染，才造成頭部炎症與水腫。</p><p class="quiz-explain"><a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=31">p.31</a>、<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=37">p.37</a>、<a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=41">p.41</a>；單獨感染死亡率 &lt; 2%，混合感染可達 20–25%。採樣送氣管、鼻竇做 RT-PCR，因為病毒只在感染初期存在。</p><p class="quiz-explain mq-ref">圖片出處：第 19 份講義 <a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=37">p.37</a>；對應講義：<a href="week19_禽間質肺病毒感染症.html">第 19 份・禽間質肺病毒感染症</a>、<a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a></p></details>
+</div>
+<div class="quiz-item" id="q-F18"><span class="quiz-type quiz-type-saq">手寫（看圖）</span> <span class="mq-pts">4 分</span>
+  <div class="quiz-q"><strong>F18</strong>　5–6 週齡上市前白肉雞猝死，腹部膨大。(1) 最可能的診斷？(2) 腹水是什麼顏色？心臟哪一側擴張？</div>
+  <div class="figure mq-fig"><img src="img/week14_非傳染性疾病/non_p033.jpg" alt="看圖題 F18" loading="lazy"><div class="figure-source">來源：課程講義截圖（出處寫在答案裡）</div></div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">參考答案</div><p class="quiz-explain">(1) 腹水症（ascites syndrome，肺高壓症候群）。(2) 淡黃色（稻草色）清澈腹水；右心室擴張。</p><p class="quiz-explain"><a class="pdf-link" href="pdf/非傳染性疾病.pdf#page=30">p.30</a>–<a class="pdf-link" href="pdf/非傳染性疾病.pdf#page=33">p.33</a>；缺氧、CO2 過高、通風不良、基因、性別是誘因。</p><p class="quiz-explain mq-ref">圖片出處：第 14 份講義 <a class="pdf-link" href="pdf/非傳染性疾病.pdf#page=33">p.33</a>；對應講義：<a href="week14_非傳染性疾病.html">第 14 份・非傳染性疾病</a></p></details>
+</div>
+<div class="quiz-item" id="q-F19"><span class="quiz-type quiz-type-saq">手寫（看圖）</span> <span class="mq-pts">6 分</span>
+  <div class="quiz-q"><strong>F19</strong>　10 週齡肉種雞跛腳，跗關節明顯腫大；切開關節為灰黃色黏稠分泌物、<strong>不化膿</strong>。(1) 最可能的病原？(2) 和葡萄球菌關節炎怎麼區分？(3) 這個病原在台灣有沒有核准的疫苗？</div>
+  <div class="figure mq-fig"><img src="img/week31_黴漿菌症/myc_p057.jpg" alt="看圖題 F19" loading="lazy"><div class="figure-source">來源：課程講義截圖（出處寫在答案裡）</div></div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">參考答案</div><p class="quiz-explain">(1) 滑液囊黴漿菌（<em>Mycoplasma synoviae</em>, MS），傳染性滑膜炎。(2) MS 不化膿、要用黴漿菌培養基（煎蛋樣菌落）；<em>S. aureus</em> 化膿、血液瓊脂 β 溶血、凝固酶陽性。(3) 沒有（MS-H 未核准）。</p><p class="quiz-explain"><a class="pdf-link" href="pdf/黴漿菌症.pdf#page=57">p.57</a>、<a class="pdf-link" href="pdf/黴漿菌症.pdf#page=69">p.69</a>；國考「腳掌關節囊腫脹但無化膿的滑膜炎」答 MS（103-1）。</p><p class="quiz-explain mq-ref">圖片出處：第 31 份講義 <a class="pdf-link" href="pdf/黴漿菌症.pdf#page=57">p.57</a>；對應講義：<a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a>、<a href="week23_葡萄球菌感染症.html">第 23 份・葡萄球菌感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-F20"><span class="quiz-type quiz-type-saq">手寫（看圖）</span> <span class="mq-pts">4 分</span>
+  <div class="quiz-q"><strong>F20</strong>　一群接近性成熟的番鴨，部分鴨嘴很短、舌頭外露、發育不良。(1) 最可能是幼齡時感染過什麼病？(2) 這些鴨能不能留作種鴨？為什麼？</div>
+  <div class="figure mq-fig"><img src="img/期末模擬考/wfb_p024.jpg" alt="看圖題 F20" loading="lazy"><div class="figure-source">來源：課程講義截圖（出處寫在答案裡）</div></div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">參考答案</div><p class="quiz-explain">(1) 水禽小病毒（鴨小病毒，MDPV）感染症耐過的後遺症。(2) 不能；耐過鴨是帶毒者，小病毒會垂直傳播。</p><p class="quiz-explain"><a class="pdf-link" href="pdf/水禽疾病二.pdf#page=18">p.18</a>、<a class="pdf-link" href="pdf/水禽疾病二.pdf#page=24">p.24</a>；防治原則「耐過禽不當種禽」。</p><p class="quiz-explain mq-ref">圖片出處：第 22 份講義 <a class="pdf-link" href="pdf/水禽疾病二.pdf#page=24">p.24</a>；對應講義：<a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a></p></details>
+</div>
+<div class="quiz-item" id="q-F21"><span class="quiz-type quiz-type-saq">手寫（看圖）</span> <span class="mq-pts">4 分</span>
+  <div class="quiz-q"><strong>F21</strong>　產蛋雞群突然大量死亡、雞冠肉垂發紺。取心血做抹片如圖。(1) 紅血球之間的小桿菌有什麼染色特徵？(2) 最可能的疾病與病原？</div>
+  <div class="figure mq-fig"><img src="img/week26_家禽霍亂/fc_p005.jpg" alt="看圖題 F21" loading="lazy"><div class="figure-source">來源：課程講義截圖（出處寫在答案裡）</div></div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">參考答案</div><p class="quiz-explain">(1) 兩端濃染（bipolar staining）的短桿菌。(2) 家禽霍亂（fowl cholera），<em>Pasteurella multocida</em>。</p><p class="quiz-explain"><a class="pdf-link" href="pdf/家禽霍亂.pdf#page=4">p.4</a>、<a class="pdf-link" href="pdf/家禽霍亂.pdf#page=5">p.5</a>；分離時血液瓊脂長、MacConkey 不長。雞以成雞產蛋群為主，16 週以下少見（<a class="pdf-link" href="pdf/家禽霍亂.pdf#page=12">p.12</a>）。</p><p class="quiz-explain mq-ref">圖片出處：第 26 份講義 <a class="pdf-link" href="pdf/家禽霍亂.pdf#page=5">p.5</a>；對應講義：<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a></p></details>
+</div>
+      <footer class="note-footer">題目為整理者依本學期講義與本站筆記自編的模擬題，不是考古題；考試範圍與答案以老師上課為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-fill">
+      <div class="section-head"><div class="section-num">8</div><h2>填空題（手寫）</h2></div>
+      <p class="section-desc">22 題、68 格，每格 2 分；寫完再展開對答案。</p>
+<div class="toolbar mq-toolbar"><button type="button" onclick="mqToggle(this.closest('.section'),true)">本節全部顯示答案</button><button type="button" onclick="mqToggle(this.closest('.section'),false)">本節全部收起</button></div><div class="quiz-item" id="q-L1"><span class="quiz-type quiz-type-saq">手寫（填空）</span> <span class="mq-pts">3 格・6 分</span>
+  <div class="quiz-q"><strong>L1</strong>　雞的初級淋巴器官（primary lymphoid organs）為（　①　）、（　②　）與紅骨髓；雞沒有（　③　），以黏膜淋巴組織取代。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">① 胸腺（thymus）　② 華氏囊（bursa of Fabricius）　③ 淋巴結（lymph node）</div><p class="quiz-explain"><a class="pdf-link" href="pdf/禽類免疫系統.pdf#page=5">p.5</a>、<a class="pdf-link" href="pdf/禽類免疫系統.pdf#page=27">p.27</a>。期中考古兩年都考「primary lymphoid organs」。</p><p class="quiz-explain mq-ref">對應講義：<a href="week16_禽類免疫系統.html">第 16 份・禽類免疫系統</a></p></details>
+</div>
+<div class="quiz-item" id="q-L2"><span class="quiz-type quiz-type-saq">手寫（填空）</span> <span class="mq-pts">3 格・6 分</span>
+  <div class="quiz-q"><strong>L2</strong>　疫苗受母源抗體干擾由大到小：（　①　）＞ ND ＞ IB ＞（　②　）；母源抗體半衰期約（　③　）天。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">① IBD　② ILT　③ 4</div><p class="quiz-explain"><a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=30">p.30</a>、<a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=32">p.32</a>。</p><p class="quiz-explain mq-ref">對應講義：<a href="week17_疫苗與疫苗接種.html">第 17 份・疫苗與疫苗接種</a></p></details>
+</div>
+<div class="quiz-item" id="q-L3"><span class="quiz-type quiz-type-saq">手寫（填空）</span> <span class="mq-pts">3 格・6 分</span>
+  <div class="quiz-q"><strong>L3</strong>　噴霧免疫時，小雞用霧粒（　①　）µ 以上的粗顆粒；若霧粒小到約 5 µ，會深入（　②　），造成嚴重反應並繼發（　③　）敗血症。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">① 100　② 氣囊　③ 大腸桿菌</div><p class="quiz-explain"><a class="pdf-link" href="pdf/疫苗與疫苗接種.pdf#page=12">p.12</a>。</p><p class="quiz-explain mq-ref">對應講義：<a href="week17_疫苗與疫苗接種.html">第 17 份・疫苗與疫苗接種</a></p></details>
+</div>
+<div class="quiz-item" id="q-L4"><span class="quiz-type quiz-type-saq">手寫（填空）</span> <span class="mq-pts">3 格・6 分</span>
+  <div class="quiz-q"><strong>L4</strong>　依 OIE 公式，盛行率 5%、95% 信心至少要抽（　①　）隻；變異係數 CV ＝（　②　）÷ 平均，CV 小於（　③　）% 表示雞隻反應相似。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">① 59　② 標準差（SD）　③ 35</div><p class="quiz-explain"><a class="pdf-link" href="pdf/雞血清抗體力價判讀.pdf#page=10">p.10</a>、<a class="pdf-link" href="pdf/雞血清抗體力價判讀.pdf#page=17">p.17</a>、<a class="pdf-link" href="pdf/雞血清抗體力價判讀.pdf#page=19">p.19</a>。</p><p class="quiz-explain mq-ref">對應講義：<a href="week18_雞血清抗體力價判讀.html">第 18 份・雞血清抗體力價判讀</a></p></details>
+</div>
+<div class="quiz-item" id="q-L5"><span class="quiz-type quiz-type-saq">手寫（填空）</span> <span class="mq-pts">3 格・6 分</span>
+  <div class="quiz-q"><strong>L5</strong>　aMPV 的活毒疫苗保護（　①　），死毒疫苗保護（　②　）；兩者至少間隔（　③　）週，並在產蛋前完成。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">① 呼吸道　② 生殖道（輸卵管）　③ 6</div><p class="quiz-explain"><a class="pdf-link" href="pdf/禽間質肺病毒感染症.pdf#page=45">p.45</a>。</p><p class="quiz-explain mq-ref">對應講義：<a href="week19_禽間質肺病毒感染症.html">第 19 份・禽間質肺病毒感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-L6"><span class="quiz-type quiz-type-saq">手寫（填空）</span> <span class="mq-pts">3 格・6 分</span>
+  <div class="quiz-q"><strong>L6</strong>　禽痘的包涵體位於（　①　），稱為（　②　）；疫苗以（　③　）法接種，評估效力看接種後 7–10 天的發痘（take）率。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">① 細胞質內（嗜酸性）　② Bollinger bodies　③ 翼膜穿刺（wing web）</div><p class="quiz-explain"><a class="pdf-link" href="pdf/禽痘.pdf#page=32">p.32</a>、<a class="pdf-link" href="pdf/禽痘.pdf#page=49">p.49</a>。</p><p class="quiz-explain mq-ref">對應講義：<a href="week20_禽痘.html">第 20 份・禽痘</a></p></details>
+</div>
+<div class="quiz-item" id="q-L7"><span class="quiz-type quiz-type-saq">手寫（填空）</span> <span class="mq-pts">4 格・8 分</span>
+  <div class="quiz-q"><strong>L7</strong>　鴨病毒性肝炎（DVH）潛伏期約（　①　），只感染（　②　）週齡以內雛鴨；鴨瘟的正式病名是（　③　），病毒潛伏在（　④　）。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">① 24 小時　② 6　③ 鴨病毒性腸炎（duck viral enteritis, DVE）　④ 三叉神經節</div><p class="quiz-explain"><a class="pdf-link" href="pdf/水禽疾病一.pdf#page=8">p.8</a>、<a class="pdf-link" href="pdf/水禽疾病一.pdf#page=52">p.52</a>。</p><p class="quiz-explain mq-ref">對應講義：<a href="week21_水禽疾病一.html">第 21 份・水禽疾病一</a></p></details>
+</div>
+<div class="quiz-item" id="q-L8"><span class="quiz-type quiz-type-saq">手寫（填空）</span> <span class="mq-pts">3 格・6 分</span>
+  <div class="quiz-q"><strong>L8</strong>　水禽小病毒在心肌與小腸腺窩上皮形成（　①　）性（　②　）包涵體；鵝出血性腎炎腸炎的病原是（　③　）病毒。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">① 嗜鹼　② 核內　③ 鵝出血性多瘤（GHPV）</div><p class="quiz-explain"><a class="pdf-link" href="pdf/水禽疾病二.pdf#page=25">p.25</a>；HNEG 無包涵體。</p><p class="quiz-explain mq-ref">對應講義：<a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a></p></details>
+</div>
+<div class="quiz-item" id="q-L9"><span class="quiz-type quiz-type-saq">手寫（填空）</span> <span class="mq-pts">3 格・6 分</span>
+  <div class="quiz-q"><strong>L9</strong>　家禽霍亂病原為（　①　）；莢膜抗原分（　②　）型，台灣主要血清型為（　③　）。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">① <em>Pasteurella multocida</em>　② 5（A、B、D、E、F）　③ 1:A</div><p class="quiz-explain"><a class="pdf-link" href="pdf/家禽霍亂.pdf#page=8">p.8</a>。</p><p class="quiz-explain mq-ref">對應講義：<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a></p></details>
+</div>
+<div class="quiz-item" id="q-L10"><span class="quiz-type quiz-type-saq">手寫（填空）</span> <span class="mq-pts">3 格・6 分</span>
+  <div class="quiz-q"><strong>L10</strong>　傳染性漿膜炎的病原是（　①　），共（　②　）種血清型，台灣主要為 1、2、6、10 型；PCR 擴增 16S rRNA 的產物大小為（　③　）bp。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">① <em>Riemerella anatipestifer</em>　② 21　③ 645</div><p class="quiz-explain"><a class="pdf-link" href="pdf/傳染性漿膜炎.pdf#page=6">p.6</a>、<a class="pdf-link" href="pdf/傳染性漿膜炎.pdf#page=27">p.27</a>。</p><p class="quiz-explain mq-ref">對應講義：<a href="week27_傳染性漿膜炎.html">第 27 份・傳染性漿膜炎</a></p></details>
+</div>
+<div class="quiz-item" id="q-L11"><span class="quiz-type quiz-type-saq">手寫（填空）</span> <span class="mq-pts">3 格・6 分</span>
+  <div class="quiz-q"><strong>L11</strong>　傳染性鼻炎病原培養需要（　①　）（V 因子），與（　②　）交叉劃線出現衛星現象；台灣以 Page（　③　）型為主。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">① NAD　② 葡萄球菌　③ C</div><p class="quiz-explain"><a class="pdf-link" href="pdf/傳染性鼻炎.pdf#page=4">p.4</a>、<a class="pdf-link" href="pdf/傳染性鼻炎.pdf#page=17">p.17</a>。</p><p class="quiz-explain mq-ref">對應講義：<a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a></p></details>
+</div>
+<div class="quiz-item" id="q-L12"><span class="quiz-type quiz-type-saq">手寫（填空）</span> <span class="mq-pts">3 格・6 分</span>
+  <div class="quiz-q"><strong>L12</strong>　雛白痢在現場可用（　①　）凝集試驗快速篩檢，但不可用於（　②　）；陽性再用（　③　）凝集確認。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">① 全血　② 火雞與鴨　③ 試管</div><p class="quiz-explain"><a class="pdf-link" href="pdf/沙門氏菌感染症.pdf#page=41">p.41</a>、<a class="pdf-link" href="pdf/沙門氏菌感染症.pdf#page=45">p.45</a>。</p><p class="quiz-explain mq-ref">對應講義：<a href="week24_沙門氏菌感染症.html">第 24 份・沙門氏菌感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-L13"><span class="quiz-type quiz-type-saq">手寫（填空）</span> <span class="mq-pts">3 格・6 分</span>
+  <div class="quiz-q"><strong>L13</strong>　MG 感染後約（　①　）天，雞對大腸桿菌的易感性增加；MG 加上 <em>E. coli</em> 稱為（　②　）。大腸桿菌在 EMB 上呈（　③　）。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">① 12–16　② CCRD（複雜性慢性呼吸器病）　③ 暗綠色金屬光澤</div><p class="quiz-explain"><a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=5">p.5</a>、<a class="pdf-link" href="pdf/大腸桿菌症.pdf#page=23">p.23</a>。</p><p class="quiz-explain mq-ref">對應講義：<a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a>、<a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a></p></details>
+</div>
+<div class="quiz-item" id="q-L14"><span class="quiz-type quiz-type-saq">手寫（填空）</span> <span class="mq-pts">4 格・8 分</span>
+  <div class="quiz-q"><strong>L14</strong>　肉毒中毒是（　①　）毒素中毒，家禽多為（　②　）型；麻痺由腳開始，依序到翅、頸、（　③　）；確診首選的檢體是（　④　）。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">① 外　② C　③ 眼瞼　④ 血清</div><p class="quiz-explain"><a class="pdf-link" href="pdf/梭菌感染症.pdf#page=36">p.36</a>；見<a href="week30_梭菌感染症.html#section-bot">肉毒中毒</a>。</p><p class="quiz-explain mq-ref">對應講義：<a href="week30_梭菌感染症.html">第 30 份・梭菌感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-L15"><span class="quiz-type quiz-type-saq">手寫（填空）</span> <span class="mq-pts">3 格・6 分</span>
+  <div class="quiz-q"><strong>L15</strong>　球蟲的寄生部位：<em>E. tenella</em>（　①　）、<em>E. acervulina</em>（　②　）、<em>E. brunetti</em>（　③　）。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">① 盲腸　② 十二指腸（小腸上段）　③ 直腸、小腸下段</div><p class="quiz-explain"><a class="pdf-link" href="pdf/原蟲感染症.pdf#page=5">p.5</a>。</p><p class="quiz-explain mq-ref">對應講義：<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-L16"><span class="quiz-type quiz-type-saq">手寫（填空）</span> <span class="mq-pts">3 格・6 分</span>
+  <div class="quiz-q"><strong>L16</strong>　黑頭病的病原是（　①　），由盲腸蟲（<em>Heterakis gallinarum</em>）的（　②　）與（　③　）攜帶傳播。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">① <em>Histomonas meleagridis</em>　② 蟲卵　③ 蚯蚓</div><p class="quiz-explain"><a class="pdf-link" href="pdf/原蟲感染症.pdf#page=42">p.42</a>、<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=44">p.44</a>。</p><p class="quiz-explain mq-ref">對應講義：<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-L17"><span class="quiz-type quiz-type-saq">手寫（填空）</span> <span class="mq-pts">4 格・8 分</span>
+  <div class="quiz-q"><strong>L17</strong>　白冠病最強的種是（　①　），以（　②　）傳播；感染後（　③　）天症狀最嚴重；clopidol 飼料添加（　④　）ppm，停藥期 5 天。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">① <em>Leucocytozoon caulleryi</em>　② 糠蚊（<em>Culicoides</em>）　③ 12–14　④ 125</div><p class="quiz-explain"><a class="pdf-link" href="pdf/原蟲感染症.pdf#page=66">p.66</a>、<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=69">p.69</a>、<a class="pdf-link" href="pdf/原蟲感染症.pdf#page=81">p.81</a>。</p><p class="quiz-explain mq-ref">對應講義：<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></p></details>
+</div>
+<div class="quiz-item" id="q-L18"><span class="quiz-type quiz-type-saq">手寫（填空）</span> <span class="mq-pts">4 格・8 分</span>
+  <div class="quiz-q"><strong>L18</strong>　鸚鵡披衣菌為（　①　）寄生菌；在糞便墊料可存活 30 天，但紫外線（　②　）分鐘即死亡；運輸前後添加（　③　）% 氯四環素（　④　）天。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">① 絕對細胞內　② 3　③ 0.5　④ 45</div><p class="quiz-explain"><a class="pdf-link" href="pdf/禽披衣菌病.pdf#page=3">p.3</a>、<a class="pdf-link" href="pdf/禽披衣菌病.pdf#page=16">p.16</a>。0.5%＝每公斤飼料 5 g。</p><p class="quiz-explain mq-ref">對應講義：<a href="week33_禽披衣菌病.html">第 33 份・禽披衣菌病</a></p></details>
+</div>
+<div class="quiz-item" id="q-L19"><span class="quiz-type quiz-type-saq">手寫（填空）</span> <span class="mq-pts">3 格・6 分</span>
+  <div class="quiz-q"><strong>L19</strong>　黃麴毒素中毒性與致癌性最強的是（　①　）；對黃麴毒素最耐受的家禽是（　②　）；飼料以（　③　）檢測。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">① B1　② 雞　③ HPLC（高效液相層析）</div><p class="quiz-explain"><a class="pdf-link" href="pdf/非傳染性疾病.pdf#page=5">p.5</a>、<a class="pdf-link" href="pdf/非傳染性疾病.pdf#page=11">p.11</a>。</p><p class="quiz-explain mq-ref">對應講義：<a href="week14_非傳染性疾病.html">第 14 份・非傳染性疾病</a></p></details>
+</div>
+<div class="quiz-item" id="q-L20"><span class="quiz-type quiz-type-saq">手寫（填空）</span> <span class="mq-pts">3 格・6 分</span>
+  <div class="quiz-q"><strong>L20</strong>　雞蛋孵化約（　①　）天、溫度（　②　）°C；雞的性染色體公雞為（　③　）、母雞為 ZW。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">① 21　② 37.8　③ ZZ</div><p class="quiz-explain"><a class="pdf-link" href="pdf/家禽生產.pdf#page=44">p.44</a>；見<a href="week15_家禽生產.html#section-hatchery">孵化</a>。</p><p class="quiz-explain mq-ref">對應講義：<a href="week15_家禽生產.html">第 15 份・家禽生產</a></p></details>
+</div>
+<div class="quiz-item" id="q-L21"><span class="quiz-type quiz-type-saq">手寫（填空）</span> <span class="mq-pts">2 格・4 分</span>
+  <div class="quiz-q"><strong>L21</strong>　家禽結核病病原 <em>Mycobacterium avium</em> 以（　①　）染色；培養溫度（　②　）°C，生長慢，需 7 天到 3 週。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">① 抗酸性（石炭酸複紅）　② 39–45</div><p class="quiz-explain"><a class="pdf-link" href="pdf/家禽結核病.pdf#page=4">p.4</a>。</p><p class="quiz-explain mq-ref">對應講義：<a href="week25_家禽結核病.html">第 25 份・家禽結核病</a></p></details>
+</div>
+<div class="quiz-item" id="q-L22"><span class="quiz-type quiz-type-saq">手寫（填空）</span> <span class="mq-pts">2 格・4 分</span>
+  <div class="quiz-q"><strong>L22</strong>　葡萄球菌中只有（　①　）陽性的 <em>S. aureus</em> 被認為對家禽有致病性；約（　②　）% 的菌株會產生腸毒素。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">① 凝固酶（coagulase）　② 50</div><p class="quiz-explain"><a class="pdf-link" href="pdf/葡萄球菌感染症.pdf#page=2">p.2</a>、<a class="pdf-link" href="pdf/葡萄球菌感染症.pdf#page=4">p.4</a>。</p><p class="quiz-explain mq-ref">對應講義：<a href="week23_葡萄球菌感染症.html">第 23 份・葡萄球菌感染症</a></p></details>
+</div>
+      <footer class="note-footer">題目為整理者依本學期講義與本站筆記自編的模擬題，不是考古題；考試範圍與答案以老師上課為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-essay">
+      <div class="section-head"><div class="section-num">9</div><h2>問答題（手寫）</h2></div>
+      <p class="section-desc">14 題，答案展開後是評分重點表：照「分」欄給自己打分。</p>
+<div class="toolbar mq-toolbar"><button type="button" onclick="mqToggle(this.closest('.section'),true)">本節全部顯示答案</button><button type="button" onclick="mqToggle(this.closest('.section'),false)">本節全部收起</button></div><div class="quiz-item" id="q-E1"><span class="quiz-type quiz-type-saq">手寫（問答）</span> <span class="mq-pts">15 分</span> <span class="mq-tag">血清型與交叉保護</span>
+  <div class="quiz-q"><strong>E1</strong>　傳染性漿膜炎（<em>Riemerella anatipestifer</em> infection）有幾種血清型？台灣主要流行哪幾型？血清型之間有沒有交叉保護？這對疫苗使用有什麼影響？請再舉出期末範圍另外兩個「疫苗只保護同血清型（群）」的細菌病。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">評分重點（共 15 分）</div>
+  <div class="table-wrap"><table class="mq-rubric"><thead><tr><th>分</th><th>得分關鍵</th></tr></thead><tbody><tr><td class="mq-num">2</td><td>21 種血清型（凝集反應與 AGP 分型）</td></tr><tr><td class="mq-num">2</td><td>台灣主要 1、2、6、10 型</td></tr><tr><td class="mq-num">2</td><td>不同血清型間幾乎沒有交叉保護</td></tr><tr><td class="mq-num">3</td><td>疫苗只有 1、2、5 型 → 台灣常見的 6、10 型不在疫苗內 → 保護效果有限</td></tr><tr><td class="mq-num">2</td><td>仍可用：種鴨接種給雛鴨移行抗體約 2–3 週；1 日齡噴霧或飲水活菌苗保護到 42 日齡；配合生物安全、減少緊迫、藥敏選藥</td></tr><tr><td class="mq-num">2</td><td>傳染性鼻炎：Page A、B、C，台灣 C 型，不活化疫苗只保護同血清型</td></tr><tr><td class="mq-num">2</td><td>大腸桿菌症：不活化疫苗（O2:K1、O78:K80）只對同源血清群有保護；或家禽霍亂疫苗含 1、3、4 型</td></tr></tbody></table></div><p class="quiz-explain">加分的對照：交叉保護「好」的有 aMPV A、B 亞型、鵝鴨小病毒株（減毒疫苗可交叉保護）；球蟲「種間無交叉保護」，所以疫苗要含 4 種。這和期中 IBDV「2 個血清型、無交叉保護」是同一種問法，老師常換病再考一次。</p>
+  <p class="quiz-explain mq-ref">對應筆記：<a href="week27_傳染性漿膜炎.html#section-etiology">RA・血清型</a>、<a href="week27_傳染性漿膜炎.html#section-control">RA・疫苗</a>、<a href="week28_傳染性鼻炎.html#section-serotype">傳染性鼻炎・血清型</a>、<a href="week29_大腸桿菌症.html#section-control">大腸桿菌・疫苗</a></p></details>
+</div>
+<div class="quiz-item" id="q-E2"><span class="quiz-type quiz-type-saq">手寫（問答）</span> <span class="mq-pts">15 分</span> <span class="mq-tag">垂直 vs 水平傳播</span>
+  <div class="quiz-q"><strong>E2</strong>　以雛白痢（pullorum disease）為例，說明「經卵巢垂直傳播」如何讓一個種雞場的問題放大到下游的肉雞場，並寫出控制策略。另請比較家禽霍亂與傳染性鼻炎的傳播方式和雛白痢有什麼不同。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">評分重點（共 15 分）</div>
+  <div class="table-wrap"><table class="mq-rubric"><thead><tr><th>分</th><th>得分關鍵</th></tr></thead><tbody><tr><td class="mq-num">2</td><td>病原 <em>S.</em> Pullorum 經卵巢介蛋垂直傳播為主；成雞帶菌多無症狀（卵巢炎）</td></tr><tr><td class="mq-num">3</td><td>育種金字塔：GP 原種雞 → PS 種雞 → 孵化場 → 肉雞場，上層一個帶菌種雞群，孵出的雛雞散到許多下游場；雛雞 2–3 週內死亡率近 100%</td></tr><tr><td class="mq-num">4</td><td>控制在種雞場：Salmonella-free 種雞；血清篩檢（全血或血清平板凝集初篩 → 試管凝集確認；全血法不可用於火雞與鴨）淘汰帶菌雞；蛋的消毒；生物安全</td></tr><tr><td class="mq-num">2</td><td>不建議抗生素：菌躲在巨噬細胞內、用藥後仍排菌、殺死益生菌；也不靠疫苗</td></tr><tr><td class="mq-num">2</td><td>家禽霍亂：不經卵；帶原禽的鼻腔是來源，口鼻結膜分泌物汙染飼料飲水，極少經糞便</td></tr><tr><td class="mq-num">2</td><td>傳染性鼻炎：不經蛋；慢性帶原雞為主要來源、空氣傳播，多齡混養場的新進雞 1–6 週內被傳染</td></tr></tbody></table></div><p class="quiz-explain">可補充：家禽傷寒同樣經卵；副傷寒多為蛋殼糞便汙染，但 Enteritidis 與 Arizonae 可經卵巢；MG、MS、水禽小病毒、披衣菌（火雞、雞、鴨）也會垂直。期中「禽白血病垂直 vs 遺傳傳播」是同一類考法。</p>
+  <p class="quiz-explain mq-ref">對應筆記：<a href="week24_沙門氏菌感染症.html#section-pullorum">雛白痢</a>、<a href="week24_沙門氏菌感染症.html#section-control">沙門氏菌・控制</a>、<a href="week15_家禽生產.html#section-broiler">白肉雞育種金字塔</a>、<a href="week26_家禽霍亂.html#section-trans">家禽霍亂・傳播</a>、<a href="week28_傳染性鼻炎.html#section-host">傳染性鼻炎・傳播</a></p></details>
+</div>
+<div class="quiz-item" id="q-E3"><span class="quiz-type quiz-type-saq">手寫（問答）</span> <span class="mq-pts">12 分</span> <span class="mq-tag">因果鏈</span>
+  <div class="quiz-q"><strong>E3</strong>　請用因果鏈（像 Gumboro cycle 那樣一步一步寫）說明禽間質肺病毒（aMPV）如何造成肉雞的腫頭症候群（SHS），並據此說明：(1) 為什麼講義寫「無有效治療，重點是避免二次細菌感染」；(2) 種雞為什麼要活毒＋死毒兩種疫苗。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">評分重點（共 12 分）</div>
+  <div class="table-wrap"><table class="mq-rubric"><thead><tr><th>分</th><th>得分關鍵</th></tr></thead><tbody><tr><td class="mq-num">1</td><td>空氣、接觸水平傳播，24–48 小時傳遍同場；無垂直傳播</td></tr><tr><td class="mq-num">2</td><td>感染上呼吸道（與生殖道）纖毛上皮</td></tr><tr><td class="mq-num">2</td><td>纖毛停擺、脫落 → 黏液纖毛清除受損</td></tr><tr><td class="mq-num">2</td><td><em>E. coli</em> 等細菌二次感染 → 頭、眼周、肉垂皮下黃色膠樣水腫（SHS），4–6 週齡肉雞最敏感</td></tr><tr><td class="mq-num">1</td><td>單獨感染死亡率 &lt; 2%，混合感染可達 20–25%；惡化因子：氨氣、灰塵、擁擠、通風差、MG、免疫抑制</td></tr><tr><td class="mq-num">2</td><td>(1) 病毒性、無特效藥；真正造成死亡的是細菌 → 改善通風與環境、控制共感染</td></tr><tr><td class="mq-num">2</td><td>(2) 活毒保護呼吸道、死毒保護生殖道（產蛋）；間隔至少 6 週、產蛋前完成（例 8 週活毒、18 週死毒）</td></tr></tbody></table></div><p class="quiz-explain">aMPV（空氣）→ 纖毛上皮 → 纖毛停擺 → 清除力下降 → <em>E. coli</em> 入侵 → 皮下水腫、斜頸 → 死亡率上升。沒有二次感染時 10–14 天恢復。</p>
+  <p class="quiz-explain mq-ref">對應筆記：<a href="week19_禽間質肺病毒感染症.html#section-patho">aMPV・致病機制</a>、<a href="week19_禽間質肺病毒感染症.html#section-coinf">aMPV・混合感染</a>、<a href="week19_禽間質肺病毒感染症.html#section-control">aMPV・疫苗</a></p></details>
+</div>
+<div class="quiz-item" id="q-E4"><span class="quiz-type quiz-type-saq">手寫（問答）</span> <span class="mq-pts">12 分</span> <span class="mq-tag">因果鏈</span>
+  <div class="quiz-q"><strong>E4</strong>　一個平飼肉雞場在 3 週齡發生球蟲症，一週後又出現急性死亡，剖檢空腸、迴腸有 Turkish towel 樣偽膜。請 (1) 寫出兩個病之間的因果關係；(2) 說明抗球蟲藥的「穿梭計畫」與「輪換計畫」；(3) 寫出球蟲疫苗的設計原則。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">評分重點（共 12 分）</div>
+  <div class="table-wrap"><table class="mq-rubric"><thead><tr><th>分</th><th>得分關鍵</th></tr></thead><tbody><tr><td class="mq-num">2</td><td>球蟲（Eimeria）在腸上皮內進行裂殖生殖，裂殖體破壞腸黏膜（血便）</td></tr><tr><td class="mq-num">2</td><td>黏膜損傷＋菌叢改變 → <em>C. perfringens</em>（type A α 毒素、type G NetB）大量增殖產毒 → 壞死性腸炎（急性腸毒血症）</td></tr><tr><td class="mq-num">1</td><td>其他誘因：高纖飼料、墊料潮濕、IBD、CIA 等免疫抑制</td></tr><tr><td class="mq-num">3</td><td>穿梭：同一批雞在飼養期中途換藥（小雞 nicarbazin、大雞 ionophores）；輪換：同一場依時間換藥（約 6 個月換一次）</td></tr><tr><td class="mq-num">3</td><td>疫苗：含 <em>E. tenella</em>、<em>E. acervulina</em>、<em>E. necatrix</em>、<em>E. maxima</em> 4 種（種間無交叉保護）；控制劑量活蟲或早熟株；移行抗體無效，要讓小雞自己感染產生免疫</td></tr><tr><td class="mq-num">1</td><td>NE 治療：penicillin、bacitracin 反應良好，但根本是控制球蟲</td></tr></tbody></table></div><p class="quiz-explain">同一套邏輯也適用潰瘍性腸炎（常跟隨球蟲、CIA、IBD）與念珠菌病（球蟲治療後）。</p>
+  <p class="quiz-explain mq-ref">對應筆記：<a href="week32_原蟲感染症.html#section-coccontrol">球蟲・防治</a>、<a href="week30_梭菌感染症.html#section-ne">壞死性腸炎</a></p></details>
+</div>
+<div class="quiz-item" id="q-E5"><span class="quiz-type quiz-type-saq">手寫（問答）</span> <span class="mq-pts">12 分</span> <span class="mq-tag">生活史</span>
+  <div class="quiz-q"><strong>E5</strong>　請寫出 <em>Leucocytozoon caulleryi</em> 的生活史（雞體內與病媒體內），並據此回答：(1) 為什麼台灣春末夏初到秋季流行？(2) 造成出血的是哪一期？為什麼感染後 12–14 天最嚴重？(3) 血液抹片什麼時候最容易看到配子體？(4) 預防的根本是什麼？</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">評分重點（共 12 分）</div>
+  <div class="table-wrap"><table class="mq-rubric"><thead><tr><th>分</th><th>得分關鍵</th></tr></thead><tbody><tr><td class="mq-num">1</td><td>糠蚊（<em>Culicoides</em>）叮咬，唾液腺中的孢子體（sporozoite）進入雞</td></tr><tr><td class="mq-num">2</td><td>在肝、肺、心、腦、脾、肌肉細胞內裂殖生殖</td></tr><tr><td class="mq-num">2</td><td>二代裂殖體成熟、放出裂殖子 → 組織破壞、出血（喀血、全身出血斑）</td></tr><tr><td class="mq-num">1</td><td>裂殖子進入血球發育成配子體</td></tr><tr><td class="mq-num">2</td><td>糠蚊吸血吸入配子體 → 蟲體內配子結合、孢子生殖 → 孢子體移到唾液腺 → 再叮咬他雞</td></tr><tr><td class="mq-num">1</td><td>(1) 必經吸血昆蟲，病媒活躍的季節才流行</td></tr><tr><td class="mq-num">1</td><td>(2) 二代裂殖體成熟需要時間，約在感染後 12–14 天</td></tr><tr><td class="mq-num">1</td><td>(3) 耐過後 3–5 天</td></tr><tr><td class="mq-num">1</td><td>(4) 控制病媒；無疫苗，可用合法飼料添加藥物並遵守停藥期</td></tr></tbody></table></div><p class="quiz-explain">死亡率：小雞 50–80%、中雞 10–30%、大雞 5–10%，台灣土雞極低。L. sabrazesi 多為慢性，可在紅血球內 2–3 個月、最長 9 個月以上，造成種雞與蛋雞長期貧血、產蛋頑固性下降。</p>
+  <p class="quiz-explain mq-ref">對應筆記：<a href="week32_原蟲感染症.html#section-leuco">白冠病・病原與生活史</a>、<a href="week32_原蟲感染症.html#section-leucolesion">白冠病・症狀</a>、<a href="week32_原蟲感染症.html#section-leucotx">白冠病・治療預防</a></p></details>
+</div>
+<div class="quiz-item" id="q-E6"><span class="quiz-type quiz-type-saq">手寫（問答）</span> <span class="mq-pts">10 分</span> <span class="mq-tag">傳播鏈</span>
+  <div class="quiz-q"><strong>E6</strong>　請說明黑頭病（<em>Histomonas meleagridis</em>）如何傳播（含盲腸蟲與蚯蚓的角色），並解釋：(1) 為什麼不要把火雞和雞混養；(2) 為什麼只除去蚯蚓不夠。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">評分重點（共 10 分）</div>
+  <div class="table-wrap"><table class="mq-rubric"><thead><tr><th>分</th><th>得分關鍵</th></tr></thead><tbody><tr><td class="mq-num">1</td><td>組織滴蟲在體外只活幾分鐘</td></tr><tr><td class="mq-num">2</td><td>盲腸蟲（<em>Heterakis gallinarum</em>）吃入組織滴蟲 → 移到盲腸蟲卵巢 → 進入蟲卵；蟲卵隨糞排出</td></tr><tr><td class="mq-num">1</td><td>蟲卵保護組織滴蟲不被肌胃破壞；在蟲卵或蚯蚓中可活數月到數年</td></tr><tr><td class="mq-num">1</td><td>蚯蚓吃入墊料中的蟲卵，讓蟲卵集中而傳播</td></tr><tr><td class="mq-num">1</td><td>感染後 7–11 天發病：先盲腸（增厚、乾酪栓），再到肝臟（菊花狀壞死）</td></tr><tr><td class="mq-num">2</td><td>(1) 雞常是無症狀帶原；火雞最嚴重，12 週齡以下死亡率高</td></tr><tr><td class="mq-num">1</td><td>(2) 盲腸蟲不經過蚯蚓也能完成生活史</td></tr><tr><td class="mq-num">1</td><td>控制盲腸蟲、日曬乾燥；無疫苗（主動免疫差）</td></tr></tbody></table></div><p class="quiz-explain">注意：盲腸蟲是攜帶者，不是病原（國考 108-1）。</p>
+  <p class="quiz-explain mq-ref">對應筆記：<a href="week32_原蟲感染症.html#section-bh">黑頭病・傳播</a>、<a href="week32_原蟲感染症.html#section-bhlesion">黑頭病・病變與防治</a></p></details>
+</div>
+<div class="quiz-item" id="q-E7"><span class="quiz-type quiz-type-saq">手寫（問答）</span> <span class="mq-pts">15 分</span> <span class="mq-tag">鑑別</span>
+  <div class="quiz-q"><strong>E7</strong>　請比較鴨病毒性腸炎（DVE，鴨瘟）、鴨的家禽霍亂、水禽小病毒感染症、鵝出血性腎炎腸炎（HNEG）四個病的病原、好發年齡、特徵病變、包涵體（或實驗室特徵）與防治。（可用表格作答）</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">評分重點（共 15 分）</div>
+  <div class="table-wrap"><table class="mq-rubric"><thead><tr><th>分</th><th>得分關鍵</th></tr></thead><tbody><tr><td class="mq-num">4</td><td>DVE：Anatid herpesvirus 1；所有年齡、戶外成鴨先發病；全身出血、小腸 4 個環狀帶出血、食道與泄殖腔黃色偽膜潰瘍、陰莖脫垂；嗜酸性核內包涵體；台灣禁用疫苗，靠生物安全、隔離野生水禽</td></tr><tr><td class="mq-num">4</td><td>家禽霍亂：<em>P. multocida</em>；成禽；急性出血性敗血症、心冠狀溝出血點、肝多發白色壞死點、鴨腸環狀帶出血；抹片兩端濃染；水禽用鋁膠死菌苗（台灣有 PlpE 次單位）、通常對 penicillin 敏感</td></tr><tr><td class="mq-num">4</td><td>水禽小病毒：GPV、MDPV（無封套 ssDNA）；5 週齡內幼鵝幼鴨；纖維素性壞死性腸炎（腸腔纖維性圓柱）、耐過鴨短嘴吐舌；心肌與小腸腺窩嗜鹼性核內包涵體；垂直傳播，種禽疫苗（GPV 活毒＋DPV 死毒）</td></tr><tr><td class="mq-num">3</td><td>HNEG：GHPV 多瘤病毒；4–10 週齡鵝、冬天；腎腫大蒼白、痛風、皮下水腫、血便；無包涵體、PCR；國內無疫苗</td></tr></tbody></table></div><p class="quiz-explain">最常考的混淆：「鴨病毒性腸炎」＝鴨瘟（疱疹）；「鵝病毒性腸炎」＝鵝小病毒；HNEG 血便易誤診為鵝病毒性腸炎。</p>
+  <p class="quiz-explain mq-ref">對應筆記：<a href="week21_水禽疾病一.html#section-dvesign">DVE</a>、<a href="week26_家禽霍亂.html#section-lesion">家禽霍亂・病變</a>、<a href="week22_水禽疾病二.html#section-parvosign">小病毒</a>、<a href="week22_水禽疾病二.html#section-hneg">HNEG</a></p></details>
+</div>
+<div class="quiz-item" id="q-E8"><span class="quiz-type quiz-type-saq">手寫（問答）</span> <span class="mq-pts">10 分</span> <span class="mq-tag">鑑別</span>
+  <div class="quiz-q"><strong>E8</strong>　雞的口腔、喉頭或氣管出現黃白色偽膜時，請比較禽痘白喉型、傳染性喉頭氣管炎（ILT）、維生素 A 缺乏三者如何區分（偽膜性質、組織學、病原學）。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">評分重點（共 10 分）</div>
+  <div class="table-wrap"><table class="mq-rubric"><thead><tr><th>分</th><th>得分關鍵</th></tr></thead><tbody><tr><td class="mq-num">4</td><td>禽痘白喉型：偽膜<strong>不易剝落</strong>，可塞住喉頭窒息；上皮增生、嗜酸性<strong>細胞質內</strong>包涵體（Bollinger bodies）；9–11 日齡雞胚 CAM 痘斑、PCR；常合併皮膚型痂皮；多在冬季</td></tr><tr><td class="mq-num">3</td><td>ILT：偽膜<strong>易脫落</strong>、咳出帶血黏液；嗜酸性<strong>核內</strong>包涵體；病變只在呼吸道與結膜</td></tr><tr><td class="mq-num">3</td><td>維生素 A 缺乏：無包涵體；組織為黏液腺單層柱狀上皮化生成複層扁平上皮；營養問題，查飼料</td></tr></tbody></table></div><p class="quiz-explain">可加：念珠菌病也有偽膜，但在嗉囊、口腔、食道，偽膜易剝落，組織見菌絲＋偽菌絲（PAS、GMS）。</p>
+  <p class="quiz-explain mq-ref">對應筆記：<a href="week20_禽痘.html#section-diphtheritic">禽痘・白喉型</a>、<a href="week20_禽痘.html#section-histo">禽痘・組織病理</a>、<a href="week20_禽痘.html#section-dx">禽痘・鑑別診斷</a></p></details>
+</div>
+<div class="quiz-item" id="q-E9"><span class="quiz-type quiz-type-saq">手寫（問答）</span> <span class="mq-pts">12 分</span> <span class="mq-tag">比較</span>
+  <div class="quiz-q"><strong>E9</strong>　請比較雛白痢、家禽傷寒與副傷寒：病原、運動性、宿主特異性、好發年齡、傳播、主要問題與控制方式。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">評分重點（共 12 分）</div>
+  <div class="table-wrap"><table class="mq-rubric"><thead><tr><th>分</th><th>得分關鍵</th></tr></thead><tbody><tr><td class="mq-num">2</td><td>病原：<em>S.</em> Pullorum／<em>S.</em> Gallinarum／Typhimurium、Enteritidis、Kentucky、Heidelberg 等</td></tr><tr><td class="mq-num">2</td><td>運動性：前兩者無（鞭毛失去功能）；副傷寒有周邊鞭毛</td></tr><tr><td class="mq-num">2</td><td>宿主：前兩者宿主特異（雞、火雞；鴨有抵抗力）；副傷寒宿主廣（鳥、哺乳類、爬蟲、人）</td></tr><tr><td class="mq-num">2</td><td>年齡：雛白痢 2–3 週內雛雞；家禽傷寒成禽；副傷寒症狀多在幼禽頭幾週</td></tr><tr><td class="mq-num">2</td><td>傳播：前兩者經卵巢垂直；副傷寒多為蛋殼糞便汙染（Enteritidis、Arizonae 可經卵巢）</td></tr><tr><td class="mq-num">2</td><td>問題與控制：前兩者是雞群死亡 → 種雞篩檢淘汰、不靠疫苗；副傷寒是公共衛生（屠體、蛋 → 食物中毒）→ 生物安全、清潔消毒、活菌苗（蛋雞種雞，1 日齡可飲水）；三者都不建議抗生素</td></tr></tbody></table></div><p class="quiz-explain">生化：Pullorum 葡萄糖產氣、ornithine 陽性；Gallinarum 不產氣、maltose 與 dulcitol 陽性、ornithine 陰性。家禽傷寒病變：雞冠肉垂蒼白貧血、肝腫大易碎、膽汁染色（青銅色）。</p>
+  <p class="quiz-explain mq-ref">對應筆記：<a href="week24_沙門氏菌感染症.html#section-pullorum">雛白痢</a>、<a href="week24_沙門氏菌感染症.html#section-typhoid">家禽傷寒</a>、<a href="week24_沙門氏菌感染症.html#section-paratyphoid">副傷寒</a></p></details>
+</div>
+<div class="quiz-item" id="q-E10"><span class="quiz-type quiz-type-saq">手寫（問答）</span> <span class="mq-pts">12 分</span> <span class="mq-tag">比較</span>
+  <div class="quiz-q"><strong>E10</strong>　請比較 <em>Mycoplasma gallisepticum</em>（MG）與 <em>M. synoviae</em>（MS）的主要疾病、好發、傳播、病變與台灣疫苗狀況；並說明為什麼黴漿菌用藥「只能壓、無法清除」。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">評分重點（共 12 分）</div>
+  <div class="table-wrap"><table class="mq-rubric"><thead><tr><th>分</th><th>得分關鍵</th></tr></thead><tbody><tr><td class="mq-num">2</td><td>MG：雞慢性呼吸器病（CRD），合併 <em>E. coli</em> → CCRD；火雞傳染性鼻竇炎；火雞比雞重</td></tr><tr><td class="mq-num">2</td><td>MS：傳染性滑膜炎（跗關節、足墊，灰黃色黏稠分泌物、不化膿）；常為亞臨床上呼吸道感染，合併 ND、IB 造成氣囊炎；蛋殼尖端異常</td></tr><tr><td class="mq-num">2</td><td>好發：MG 肉雞 4 週齡後、冬天，潛伏期 6–21 天；MS 雞 4–16 週、火雞 10–24 週急性，比 MG 傳得快（常 100%）</td></tr><tr><td class="mq-num">2</td><td>傳播：兩者都水平＋介卵；MS 介卵在感染後 4–6 週最高；康復雞仍帶菌</td></tr><tr><td class="mq-num">2</td><td>疫苗：MG 有死菌、活菌 F（點眼點鼻噴霧，毒力最強）、6/85（噴霧）、TS-11；MS 台灣無核准（MS-H 未批准）</td></tr><tr><td class="mq-num">2</td><td>用藥：無細胞壁 → 作用在細胞壁的藥無效；tiamulin、tylosin、tilmicosin 可降低感染與介蛋傳播，但無法清除、停藥常復發、有交叉抗藥 → 根本是無黴漿菌種禽、all in all out</td></tr></tbody></table></div><p class="quiz-explain">診斷：黴漿菌培養基 37 °C 3–5 天煎蛋樣菌落；7 日齡雞胚卵黃囊；SPA（56 °C 30 分鐘處理血清）、HI、ELISA；種雞每 2 週、火雞每 3 週血清檢查。</p>
+  <p class="quiz-explain mq-ref">對應筆記：<a href="week31_黴漿菌症.html#section-mg">MG</a>、<a href="week31_黴漿菌症.html#section-mgcontrol">MG・防治</a>、<a href="week31_黴漿菌症.html#section-ms">MS</a></p></details>
+</div>
+<div class="quiz-item" id="q-E11"><span class="quiz-type quiz-type-saq">手寫（問答）</span> <span class="mq-pts">10 分</span> <span class="mq-tag">防治措施</span>
+  <div class="quiz-q"><strong>E11</strong>　講義寫大腸桿菌症「不建議用抗生素」。請說明原因，並列出至少 5 項可以降低大腸桿菌症的管理措施（含種蛋、飲水、呼吸道、疫苗）。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">評分重點（共 10 分）</div>
+  <div class="table-wrap"><table class="mq-rubric"><thead><tr><th>分</th><th>得分關鍵</th></tr></thead><tbody><tr><td class="mq-num">2</td><td>抗藥性廣泛（尤其 tetracyclines）</td></tr><tr><td class="mq-num">2</td><td>宿主易感性比細菌毒力重要：屏障破壞、免疫抑制、過量暴露、緊迫 → 要從誘因下手</td></tr><tr><td class="mq-num">2</td><td>種蛋：勤收蛋、勤換墊料、丟棄破裂或汙染蛋、蛋產下 2 小時內燻蒸（臍炎／卵黃囊感染的最大來源是種蛋糞便汙染）</td></tr><tr><td class="mq-num">1</td><td>飲水加氯、密閉乳頭飲水</td></tr><tr><td class="mq-num">2</td><td>呼吸道：無黴漿菌雞群、減少呼吸道病毒、通風減氨、減少灰塵與緊迫；噴霧疫苗霧粒不要太細（5 µ 會進氣囊）</td></tr><tr><td class="mq-num">1</td><td>疫苗：不活化 O2:K1、O78:K80 打種雞給移行抗體（同源血清群）；活菌苗 BT-7（&gt; 14 日齡）</td></tr></tbody></table></div>
+  <p class="quiz-explain mq-ref">對應筆記：<a href="week29_大腸桿菌症.html#section-host">大腸桿菌・宿主</a>、<a href="week29_大腸桿菌症.html#section-control">大腸桿菌・防治</a></p></details>
+</div>
+<div class="quiz-item" id="q-E12"><span class="quiz-type quiz-type-saq">手寫（問答）</span> <span class="mq-pts">12 分</span> <span class="mq-tag">抗體判讀計算</span>
+  <div class="quiz-q"><strong>E12</strong>　某肉雞場沒有接種 IBD 疫苗。5 週齡各抽 10 隻測 IBD ELISA：1 樓 10 隻中 8 隻為 1，另 2 隻為 707、671（平均 139、SD 290）；2 樓多數在 553–2246（平均 1087、SD 798）。兩層樓都沒有 IBD 的症狀與病變。(1) 算出兩層的 CV 與免疫指數 VI（VI ＝ Mean ／ CV）。(2) 判讀兩層樓有沒有 IBDV 感染，並說明為什麼這個抗體可以拿來診斷。(3) 有人說「CV 大就是強毒感染」，請評論。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">評分重點（共 12 分）</div>
+  <div class="table-wrap"><table class="mq-rubric"><thead><tr><th>分</th><th>得分關鍵</th></tr></thead><tbody><tr><td class="mq-num">2</td><td>1F：CV ＝ 290 ／ 139 ≈ 209%；VI ＝ 139 ／ 2.09 ≈ 66</td></tr><tr><td class="mq-num">2</td><td>2F：CV ＝ 798 ／ 1087 ≈ 73%；VI ＝ 1087 ／ 0.73 ≈ 1481–1489</td></tr><tr><td class="mq-num">2</td><td>2F 明顯有 IBDV 感染；1F 以族群判讀為陰性，那 2 隻低抗體可能是非特異性反應</td></tr><tr><td class="mq-num">3</td><td>可以診斷的理由：母源抗體 3 週齡已歸零（排除母源）＋沒打疫苗（排除疫苗）→ 剩下的來源只有野外感染；判讀要以族群為單位</td></tr><tr><td class="mq-num">3</td><td>CV 爭議：CV ＝ SD ／ mean；強毒傳播力強、全群都高，SD 小、mean 大，CV 反而更小；CV 大比較像反應不一致（接種不均、免疫不良或感染剛開始擴散）</td></tr></tbody></table></div><p class="quiz-explain">講義 p.31 的數字：1F 平均 139、SD 290、CV 209%、VI 66；2F 平均 1087、SD 798、CV 73%、VI 1481。</p>
+  <p class="quiz-explain mq-ref">對應筆記：<a href="week18_雞血清抗體力價判讀.html#section-dx">抗體能不能診斷</a>、<a href="week18_雞血清抗體力價判讀.html#section-stats">CV 的計算與爭議</a>、<a href="week18_雞血清抗體力價判讀.html#section-standard">VI</a></p></details>
+</div>
+<div class="quiz-item" id="q-E13"><span class="quiz-type quiz-type-saq">手寫（問答）</span> <span class="mq-pts">12 分</span> <span class="mq-tag">比較</span>
+  <div class="quiz-q"><strong>E13</strong>　梭菌四病（潰瘍性腸炎、壞死性腸炎、肉毒中毒、壞疽性皮膚炎）的共同病原特性是什麼？請比較四者的病原、好發、主要病變，並說明為什麼講義說「控制重點是管理誘發因素，而不是消滅細菌」。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">評分重點（共 12 分）</div>
+  <div class="table-wrap"><table class="mq-rubric"><thead><tr><th>分</th><th>得分關鍵</th></tr></thead><tbody><tr><td class="mq-num">1</td><td>共同點：革蘭氏陽性、產芽孢、厭氧桿菌</td></tr><tr><td class="mq-num">2</td><td>UE：<em>C. colinum</em>；鵪鶉最敏感（數天內 100%）、雞 4–12 週；十二指腸深潰瘍可穿孔、肝淺黃壞死斑、脾腫大</td></tr><tr><td class="mq-num">2</td><td>NE：<em>C. perfringens</em> A、C、G；2–5 週白肉雞、7–12 週火雞；空迴腸充氣易碎、Turkish towel</td></tr><tr><td class="mq-num">2</td><td>肉毒：<em>C. botulinum</em> 外毒素（家禽多 C 型）；溫暖月份、腐屍－蛆循環、水禽；腳 → 翅 → 頸 → 眼瞼弛緩性麻痺；無病變，驗血清毒素</td></tr><tr><td class="mq-num">2</td><td>GD：<em>C. septicum</em>、<em>C. perfringens</em> A、<em>S. aureus</em>；胸腹翅腿皮膚與皮下暗沉潮濕壞死、急性死亡</td></tr><tr><td class="mq-num">3</td><td>芽孢讓環境汙染幾乎永久；而且「細菌存在不代表發病」，要有誘因：球蟲（NE、UE）、免疫抑制（IBD、CIA、MD → GD、UE）、緊迫、高纖飼料、墊料、腐屍 → 所以要控制誘因</td></tr></tbody></table></div>
+  <p class="quiz-explain mq-ref">對應筆記：<a href="week30_梭菌感染症.html#section-ue">UE</a>、<a href="week30_梭菌感染症.html#section-ne">NE</a>、<a href="week30_梭菌感染症.html#section-bot">肉毒</a>、<a href="week30_梭菌感染症.html#section-gd">GD</a></p></details>
+</div>
+<div class="quiz-item" id="q-E14"><span class="quiz-type quiz-type-saq">手寫（問答）</span> <span class="mq-pts">10 分</span> <span class="mq-tag">總論應用</span>
+  <div class="quiz-q"><strong>E14</strong>　請說明雞母源抗體的來源與消長，什麼是「保護缺口」，以及母源抗體如何影響疫苗接種時機（以 IBD 為例）。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">評分重點（共 10 分）</div>
+  <div class="table-wrap"><table class="mq-rubric"><thead><tr><th>分</th><th>得分關鍵</th></tr></thead><tbody><tr><td class="mq-num">2</td><td>來源：IgY 在卵黃（胚胎第 7 天開始吸收，孵出前 3 天到孵出後 2 天最多）；IgM、IgA 在蛋白 → 羊水 → 腸道</td></tr><tr><td class="mq-num">2</td><td>消長：半衰期約 4 天，3–4 週齡幾乎歸零</td></tr><tr><td class="mq-num">2</td><td>保護缺口：母源抗體降到保護水準以下、主動免疫還沒上來的期間，雛雞最容易被感染</td></tr><tr><td class="mq-num">2</td><td>太早打活毒會被母源抗體中和；受干擾程度 IBD > ND > IB > ILT，所以 IBD 要估母源抗體下降時間再打（肉雞 IBD 約 12 日齡飲水）</td></tr><tr><td class="mq-num">2</td><td>vvIBD 或變異株在母源抗體仍高時就能突破；IBD 早期感染會抑制免疫系統，使其他疫苗失效</td></tr></tbody></table></div><p class="quiz-explain">第 18 份講義的應用：1 週齡雛雞的抗體全是母源抗體，不能用來診斷。</p>
+  <p class="quiz-explain mq-ref">對應筆記：<a href="week16_禽類免疫系統.html#section-maternal">母源抗體</a>、<a href="week17_疫苗與疫苗接種.html#section-maternal">母源抗體干擾</a></p></details>
+</div>
+      <footer class="note-footer">題目為整理者依本學期講義與本站筆記自編的模擬題，不是考古題；考試範圍與答案以老師上課為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-case">
+      <div class="section-head"><div class="section-num">10</div><h2>病例整合題</h2></div>
+      <p class="section-desc">6 個場的情境，連續問診斷、鑑別、採樣、防治、疫苗，共 24 小題。</p>
+<div class="toolbar mq-toolbar"><button type="button" onclick="mqToggle(this.closest('.section'),true)">本節全部顯示答案</button><button type="button" onclick="mqToggle(this.closest('.section'),false)">本節全部收起</button></div><h3 id="q-C1">C1　鴨場：小鴨斜頸（20 分）</h3>
+<div class="mq-scene"><div class="mq-scene__label">情境</div><p>某北京鴨肉鴨場，2 週齡雛鴨開始精神沉鬱、眼鼻分泌物、綠色下痢，部分鴨斜頸、頭頸震顫、共濟失調，發病後 1–2 天死亡，每天死亡約 5%。腳底有擦傷。上一批也發生過類似狀況，當時用了上一位獸醫留下的疫苗（1、2、5 型）。</p></div>
+<div class="quiz-item" id="q-C1-1"><span class="quiz-type quiz-type-vignette">病例</span> <span class="mq-pts">5 分</span>
+  <div class="quiz-q"><strong>C1-1</strong>　最可能的診斷與病原？寫出兩個你會想到的鑑別診斷。</div>
+  <details class="quiz-reveal"><summary></summary><p class="quiz-explain">傳染性漿膜炎（新鴨病、雷氏桿菌症），<em>Riemerella anatipestifer</em>。鑑別：鴨的家禽霍亂（成禽為主、出血性敗血症、兩端濃染）；鴨病毒性肝炎（6 週齡內、角弓反張、肝出血、病程短）；大腸桿菌敗血症（也有纖維素性漿膜炎）。</p></details>
+</div>
+<div class="quiz-item" id="q-C1-2"><span class="quiz-type quiz-type-vignette">病例</span> <span class="mq-pts">4 分</span>
+  <div class="quiz-q"><strong>C1-2</strong>　剖檢預期看到什麼？</div>
+  <details class="quiz-reveal"><summary></summary><p class="quiz-explain">心外膜、肝包膜、氣囊的纖維素性漿膜炎（多發性漿膜炎）、脾腫大；腦膜充血；慢性可見下背部壞死性皮膚炎。</p></details>
+</div>
+<div class="quiz-item" id="q-C1-3"><span class="quiz-type quiz-type-vignette">病例</span> <span class="mq-pts">5 分</span>
+  <div class="quiz-q"><strong>C1-3</strong>　實驗室怎麼確診？寫出培養條件與兩項鑑定方法。</div>
+  <details class="quiz-reveal"><summary></summary><p class="quiz-explain">血液瓊脂加 gentamicin（RA 天然抗性，抑制雜菌）、37 °C、10% CO2；MacConkey 不長；oxidase、catalase 陽性、不發酵醣類、明膠液化陽性；PCR（16S rRNA，645 bp）；凝集試驗分血清型。固體培養基只能存活 3–4 天，要盡快繼代。</p></details>
+</div>
+<div class="quiz-item" id="q-C1-4"><span class="quiz-type quiz-type-vignette">病例</span> <span class="mq-pts">6 分</span>
+  <div class="quiz-q"><strong>C1-4</strong>　為什麼上一批打了疫苗還是發病？接下來怎麼控制？</div>
+  <details class="quiz-reveal"><summary></summary><p class="quiz-explain">21 型幾乎無交叉保護；台灣常見 1、2、6、10 型，疫苗只有 1、2、5 → 6、10 型不在內。控制：分離後做血清型與藥敏（紙錠擴散法）選藥；生物安全、減少緊迫、改善墊料避免腳底傷口（入侵門戶）；種鴨接種提供移行抗體 2–3 週、1 日齡噴霧或飲水活菌苗。</p></details>
+</div>
+<p class="quiz-explain mq-ref">對應筆記：<a href="week27_傳染性漿膜炎.html#section-sign">RA・症狀病變</a>、<a href="week27_傳染性漿膜炎.html#section-dx">RA・診斷</a>、<a href="week27_傳染性漿膜炎.html#section-control">RA・防治</a></p>
+<h3 id="q-C2">C2　蛋雞場：臉腫流鼻涕（20 分）</h3>
+<div class="mq-scene"><div class="mq-scene__label">情境</div><p>10 月，一個多齡混養的有色蛋雞場，產蛋母雞突然大量流鼻涕、臉部紅腫、肉垂水腫、結膜炎，幾天內傳遍整棟，產蛋率下降約 20%，但死亡很少。場主上個月從市場買了一批來源不明的中雞直接放進場內。</p></div>
+<div class="quiz-item" id="q-C2-1"><span class="quiz-type quiz-type-vignette">病例</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>C2-1</strong>　最可能的診斷與病原？</div>
+  <details class="quiz-reveal"><summary></summary><p class="quiz-explain">傳染性鼻炎（infectious coryza, IC），<em>Avibacterium paragallinarum</em>（舊名 <em>Haemophilus paragallinarum</em>）。</p></details>
+</div>
+<div class="quiz-item" id="q-C2-2"><span class="quiz-type quiz-type-vignette">病例</span> <span class="mq-pts">6 分</span>
+  <div class="quiz-q"><strong>C2-2</strong>　寫出 4 個要鑑別的「臉腫」疾病，各一句區分點。</div>
+  <details class="quiz-reveal"><summary></summary><p class="quiz-explain">① 腫頭症候群（aMPV＋<em>E. coli</em>）：肉雞 4–6 週、皮下黃色膠樣水腫；② 慢性家禽霍亂：肉垂腫大、關節腫、斜頸，抹片兩端濃染；③ MG（CRD）：慢性、囉音、乾酪樣氣囊炎、潛伏期 6–21 天；④ 白喉型禽痘：口腔喉頭偽膜不易剝落、細胞質內包涵體；（另有 ORT）。</p></details>
+</div>
+<div class="quiz-item" id="q-C2-3"><span class="quiz-type quiz-type-vignette">病例</span> <span class="mq-pts">5 分</span>
+  <div class="quiz-q"><strong>C2-3</strong>　採樣與培養怎麼做？會看到什麼？</div>
+  <details class="quiz-reveal"><summary></summary><p class="quiz-explain">用棉棒深入眼窩下竇採樣（表面鼻涕雜菌多）；塗血液瓊脂，與葡萄球菌交叉劃線，放燭罐 37 °C → 衛星現象（需要 NAD／V 因子）；Page 血清型（台灣 C 型）。</p></details>
+</div>
+<div class="quiz-item" id="q-C2-4"><span class="quiz-type quiz-type-vignette">病例</span> <span class="mq-pts">6 分</span>
+  <div class="quiz-q"><strong>C2-4</strong>　這次爆發的來源？寫出防治措施（含疫苗與用藥）。</div>
+  <details class="quiz-reveal"><summary></summary><p class="quiz-explain">來源：買進的帶原雞（慢性帶原雞是主要來源；本病不經蛋）；多齡混養讓新進雞 1–6 週內被傳染。防治：不買來源不明雞、不混養；清空後徹底清潔消毒、空欄 2–3 週；不活化疫苗（鋁膠或油劑，10⁸ CFU/mL，只保護同血清型），10–20 週齡兩次、間隔 4 週，SC 或 IM；抗生素常用 erythromycin、oxytetracycline，依藥敏（講義未寫途徑）。</p></details>
+</div>
+<p class="quiz-explain mq-ref">對應筆記：<a href="week28_傳染性鼻炎.html#section-sign">傳染性鼻炎・症狀</a>、<a href="week28_傳染性鼻炎.html#section-dx">傳染性鼻炎・診斷</a>、<a href="week28_傳染性鼻炎.html#section-control">傳染性鼻炎・防治</a></p>
+<h3 id="q-C3">C3　肉雞場：先血便、後猝死（20 分）</h3>
+<div class="mq-scene"><div class="mq-scene__label">情境</div><p>白肉雞平飼場，連續下雨後墊料潮濕。3 週齡開始有雞排鮮血便、雞冠蒼白、羽毛鬆亂。一週後（4 週齡）突然死亡增加，死雞腸管充氣、易碎，內有棕色惡臭液體。這批雞 2 週齡時曾發生 IBD。</p></div>
+<div class="quiz-item" id="q-C3-1"><span class="quiz-type quiz-type-vignette">病例</span> <span class="mq-pts">4 分</span>
+  <div class="quiz-q"><strong>C3-1</strong>　第一階段（血便）最可能的病原？剖檢最可能看到什麼？</div>
+  <details class="quiz-reveal"><summary></summary><p class="quiz-explain"><em>Eimeria tenella</em>（台灣最常見、致病性最強）：雙側盲腸腫大、出血、充滿血塊。</p></details>
+</div>
+<div class="quiz-item" id="q-C3-2"><span class="quiz-type quiz-type-vignette">病例</span> <span class="mq-pts">4 分</span>
+  <div class="quiz-q"><strong>C3-2</strong>　若要現場確認，怎麼採樣、會看到什麼？</div>
+  <details class="quiz-reveal"><summary></summary><p class="quiz-explain">刮盲腸黏膜或取糞便鏡檢（直接法或浮游法，浮游法檢出率較高）；血便初期先看到裂殖體（內含逗號形裂殖子），卵囊約一週後才出現；可用 PCR（ITS1）分種。</p></details>
+</div>
+<div class="quiz-item" id="q-C3-3"><span class="quiz-type quiz-type-vignette">病例</span> <span class="mq-pts">5 分</span>
+  <div class="quiz-q"><strong>C3-3</strong>　第二階段的診斷？和第一階段有什麼關係？</div>
+  <details class="quiz-reveal"><summary></summary><p class="quiz-explain">壞死性腸炎（<em>C. perfringens</em>）：空腸、迴腸充氣易碎、棕色臭液、黏附性偽膜（Turkish towel）。球蟲破壞腸黏膜、菌叢改變，讓 <em>C. perfringens</em> 增殖產毒；IBD 免疫抑制、墊料潮濕都是共同誘因。</p></details>
+</div>
+<div class="quiz-item" id="q-C3-4"><span class="quiz-type quiz-type-vignette">病例</span> <span class="mq-pts">7 分</span>
+  <div class="quiz-q"><strong>C3-4</strong>　處置與之後的預防？</div>
+  <details class="quiz-reveal"><summary></summary><p class="quiz-explain">NE：penicillin、bacitracin 反應良好（講義未寫途徑），但更重要的是控制球蟲；改善墊料濕度與通風。球蟲：飼料添加抗球蟲藥，同批換藥（穿梭，例如小雞 nicarbazin、大雞 ionophores）或同場 6 個月換藥（輪換），避免抗藥；或用含 4 種（<em>tenella</em>、<em>acervulina</em>、<em>necatrix</em>、<em>maxima</em>）的活蟲或早熟株疫苗（拌料）。IBD：檢討 IBD 疫苗時機（母源抗體干擾最大）。</p></details>
+</div>
+<p class="quiz-explain mq-ref">對應筆記：<a href="week32_原蟲感染症.html#section-cocdx">球蟲・診斷</a>、<a href="week32_原蟲感染症.html#section-coccontrol">球蟲・防治</a>、<a href="week30_梭菌感染症.html#section-ne">壞死性腸炎</a></p>
+<h3 id="q-C4">C4　孵化場與種雞場：雛雞白色下痢（20 分）</h3>
+<div class="mq-scene"><div class="mq-scene__label">情境</div><p>某肉雞場同一週進了來自 A 種雞場的雛雞。5 日齡起雛雞聚集在保溫燈下、排白色糊狀下痢（泄殖腔周圍黏著白色物），部分跛行，2–3 週內死亡率極高。剖檢卵黃吸收不良，肝、心、肺有白色壞死點與灰白結節。同時，另外兩個向 A 場進雛的肉雞場也發生一樣的問題。</p></div>
+<div class="quiz-item" id="q-C4-1"><span class="quiz-type quiz-type-vignette">病例</span> <span class="mq-pts">5 分</span>
+  <div class="quiz-q"><strong>C4-1</strong>　最可能的診斷與病原？為什麼三個場同時發病？</div>
+  <details class="quiz-reveal"><summary></summary><p class="quiz-explain">雛白痢（pullorum disease），<em>Salmonella</em> Pullorum。經卵巢垂直傳播：A 種雞場有帶菌母雞，蛋裡就帶菌，孵出的雛雞散到所有下游場（育種金字塔的放大效應）。</p></details>
+</div>
+<div class="quiz-item" id="q-C4-2"><span class="quiz-type quiz-type-vignette">病例</span> <span class="mq-pts">4 分</span>
+  <div class="quiz-q"><strong>C4-2</strong>　臍炎、卵黃囊吸收不良也常見於哪一個細菌病？怎麼在實驗室區分？</div>
+  <details class="quiz-reveal"><summary></summary><p class="quiz-explain">大腸桿菌症（種蛋糞便汙染、蛋殼穿透）。沙門氏菌在 MacConkey 為無色菌落、XLD；<em>E. coli</em> 在 MacConkey 粉紅、EMB 暗綠金屬光澤、indole 陽性、有運動性；<em>S.</em> Pullorum 無運動性。</p></details>
+</div>
+<div class="quiz-item" id="q-C4-3"><span class="quiz-type quiz-type-vignette">病例</span> <span class="mq-pts">6 分</span>
+  <div class="quiz-q"><strong>C4-3</strong>　要怎麼處理 A 種雞場？寫出篩檢流程。</div>
+  <details class="quiz-reveal"><summary></summary><p class="quiz-explain">血清篩檢全部種雞：現場全血凝集或血清平板凝集初篩（全血法不可用於火雞與鴨）→ 陽性用試管凝集確認（37 °C 過夜，顆粒沉積＋上清透明為陽性）→ 淘汰帶菌雞；Salmonella-free 種雞、蛋的消毒、孵化場衛生、生物安全。</p></details>
+</div>
+<div class="quiz-item" id="q-C4-4"><span class="quiz-type quiz-type-vignette">病例</span> <span class="mq-pts">5 分</span>
+  <div class="quiz-q"><strong>C4-4</strong>　肉雞場可以用抗生素「治好」嗎？說明理由。</div>
+  <details class="quiz-reveal"><summary></summary><p class="quiz-explain">不建議：菌在巨噬細胞內存活、用藥後仍持續排菌、殺死益生菌；而且雛白痢不靠疫苗，控制要回到種雞場篩檢淘汰。</p></details>
+</div>
+<p class="quiz-explain mq-ref">對應筆記：<a href="week24_沙門氏菌感染症.html#section-pullorum">雛白痢</a>、<a href="week24_沙門氏菌感染症.html#section-dx">沙門氏菌・診斷</a>、<a href="week24_沙門氏菌感染症.html#section-control">沙門氏菌・控制</a>、<a href="week15_家禽生產.html#section-broiler">育種金字塔</a></p>
+<h3 id="q-C5">C5　土雞與白肉雞混合場：夏天喀血（16 分）</h3>
+<div class="mq-scene"><div class="mq-scene__label">情境</div><p>台灣南部 7 月，一個同時養白肉雞與土雞的場，3 週齡白肉雞突然喀血、呼吸困難暴斃，倒提時口流淡綠色涎水，雞冠蒼白，排綠色稀糞；同場的土雞幾乎沒事。剖檢皮下、肌肉、腎、肺有出血斑，肝臟散發出血斑與白點。</p></div>
+<div class="quiz-item" id="q-C5-1"><span class="quiz-type quiz-type-vignette">病例</span> <span class="mq-pts">4 分</span>
+  <div class="quiz-q"><strong>C5-1</strong>　最可能的診斷與病原？為什麼土雞幾乎沒事？</div>
+  <details class="quiz-reveal"><summary></summary><p class="quiz-explain">住血原蟲白冠病（leucocytozoonosis），<em>Leucocytozoon caulleryi</em>。台灣土種雞抵抗力較強（死亡率極低）；小雞最嚴重（50–80%）。</p></details>
+</div>
+<div class="quiz-item" id="q-C5-2"><span class="quiz-type quiz-type-vignette">病例</span> <span class="mq-pts">4 分</span>
+  <div class="quiz-q"><strong>C5-2</strong>　「綠色便」還會出現在哪些期末範圍的病？這個病和它們怎麼區分？</div>
+  <details class="quiz-reveal"><summary></summary><p class="quiz-explain">家禽霍亂（白色水便後綠色黏液便）、傳染性漿膜炎（鴨）、坦布蘇（產蛋鴨）。白冠病：夏天、雞、喀血、貧血、血液抹片配子體；家禽霍亂：成雞產蛋群、雞冠肉垂發紺、抹片兩端濃染桿菌。</p></details>
+</div>
+<div class="quiz-item" id="q-C5-3"><span class="quiz-type quiz-type-vignette">病例</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>C5-3</strong>　怎麼確診？</div>
+  <details class="quiz-reveal"><summary></summary><p class="quiz-explain">末梢血液抹片找配子體（紡錘形或圓形，耐過後 3–5 天最容易）；組織切片見大型裂殖體（megaloschizont）。</p></details>
+</div>
+<div class="quiz-item" id="q-C5-4"><span class="quiz-type quiz-type-vignette">病例</span> <span class="mq-pts">5 分</span>
+  <div class="quiz-q"><strong>C5-4</strong>　治療與預防？</div>
+  <details class="quiz-reveal"><summary></summary><p class="quiz-explain">無疫苗。控制病媒（糠蚊、蚋）是根本。飼料添加（PO）：pyrimethamine 1 ppm（需獸醫師處方、蛋不可食）、sulfadimethoxine 10 ppm、clopidol 125 ppm（停藥 5 天）；預防用 Amprolium 100＋Ethopabate 5＋Sulphaquinoxaline 60 ppm（停藥 10 天）。白肉雞上市前要算好停藥期。</p></details>
+</div>
+<p class="quiz-explain mq-ref">對應筆記：<a href="week32_原蟲感染症.html#section-leucolesion">白冠病・症狀</a>、<a href="week32_原蟲感染症.html#section-leucotx">白冠病・治療</a></p>
+<h3 id="q-C6">C6　鴿舍與運輸後的火雞（12 分）</h3>
+<div class="mq-scene"><div class="mq-scene__label">情境</div><p>一批火雞運輸到新場後一週，出現發燒、下痢、結膜炎與呼吸症狀，產蛋下降；剖檢見纖維素性胸膜炎、心包炎、肝脾腫大。照顧火雞的工作人員也發燒、乾咳、頭痛。場內常有野鴿出入。</p></div>
+<div class="quiz-item" id="q-C6-1"><span class="quiz-type quiz-type-vignette">病例</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>C6-1</strong>　最可能的診斷與病原？為什麼是運輸後發病？</div>
+  <details class="quiz-reveal"><summary></summary><p class="quiz-explain">家禽披衣菌症（avian chlamydiosis，鸚鵡熱），<em>Chlamydia psittaci</em>（火雞常見基因型 D）。大多數禽為不顯性感染，運輸等緊迫誘發發病與大量排菌。</p></details>
+</div>
+<div class="quiz-item" id="q-C6-2"><span class="quiz-type quiz-type-vignette">病例</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>C6-2</strong>　工作人員最可能怎麼被感染？還有哪一個期末範圍的家禽病是人畜共通？</div>
+  <details class="quiz-reveal"><summary></summary><p class="quiz-explain">吸入病原或接觸病禽（糞便、眼鼻分泌物）；野鴿是最常感染的鳥（台灣鴿抗體陽性率 43.4%）。另一個人畜共通：家禽結核病（副傷寒則是食物中毒的公共衛生問題）。</p></details>
+</div>
+<div class="quiz-item" id="q-C6-3"><span class="quiz-type quiz-type-vignette">病例</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>C6-3</strong>　怎麼分離病原？為什麼一般培養基不行？</div>
+  <details class="quiz-reveal"><summary></summary><p class="quiz-explain">絕對細胞內寄生：用雞胚、小白鼠或細胞培養，可能要盲目繼代；塗片特異性差，可用 PCR。</p></details>
+</div>
+<div class="quiz-item" id="q-C6-4"><span class="quiz-type quiz-type-vignette">病例</span> <span class="mq-pts">3 分</span>
+  <div class="quiz-q"><strong>C6-4</strong>　怎麼防治？</div>
+  <details class="quiz-reveal"><summary></summary><p class="quiz-explain">無疫苗；避免野鳥與齧齒類進入、檢疫；飼料添加四環素預防，運輸前後添加 0.5% 氯四環素 45 天；紫外線 3 分鐘可殺滅，但糞便墊料中可存活 30 天，要清除墊料並消毒。</p></details>
+</div>
+<p class="quiz-explain mq-ref">對應筆記：<a href="week33_禽披衣菌病.html#section-host">披衣菌・宿主</a>、<a href="week33_禽披衣菌病.html#section-trans">披衣菌・傳播</a>、<a href="week33_禽披衣菌病.html#section-dxctrl">披衣菌・診斷與防治</a></p>
+      <footer class="note-footer">題目為整理者依本學期講義與本站筆記自編的模擬題，不是考古題；考試範圍與答案以老師上課為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-map">
+      <div class="section-head"><div class="section-num">11</div><h2>題號與筆記對照</h2></div>
+      
+<h3>每份講義出現在哪些題</h3>
+<p>想針對某一份講義練習，從這張表挑題；答錯的題點講義名稱回筆記複習。</p>
+<div class="table-wrap"><table><thead><tr><th>講義</th><th>題數</th><th>題號</th></tr></thead><tbody><tr><td><a href="week13_黴菌感染症.html">第 13 份・黴菌感染症</a></td><td class="mq-num">8</td><td><a href="#q-V3">V3</a>、<a href="#q-V12">V12</a>、<a href="#q-V13">V13</a>、<a href="#q-B11">B11</a>、<a href="#q-M12">M12</a>、<a href="#q-F11">F11</a>、<a href="#q-F12">F12</a>、<a href="#q-E8">E8</a></td></tr><tr><td><a href="week14_非傳染性疾病.html">第 14 份・非傳染性疾病</a></td><td class="mq-num">10</td><td><a href="#q-V13">V13</a>、<a href="#q-V14">V14</a>、<a href="#q-V15">V15</a>、<a href="#q-V16">V16</a>、<a href="#q-V17">V17</a>、<a href="#q-M6">M6</a>、<a href="#q-M7">M7</a>、<a href="#q-M9">M9</a>、<a href="#q-F18">F18</a>、<a href="#q-L19">L19</a></td></tr><tr><td><a href="week15_家禽生產.html">第 15 份・家禽生產</a></td><td class="mq-num">5</td><td><a href="#q-G12">G12</a>、<a href="#q-G13">G13</a>、<a href="#q-L20">L20</a>、<a href="#q-E2">E2</a>、<a href="#q-C4">C4</a></td></tr><tr><td><a href="week16_禽類免疫系統.html">第 16 份・禽類免疫系統</a></td><td class="mq-num">5</td><td><a href="#q-G1">G1</a>、<a href="#q-G2">G2</a>、<a href="#q-M7">M7</a>、<a href="#q-L1">L1</a>、<a href="#q-E14">E14</a></td></tr><tr><td><a href="week17_疫苗與疫苗接種.html">第 17 份・疫苗與疫苗接種</a></td><td class="mq-num">13</td><td><a href="#q-G3">G3</a>、<a href="#q-G4">G4</a>、<a href="#q-G5">G5</a>、<a href="#q-G6">G6</a>、<a href="#q-G7">G7</a>、<a href="#q-G13">G13</a>、<a href="#q-V14">V14</a>、<a href="#q-M7">M7</a>、<a href="#q-L2">L2</a>、<a href="#q-L3">L3</a>、<a href="#q-E11">E11</a>、<a href="#q-E14">E14</a>、<a href="#q-C3">C3</a></td></tr><tr><td><a href="week18_雞血清抗體力價判讀.html">第 18 份・雞血清抗體力價判讀</a></td><td class="mq-num">8</td><td><a href="#q-G2">G2</a>、<a href="#q-G9">G9</a>、<a href="#q-G10">G10</a>、<a href="#q-G11">G11</a>、<a href="#q-V14">V14</a>、<a href="#q-L4">L4</a>、<a href="#q-E12">E12</a>、<a href="#q-E14">E14</a></td></tr><tr><td><a href="week19_禽間質肺病毒感染症.html">第 19 份・禽間質肺病毒感染症</a></td><td class="mq-num">11</td><td><a href="#q-G8">G8</a>、<a href="#q-G11">G11</a>、<a href="#q-V1">V1</a>、<a href="#q-V2">V2</a>、<a href="#q-V5">V5</a>、<a href="#q-M9">M9</a>、<a href="#q-F17">F17</a>、<a href="#q-L5">L5</a>、<a href="#q-E1">E1</a>、<a href="#q-E3">E3</a>、<a href="#q-C2">C2</a></td></tr><tr><td><a href="week20_禽痘.html">第 20 份・禽痘</a></td><td class="mq-num">13</td><td><a href="#q-G7">G7</a>、<a href="#q-G8">G8</a>、<a href="#q-G11">G11</a>、<a href="#q-V3">V3</a>、<a href="#q-V4">V4</a>、<a href="#q-V5">V5</a>、<a href="#q-V8">V8</a>、<a href="#q-M8">M8</a>、<a href="#q-F5">F5</a>、<a href="#q-F6">F6</a>、<a href="#q-L6">L6</a>、<a href="#q-E8">E8</a>、<a href="#q-C2">C2</a></td></tr><tr><td><a href="week21_水禽疾病一.html">第 21 份・水禽疾病一</a></td><td class="mq-num">12</td><td><a href="#q-V6">V6</a>、<a href="#q-V7">V7</a>、<a href="#q-V8">V8</a>、<a href="#q-M1">M1</a>、<a href="#q-M4">M4</a>、<a href="#q-M6">M6</a>、<a href="#q-M8">M8</a>、<a href="#q-F7">F7</a>、<a href="#q-F8">F8</a>、<a href="#q-L7">L7</a>、<a href="#q-E7">E7</a>、<a href="#q-C1">C1</a></td></tr><tr><td><a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a></td><td class="mq-num">14</td><td><a href="#q-V8">V8</a>、<a href="#q-V9">V9</a>、<a href="#q-V10">V10</a>、<a href="#q-V11">V11</a>、<a href="#q-M1">M1</a>、<a href="#q-M4">M4</a>、<a href="#q-M6">M6</a>、<a href="#q-M8">M8</a>、<a href="#q-F9">F9</a>、<a href="#q-F10">F10</a>、<a href="#q-F20">F20</a>、<a href="#q-L8">L8</a>、<a href="#q-E1">E1</a>、<a href="#q-E7">E7</a></td></tr><tr><td><a href="week23_葡萄球菌感染症.html">第 23 份・葡萄球菌感染症</a></td><td class="mq-num">5</td><td><a href="#q-B15">B15</a>、<a href="#q-B16">B16</a>、<a href="#q-M13">M13</a>、<a href="#q-F19">F19</a>、<a href="#q-L22">L22</a></td></tr><tr><td><a href="week24_沙門氏菌感染症.html">第 24 份・沙門氏菌感染症</a></td><td class="mq-num">14</td><td><a href="#q-G11">G11</a>、<a href="#q-B4">B4</a>、<a href="#q-B12">B12</a>、<a href="#q-B13">B13</a>、<a href="#q-B14">B14</a>、<a href="#q-M1">M1</a>、<a href="#q-M2">M2</a>、<a href="#q-M3">M3</a>、<a href="#q-M10">M10</a>、<a href="#q-M11">M11</a>、<a href="#q-L12">L12</a>、<a href="#q-E2">E2</a>、<a href="#q-E9">E9</a>、<a href="#q-C4">C4</a></td></tr><tr><td><a href="week25_家禽結核病.html">第 25 份・家禽結核病</a></td><td class="mq-num">9</td><td><a href="#q-B11">B11</a>、<a href="#q-B17">B17</a>、<a href="#q-M2">M2</a>、<a href="#q-M3">M3</a>、<a href="#q-M11">M11</a>、<a href="#q-M13">M13</a>、<a href="#q-F16">F16</a>、<a href="#q-L21">L21</a>、<a href="#q-C6">C6</a></td></tr><tr><td><a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a></td><td class="mq-num">21</td><td><a href="#q-G8">G8</a>、<a href="#q-V7">V7</a>、<a href="#q-B1">B1</a>、<a href="#q-B2">B2</a>、<a href="#q-B3">B3</a>、<a href="#q-B4">B4</a>、<a href="#q-P8">P8</a>、<a href="#q-M1">M1</a>、<a href="#q-M3">M3</a>、<a href="#q-M9">M9</a>、<a href="#q-M10">M10</a>、<a href="#q-M11">M11</a>、<a href="#q-F7">F7</a>、<a href="#q-F21">F21</a>、<a href="#q-L9">L9</a>、<a href="#q-E1">E1</a>、<a href="#q-E2">E2</a>、<a href="#q-E7">E7</a>、<a href="#q-C1">C1</a>、<a href="#q-C2">C2</a>、<a href="#q-C5">C5</a></td></tr><tr><td><a href="week27_傳染性漿膜炎.html">第 27 份・傳染性漿膜炎</a></td><td class="mq-num">12</td><td><a href="#q-V7">V7</a>、<a href="#q-B1">B1</a>、<a href="#q-B5">B5</a>、<a href="#q-M3">M3</a>、<a href="#q-M5">M5</a>、<a href="#q-M6">M6</a>、<a href="#q-M10">M10</a>、<a href="#q-M13">M13</a>、<a href="#q-F14">F14</a>、<a href="#q-L10">L10</a>、<a href="#q-E1">E1</a>、<a href="#q-C1">C1</a></td></tr><tr><td><a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a></td><td class="mq-num">15</td><td><a href="#q-G7">G7</a>、<a href="#q-B6">B6</a>、<a href="#q-B7">B7</a>、<a href="#q-B8">B8</a>、<a href="#q-M1">M1</a>、<a href="#q-M2">M2</a>、<a href="#q-M4">M4</a>、<a href="#q-M6">M6</a>、<a href="#q-M9">M9</a>、<a href="#q-M13">M13</a>、<a href="#q-F13">F13</a>、<a href="#q-L11">L11</a>、<a href="#q-E1">E1</a>、<a href="#q-E2">E2</a>、<a href="#q-C2">C2</a></td></tr><tr><td><a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a></td><td class="mq-num">17</td><td><a href="#q-G5">G5</a>、<a href="#q-B4">B4</a>、<a href="#q-B9">B9</a>、<a href="#q-B10">B10</a>、<a href="#q-B11">B11</a>、<a href="#q-M3">M3</a>、<a href="#q-M5">M5</a>、<a href="#q-M10">M10</a>、<a href="#q-M13">M13</a>、<a href="#q-F14">F14</a>、<a href="#q-F17">F17</a>、<a href="#q-L13">L13</a>、<a href="#q-E1">E1</a>、<a href="#q-E3">E3</a>、<a href="#q-E10">E10</a>、<a href="#q-E11">E11</a>、<a href="#q-C4">C4</a></td></tr><tr><td><a href="week30_梭菌感染症.html">第 30 份・梭菌感染症</a></td><td class="mq-num">11</td><td><a href="#q-B18">B18</a>、<a href="#q-B19">B19</a>、<a href="#q-M5">M5</a>、<a href="#q-M6">M6</a>、<a href="#q-M11">M11</a>、<a href="#q-M12">M12</a>、<a href="#q-F15">F15</a>、<a href="#q-L14">L14</a>、<a href="#q-E4">E4</a>、<a href="#q-E13">E13</a>、<a href="#q-C3">C3</a></td></tr><tr><td><a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a></td><td class="mq-num">16</td><td><a href="#q-B4">B4</a>、<a href="#q-B10">B10</a>、<a href="#q-B15">B15</a>、<a href="#q-B20">B20</a>、<a href="#q-B21">B21</a>、<a href="#q-M1">M1</a>、<a href="#q-M4">M4</a>、<a href="#q-M5">M5</a>、<a href="#q-M9">M9</a>、<a href="#q-F14">F14</a>、<a href="#q-F19">F19</a>、<a href="#q-L13">L13</a>、<a href="#q-E10">E10</a>、<a href="#q-E11">E11</a>、<a href="#q-C2">C2</a>、<a href="#q-C4">C4</a></td></tr><tr><td><a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></td><td class="mq-num">29</td><td><a href="#q-G7">G7</a>、<a href="#q-G8">G8</a>、<a href="#q-P1">P1</a>、<a href="#q-P2">P2</a>、<a href="#q-P3">P3</a>、<a href="#q-P4">P4</a>、<a href="#q-P5">P5</a>、<a href="#q-P6">P6</a>、<a href="#q-P7">P7</a>、<a href="#q-P8">P8</a>、<a href="#q-M2">M2</a>、<a href="#q-M4">M4</a>、<a href="#q-M5">M5</a>、<a href="#q-M9">M9</a>、<a href="#q-M11">M11</a>、<a href="#q-M12">M12</a>、<a href="#q-F1">F1</a>、<a href="#q-F2">F2</a>、<a href="#q-F3">F3</a>、<a href="#q-F4">F4</a>、<a href="#q-L15">L15</a>、<a href="#q-L16">L16</a>、<a href="#q-L17">L17</a>、<a href="#q-E1">E1</a>、<a href="#q-E4">E4</a>、<a href="#q-E5">E5</a>、<a href="#q-E6">E6</a>、<a href="#q-C3">C3</a>、<a href="#q-C5">C5</a></td></tr><tr><td><a href="week33_禽披衣菌病.html">第 33 份・禽披衣菌病</a></td><td class="mq-num">8</td><td><a href="#q-P9">P9</a>、<a href="#q-P10">P10</a>、<a href="#q-M2">M2</a>、<a href="#q-M4">M4</a>、<a href="#q-M5">M5</a>、<a href="#q-M13">M13</a>、<a href="#q-L18">L18</a>、<a href="#q-C6">C6</a></td></tr></tbody></table></div>
+<h3>全部題號</h3>
+<div class="table-wrap"><table><thead><tr><th>題號</th><th>題型</th><th>對應講義</th></tr></thead><tbody><tr><td><a href="#q-G1">G1</a></td><td>單選</td><td><a href="week16_禽類免疫系統.html">第 16 份・禽類免疫系統</a></td></tr><tr><td><a href="#q-G2">G2</a></td><td>單選</td><td><a href="week16_禽類免疫系統.html">第 16 份・禽類免疫系統</a>、<a href="week18_雞血清抗體力價判讀.html">第 18 份・雞血清抗體力價判讀</a></td></tr><tr><td><a href="#q-G3">G3</a></td><td>單選</td><td><a href="week17_疫苗與疫苗接種.html">第 17 份・疫苗與疫苗接種</a></td></tr><tr><td><a href="#q-G4">G4</a></td><td>單選</td><td><a href="week17_疫苗與疫苗接種.html">第 17 份・疫苗與疫苗接種</a></td></tr><tr><td><a href="#q-G5">G5</a></td><td>單選</td><td><a href="week17_疫苗與疫苗接種.html">第 17 份・疫苗與疫苗接種</a>、<a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a></td></tr><tr><td><a href="#q-G6">G6</a></td><td>單選</td><td><a href="week17_疫苗與疫苗接種.html">第 17 份・疫苗與疫苗接種</a></td></tr><tr><td><a href="#q-G7">G7</a></td><td>單選</td><td><a href="week17_疫苗與疫苗接種.html">第 17 份・疫苗與疫苗接種</a>、<a href="week20_禽痘.html">第 20 份・禽痘</a>、<a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a>、<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></td></tr><tr><td><a href="#q-G8">G8</a></td><td>單選</td><td><a href="week20_禽痘.html">第 20 份・禽痘</a>、<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a>、<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a>、<a href="week19_禽間質肺病毒感染症.html">第 19 份・禽間質肺病毒感染症</a></td></tr><tr><td><a href="#q-G9">G9</a></td><td>單選</td><td><a href="week18_雞血清抗體力價判讀.html">第 18 份・雞血清抗體力價判讀</a></td></tr><tr><td><a href="#q-G10">G10</a></td><td>單選</td><td><a href="week18_雞血清抗體力價判讀.html">第 18 份・雞血清抗體力價判讀</a></td></tr><tr><td><a href="#q-G11">G11</a></td><td>單選</td><td><a href="week18_雞血清抗體力價判讀.html">第 18 份・雞血清抗體力價判讀</a>、<a href="week19_禽間質肺病毒感染症.html">第 19 份・禽間質肺病毒感染症</a>、<a href="week20_禽痘.html">第 20 份・禽痘</a>、<a href="week24_沙門氏菌感染症.html">第 24 份・沙門氏菌感染症</a></td></tr><tr><td><a href="#q-G12">G12</a></td><td>單選</td><td><a href="week15_家禽生產.html">第 15 份・家禽生產</a></td></tr><tr><td><a href="#q-G13">G13</a></td><td>單選</td><td><a href="week15_家禽生產.html">第 15 份・家禽生產</a>、<a href="week17_疫苗與疫苗接種.html">第 17 份・疫苗與疫苗接種</a></td></tr><tr><td><a href="#q-V1">V1</a></td><td>單選</td><td><a href="week19_禽間質肺病毒感染症.html">第 19 份・禽間質肺病毒感染症</a></td></tr><tr><td><a href="#q-V2">V2</a></td><td>單選</td><td><a href="week19_禽間質肺病毒感染症.html">第 19 份・禽間質肺病毒感染症</a></td></tr><tr><td><a href="#q-V3">V3</a></td><td>單選</td><td><a href="week20_禽痘.html">第 20 份・禽痘</a>、<a href="week13_黴菌感染症.html">第 13 份・黴菌感染症</a></td></tr><tr><td><a href="#q-V4">V4</a></td><td>單選</td><td><a href="week20_禽痘.html">第 20 份・禽痘</a></td></tr><tr><td><a href="#q-V5">V5</a></td><td>單選</td><td><a href="week20_禽痘.html">第 20 份・禽痘</a>、<a href="week19_禽間質肺病毒感染症.html">第 19 份・禽間質肺病毒感染症</a></td></tr><tr><td><a href="#q-V6">V6</a></td><td>單選</td><td><a href="week21_水禽疾病一.html">第 21 份・水禽疾病一</a></td></tr><tr><td><a href="#q-V7">V7</a></td><td>單選</td><td><a href="week21_水禽疾病一.html">第 21 份・水禽疾病一</a>、<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a>、<a href="week27_傳染性漿膜炎.html">第 27 份・傳染性漿膜炎</a></td></tr><tr><td><a href="#q-V8">V8</a></td><td>單選</td><td><a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a>、<a href="week21_水禽疾病一.html">第 21 份・水禽疾病一</a>、<a href="week20_禽痘.html">第 20 份・禽痘</a></td></tr><tr><td><a href="#q-V9">V9</a></td><td>單選</td><td><a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a></td></tr><tr><td><a href="#q-V10">V10</a></td><td>單選</td><td><a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a></td></tr><tr><td><a href="#q-V11">V11</a></td><td>單選</td><td><a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a></td></tr><tr><td><a href="#q-V12">V12</a></td><td>單選</td><td><a href="week13_黴菌感染症.html">第 13 份・黴菌感染症</a></td></tr><tr><td><a href="#q-V13">V13</a></td><td>單選</td><td><a href="week13_黴菌感染症.html">第 13 份・黴菌感染症</a>、<a href="week14_非傳染性疾病.html">第 14 份・非傳染性疾病</a></td></tr><tr><td><a href="#q-V14">V14</a></td><td>單選</td><td><a href="week14_非傳染性疾病.html">第 14 份・非傳染性疾病</a>、<a href="week17_疫苗與疫苗接種.html">第 17 份・疫苗與疫苗接種</a>、<a href="week18_雞血清抗體力價判讀.html">第 18 份・雞血清抗體力價判讀</a></td></tr><tr><td><a href="#q-V15">V15</a></td><td>單選</td><td><a href="week14_非傳染性疾病.html">第 14 份・非傳染性疾病</a></td></tr><tr><td><a href="#q-V16">V16</a></td><td>單選</td><td><a href="week14_非傳染性疾病.html">第 14 份・非傳染性疾病</a></td></tr><tr><td><a href="#q-V17">V17</a></td><td>單選</td><td><a href="week14_非傳染性疾病.html">第 14 份・非傳染性疾病</a></td></tr><tr><td><a href="#q-B1">B1</a></td><td>單選</td><td><a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a>、<a href="week27_傳染性漿膜炎.html">第 27 份・傳染性漿膜炎</a></td></tr><tr><td><a href="#q-B2">B2</a></td><td>單選</td><td><a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a></td></tr><tr><td><a href="#q-B3">B3</a></td><td>單選</td><td><a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a></td></tr><tr><td><a href="#q-B4">B4</a></td><td>單選</td><td><a href="week24_沙門氏菌感染症.html">第 24 份・沙門氏菌感染症</a>、<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a>、<a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a>、<a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a></td></tr><tr><td><a href="#q-B5">B5</a></td><td>單選</td><td><a href="week27_傳染性漿膜炎.html">第 27 份・傳染性漿膜炎</a></td></tr><tr><td><a href="#q-B6">B6</a></td><td>單選</td><td><a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a></td></tr><tr><td><a href="#q-B7">B7</a></td><td>單選</td><td><a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a></td></tr><tr><td><a href="#q-B8">B8</a></td><td>單選</td><td><a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a></td></tr><tr><td><a href="#q-B9">B9</a></td><td>單選</td><td><a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a></td></tr><tr><td><a href="#q-B10">B10</a></td><td>單選</td><td><a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a>、<a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a></td></tr><tr><td><a href="#q-B11">B11</a></td><td>單選</td><td><a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a>、<a href="week25_家禽結核病.html">第 25 份・家禽結核病</a>、<a href="week13_黴菌感染症.html">第 13 份・黴菌感染症</a></td></tr><tr><td><a href="#q-B12">B12</a></td><td>單選</td><td><a href="week24_沙門氏菌感染症.html">第 24 份・沙門氏菌感染症</a></td></tr><tr><td><a href="#q-B13">B13</a></td><td>單選</td><td><a href="week24_沙門氏菌感染症.html">第 24 份・沙門氏菌感染症</a></td></tr><tr><td><a href="#q-B14">B14</a></td><td>單選</td><td><a href="week24_沙門氏菌感染症.html">第 24 份・沙門氏菌感染症</a></td></tr><tr><td><a href="#q-B15">B15</a></td><td>單選</td><td><a href="week23_葡萄球菌感染症.html">第 23 份・葡萄球菌感染症</a>、<a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a></td></tr><tr><td><a href="#q-B16">B16</a></td><td>單選</td><td><a href="week23_葡萄球菌感染症.html">第 23 份・葡萄球菌感染症</a></td></tr><tr><td><a href="#q-B17">B17</a></td><td>單選</td><td><a href="week25_家禽結核病.html">第 25 份・家禽結核病</a></td></tr><tr><td><a href="#q-B18">B18</a></td><td>單選</td><td><a href="week30_梭菌感染症.html">第 30 份・梭菌感染症</a></td></tr><tr><td><a href="#q-B19">B19</a></td><td>單選</td><td><a href="week30_梭菌感染症.html">第 30 份・梭菌感染症</a></td></tr><tr><td><a href="#q-B20">B20</a></td><td>單選</td><td><a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a></td></tr><tr><td><a href="#q-B21">B21</a></td><td>單選</td><td><a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a></td></tr><tr><td><a href="#q-P1">P1</a></td><td>單選</td><td><a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></td></tr><tr><td><a href="#q-P2">P2</a></td><td>單選</td><td><a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></td></tr><tr><td><a href="#q-P3">P3</a></td><td>單選</td><td><a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></td></tr><tr><td><a href="#q-P4">P4</a></td><td>單選</td><td><a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></td></tr><tr><td><a href="#q-P5">P5</a></td><td>單選</td><td><a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></td></tr><tr><td><a href="#q-P6">P6</a></td><td>單選</td><td><a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></td></tr><tr><td><a href="#q-P7">P7</a></td><td>單選</td><td><a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></td></tr><tr><td><a href="#q-P8">P8</a></td><td>單選</td><td><a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a>、<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a></td></tr><tr><td><a href="#q-P9">P9</a></td><td>單選</td><td><a href="week33_禽披衣菌病.html">第 33 份・禽披衣菌病</a></td></tr><tr><td><a href="#q-P10">P10</a></td><td>單選</td><td><a href="week33_禽披衣菌病.html">第 33 份・禽披衣菌病</a></td></tr><tr><td><a href="#q-M1">M1</a></td><td>多選</td><td><a href="week24_沙門氏菌感染症.html">第 24 份・沙門氏菌感染症</a>、<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a>、<a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a>、<a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a>、<a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a>、<a href="week21_水禽疾病一.html">第 21 份・水禽疾病一</a></td></tr><tr><td><a href="#q-M2">M2</a></td><td>多選</td><td><a href="week25_家禽結核病.html">第 25 份・家禽結核病</a>、<a href="week33_禽披衣菌病.html">第 33 份・禽披衣菌病</a>、<a href="week24_沙門氏菌感染症.html">第 24 份・沙門氏菌感染症</a>、<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a>、<a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a></td></tr><tr><td><a href="#q-M3">M3</a></td><td>多選</td><td><a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a>、<a href="week27_傳染性漿膜炎.html">第 27 份・傳染性漿膜炎</a>、<a href="week24_沙門氏菌感染症.html">第 24 份・沙門氏菌感染症</a>、<a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a>、<a href="week25_家禽結核病.html">第 25 份・家禽結核病</a></td></tr><tr><td><a href="#q-M4">M4</a></td><td>多選</td><td><a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a>、<a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a>、<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a>、<a href="week33_禽披衣菌病.html">第 33 份・禽披衣菌病</a>、<a href="week21_水禽疾病一.html">第 21 份・水禽疾病一</a>、<a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a></td></tr><tr><td><a href="#q-M5">M5</a></td><td>多選</td><td><a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a>、<a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a>、<a href="week27_傳染性漿膜炎.html">第 27 份・傳染性漿膜炎</a>、<a href="week33_禽披衣菌病.html">第 33 份・禽披衣菌病</a>、<a href="week30_梭菌感染症.html">第 30 份・梭菌感染症</a>、<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></td></tr><tr><td><a href="#q-M6">M6</a></td><td>多選</td><td><a href="week27_傳染性漿膜炎.html">第 27 份・傳染性漿膜炎</a>、<a href="week30_梭菌感染症.html">第 30 份・梭菌感染症</a>、<a href="week21_水禽疾病一.html">第 21 份・水禽疾病一</a>、<a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a>、<a href="week14_非傳染性疾病.html">第 14 份・非傳染性疾病</a>、<a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a></td></tr><tr><td><a href="#q-M7">M7</a></td><td>多選</td><td><a href="week14_非傳染性疾病.html">第 14 份・非傳染性疾病</a>、<a href="week16_禽類免疫系統.html">第 16 份・禽類免疫系統</a>、<a href="week17_疫苗與疫苗接種.html">第 17 份・疫苗與疫苗接種</a></td></tr><tr><td><a href="#q-M8">M8</a></td><td>多選</td><td><a href="week21_水禽疾病一.html">第 21 份・水禽疾病一</a>、<a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a>、<a href="week20_禽痘.html">第 20 份・禽痘</a></td></tr><tr><td><a href="#q-M9">M9</a></td><td>多選</td><td><a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a>、<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a>、<a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a>、<a href="week19_禽間質肺病毒感染症.html">第 19 份・禽間質肺病毒感染症</a>、<a href="week14_非傳染性疾病.html">第 14 份・非傳染性疾病</a>、<a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a></td></tr><tr><td><a href="#q-M10">M10</a></td><td>多選</td><td><a href="week24_沙門氏菌感染症.html">第 24 份・沙門氏菌感染症</a>、<a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a>、<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a>、<a href="week27_傳染性漿膜炎.html">第 27 份・傳染性漿膜炎</a></td></tr><tr><td><a href="#q-M11">M11</a></td><td>多選</td><td><a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a>、<a href="week30_梭菌感染症.html">第 30 份・梭菌感染症</a>、<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a>、<a href="week25_家禽結核病.html">第 25 份・家禽結核病</a>、<a href="week24_沙門氏菌感染症.html">第 24 份・沙門氏菌感染症</a></td></tr><tr><td><a href="#q-M12">M12</a></td><td>多選</td><td><a href="week30_梭菌感染症.html">第 30 份・梭菌感染症</a>、<a href="week13_黴菌感染症.html">第 13 份・黴菌感染症</a>、<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></td></tr><tr><td><a href="#q-M13">M13</a></td><td>多選</td><td><a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a>、<a href="week27_傳染性漿膜炎.html">第 27 份・傳染性漿膜炎</a>、<a href="week25_家禽結核病.html">第 25 份・家禽結核病</a>、<a href="week33_禽披衣菌病.html">第 33 份・禽披衣菌病</a>、<a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a>、<a href="week23_葡萄球菌感染症.html">第 23 份・葡萄球菌感染症</a></td></tr><tr><td><a href="#q-F1">F1</a></td><td>看圖</td><td><a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></td></tr><tr><td><a href="#q-F2">F2</a></td><td>看圖</td><td><a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></td></tr><tr><td><a href="#q-F3">F3</a></td><td>看圖</td><td><a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></td></tr><tr><td><a href="#q-F4">F4</a></td><td>看圖</td><td><a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></td></tr><tr><td><a href="#q-F5">F5</a></td><td>看圖</td><td><a href="week20_禽痘.html">第 20 份・禽痘</a></td></tr><tr><td><a href="#q-F6">F6</a></td><td>看圖</td><td><a href="week20_禽痘.html">第 20 份・禽痘</a></td></tr><tr><td><a href="#q-F7">F7</a></td><td>看圖</td><td><a href="week21_水禽疾病一.html">第 21 份・水禽疾病一</a>、<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a></td></tr><tr><td><a href="#q-F8">F8</a></td><td>看圖</td><td><a href="week21_水禽疾病一.html">第 21 份・水禽疾病一</a></td></tr><tr><td><a href="#q-F9">F9</a></td><td>看圖</td><td><a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a></td></tr><tr><td><a href="#q-F10">F10</a></td><td>看圖</td><td><a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a></td></tr><tr><td><a href="#q-F11">F11</a></td><td>看圖</td><td><a href="week13_黴菌感染症.html">第 13 份・黴菌感染症</a></td></tr><tr><td><a href="#q-F12">F12</a></td><td>看圖</td><td><a href="week13_黴菌感染症.html">第 13 份・黴菌感染症</a></td></tr><tr><td><a href="#q-F13">F13</a></td><td>看圖</td><td><a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a></td></tr><tr><td><a href="#q-F14">F14</a></td><td>看圖</td><td><a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a>、<a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a>、<a href="week27_傳染性漿膜炎.html">第 27 份・傳染性漿膜炎</a></td></tr><tr><td><a href="#q-F15">F15</a></td><td>看圖</td><td><a href="week30_梭菌感染症.html">第 30 份・梭菌感染症</a></td></tr><tr><td><a href="#q-F16">F16</a></td><td>看圖</td><td><a href="week25_家禽結核病.html">第 25 份・家禽結核病</a></td></tr><tr><td><a href="#q-F17">F17</a></td><td>看圖</td><td><a href="week19_禽間質肺病毒感染症.html">第 19 份・禽間質肺病毒感染症</a>、<a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a></td></tr><tr><td><a href="#q-F18">F18</a></td><td>看圖</td><td><a href="week14_非傳染性疾病.html">第 14 份・非傳染性疾病</a></td></tr><tr><td><a href="#q-F19">F19</a></td><td>看圖</td><td><a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a>、<a href="week23_葡萄球菌感染症.html">第 23 份・葡萄球菌感染症</a></td></tr><tr><td><a href="#q-F20">F20</a></td><td>看圖</td><td><a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a></td></tr><tr><td><a href="#q-F21">F21</a></td><td>看圖</td><td><a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a></td></tr><tr><td><a href="#q-L1">L1</a></td><td>填空</td><td><a href="week16_禽類免疫系統.html">第 16 份・禽類免疫系統</a></td></tr><tr><td><a href="#q-L2">L2</a></td><td>填空</td><td><a href="week17_疫苗與疫苗接種.html">第 17 份・疫苗與疫苗接種</a></td></tr><tr><td><a href="#q-L3">L3</a></td><td>填空</td><td><a href="week17_疫苗與疫苗接種.html">第 17 份・疫苗與疫苗接種</a></td></tr><tr><td><a href="#q-L4">L4</a></td><td>填空</td><td><a href="week18_雞血清抗體力價判讀.html">第 18 份・雞血清抗體力價判讀</a></td></tr><tr><td><a href="#q-L5">L5</a></td><td>填空</td><td><a href="week19_禽間質肺病毒感染症.html">第 19 份・禽間質肺病毒感染症</a></td></tr><tr><td><a href="#q-L6">L6</a></td><td>填空</td><td><a href="week20_禽痘.html">第 20 份・禽痘</a></td></tr><tr><td><a href="#q-L7">L7</a></td><td>填空</td><td><a href="week21_水禽疾病一.html">第 21 份・水禽疾病一</a></td></tr><tr><td><a href="#q-L8">L8</a></td><td>填空</td><td><a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a></td></tr><tr><td><a href="#q-L9">L9</a></td><td>填空</td><td><a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a></td></tr><tr><td><a href="#q-L10">L10</a></td><td>填空</td><td><a href="week27_傳染性漿膜炎.html">第 27 份・傳染性漿膜炎</a></td></tr><tr><td><a href="#q-L11">L11</a></td><td>填空</td><td><a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a></td></tr><tr><td><a href="#q-L12">L12</a></td><td>填空</td><td><a href="week24_沙門氏菌感染症.html">第 24 份・沙門氏菌感染症</a></td></tr><tr><td><a href="#q-L13">L13</a></td><td>填空</td><td><a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a>、<a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a></td></tr><tr><td><a href="#q-L14">L14</a></td><td>填空</td><td><a href="week30_梭菌感染症.html">第 30 份・梭菌感染症</a></td></tr><tr><td><a href="#q-L15">L15</a></td><td>填空</td><td><a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></td></tr><tr><td><a href="#q-L16">L16</a></td><td>填空</td><td><a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></td></tr><tr><td><a href="#q-L17">L17</a></td><td>填空</td><td><a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></td></tr><tr><td><a href="#q-L18">L18</a></td><td>填空</td><td><a href="week33_禽披衣菌病.html">第 33 份・禽披衣菌病</a></td></tr><tr><td><a href="#q-L19">L19</a></td><td>填空</td><td><a href="week14_非傳染性疾病.html">第 14 份・非傳染性疾病</a></td></tr><tr><td><a href="#q-L20">L20</a></td><td>填空</td><td><a href="week15_家禽生產.html">第 15 份・家禽生產</a></td></tr><tr><td><a href="#q-L21">L21</a></td><td>填空</td><td><a href="week25_家禽結核病.html">第 25 份・家禽結核病</a></td></tr><tr><td><a href="#q-L22">L22</a></td><td>填空</td><td><a href="week23_葡萄球菌感染症.html">第 23 份・葡萄球菌感染症</a></td></tr><tr><td><a href="#q-E1">E1</a></td><td>問答</td><td><a href="week27_傳染性漿膜炎.html">第 27 份・傳染性漿膜炎</a>、<a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a>、<a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a>、<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a>、<a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a>、<a href="week19_禽間質肺病毒感染症.html">第 19 份・禽間質肺病毒感染症</a>、<a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></td></tr><tr><td><a href="#q-E2">E2</a></td><td>問答</td><td><a href="week24_沙門氏菌感染症.html">第 24 份・沙門氏菌感染症</a>、<a href="week15_家禽生產.html">第 15 份・家禽生產</a>、<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a>、<a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a></td></tr><tr><td><a href="#q-E3">E3</a></td><td>問答</td><td><a href="week19_禽間質肺病毒感染症.html">第 19 份・禽間質肺病毒感染症</a>、<a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a></td></tr><tr><td><a href="#q-E4">E4</a></td><td>問答</td><td><a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a>、<a href="week30_梭菌感染症.html">第 30 份・梭菌感染症</a></td></tr><tr><td><a href="#q-E5">E5</a></td><td>問答</td><td><a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></td></tr><tr><td><a href="#q-E6">E6</a></td><td>問答</td><td><a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a></td></tr><tr><td><a href="#q-E7">E7</a></td><td>問答</td><td><a href="week21_水禽疾病一.html">第 21 份・水禽疾病一</a>、<a href="week22_水禽疾病二.html">第 22 份・水禽疾病二</a>、<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a></td></tr><tr><td><a href="#q-E8">E8</a></td><td>問答</td><td><a href="week20_禽痘.html">第 20 份・禽痘</a>、<a href="week13_黴菌感染症.html">第 13 份・黴菌感染症</a></td></tr><tr><td><a href="#q-E9">E9</a></td><td>問答</td><td><a href="week24_沙門氏菌感染症.html">第 24 份・沙門氏菌感染症</a></td></tr><tr><td><a href="#q-E10">E10</a></td><td>問答</td><td><a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a>、<a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a></td></tr><tr><td><a href="#q-E11">E11</a></td><td>問答</td><td><a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a>、<a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a>、<a href="week17_疫苗與疫苗接種.html">第 17 份・疫苗與疫苗接種</a></td></tr><tr><td><a href="#q-E12">E12</a></td><td>問答</td><td><a href="week18_雞血清抗體力價判讀.html">第 18 份・雞血清抗體力價判讀</a></td></tr><tr><td><a href="#q-E13">E13</a></td><td>問答</td><td><a href="week30_梭菌感染症.html">第 30 份・梭菌感染症</a></td></tr><tr><td><a href="#q-E14">E14</a></td><td>問答</td><td><a href="week16_禽類免疫系統.html">第 16 份・禽類免疫系統</a>、<a href="week17_疫苗與疫苗接種.html">第 17 份・疫苗與疫苗接種</a>、<a href="week18_雞血清抗體力價判讀.html">第 18 份・雞血清抗體力價判讀</a></td></tr><tr><td><a href="#q-C1">C1</a></td><td>病例</td><td><a href="week27_傳染性漿膜炎.html">第 27 份・傳染性漿膜炎</a>、<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a>、<a href="week21_水禽疾病一.html">第 21 份・水禽疾病一</a></td></tr><tr><td><a href="#q-C2">C2</a></td><td>病例</td><td><a href="week28_傳染性鼻炎.html">第 28 份・傳染性鼻炎</a>、<a href="week19_禽間質肺病毒感染症.html">第 19 份・禽間質肺病毒感染症</a>、<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a>、<a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a>、<a href="week20_禽痘.html">第 20 份・禽痘</a></td></tr><tr><td><a href="#q-C3">C3</a></td><td>病例</td><td><a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a>、<a href="week30_梭菌感染症.html">第 30 份・梭菌感染症</a>、<a href="week17_疫苗與疫苗接種.html">第 17 份・疫苗與疫苗接種</a></td></tr><tr><td><a href="#q-C4">C4</a></td><td>病例</td><td><a href="week24_沙門氏菌感染症.html">第 24 份・沙門氏菌感染症</a>、<a href="week15_家禽生產.html">第 15 份・家禽生產</a>、<a href="week29_大腸桿菌症.html">第 29 份・大腸桿菌症</a>、<a href="week31_黴漿菌症.html">第 31 份・黴漿菌症</a></td></tr><tr><td><a href="#q-C5">C5</a></td><td>病例</td><td><a href="week32_原蟲感染症.html">第 32 份・原蟲感染症</a>、<a href="week26_家禽霍亂.html">第 26 份・家禽霍亂</a></td></tr><tr><td><a href="#q-C6">C6</a></td><td>病例</td><td><a href="week33_禽披衣菌病.html">第 33 份・禽披衣菌病</a>、<a href="week25_家禽結核病.html">第 25 份・家禽結核病</a></td></tr></tbody></table></div>
+      <footer class="note-footer">題目為整理者依本學期講義與本站筆記自編的模擬題，不是考古題；考試範圍與答案以老師上課為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+  </main>
+</div>
+
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  'abstract': '怎麼用這頁',
+  'mcq-general': '選擇題：總論',
+  'mcq-virus': '選擇題：病毒、黴菌、營養',
+  'mcq-bact': '選擇題：細菌',
+  'mcq-proto': '選擇題：原蟲與披衣菌',
+  'mcq-multi': '多選集合題',
+  'figure': '看圖題',
+  'fill': '填空題（手寫）',
+  'essay': '問答題（手寫）',
+  'case': '病例整合題',
+  'map': '題號與筆記對照',
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+function mqToggle(sec, open) {
+  sec.querySelectorAll('details.quiz-reveal').forEach(d => { d.open = open; });
+}
+</script>
+<div id="pdfPanel" aria-label="講義 PDF">
+  <div id="pdfDrag" title="拖曳調整寬度"></div>
+  <div class="pdfbar">
+    <strong id="pdfTitle">講義</strong>
+    <button type="button" id="pdfPrev" title="上一頁">‹</button>
+    <button type="button" id="pdfNext" title="下一頁">›</button>
+    <a id="pdfNewTab" href="#" target="_blank" rel="noopener" title="在新分頁開啟">↗</a>
+    <button type="button" id="pdfClose" title="關閉">✕</button>
+  </div>
+  <iframe id="pdfFrame" title="講義 PDF"></iframe>
+</div>
+<script>
+(function () {
+  var panel = document.getElementById('pdfPanel'), frame = document.getElementById('pdfFrame');
+  var cur = { file: '', page: 1 };
+  function show(file, page) {
+    cur.file = file; cur.page = page;
+    var url = file + '#page=' + page;
+    // 同一份 PDF 只改 #page 時 Safari 不會跳頁，先清空再載入
+    if (frame.dataset.file === file) { frame.src = 'about:blank'; setTimeout(function () { frame.src = url; }, 30); }
+    else { frame.src = url; frame.dataset.file = file; }
+    document.getElementById('pdfTitle').textContent = '講義 p.' + page;
+    document.getElementById('pdfNewTab').href = url;
+    document.body.classList.add('pdf-open');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.pdf-link, a.pdf-open-link');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    var m = a.getAttribute('href').match(/^(.*?)(?:#page=(\d+))?$/);
+    show(m[1], parseInt(m[2] || '1', 10));
+  });
+  document.getElementById('pdfClose').onclick = function () { document.body.classList.remove('pdf-open'); };
+  document.getElementById('pdfPrev').onclick = function () { if (cur.page > 1) show(cur.file, cur.page - 1); };
+  document.getElementById('pdfNext').onclick = function () { show(cur.file, cur.page + 1); };
+  var drag = document.getElementById('pdfDrag');
+  drag.addEventListener('mousedown', function (e) {
+    e.preventDefault(); document.body.classList.add('pdf-dragging');
+    function mv(ev) { var w = Math.min(Math.max(window.innerWidth - ev.clientX, 320), window.innerWidth - 360); document.documentElement.style.setProperty('--pdfw', w + 'px'); }
+    function up() { document.body.classList.remove('pdf-dragging'); removeEventListener('mousemove', mv); removeEventListener('mouseup', up);
+      try { localStorage.setItem('pdfw', getComputedStyle(document.documentElement).getPropertyValue('--pdfw')); } catch (_) {} }
+    addEventListener('mousemove', mv); addEventListener('mouseup', up);
+  });
+  try { var w = localStorage.getItem('pdfw'); if (w) document.documentElement.style.setProperty('--pdfw', w); } catch (_) {}
+})();
+</script>
+
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+
+</body>
+</html>

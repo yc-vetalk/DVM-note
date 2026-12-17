@@ -2594,39 +2594,1101 @@ const SEARCH_INDEX = [
     snippet: "5 題情境問答"
   },
   {
-    subject: "技術操作與SOP", week: null, weekTitle: "針筒幫浦稀釋給藥與延長管死腔計算",
-    url: "技術操作與SOP/針筒幫浦稀釋給藥與延長管死腔計算.html", section: "rule", sectionName: "算法",
+    subject: "技術操作與SOP", week: null, weekTitle: "上群藥物劑量計算機",
+    url: "技術操作與SOP/針筒幫浦稀釋給藥與延長管死腔計算.html", section: "calculator", sectionName: "一般藥物（算法說明）",
     keywords: "死腔 延長管 1.5 VTBI 針筒幫浦 稀釋 填管 沖管 Acetylcysteine",
     snippet: "原液量×倍數＝推到，＋預留 2 mL＝總量，÷倍數＝抽原液"
   },
   {
-    subject: "技術操作與SOP", week: null, weekTitle: "針筒幫浦稀釋給藥與延長管死腔計算",
+    subject: "技術操作與SOP", week: null, weekTitle: "上群藥物劑量計算機",
     url: "技術操作與SOP/針筒幫浦稀釋給藥與延長管死腔計算.html", section: "calculator", sectionName: "一般藥物",
     keywords: "計算器 Acetylcysteine Pantoprazole VTBI 速率 原液抽量",
     snippet: "選藥物輸入體重，算抽量、VTBI、速率"
   },
   {
-    subject: "技術操作與SOP", week: null, weekTitle: "針筒幫浦稀釋給藥與延長管死腔計算",
+    subject: "技術操作與SOP", week: null, weekTitle: "上群藥物劑量計算機",
     url: "技術操作與SOP/針筒幫浦稀釋給藥與延長管死腔計算.html", section: "drugs", sectionName: "常用針劑稀釋表",
     keywords: "Enrofloxacin Baytril Vitamin K1 Calcium gluconate Pantoprazole Acetylcysteine Famotidine 稀釋 給藥時間",
     snippet: "常用針劑的原液、稀釋倍數、最短給藥時間與注意事項"
   },
   {
-    subject: "技術操作與SOP", week: null, weekTitle: "針筒幫浦稀釋給藥與延長管死腔計算",
+    subject: "技術操作與SOP", week: null, weekTitle: "上群藥物劑量計算機",
     url: "技術操作與SOP/針筒幫浦稀釋給藥與延長管死腔計算.html", section: "cri", sectionName: "心臟/一般藥物 CRI",
     keywords: "CRI Dopamine Dobutamine Metoclopramide 腸胃蠕動 止吐 Furosemide Lasix mg/kg/h 1 mL/h µg/kg/min 恆速輸注 速率 心臟藥物",
     snippet: "配一支針筒讓 1 mL/h ＝ X µg/kg/min，劑量與速率互換"
   },
   {
-    subject: "技術操作與SOP", week: null, weekTitle: "針筒幫浦稀釋給藥與延長管死腔計算",
+    subject: "技術操作與SOP", week: null, weekTitle: "上群藥物劑量計算機",
     url: "技術操作與SOP/針筒幫浦稀釋給藥與延長管死腔計算.html", section: "ref", sectionName: "常見體重的劑量概念",
     keywords: "劑量概念 10 kg 5 kg 貓 4 kg Meropenem Acetylcysteine Dobutamine 量級 防呆",
     snippet: "常見體重大約抽多少、打多少，避免差到好幾倍"
   },
   {
-    subject: "技術操作與SOP", week: null, weekTitle: "針筒幫浦稀釋給藥與延長管死腔計算",
+    subject: "技術操作與SOP", week: null, weekTitle: "上群藥物劑量計算機",
     url: "技術操作與SOP/針筒幫浦稀釋給藥與延長管死腔計算.html", section: "er", sectionName: "急救",
     keywords: "急救 CPR Epinephrine Atropine Diazepam Midazolam 直腸 癲癇 過敏性休克 反轉劑 RECOVER",
     snippet: "輸入體重直接看各急救藥要抽幾 mL；上群常用急救用藥＋其他參考"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬慢性發炎性腸病的實務診治",
+    url: "研討會/犬慢性發炎性腸病的實務診治.html", section: "abstract", sectionName: "重點摘要",
+    keywords: "CIE 飲食試驗 免疫抑制 PLE",
+    snippet: "CIE 是排除性診斷"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬慢性發炎性腸病的實務診治",
+    url: "研討會/犬慢性發炎性腸病的實務診治.html", section: "overview", sectionName: "定義、致病機轉與分型",
+    keywords: "FRE MrMRE IRE NRE PLE 菌叢失衡",
+    snippet: "食物反應型 55–65%"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬慢性發炎性腸病的實務診治",
+    url: "研討會/犬慢性發炎性腸病的實務診治.html", section: "approach", sectionName: "臨床評估",
+    keywords: "CIBDAI CCECAI 大腸性腹瀉 黑便 品種",
+    snippet: "腹瀉嚴重不等於疾病嚴重"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬慢性發炎性腸病的實務診治",
+    url: "研討會/犬慢性發炎性腸病的實務診治.html", section: "diagnostics", sectionName: "血檢、糞檢與超音波",
+    keywords: "白蛋白 鈷胺素 NLR 梨形鞭毛蟲 TLI 皮質醇 高回音條紋",
+    snippet: "基礎皮質醇 >2 µg/dL 可排除艾迪森氏症"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬慢性發炎性腸病的實務診治",
+    url: "研討會/犬慢性發炎性腸病的實務診治.html", section: "endoscopy", sectionName: "內視鏡與組織病理",
+    keywords: "內視鏡 切片 淋巴管擴張 組織病理",
+    snippet: "開始免疫抑制前應該切片"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬慢性發炎性腸病的實務診治",
+    url: "研討會/犬慢性發炎性腸病的實務診治.html", section: "strategy", sectionName: "治療策略",
+    keywords: "step up step down 處置流程",
+    snippet: "先切片再加強治療"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬慢性發炎性腸病的實務診治",
+    url: "研討會/犬慢性發炎性腸病的實務診治.html", section: "fre", sectionName: "食物反應型與 PLE 的飲食",
+    keywords: "水解蛋白 新蛋白 超低脂 約克夏",
+    snippet: "2 週 CAI 下降 <25% 算反應不足"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬慢性發炎性腸病的實務診治",
+    url: "研討會/犬慢性發炎性腸病的實務診治.html", section: "are", sectionName: "抗生素反應型",
+    keywords: "metronidazole tylosin 抗生素 菌叢",
+    snippet: "抗生素不再是例行步驟"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬慢性發炎性腸病的實務診治",
+    url: "研討會/犬慢性發炎性腸病的實務診治.html", section: "ire", sectionName: "類固醇／免疫抑制劑反應型",
+    keywords: "prednisolone cyclosporine chlorambucil azathioprine",
+    snippet: "prednisolone 2 mg/kg/day 3–6 週後減量"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬慢性發炎性腸病的實務診治",
+    url: "研討會/犬慢性發炎性腸病的實務診治.html", section: "nre", sectionName: "無反應型",
+    keywords: "膽酸性腹瀉 cholestyramine 鈷胺素 VSL#3 糞便移植 SOD",
+    snippet: "無反應時問三件事"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬慢性發炎性腸病的實務診治",
+    url: "研討會/犬慢性發炎性腸病的實務診治.html", section: "monitoring", sectionName: "治療目標與長期預後",
+    keywords: "預後 白蛋白 臨床緩解",
+    snippet: "PLE 目標白蛋白 ≥2.0 g/dL"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬慢性發炎性腸病的實務診治",
+    url: "研討會/犬慢性發炎性腸病的實務診治.html", section: "quiz", sectionName: "練習題",
+    keywords: "練習題",
+    snippet: "5 題情境問答"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "皮膚結節、膿瘍與廔管的診斷思路",
+    url: "研討會/皮膚結節膿瘍與廔管的診斷思路.html", section: "abstract", sectionName: "重點摘要",
+    keywords: "結節 廔管 感染 免疫抑制 細胞學",
+    snippet: "型態不是診斷"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "皮膚結節、膿瘍與廔管的診斷思路",
+    url: "研討會/皮膚結節膿瘍與廔管的診斷思路.html", section: "history", sectionName: "步驟 2：病患特徵、病史與暴露",
+    keywords: "德國狼犬 波斯 孢子絲菌 室內",
+    snippet: "室內飼養不代表沒有環境暴露"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "皮膚結節、膿瘍與廔管的診斷思路",
+    url: "研討會/皮膚結節膿瘍與廔管的診斷思路.html", section: "cytology", sectionName: "步驟 3：細胞學優先",
+    keywords: "細胞學 化膿性肉芽腫 嗜酸性",
+    snippet: "細胞學陰性不能排除感染"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "皮膚結節、膿瘍與廔管的診斷思路",
+    url: "研討會/皮膚結節膿瘍與廔管的診斷思路.html", section: "tests", sectionName: "步驟 4：進一步檢查",
+    keywords: "深層切片 培養 PCR 抗酸 隱球菌",
+    snippet: "深層切片優於表面拭子"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "皮膚結節、膿瘍與廔管的診斷思路",
+    url: "研討會/皮膚結節膿瘍與廔管的診斷思路.html", section: "bacterial", sectionName: "細菌性的怪病",
+    keywords: "分枝桿菌 諾卡氏菌 放線菌 癤腫症",
+    snippet: "同一位置復發要做影像與組織採樣"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "皮膚結節、膿瘍與廔管的診斷思路",
+    url: "研討會/皮膚結節膿瘍與廔管的診斷思路.html", section: "fungal", sectionName: "黴菌、卵菌、藻類與寄生蟲",
+    keywords: "腐霉菌 孢子絲菌 假足菌腫 原藻 利什曼",
+    snippet: "卵菌以手術為核心"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "皮膚結節、膿瘍與廔管的診斷思路",
+    url: "研討會/皮膚結節膿瘍與廔管的診斷思路.html", section: "therapy", sectionName: "抗菌、抗黴菌與免疫調節治療",
+    keywords: "itraconazole cyclosporine azathioprine 藥敏",
+    snippet: "貓避免 azathioprine"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "皮膚結節、膿瘍與廔管的診斷思路",
+    url: "研討會/皮膚結節膿瘍與廔管的診斷思路.html", section: "quiz", sectionName: "練習題",
+    keywords: "練習題 皮膚",
+    snippet: "5 題情境問答"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬貓皮膚科急症",
+    url: "研討會/犬貓皮膚科急症.html", section: "abstract", sectionName: "重點摘要",
+    keywords: "皮膚急症 紅旗 壞死性筋膜炎",
+    snippet: "辨認警訊、先穩定"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬貓皮膚科急症",
+    url: "研討會/犬貓皮膚科急症.html", section: "redflags", sectionName: "紅旗",
+    keywords: "紅旗 水腫 黏膜 紫斑 疼痛",
+    snippet: "疼痛和外觀不成比例"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬貓皮膚科急症",
+    url: "研討會/犬貓皮膚科急症.html", section: "approach", sectionName: "初步評估、病史與型態推理",
+    keywords: "止痛 藥物 美容 型態",
+    snippet: "前幾週的藥物暴露特別重要"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬貓皮膚科急症",
+    url: "研討會/犬貓皮膚科急症.html", section: "conditions", sectionName: "各種皮膚急症",
+    keywords: "SJS TEN 壞死性筋膜炎 美容後癤腫症 綠膿桿菌 嗜酸性 肝皮症候群",
+    snippet: "避免 fluoroquinolone"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬貓皮膚科急症",
+    url: "研討會/犬貓皮膚科急症.html", section: "quiz", sectionName: "練習題",
+    keywords: "練習題",
+    snippet: "5 題情境問答"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬行為問題與費洛蒙",
+    url: "研討會/犬行為問題與費洛蒙.html", section: "abstract", sectionName: "重點摘要",
+    keywords: "DAP 行為",
+    snippet: "DAP 不是通用答案"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬行為問題與費洛蒙",
+    url: "研討會/犬行為問題與費洛蒙.html", section: "dap", sectionName: "犬安撫費洛蒙",
+    keywords: "DAP 母犬 CBD 擴散器",
+    snippet: "沒有無效安慰劑組"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬行為問題與費洛蒙",
+    url: "研討會/犬行為問題與費洛蒙.html", section: "assessment", sectionName: "從複雜行為到臨床假設",
+    keywords: "多軸評估 分離相關問題 情緒",
+    snippet: "描述不是診斷"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬行為問題與費洛蒙",
+    url: "研討會/犬行為問題與費洛蒙.html", section: "situations", sectionName: "五個臨床情境",
+    keywords: "幼犬 就醫 坐車 煙火 分離",
+    snippet: "嚴重恐慌需要事件計畫"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬行為問題與費洛蒙",
+    url: "研討會/犬行為問題與費洛蒙.html", section: "quiz", sectionName: "練習題",
+    keywords: "練習題 行為",
+    snippet: "4 題情境問答"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓行為問題與費洛蒙",
+    url: "研討會/貓行為問題與費洛蒙.html", section: "abstract", sectionName: "重點摘要",
+    keywords: "貓 行為 費洛蒙 F3",
+    snippet: "多數問題沒進到病歷"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓行為問題與費洛蒙",
+    url: "研討會/貓行為問題與費洛蒙.html", section: "prevalence", sectionName: "行為問題有多常見",
+    keywords: "焦慮 攻擊 亂大小便 抓",
+    snippet: "英國病歷只記錄 2.7%"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓行為問題與費洛蒙",
+    url: "研討會/貓行為問題與費洛蒙.html", section: "taiwan", sectionName: "台灣養貓型態的改變",
+    keywords: "台灣 公寓 多貓 室內",
+    snippet: "貓首次多於狗"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓行為問題與費洛蒙",
+    url: "研討會/貓行為問題與費洛蒙.html", section: "risk", sectionName: "影響行為問題的因素",
+    keywords: "貓砂盆 豐富化 處罰 衝突",
+    snippet: "能選擇、能掌控最有助福祉"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓行為問題與費洛蒙",
+    url: "研討會/貓行為問題與費洛蒙.html", section: "scent", sectionName: "氣味在貓生活中的角色",
+    keywords: "群體氣味 噴尿 犁鼻器 F3",
+    snippet: "核心區域的親和標記"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓行為問題與費洛蒙",
+    url: "研討會/貓行為問題與費洛蒙.html", section: "synthetic", sectionName: "合成費洛蒙的成分",
+    keywords: "CAP F3 貓薄荷 油酸",
+    snippet: "F3 是四種脂肪酸混合"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓行為問題與費洛蒙",
+    url: "研討會/貓行為問題與費洛蒙.html", section: "roles", sectionName: "合成費洛蒙的三個角色",
+    keywords: "噴尿 貓間攻擊 新貓 擴散器",
+    snippet: "氣味為基礎的重新引入"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓行為問題與費洛蒙",
+    url: "研討會/貓行為問題與費洛蒙.html", section: "quiz", sectionName: "練習題",
+    keywords: "練習題 貓行為",
+    snippet: "4 題情境問答"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "從診斷到化療：家醫科的腫瘤照護",
+    url: "研討會/從診斷到化療-家醫科的腫瘤照護.html", section: "abstract", sectionName: "重點摘要",
+    keywords: "化療 AAHA ANC nadir",
+    snippet: "看 ANC，不看白血球總數"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "從診斷到化療：家醫科的腫瘤照護",
+    url: "研討會/從診斷到化療-家醫科的腫瘤照護.html", section: "diagnosis", sectionName: "臨床腫瘤診斷流程",
+    keywords: "FNA 細胞學 切片 PARR 流式 間葉性",
+    snippet: "同一顆腫塊連抽兩次不具診斷性就換方法"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "從診斷到化療：家醫科的腫瘤照護",
+    url: "研討會/從診斷到化療-家醫科的腫瘤照護.html", section: "staging", sectionName: "分期與新興檢測",
+    keywords: "淋巴結 分期 液態切片 BRAF",
+    snippet: "淋巴結靠細胞學分期"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "從診斷到化療：家醫科的腫瘤照護",
+    url: "研討會/從診斷到化療-家醫科的腫瘤照護.html", section: "modalities", sectionName: "三種化療模式",
+    keywords: "節拍式 toceranib cyclophosphamide 催吐",
+    snippet: "MTD、節拍式、TKI"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "從診斷到化療：家醫科的腫瘤照護",
+    url: "研討會/從診斷到化療-家醫科的腫瘤照護.html", section: "safety", sectionName: "劑量、人員與飼主安全",
+    keywords: "BSA PPE 72 小時 懷孕",
+    snippet: "給藥前六格檢核"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "從診斷到化療：家醫科的腫瘤照護",
+    url: "研討會/從診斷到化療-家醫科的腫瘤照護.html", section: "extravasation", sectionName: "藥物外滲",
+    keywords: "外滲 dexrazoxane hyaluronidase vincristine doxorubicin",
+    snippet: "停止輸注、勿再推液體、回抽"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "從診斷到化療：家醫科的腫瘤照護",
+    url: "研討會/從診斷到化療-家醫科的腫瘤照護.html", section: "grading", sectionName: "副作用分級與 nadir",
+    keywords: "VCOG ANC nadir BAG",
+    snippet: "nadir 約第 7 天"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "從診斷到化療：家醫科的腫瘤照護",
+    url: "研討會/從診斷到化療-家醫科的腫瘤照護.html", section: "neutropenia", sectionName: "嗜中性球低下與抗生素",
+    keywords: "發燒 低下 enrofloxacin marbofloxacin 減量",
+    snippet: "低下合併發燒＝住院"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "從診斷到化療：家醫科的腫瘤照護",
+    url: "研討會/從診斷到化療-家醫科的腫瘤照護.html", section: "gi", sectionName: "嘔吐、腹瀉與食慾",
+    keywords: "maropitant ondansetron metronidazole mirtazapine",
+    snippet: "不要反射性開 metronidazole"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "從診斷到化療：家醫科的腫瘤照護",
+    url: "研討會/從診斷到化療-家醫科的腫瘤照護.html", section: "specific", sectionName: "藥物特異性毒性",
+    keywords: "lomustine 出血性膀胱炎 rabacfosadine 西高地",
+    snippet: "cyclophosphamide 病患要排尿檢"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "從診斷到化療：家醫科的腫瘤照護",
+    url: "研討會/從診斷到化療-家醫科的腫瘤照護.html", section: "support", sectionName: "排程式預防與支持治療",
+    keywords: "備用藥 疼痛 營養 生食",
+    snippet: "副作用管理是排程出來的"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "從診斷到化療：家醫科的腫瘤照護",
+    url: "研討會/從診斷到化療-家醫科的腫瘤照護.html", section: "communication", sectionName: "轉診、復發與溝通",
+    keywords: "救援 CHOP 復發 緩和",
+    snippet: "換一個藥不等於重來一次"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "從診斷到化療：家醫科的腫瘤照護",
+    url: "研討會/從診斷到化療-家醫科的腫瘤照護.html", section: "quiz", sectionName: "練習題",
+    keywords: "練習題 化療",
+    snippet: "6 題情境問答"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬貓淋巴癌的診斷與治療",
+    url: "研討會/犬貓淋巴癌的診斷與治療.html", section: "abstract", sectionName: "重點摘要",
+    keywords: "淋巴癌 CHOP 類固醇 T-zone",
+    snippet: "先採樣，再用類固醇"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬貓淋巴癌的診斷與治療",
+    url: "研討會/犬貓淋巴癌的診斷與治療.html", section: "forms", sectionName: "疾病輪廓：三軸定位",
+    keywords: "多中心型 消化道型 縱隔 惰性 DLBCL",
+    snippet: "三軸都清楚，治療是選擇"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬貓淋巴癌的診斷與治療",
+    url: "研討會/犬貓淋巴癌的診斷與治療.html", section: "cytology", sectionName: "從腫大的淋巴結到細胞學",
+    keywords: "FNA 下頜 唾液腺 芽細胞",
+    snippet: "避開下頜淋巴結"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬貓淋巴癌的診斷與治療",
+    url: "研討會/犬貓淋巴癌的診斷與治療.html", section: "immuno", sectionName: "免疫型態",
+    keywords: "流式 PARR IHC CD45 黃金獵犬",
+    snippet: "PARR 陰性不能排除"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬貓淋巴癌的診斷與治療",
+    url: "研討會/犬貓淋巴癌的診斷與治療.html", section: "staging", sectionName: "分期與高血鈣",
+    keywords: "WHO 亞分期 高血鈣 PTHrP 離子鈣",
+    snippet: "免疫型態優先於完整影像"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬貓淋巴癌的診斷與治療",
+    url: "研討會/犬貓淋巴癌的診斷與治療.html", section: "steroid", sectionName: "已經用過類固醇",
+    keywords: "類固醇 預後",
+    snippet: "和劑量天數無關"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬貓淋巴癌的診斷與治療",
+    url: "研討會/犬貓淋巴癌的診斷與治療.html", section: "feline_dx", sectionName: "貓：低惡性度消化道型 vs 慢性腸病",
+    keywords: "內視鏡 全層切片 鈷胺素",
+    snippet: "治療性診斷"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬貓淋巴癌的診斷與治療",
+    url: "研討會/犬貓淋巴癌的診斷與治療.html", section: "dog_tx", sectionName: "犬多中心型：一線方案",
+    keywords: "CHOP vincristine doxorubicin THOP LHOP temozolomide",
+    snippet: "CHOP-19 與 CHOP-25 結果相近"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬貓淋巴癌的診斷與治療",
+    url: "研討會/犬貓淋巴癌的診斷與治療.html", section: "execution", sectionName: "每次給藥前的檢查與副作用處置",
+    keywords: "ANC 血小板 lomustine 出血性膀胱炎 L-asparaginase",
+    snippet: "ANC ≥1,500 而且血小板 ≥50,000"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬貓淋巴癌的診斷與治療",
+    url: "研討會/犬貓淋巴癌的診斷與治療.html", section: "tcell", sectionName: "T 細胞型與惰性淋巴癌",
+    keywords: "LOPP procarbazine T-zone 觀察",
+    snippet: "非惰性 T 細胞型 LOPP 是合理首線"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬貓淋巴癌的診斷與治療",
+    url: "研討會/犬貓淋巴癌的診斷與治療.html", section: "relapse", sectionName: "復發、救援與新藥",
+    keywords: "rabacfosadine verdinexor 救援 PD",
+    snippet: "治療中惡化就換機轉不同的藥"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬貓淋巴癌的診斷與治療",
+    url: "研討會/犬貓淋巴癌的診斷與治療.html", section: "cat_tx", sectionName: "貓淋巴癌的治療",
+    keywords: "chlorambucil 鼻腔型 放療 腎臟型 cytarabine",
+    snippet: "口服方案就能做得很好"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬貓淋巴癌的診斷與治療",
+    url: "研討會/犬貓淋巴癌的診斷與治療.html", section: "prognosis", sectionName: "預後因子與飼主溝通",
+    keywords: "亞分期 轉診",
+    snippet: "中位數不是保證"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "犬貓淋巴癌的診斷與治療",
+    url: "研討會/犬貓淋巴癌的診斷與治療.html", section: "quiz", sectionName: "練習題",
+    keywords: "練習題 淋巴癌",
+    snippet: "6 題情境問答"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "破解犬貓肥大細胞瘤",
+    url: "研討會/破解犬貓肥大細胞瘤.html", section: "abstract", sectionName: "重點摘要",
+    keywords: "肥大細胞瘤 MCT FNA Kiupel",
+    snippet: "處置前先 FNA"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "破解犬貓肥大細胞瘤",
+    url: "研討會/破解犬貓肥大細胞瘤.html", section: "biology", sectionName: "生物學與臨床行為",
+    keywords: "組織胺 肝素 Darier KIT 沙皮",
+    snippet: "偽裝高手"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "破解犬貓肥大細胞瘤",
+    url: "研討會/破解犬貓肥大細胞瘤.html", section: "cytology", sectionName: "FNA 與細胞學",
+    keywords: "diphenhydramine Diff-Quik toluidine",
+    snippet: "細胞學不是分級"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "破解犬貓肥大細胞瘤",
+    url: "研討會/破解犬貓肥大細胞瘤.html", section: "grading", sectionName: "組織病理分級",
+    keywords: "Patnaik Kiupel 皮下型 Thompson mitotic",
+    snippet: "兩套系統要一起用"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "破解犬貓肥大細胞瘤",
+    url: "研討會/破解犬貓肥大細胞瘤.html", section: "prognostic", sectionName: "預後 panel 與部位",
+    keywords: "Ki67 AgNOR c-kit 口吻",
+    snippet: "mitotic count 最可靠"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "破解犬貓肥大細胞瘤",
+    url: "研討會/破解犬貓肥大細胞瘤.html", section: "staging", sectionName: "臨床分期",
+    keywords: "WHO 分期 buffy coat 肝脾抽吸",
+    snippet: "犬不建議 buffy coat"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "破解犬貓肥大細胞瘤",
+    url: "研討會/破解犬貓肥大細胞瘤.html", section: "nodes", sectionName: "前哨淋巴結與 HN 分類",
+    keywords: "前哨淋巴結 HN2 HN3 Weishaar Lipiodol",
+    snippet: "HN2 不等於要化療"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "破解犬貓肥大細胞瘤",
+    url: "研討會/破解犬貓肥大細胞瘤.html", section: "surgery", sectionName: "手術邊界與不完全切除",
+    keywords: "比例性邊界 筋膜 HTFM",
+    snippet: "HTFM <2 mm 比照不完全切除"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "破解犬貓肥大細胞瘤",
+    url: "研討會/破解犬貓肥大細胞瘤.html", section: "rt_chemo", sectionName: "放射治療與化學治療",
+    keywords: "vinblastine lomustine 放療 前導性",
+    snippet: "誠實說明證據不完整"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "破解犬貓肥大細胞瘤",
+    url: "研討會/破解犬貓肥大細胞瘤.html", section: "toceranib", sectionName: "標靶治療",
+    keywords: "toceranib Palladia c-kit",
+    snippet: "c-kit 不能預測反應"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "破解犬貓肥大細胞瘤",
+    url: "研討會/破解犬貓肥大細胞瘤.html", section: "support", sectionName: "控制去顆粒化",
+    keywords: "famotidine omeprazole diphenhydramine 黑便",
+    snippet: "口服 diphenhydramine 生體可用率低"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "破解犬貓肥大細胞瘤",
+    url: "研討會/破解犬貓肥大細胞瘤.html", section: "feline", sectionName: "貓的肥大細胞瘤",
+    keywords: "貓 脾臟 切脾 腸道 硬化型 Sabattini",
+    snippet: "切脾 856 vs 342 天"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "破解犬貓肥大細胞瘤",
+    url: "研討會/破解犬貓肥大細胞瘤.html", section: "taiwan", sectionName: "台灣現場與尚未上市的選項",
+    keywords: "Stelfonta tigilanol gilvetmab 許可證",
+    snippet: "toceranib 已有台灣許可證"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "破解犬貓肥大細胞瘤",
+    url: "研討會/破解犬貓肥大細胞瘤.html", section: "quiz", sectionName: "練習題",
+    keywords: "練習題",
+    snippet: "6 題情境問答"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "看懂犬貓骨肉瘤",
+    url: "研討會/看懂犬貓骨肉瘤.html", section: "abstract", sectionName: "重點摘要",
+    keywords: "骨肉瘤 截肢 carboplatin X 光",
+    snippet: "截肢＋carboplatin＋多模式止痛是台灣最務實的標準方案"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "看懂犬貓骨肉瘤",
+    url: "研討會/看懂犬貓骨肉瘤.html", section: "biology", sectionName: "認識骨肉瘤",
+    keywords: "肺轉移 體型 絕育",
+    snippet: "病灶在局部，疾病在全身"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "看懂犬貓骨肉瘤",
+    url: "研討會/看懂犬貓骨肉瘤.html", section: "signs", sectionName: "臨床表現",
+    keywords: "跛行 NSAID 病理性骨折",
+    snippet: "NSAID 效果越來越短是重要線索"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "看懂犬貓骨肉瘤",
+    url: "研討會/看懂犬貓骨肉瘤.html", section: "imaging", sectionName: "X 光判讀與鑑別診斷",
+    keywords: "Codman 骨膜反應 骨溶解 鑑別",
+    snippet: "破壞性骨病灶不能單靠影像區分腫瘤與感染"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "看懂犬貓骨肉瘤",
+    url: "研討會/看懂犬貓骨肉瘤.html", section: "cytology", sectionName: "FNA＋ALP 染色與切片",
+    keywords: "ALP 染色 細胞學 切片 超音波導引",
+    snippet: "FNA 加 ALP 染色準確度與切片相當"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "看懂犬貓骨肉瘤",
+    url: "研討會/看懂犬貓骨肉瘤.html", section: "staging", sectionName: "分期",
+    keywords: "胸腔 CT 淋巴結 尿液",
+    snippet: "三張胸腔 X 光；CT 只在會改變決定時做"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "看懂犬貓骨肉瘤",
+    url: "研討會/看懂犬貓骨肉瘤.html", section: "prognosis", sectionName: "預後判讀與溝通",
+    keywords: "ALP 肱骨 預後因子 統合分析",
+    snippet: "ALP 是討論的起點，不是治療的門檻"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "看懂犬貓骨肉瘤",
+    url: "研討會/看懂犬貓骨肉瘤.html", section: "local", sectionName: "局部控制",
+    keywords: "截肢 保肢 SBRT 緩和性放療",
+    snippet: "先問三個問題再選局部控制"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "看懂犬貓骨肉瘤",
+    url: "研討會/看懂犬貓骨肉瘤.html", section: "chemo", sectionName: "全身治療",
+    keywords: "carboplatin doxorubicin Selmic Skorupski",
+    snippet: "carboplatin 300 mg/m² IV q21d × 4–6"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "看懂犬貓骨肉瘤",
+    url: "研討會/看懂犬貓骨肉瘤.html", section: "pain", sectionName: "疼痛控制與飼主衛教",
+    keywords: "gabapentin amantadine bedinvetmab",
+    snippet: "NSAID 持續使用＋多模式止痛"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "看懂犬貓骨肉瘤",
+    url: "研討會/看懂犬貓骨肉瘤.html", section: "metastatic", sectionName: "轉移期與免疫治療",
+    keywords: "losartan toceranib 轉移灶切除 免疫治療",
+    snippet: "高劑量 losartan＋toceranib 臨床獲益率 50%"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "看懂犬貓骨肉瘤",
+    url: "研討會/看懂犬貓骨肉瘤.html", section: "feline", sectionName: "貓的骨肉瘤",
+    keywords: "貓 截肢 軟骨肉瘤 轉移率",
+    snippet: "貓多數單靠手術即可長期控制"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "看懂犬貓骨肉瘤",
+    url: "研討會/看懂犬貓骨肉瘤.html", section: "taiwan", sectionName: "台灣臨床現場",
+    keywords: "台灣 pamidronate zoledronate 轉診",
+    snippet: "台灣做得到與做不到的治療"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "看懂犬貓骨肉瘤",
+    url: "研討會/看懂犬貓骨肉瘤.html", section: "cases", sectionName: "病例討論",
+    keywords: "黃金 拉布拉多 轉移灶切除",
+    snippet: "三個病例的處置思路"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心肌病的分類分期與擬表型",
+    url: "研討會/貓心肌病的分類分期與擬表型.html", section: "abstract", sectionName: "重點摘要",
+    keywords: "HCM B1 B2",
+    snippet: "說 HCM 之前先排除擬表型"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心肌病的分類分期與擬表型",
+    url: "研討會/貓心肌病的分類分期與擬表型.html", section: "prevalence", sectionName: "種類與盛行率",
+    keywords: "CatScan 盛行率 780",
+    snippet: "健康貓 15% 有心臟病，96% 是 HCM"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心肌病的分類分期與擬表型",
+    url: "研討會/貓心肌病的分類分期與擬表型.html", section: "congenital", sectionName: "先天性心臟病",
+    keywords: "VSD 二尖瓣發育不良 PPDH",
+    snippet: "小 VSD 雜音大聲預後好"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心肌病的分類分期與擬表型",
+    url: "研討會/貓心肌病的分類分期與擬表型.html", section: "phenotypes", sectionName: "五種表現型",
+    keywords: "RCM DCM ARVC NSCM 6 mm",
+    snippet: "ACVIM 2020 表現型分類"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心肌病的分類分期與擬表型",
+    url: "研討會/貓心肌病的分類分期與擬表型.html", section: "staging", sectionName: "HCM 分期",
+    keywords: "B1 B2 左心房 奔馬律 血栓",
+    snippet: "B1／B2 以左心房大小切分"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心肌病的分類分期與擬表型",
+    url: "研討會/貓心肌病的分類分期與擬表型.html", section: "phenocopies", sectionName: "擬表型",
+    keywords: "高血壓 甲狀腺機能亢進 心搏過速 對稱性",
+    snippet: "對稱性增厚先想擬表型"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心肌病的分類分期與擬表型",
+    url: "研討會/貓心肌病的分類分期與擬表型.html", section: "tmt", sectionName: "暫時性心肌增厚",
+    keywords: "TMT 心肌炎 麻醉 Novo Matos",
+    snippet: "年輕貓、有誘因、cTnI 高"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心肌病的分類分期與擬表型",
+    url: "研討會/貓心肌病的分類分期與擬表型.html", section: "workflow", sectionName: "診斷前檢查清單",
+    keywords: "T4 血壓 肢端肥大 白袍效應",
+    snippet: "≥6 歲測 T4、量血壓"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心肌病的診斷",
+    url: "研討會/貓心肌病的診斷.html", section: "abstract", sectionName: "重點摘要",
+    keywords: "聽診 奔馬律 NT-proBNP 超音波",
+    snippet: "病史與理學檢查最有價值"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心肌病的診斷",
+    url: "研討會/貓心肌病的診斷.html", section: "history", sectionName: "病史",
+    keywords: "咳嗽 反常呼吸 鮪魚 鈉",
+    snippet: "貓心衰竭不咳嗽"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心肌病的診斷",
+    url: "研討會/貓心肌病的診斷.html", section: "exam", sectionName: "理學檢查與聽診",
+    keywords: "胸骨 心尖 聽診",
+    snippet: "一定要聽胸骨上"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心肌病的診斷",
+    url: "研討會/貓心肌病的診斷.html", section: "heartsounds", sectionName: "雜音與第三心音",
+    keywords: "奔馬律 第三心音 SAM 雜音",
+    snippet: "奔馬律是唯一低頻的第三心音"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心肌病的診斷",
+    url: "研討會/貓心肌病的診斷.html", section: "echo", sectionName: "心臟超音波",
+    keywords: "超音波 RCM 血栓 異常率",
+    snippet: "不同主訴的超音波異常率"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心肌病的診斷",
+    url: "研討會/貓心肌病的診斷.html", section: "pocus", sectionName: "床邊超音波",
+    keywords: "B 線 LA/Ao Ward",
+    snippet: "左心房擴大敏感度 97%、特異度 100%"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心肌病的診斷",
+    url: "研討會/貓心肌病的診斷.html", section: "troponin", sectionName: "心肌旋轉蛋白",
+    keywords: "cTnI troponin 0.24 0.66",
+    snippet: "呼吸困難貓 cTnI 切點"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心肌病的診斷",
+    url: "研討會/貓心肌病的診斷.html", section: "ntprobnp", sectionName: "NT-proBNP",
+    keywords: "NT-proBNP SNAP 敏感度 特異度 270",
+    snippet: "SNAP 陰性不能排除"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心肌病的診斷",
+    url: "研討會/貓心肌病的診斷.html", section: "radiographs", sectionName: "X 光",
+    keywords: "VHS VLAS 肺水腫 胸水",
+    snippet: "VHS <8.0 不太可能、>9.3 很可能 CHF"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心肌病的治療",
+    url: "研討會/貓心肌病的治療.html", section: "abstract", sectionName: "重點摘要",
+    keywords: "atenolol clopidogrel pimobendan furosemide",
+    snippet: "無症狀 HCM 沒有證實能延長存活的藥"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心肌病的治療",
+    url: "研討會/貓心肌病的治療.html", section: "atenolol", sectionName: "Atenolol",
+    keywords: "atenolol β 阻斷劑",
+    snippet: "5 年存活無令人信服的好處"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心肌病的治療",
+    url: "研討會/貓心肌病的治療.html", section: "acei", sectionName: "ACE 抑制劑",
+    keywords: "benazepril ramipril 左心室質量",
+    snippet: "ramipril 沒有改變左心室質量"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心肌病的治療",
+    url: "研討會/貓心肌病的治療.html", section: "rapamycin", sectionName: "Rapamycin",
+    keywords: "rapamycin sirolimus RAPACAT Felycin REVEAL",
+    snippet: "唯一能逆轉肥厚的藥，存活效益未知"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心肌病的治療",
+    url: "研討會/貓心肌病的治療.html", section: "thrombo", sectionName: "血栓預防",
+    keywords: "clopidogrel rivaroxaban aspirin warfarin dalteparin FATCAT",
+    snippet: "clopidogrel 18.75 mg/隻 PO q24h"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心肌病的治療",
+    url: "研討會/貓心肌病的治療.html", section: "chf", sectionName: "CHF 標準治療",
+    keywords: "furosemide enalapril butorphanol 胸腔穿刺",
+    snippet: "急性 furosemide 2–4 mg/kg IV"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心肌病的治療",
+    url: "研討會/貓心肌病的治療.html", section: "acei_chf", sectionName: "CHF 時的 ACEI",
+    keywords: "benazepril 151",
+    snippet: "隨機雙盲 benazepril 無益"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心肌病的治療",
+    url: "研討會/貓心肌病的治療.html", section: "diltiazem", sectionName: "Diltiazem",
+    keywords: "diltiazem verapamil propranolol",
+    snippet: "1991 年研究結果未被重現"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心肌病的治療",
+    url: "研討會/貓心肌病的治療.html", section: "pimobendan", sectionName: "Pimobendan",
+    keywords: "pimobendan 半衰期 LVOT",
+    snippet: "只考慮用在嚴重病例"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心肌病的治療",
+    url: "研討會/貓心肌病的治療.html", section: "evidence", sectionName: "證據判讀",
+    keywords: "樞紐性 安慰劑 雙盲",
+    snippet: "替代指標改善不等於存活改善"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心臟病例討論",
+    url: "研討會/貓心臟病例討論.html", section: "abstract", sectionName: "重點摘要",
+    keywords: "HCM PPDH 昏厥 前縱膈",
+    snippet: "四個病例各教一件事"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心臟病例討論",
+    url: "研討會/貓心臟病例討論.html", section: "case1", sectionName: "Case 1 B1 HCM",
+    keywords: "B1 複查 雜音",
+    snippet: "B1 不開藥、每年複查"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心臟病例討論",
+    url: "研討會/貓心臟病例討論.html", section: "case2", sectionName: "Case 2 呼吸困難",
+    keywords: "前縱膈 胸水 壓縮前胸",
+    snippet: "先壓縮前胸"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心臟病例討論",
+    url: "研討會/貓心臟病例討論.html", section: "case3", sectionName: "Case 3 PPDH",
+    keywords: "PPDH 間皮殘留 手術",
+    snippet: "背側間皮殘留是特徵性徵象"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓心臟病例討論",
+    url: "研討會/貓心臟病例討論.html", section: "case4", sectionName: "Case 4 腦還是心臟",
+    keywords: "心室停頓 缺氧性抽搐 Holter 節律器 sotalol",
+    snippet: "像癲癇又像昏厥時先查昏厥"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "椎間盤疾病有什麼新知",
+    url: "研討會/椎間盤疾病有什麼新知.html", section: "abstract", sectionName: "重點摘要",
+    keywords: "法鬥 臘腸 IVDE 腹側開槽",
+    snippet: "法鬥不是小一號的臘腸"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "椎間盤疾病有什麼新知",
+    url: "研討會/椎間盤疾病有什麼新知.html", section: "terms", sectionName: "名詞",
+    keywords: "IVDE IVDP HNPE ANNPE",
+    snippet: "擠出與突出要分清楚"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "椎間盤疾病有什麼新知",
+    url: "研討會/椎間盤疾病有什麼新知.html", section: "frenchie", sectionName: "法鬥的不同之處",
+    keywords: "法鬥 L4–S3 後凸",
+    snippet: "病灶不只在胸腰交界"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "椎間盤疾病有什麼新知",
+    url: "研討會/椎間盤疾病有什麼新知.html", section: "prognosis", sectionName: "預後",
+    keywords: "DEEH 深部痛覺 PMM 硬膜外出血",
+    snippet: "DEEH 法鬥 41% vs 臘腸 11%"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "椎間盤疾病有什麼新知",
+    url: "研討會/椎間盤疾病有什麼新知.html", section: "recurrence", sectionName: "復發",
+    keywords: "復發 腸胃 呼吸",
+    snippet: "法鬥術後復發約五成"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "椎間盤疾病有什麼新知",
+    url: "研討會/椎間盤疾病有什麼新知.html", section: "multiple", sectionName: "頸椎多處病變",
+    keywords: "腹側開槽 馬爾濟斯 多處",
+    snippet: "找出最新的那一個"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "椎間盤疾病有什麼新知",
+    url: "研討會/椎間盤疾病有什麼新知.html", section: "hnpe", sectionName: "水合髓核擠出",
+    keywords: "HNPE 雪納瑞 水合髓核",
+    snippet: "不一定要開刀"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓癲癇的診斷與治療新知",
+    url: "研討會/貓癲癇的診斷與治療新知.html", section: "abstract", sectionName: "重點摘要",
+    keywords: "癲癇 phenobarbital levetiracetam MRI",
+    snippet: "先問這是癲癇嗎"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓癲癇的診斷與治療新知",
+    url: "研討會/貓癲癇的診斷與治療新知.html", section: "epidemiology", sectionName: "盛行率與 IVETF",
+    keywords: "IVETF 盛行率 特發性",
+    snippet: "IVETF 是為狗寫的"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓癲癇的診斷與治療新知",
+    url: "研討會/貓癲癇的診斷與治療新知.html", section: "fars", sectionName: "FARS 與 SLOME",
+    keywords: "FARS 聽覺 肌陣攣 伯曼 levetiracetam",
+    snippet: "肌陣攣 levetiracetam 93% vs PB 3%"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓癲癇的診斷與治療新知",
+    url: "研討會/貓癲癇的診斷與治療新知.html", section: "pd", sectionName: "陣發性運動障礙",
+    keywords: "陣發性運動障礙 無麩質 dyskinesia",
+    snippet: "清醒、無自律神經症狀"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓癲癇的診斷與治療新知",
+    url: "研討會/貓癲癇的診斷與治療新知.html", section: "etiology", sectionName: "病因與年齡",
+    keywords: "結構性 原因不明 年齡 Tier",
+    snippet: "5 歲切點準確度 74%"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓癲癇的診斷與治療新知",
+    url: "研討會/貓癲癇的診斷與治療新知.html", section: "workup", sectionName: "檢查策略",
+    keywords: "MRI CSF 5–7",
+    snippet: ">5–7 歲優先 MRI"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓癲癇的診斷與治療新知",
+    url: "研討會/貓癲癇的診斷與治療新知.html", section: "case", sectionName: "英國短毛貓病例",
+    keywords: "叢集 midazolam 英國短毛 cyclosporine",
+    snippet: "叢集局部發作合併發燒"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓癲癇的診斷與治療新知",
+    url: "研討會/貓癲癇的診斷與治療新知.html", section: "fhn", sectionName: "海馬迴壞死",
+    keywords: "海馬迴 FHN 顳葉 流口水",
+    snippet: "口臉部複雜局部發作"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓癲癇的診斷與治療新知",
+    url: "研討會/貓癲癇的診斷與治療新知.html", section: "lgi1", sectionName: "LGI1 邊緣腦炎",
+    keywords: "LGI1 VGKC CASPR2 邊緣腦炎",
+    snippet: "80% MRI 正常"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "貓癲癇的診斷與治療新知",
+    url: "研討會/貓癲癇的診斷與治療新知.html", section: "asd", sectionName: "抗癲癇藥",
+    keywords: "phenobarbital levetiracetam zonisamide imepitoin 血球減少",
+    snippet: "PB 76.8% 血球減少"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "行為問題的門診處理與評估架構",
+    url: "研討會/行為問題的門診處理與評估架構.html", section: "abstract", sectionName: "重點摘要",
+    keywords: "五軸 CME 轉介",
+    snippet: "行為症候群不是診斷"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "行為問題的門診處理與評估架構",
+    url: "研討會/行為問題的門診處理與評估架構.html", section: "mindset", sectionName: "行為的定位",
+    keywords: "家中便溺 未被滿足的需求",
+    snippet: "把報復換成需求"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "行為問題的門診處理與評估架構",
+    url: "研討會/行為問題的門診處理與評估架構.html", section: "lsh", sectionName: "低緊迫保定",
+    keywords: "低緊迫 鯨魚眼 看診前用藥 gabapentin",
+    snippet: "硬做不如改天用藥"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "行為問題的門診處理與評估架構",
+    url: "研討會/行為問題的門診處理與評估架構.html", section: "axes", sectionName: "五軸評估",
+    keywords: "五軸 特質 生活品質",
+    snippet: "行為、特質、健康、環境、功能"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "行為問題的門診處理與評估架構",
+    url: "研討會/行為問題的門診處理與評估架構.html", section: "cme", sectionName: "CME 架構",
+    keywords: "ABC 前因 後果 動機",
+    snippet: "情境—動機—情緒"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "行為問題的門診處理與評估架構",
+    url: "研討會/行為問題的門診處理與評估架構.html", section: "fae", sectionName: "情緒評估",
+    keywords: "恐懼 挫折 疼痛 依附 確認偏誤",
+    snippet: "四條證據判斷情緒"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "行為問題的門診處理與評估架構",
+    url: "研討會/行為問題的門診處理與評估架構.html", section: "ethics", sectionName: "倫理原則",
+    keywords: "自主 行善 不傷害 正義",
+    snippet: "四大倫理原則"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "行為問題的門診處理與評估架構",
+    url: "研討會/行為問題的門診處理與評估架構.html", section: "drugs", sectionName: "藥物",
+    keywords: "benzodiazepine 仿單外",
+    snippet: "藥物是輔助"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "行為問題的門診處理與評估架構",
+    url: "研討會/行為問題的門診處理與評估架構.html", section: "referral", sectionName: "轉介",
+    keywords: "轉介 守門員 訓練師",
+    snippet: "評估、風險、治療三種轉介"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "疼痛與行為問題",
+    url: "研討會/疼痛與行為問題.html", section: "abstract", sectionName: "重點摘要",
+    keywords: "疼痛 28–82% 止痛試驗",
+    snippet: "行為改變先想疼痛"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "疼痛與行為問題",
+    url: "研討會/疼痛與行為問題.html", section: "missed", sectionName: "為什麼漏掉",
+    keywords: "代償 壓抑 檢查正常",
+    snippet: "檢查正常不能排除疼痛"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "疼痛與行為問題",
+    url: "研討會/疼痛與行為問題.html", section: "types", sectionName: "疼痛來源",
+    keywords: "骨關節炎 腸—腦軸 神經病理性 梨形鞭毛蟲",
+    snippet: "不只關節"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "疼痛與行為問題",
+    url: "研討會/疼痛與行為問題.html", section: "trial", sectionName: "止痛試驗",
+    keywords: "止痛試驗 行為日誌",
+    snippet: "夠長、要記錄、沒反應也不能排除"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "疼痛與行為問題",
+    url: "研討會/疼痛與行為問題.html", section: "communication", sectionName: "溝通",
+    keywords: "兇狗 結紮",
+    snippet: "避免只是行為問題"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "疼痛與行為問題",
+    url: "研討會/疼痛與行為問題.html", section: "checklist", sectionName: "檢核表",
+    keywords: "檢核表 判若兩狗 睡覺地點",
+    snippet: "疼痛—行為檢核表"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "行為的遺傳與早期經驗迷思",
+    url: "研討會/行為的遺傳與早期經驗迷思.html", section: "abstract", sectionName: "重點摘要",
+    keywords: "遺傳 早期經驗 迷思",
+    snippet: "十二個迷思"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "行為的遺傳與早期經驗迷思",
+    url: "研討會/行為的遺傳與早期經驗迷思.html", section: "m1", sectionName: "遺傳",
+    keywords: "品種 毛色 狂怒症候群 品種限制",
+    snippet: "看行為不看品種"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "行為的遺傳與早期經驗迷思",
+    url: "研討會/行為的遺傳與早期經驗迷思.html", section: "m5", sectionName: "社會化",
+    keywords: "社會化 敏感期",
+    snippet: "不是硬性截止日"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "行為的遺傳與早期經驗迷思",
+    url: "研討會/行為的遺傳與早期經驗迷思.html", section: "m8", sectionName: "疫苗與社會化",
+    keywords: "疫苗 WSAVA 犬小病毒",
+    snippet: "有管理的社會化"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "行為的遺傳與早期經驗迷思",
+    url: "研討會/行為的遺傳與早期經驗迷思.html", section: "m7", sectionName: "支配迷思",
+    keywords: "alpha 支配 領導",
+    snippet: "攻擊代表群體不穩定"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "行為的遺傳與早期經驗迷思",
+    url: "研討會/行為的遺傳與早期經驗迷思.html", section: "m9", sectionName: "幼年疼痛",
+    keywords: "幼犬 疼痛 偏誤",
+    snippet: "從小就有也可能是痛"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "行為的遺傳與早期經驗迷思",
+    url: "研討會/行為的遺傳與早期經驗迷思.html", section: "m10", sectionName: "創傷",
+    keywords: "PTSD 創傷 預測",
+    snippet: "現在是什麼在維持"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "行為的遺傳與早期經驗迷思",
+    url: "研討會/行為的遺傳與早期經驗迷思.html", section: "m11", sectionName: "Littermate syndrome",
+    keywords: "littermate 手足 溶小體",
+    snippet: "沒有科學證據"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "行為的遺傳與早期經驗迷思",
+    url: "研討會/行為的遺傳與早期經驗迷思.html", section: "m12", sectionName: "流浪動物",
+    keywords: "流浪 救援 福利",
+    snippet: "成功以福利定義"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "AI輔助臨床病理-原理採樣與病例",
+    url: "研討會/AI輔助臨床病理-原理採樣與病例.html", section: "abstract", sectionName: "重點摘要",
+    keywords: "AI LLM 血液抹片 離心浮游",
+    snippet: "AI 很強但不是萬能"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "AI輔助臨床病理-原理採樣與病例",
+    url: "研討會/AI輔助臨床病理-原理採樣與病例.html", section: "coi", sectionName: "利益衝突",
+    keywords: "Zoetis Imagyst data on file",
+    snippet: "廠商簡報"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "AI輔助臨床病理-原理採樣與病例",
+    url: "研討會/AI輔助臨床病理-原理採樣與病例.html", section: "llm", sectionName: "AI vs LLM",
+    keywords: "ChatGPT Copilot Perplexity 幻覺",
+    snippet: "通用聊天機器人不能判讀細胞學"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "AI輔助臨床病理-原理採樣與病例",
+    url: "研討會/AI輔助臨床病理-原理採樣與病例.html", section: "pipeline", sectionName: "訓練與驗證",
+    keywords: "precision recall ground truth epoch",
+    snippet: "專家標註與資料分池"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "AI輔助臨床病理-原理採樣與病例",
+    url: "研討會/AI輔助臨床病理-原理採樣與病例.html", section: "blood", sectionName: "血液抹片",
+    keywords: "推片 30° 羽狀緣 貧血",
+    snippet: "貧血樣本 40–45°"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "AI輔助臨床病理-原理採樣與病例",
+    url: "研討會/AI輔助臨床病理-原理採樣與病例.html", section: "urine", sectionName: "尿液",
+    keywords: "尿沉渣 再懸浮 膀胱穿刺 冷藏",
+    snippet: "尿量與再懸浮體積要固定"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "AI輔助臨床病理-原理採樣與病例",
+    url: "研討會/AI輔助臨床病理-原理採樣與病例.html", section: "cytology", sectionName: "細胞學製片",
+    keywords: "福馬林 冷藏 Diff-Quik 染液",
+    snippet: "染液每週更換"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "AI輔助臨床病理-原理採樣與病例",
+    url: "研討會/AI輔助臨床病理-原理採樣與病例.html", section: "fecal", sectionName: "糞便檢查",
+    keywords: "離心浮游 硫酸鋅 梨形鞭毛蟲",
+    snippet: "被動浮游可能漏掉一半"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "AI輔助臨床病理-原理採樣與病例",
+    url: "研討會/AI輔助臨床病理-原理採樣與病例.html", section: "cases_dog", sectionName: "犬病例",
+    keywords: "敗血性腹膜炎 烤肉串 缺鐵 aspirin 皮下肥大細胞瘤",
+    snippet: "基本資料一小時內指出方向"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "AI輔助臨床病理-原理採樣與病例",
+    url: "研討會/AI輔助臨床病理-原理採樣與病例.html", section: "cases_cat", sectionName: "貓病例",
+    keywords: "Heinz 肝脂肪 甲狀腺 脾臟 肥大細胞",
+    snippet: "貓脾臟型肥大細胞瘤"
+  },
+  {
+    subject: "研討會", week: null, weekTitle: "AI輔助臨床病理-原理採樣與病例",
+    url: "研討會/AI輔助臨床病理-原理採樣與病例.html", section: "cases_derm", sectionName: "皮膚病例",
+    keywords: "上皮趨向性淋巴瘤 天疱瘡 嗜酸性斑塊 食物",
+    snippet: "皮膚病例的細胞學與切片"
   },
 ];

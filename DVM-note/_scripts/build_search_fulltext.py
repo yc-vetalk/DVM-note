@@ -11,7 +11,10 @@
 
 什麼時候要跑：新增或修改任何頁面、題庫之後（git pre-commit hook 也會自動跑）。
 用法（在 repo 根目錄或任何地方）：
-  python3 DVM-note/_scripts/build_search_fulltext.py
+  python3 DVM-note/_scripts/build_search_fulltext.py          # DVM-note/search-fulltext.js
+  python3 DVM-note/_scripts/build_search_fulltext.py --ah     # 上群AH/search-fulltext.js（2026-12-14 起）
+
+上群AH 沒有學期欄位（semester 留空字串）；被 .gitignore 排除的頁面不進索引（不會上公開網站）。
 """
 import html
 import json
@@ -21,12 +24,13 @@ import subprocess
 import sys
 from datetime import datetime
 
-SITE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+AH = '--ah' in sys.argv[1:]
+SITE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '上群AH') if AH else os.path.join(os.path.dirname(__file__), '..'))
 # 本機限定資料夾：名單放在 local_only_dirs.txt（不進 git），這些資料夾不進公開索引
 _LO = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'local_only_dirs.txt')
 LOCAL_ONLY = {l.strip() for l in open(_LO, encoding='utf-8') if l.strip() and not l.startswith('#')} if os.path.exists(_LO) else set()
 OUT = os.path.join(SITE, 'search-fulltext.js')
-SKIP_FILES = {'考前重點.html', 'quiz.html', 'logbook.html'}   # Logbook 只在本機，不能進公開索引
+SKIP_FILES = {'考前重點.html', 'quiz.html', 'logbook.html', '臨床重點.html', 'index_old.html'}   # Logbook 只在本機，不能進公開索引
 
 RE_DROP = re.compile(r'<script\b.*?</script>|<style\b.*?</style>|<header\b.*?</header>|<nav\b.*?</nav>|'
                      r'<div class="nav-panel"[^>]*>.*?</div>|<!--.*?-->|<span class="lv[^"]*">.*?</span>|'
@@ -53,7 +57,7 @@ def load_curated():
 def page_meta(rel, curated, folder_subject, raw):
     if rel in curated:
         e = curated[rel]
-        return [e['subject'], e['semester'], e.get('week'), e['weekTitle']]
+        return [e['subject'], e.get('semester', ''), e.get('week'), e['weekTitle']]
     parts = rel.split('/')
     title = ''
     m = re.search(r'class="(?:page-title|pagehead__title)"[^>]*>(.*?)</h1>', raw, re.S)
@@ -61,10 +65,12 @@ def page_meta(rel, curated, folder_subject, raw):
         title = text(m.group(1))
     if not title:
         m = re.search(r'<title>(.*?)</title>', raw, re.S)
-        title = text(m.group(1)).replace(' - yc._vetalk', '') if m else parts[-1]
+        title = text(m.group(1)).replace(' - yc._vetalk', '').replace(' - 上群AH', '') if m else parts[-1]
     folder = '/'.join(parts[:-1])
     if len(parts) == 1:
         return ['網站首頁', '全站', None, title]
+    if AH:
+        return [folder_subject.get(folder) or parts[0], '', None, title]
     subj = folder_subject.get(folder) or (parts[1] if len(parts) > 2 else parts[0])
     return [subj, parts[0], None, title]
 
@@ -142,7 +148,12 @@ def main():
         curated.setdefault(e['url'], e)
         folder = e['url'].rsplit('/', 1)[0]
         folder_subject.setdefault(folder, e['subject'])
-        curated_folder.setdefault(folder, (e['subject'], e['semester']))
+        curated_folder.setdefault(folder, (e['subject'], e.get('semester', '')))
+    ignored = set()
+    if AH:   # 被 .gitignore 排除的頁面（例如 repo 根目錄規則 麻醉/ 連帶排除 上群AH/麻醉/）不會上網站，也不進索引
+        allh = [os.path.join(r, f) for r, _, fs in os.walk(SITE) for f in fs if f.endswith('.html')]
+        out = subprocess.run(['git', 'check-ignore', '-z', '--stdin'], input='\0'.join(allh) + '\0', capture_output=True, text=True, cwd=SITE).stdout
+        ignored = {l if os.path.isabs(l) else os.path.abspath(os.path.join(SITE, l)) for l in out.split('\0') if l}
     pages, secs = [], []
     for root, dirs, files in os.walk(SITE):
         dirs[:] = sorted(d for d in dirs if not d.startswith('_') and d != 'data' and d not in LOCAL_ONLY)   # 本機限定資料夾不進公開索引
@@ -150,6 +161,8 @@ def main():
             if not f.endswith('.html') or f in SKIP_FILES or f.startswith('_'):
                 continue
             path = os.path.join(root, f)
+            if path in ignored:
+                continue
             rel = os.path.relpath(path, SITE).replace(os.sep, '/')
             if '/自我測驗/' in '/' + rel:
                 continue
@@ -164,7 +177,7 @@ def main():
     pages += qp
     secs += [[s[0] + off] + s[1:] for s in qs]
     data = {'built': datetime.now().strftime('%Y-%m-%d %H:%M'), 'pages': pages, 'secs': secs}
-    js = ('/* 自動產生：python3 DVM-note/_scripts/build_search_fulltext.py（請勿手動編輯）\n'
+    js = ('/* 自動產生：python3 DVM-note/_scripts/build_search_fulltext.py' + (' --ah' if AH else '') + '（請勿手動編輯）\n'
           '   pages: [url, subject, semester, week, title]；secs: [pageIndex, sectionId, sectionName, [[h3, text], …]] */\n'
           'const SEARCH_FULLTEXT = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
     old = open(OUT, encoding='utf-8').read() if os.path.exists(OUT) else ''

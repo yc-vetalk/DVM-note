@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>禽病學：B06 共筆補充 - yc._vetalk</title>
+<link rel="stylesheet" href="../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/ah.css?v=5">
+<style>
+.pdf-link{color:inherit;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}
+.pdf-link:hover{color:var(--accent)}
+.exam-card .figure img{max-width:460px}
+.exam-card .quiz-type{white-space:nowrap}
+:root{--pdfw:46vw}
+#pdfPanel{position:fixed;top:0;right:0;bottom:0;width:var(--pdfw);z-index:900;display:none;flex-direction:column;background:var(--bg,#fff);border-left:1px solid var(--line,#ddd);box-shadow:-6px 0 18px rgba(0,0,0,.08)}
+body.pdf-open #pdfPanel{display:flex}
+body.pdf-open{padding-right:var(--pdfw)}
+#pdfPanel .pdfbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line,#ddd);font-size:.85rem;background:var(--bg-soft,#f7f4ef)}
+#pdfPanel .pdfbar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdfPanel .pdfbar button,#pdfPanel .pdfbar a{font:inherit;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:var(--fg,#333);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none}
+#pdfPanel iframe{flex:1;width:100%;border:0;background:#525659}
+#pdfDrag{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2}
+#pdfDrag::after{content:"";position:absolute;left:4px;top:50%;width:2px;height:48px;margin-top:-24px;border-radius:2px;background:var(--line,#bbb)}
+body.pdf-dragging iframe{pointer-events:none}
+body.pdf-dragging{user-select:none;cursor:col-resize}
+@media (max-width:900px){:root{--pdfw:100vw}body.pdf-open{padding-right:0}}
+</style>
+
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../../index.html">
+    <h1>yc._vetalk</h1>
+    <div class="subtitle">DVM Course Notes · 大一～大四</div>
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../../" data-current="大四"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../../index.html">網頁筆記首頁</a><span class="sep">›</span><a href="index.html">禽病學</a><span class="sep">›</span><span class="current">B06 共筆補充</span>
+    </div>
+    <div class="page-head">
+      <h1 class="page-title">B06 共筆補充 Class Notes (2020)</h1>
+      <p class="page-subtitle">109 學年學生共筆（吳乃慧老師部分）與本學期期末講義逐條對照：講義沒寫的 57 條、本學期沒有講義的 AE 與腺病毒、考試資訊、共筆與講義的差異</p>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">科目</div><div class="meta-value">禽病學（大四上・期末補充）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">B06（109 學年）禽病學學生共筆 0105、1103、1110、1124、1215、1229（吳乃慧老師部分）；對照本學期講義與本站筆記</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-16</div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">共筆對照（不是本學期講義）</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 這頁是什麼</a>
+    <a onclick="showSection('exam')" id="nav-exam"><span class="nav-icon">📅</span> 109 學年考試資訊</a>
+    <div class="section-label" style="margin-top:8px;">各週補充</div>
+    <a onclick="showSection('w13')" id="nav-w13"><span class="nav-icon">📄</span> 黴菌感染症</a>
+    <a onclick="showSection('w14')" id="nav-w14"><span class="nav-icon">📄</span> 非傳染性疾病</a>
+    <a onclick="showSection('w16')" id="nav-w16"><span class="nav-icon">📄</span> 禽類免疫系統</a>
+    <a onclick="showSection('w19')" id="nav-w19"><span class="nav-icon">📄</span> 禽間質肺病毒感染症</a>
+    <a onclick="showSection('w20')" id="nav-w20"><span class="nav-icon">📄</span> 禽痘</a>
+    <a onclick="showSection('w21')" id="nav-w21"><span class="nav-icon">📄</span> 水禽疾病一</a>
+    <a onclick="showSection('w23')" id="nav-w23"><span class="nav-icon">📄</span> 葡萄球菌感染症</a>
+    <a onclick="showSection('w25')" id="nav-w25"><span class="nav-icon">📄</span> 家禽結核病</a>
+    <a onclick="showSection('w28')" id="nav-w28"><span class="nav-icon">📄</span> 傳染性鼻炎</a>
+    <a onclick="showSection('w29')" id="nav-w29"><span class="nav-icon">📄</span> 大腸桿菌症</a>
+    <a onclick="showSection('w30')" id="nav-w30"><span class="nav-icon">📄</span> 梭菌感染症</a>
+    <a onclick="showSection('w31')" id="nav-w31"><span class="nav-icon">📄</span> 黴漿菌症</a>
+    <a onclick="showSection('w32')" id="nav-w32"><span class="nav-icon">📄</span> 原蟲感染症</a>
+    <a onclick="showSection('w33')" id="nav-w33"><span class="nav-icon">📄</span> 禽披衣菌病</a>
+    <div class="section-label" style="margin-top:8px;">本學期沒有講義</div>
+    <a onclick="showSection('ae')" id="nav-ae"><span class="nav-icon">🧠</span> 家禽腦脊髓炎（AE）</a>
+    <a onclick="showSection('adeno')" id="nav-adeno"><span class="nav-icon">🦠</span> 禽類腺病毒</a>
+    <div class="section-label" style="margin-top:8px;">對照</div>
+    <a onclick="showSection('diff')" id="nav-diff"><span class="nav-icon">⚖️</span> 共筆與講義不同的地方</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>這頁是什麼</h2></div>
+      
+<div class="overview"><div class="overview__title overview__title--kp">KEY POINTS</div><ul>
+<li>來源是 B06（109 學年，2020 秋）的禽病學學生共筆，只讀<strong>吳乃慧老師</strong>、屬於本學期期末範圍的 6 份：0105（黴菌、非傳染性）、1103（禽痘、AE）、1110（免疫系統、aMPV、腺病毒）、1124（水禽病毒、原蟲）、1215（大腸桿菌、葡萄球菌、梭菌、傳染性鼻炎）、1229（肉毒補充、黴漿菌、結核、披衣菌）。</li>
+<li>共筆和本學期講義大部分相同，本站筆記也幾乎都寫到了；逐條對照後，<strong>講義筆記沒寫的只有 57 條</strong>，依週次列在下面，也以藍框「B06 共筆補充（109 學年）」插回各週筆記（預設展開）。</li>
+<li>本學期<strong>沒有講義</strong>的家禽腦脊髓炎（AE）與禽類腺病毒（含 EDS76），整理在第 17、18 節，只有共筆來源。</li>
+<li>共筆是學生寫的；和講義不同的地方一律以講義為準，列在最後一節，考試照講義寫。</li>
+</ul></div>
+<h3>對照範圍</h3>
+<div class="table-wrap"><table><thead><tr><th>共筆</th><th>109 學年週次</th><th>本站筆記</th><th>補充條數</th></tr></thead><tbody>
+<tr><td>0105</td><td>第 17 週</td><td><a href="week13_黴菌感染症.html">黴菌感染症</a>、<a href="week14_非傳染性疾病.html">非傳染性疾病</a></td><td>3、2</td></tr>
+<tr><td>1103</td><td>第 8 週</td><td><a href="week20_禽痘.html">禽痘</a>；AE（本學期無講義）</td><td>5；第 17 節</td></tr>
+<tr><td>1110</td><td>第 9 週</td><td><a href="week16_禽類免疫系統.html">禽類免疫系統</a>、<a href="week19_禽間質肺病毒感染症.html">禽間質肺病毒</a>；腺病毒（本學期無講義）</td><td>6、3；第 18 節</td></tr>
+<tr><td>1124</td><td>第 11 週</td><td><a href="week21_水禽疾病一.html">水禽疾病一</a>、<a href="week22_水禽疾病二.html">水禽疾病二</a>、<a href="week32_原蟲感染症.html">原蟲感染症</a></td><td>6、0、4</td></tr>
+<tr><td>1215</td><td>第 14 週</td><td><a href="week29_大腸桿菌症.html">大腸桿菌症</a>、<a href="week23_葡萄球菌感染症.html">葡萄球菌</a>、<a href="week30_梭菌感染症.html">梭菌</a>、<a href="week28_傳染性鼻炎.html">傳染性鼻炎</a></td><td>見各節</td></tr>
+<tr><td>1229</td><td>第 16 週</td><td><a href="week30_梭菌感染症.html">梭菌（肉毒補充）</a>、<a href="week28_傳染性鼻炎.html">傳染性鼻炎（塗盤）</a>、<a href="week31_黴漿菌症.html">黴漿菌</a>、<a href="week25_家禽結核病.html">家禽結核</a>、<a href="week33_禽披衣菌病.html">披衣菌</a></td><td>見各節</td></tr>
+</tbody></table></div>
+<div class="alert alert-warn"><div class="alert-label">注意</div><p>共筆沒有家禽霍亂、傳染性漿膜炎（RA）、鵝出血性腎炎腸炎、坦布蘇的內容；水禽疾病二（小病毒）共筆寫到的本站筆記都已經有，所以沒有補充。1110 開頭的「雞的免疫系統」當年由吳老師教，本學期由王金和老師教（第 16 份），也一併對照。沙門氏菌（葉光勝老師）、家禽生產（王金和老師）不在這次整合範圍。</p></div>
+      <footer class="note-footer">資料來源：B06（109 學年）禽病學學生共筆，吳乃慧老師部分；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-exam">
+      <div class="section-head"><div class="section-num">2</div><h2>109 學年考試資訊</h2></div>
+      <p class="section-desc">共筆裡和考試有關的紀錄；年份是 109 學年，今年的考試以老師公告為準。</p>
+<div class="table-wrap"><table><thead><tr><th>出處</th><th>內容</th></tr></thead><tbody><tr><td>1215 開頭</td><td>準備獸醫師國考時間不夠的話，至少「大病」一定要記：ND、IB、IBD、AI、MD、家禽霍亂（FC）、黴漿菌、大腸桿菌、沙門氏菌、白血病，每年幾乎必考。</td></tr><tr><td>1124 文末（109 學年第二次期中）</td><td>王金和老師 20 分：是非 5 題、選擇 10 題、二選一 5 題。吳乃慧老師 90 分：問答 4 題，其餘是選擇與填空；<strong>疾病與病因要寫英文</strong>。（兩部分合計 110 分，原文如此，可能含加分或為筆誤。）</td></tr><tr><td>1229 文末（109 學年期末）</td><td>考試時間 1/7 13:20–14:50；題型跟上次（第二次期中）相似，但簡答題數量比較少。</td></tr><tr><td>1229（12/31 上課）</td><td>家禽結核病與家禽披衣菌症是「小病，不嚴重但國考會考」。</td></tr></tbody></table></div><p>本學期吳老師考卷的題型（期中考古 109、111 學年）和這裡記錄的一致：選擇、填空、問答都有，病名與病因要能寫英文。</p>
+      <footer class="note-footer">資料來源：B06（109 學年）禽病學學生共筆，吳乃慧老師部分；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-w13">
+      <div class="section-head"><div class="section-num">3</div><h2>黴菌感染症</h2></div>
+      <p class="section-desc">對應本站<a href="week13_黴菌感染症.html">第 13 份筆記</a>；只列筆記沒寫的部分。</p>
+<ol><li>老師開場提醒：黴菌感染症大多和<strong>墊料</strong>有關，潮濕墊料讓孢子生長；現在禽場飼養管理大多做得好，所以臨床上很少發生。（B06 共筆 0105）</li><li>麴菌病的神經症狀（共濟失調、震顫）是黴菌經<strong>血行</strong>到達腦部造成，不一定每隻都有。（B06 共筆 0105）</li><li>孵化中的蛋若感染黴菌，可以由菌落顏色（白 → 藍綠 → 中心灰綠）判斷病程階段。（B06 共筆 0105）</li></ol>
+<p class="quiz-explain">已插入筆記：<a href="week13_黴菌感染症.html#section-aspdx">黴菌感染症</a>（藍框「B06 共筆補充（109 學年） - 墊料、神經症狀與孵化蛋」）</p>
+      <footer class="note-footer">資料來源：B06（109 學年）禽病學學生共筆，吳乃慧老師部分；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-w14">
+      <div class="section-head"><div class="section-num">4</div><h2>非傳染性疾病</h2></div>
+      <p class="section-desc">對應本站<a href="week14_非傳染性疾病.html">第 14 份筆記</a>；只列筆記沒寫的部分。</p>
+<ol><li>物種感受性不同的原因，共筆記錄老師的說法是「<strong>消化道內源性酵素不同</strong>」；本站筆記原本的補充解釋是肝臟代謝差異，兩種說法並列，見共筆頁「差異」一節。（B06 共筆 0105）</li><li>預防飼料汙染：<strong>不要囤貨</strong>，飼料存放在較低溫且乾燥的地方。（B06 共筆 0105）</li></ol>
+<p class="quiz-explain">已插入筆記：<a href="week14_非傳染性疾病.html#section-afla">非傳染性疾病</a>（藍框「B06 共筆補充（109 學年） - 黃麴毒素的感受性與飼料保存」）</p>
+      <footer class="note-footer">資料來源：B06（109 學年）禽病學學生共筆，吳乃慧老師部分；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-w16">
+      <div class="section-head"><div class="section-num">5</div><h2>禽類免疫系統</h2></div>
+      <p class="section-desc">對應本站<a href="week16_禽類免疫系統.html">第 16 份筆記</a>；只列筆記沒寫的部分。</p>
+<ol><li>華氏囊命名：1621 年義大利解剖學家 Girolamo Fabrizio 首次完整描述；1956 年 Bruce Glick 發現移除華氏囊後無法形成抗體，才確定它和產生抗體的 B 細胞有關。（B06 共筆 1110）</li><li>剖檢：把腸道拉出來就能看到華氏囊，<strong>一定要檢查</strong>，而且要先取下來，不然之後容易找不到；胸腺分布在頸部，剝皮時會黏在皮膚上。（B06 共筆 1110）</li><li>三種抗體：IgM 是五聚體、每次最先出現；IgY 較晚出現、功能相當於哺乳類 IgG；IgA 是二聚體或四聚體，在黏膜負責局部免疫，是阻擋病原的第一道防線。（B06 共筆 1110）</li><li>類型轉換（class switching）：由 T 細胞與細胞激素主導，IgM 轉換成 IgY 或 IgA，形成較強的免疫記憶；要不要打第二劑（booster）、何時打，依疾病而定。（B06 共筆 1110）</li><li>被動免疫除了移行抗體，也可以輸血清給抗體（觀賞鳥偶爾這樣做，經濟動物很少）。（B06 共筆 1110）</li><li>B 細胞發育約需 21 天：在華氏囊皮質與髓質形成濾泡，經基因轉換後移到周邊器官；胚胎時期就有華氏囊、能製造 B 細胞，所以可以用蛋內（in ovo）注射疫苗引起免疫反應。（B06 共筆 1110）</li></ol>
+<p class="quiz-explain">已插入筆記：<a href="week16_禽類免疫系統.html#section-antibody">禽類免疫系統</a>（藍框「B06 共筆補充（109 學年） - 華氏囊的歷史與剖檢、抗體與 B 細胞發育」）</p>
+      <footer class="note-footer">資料來源：B06（109 學年）禽病學學生共筆，吳乃慧老師部分；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-w19">
+      <div class="section-head"><div class="section-num">6</div><h2>禽間質肺病毒感染症</h2></div>
+      <p class="section-desc">對應本站<a href="week19_禽間質肺病毒感染症.html">第 19 份筆記</a>；只列筆記沒寫的部分。</p>
+<ol><li>細胞培養可見<strong>融合細胞（syncytia）</strong>，是病毒 F 蛋白讓細胞與病毒膜融合造成（共筆圖說；Paramyxoviridae 也會）。（B06 共筆 1110）</li><li>共筆的解讀：氣管環器官培養（TOC）初代要 7 天以上才纖毛停止、雞胚卵黃囊要 4–5 代才一致死亡，代表 SHS 病毒毒力很弱、分離很耗時。（B06 共筆 1110）</li><li>肉雞的產能損失：臉部腫脹影響視力 → 吃喝受影響 → 飼料換肉率差。（B06 共筆 1110）</li></ol>
+<p class="quiz-explain">已插入筆記：<a href="week19_禽間質肺病毒感染症.html#section-dx">禽間質肺病毒感染症</a>（藍框「B06 共筆補充（109 學年） - 細胞融合、分離困難與產能損失」）</p>
+      <footer class="note-footer">資料來源：B06（109 學年）禽病學學生共筆，吳乃慧老師部分；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-w20">
+      <div class="section-head"><div class="section-num">7</div><h2>禽痘</h2></div>
+      <p class="section-desc">對應本站<a href="week20_禽痘.html">第 20 份筆記</a>；只列筆記沒寫的部分。</p>
+<ol><li>病毒兩種型態（共筆的簡化說法）：成熟病毒（mature virion）沒有外層封套，出現在感染細胞內；有封套病毒（enveloped virion）在血行中，外層可避免被免疫細胞辨識。（B06 共筆 1103）</li><li>幼雞死亡率可達 50% 的原因：痂皮蓋住眼睛 → 吃不好、發育不良 → 被大雞欺負，或併發白喉型呼吸症狀。（B06 共筆 1103）</li><li>CAM 接種法不只用在禽痘，疱疹病毒（例如馬立克病）也適用。（B06 共筆 1103）</li><li>疫苗是活毒，用雞胚或雞細胞培養，<strong>要當場配製、盡快打完</strong>。（B06 共筆 1103）</li><li>肉雞：流行地區或季節 1–14 日齡打一次可保護到上市，不用補強；但翼膜接種後雞翅賣相不好，有些雞農選擇不打。（B06 共筆 1103）</li></ol>
+<p class="quiz-explain">已插入筆記：<a href="week20_禽痘.html#section-vaccine">禽痘</a>（藍框「B06 共筆補充（109 學年） - 病毒型態、幼雞死亡與疫苗實務」）</p>
+      <footer class="note-footer">資料來源：B06（109 學年）禽病學學生共筆，吳乃慧老師部分；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-w21">
+      <div class="section-head"><div class="section-num">8</div><h2>水禽疾病一</h2></div>
+      <p class="section-desc">對應本站<a href="week21_水禽疾病一.html">第 21 份筆記</a>；只列筆記沒寫的部分。</p>
+<ol><li>水禽疾病難處理的原因：需要水源、管理困難；飼養期長（90–120 天），暴露時間長、可能長腫瘤；飼養量少，大多沒有市售疫苗，要自己配製（家衛所有製造）。（B06 共筆 1124）</li><li>台灣早期鴨鵝在河川放牧（「逃冬」）；開放式飼養難以阻擋禽流感，養殖戶的防疫觀念一般不如白肉雞；台灣約 10 週賣出，德國北京鴨 7 週、虎斑鴨 9–12 週（主要看體重）。（B06 共筆 1124）</li><li>水禽原本是禽流感的保毒者、不發病，但近年高病原性禽流感 H5N8、H5N6 開始造成水禽死亡。（B06 共筆 1124）</li><li>判讀肝腫大時注意：<strong>鴨的肝臟一大一小是正常的</strong>（雞左右一樣大）。（B06 共筆 1124）</li><li>目前鴨胚沒有 SPF，只有「最少病原」鴨胚。（B06 共筆 1124）</li><li>鴨病毒性腸炎（DVE）另可見肌胃、腺胃出血（共筆圖說）。（B06 共筆 1124）</li></ol>
+<p class="quiz-explain">已插入筆記：<a href="week21_水禽疾病一.html#section-dvhdx">水禽疾病一</a>（藍框「B06 共筆補充（109 學年） - 水禽飼養背景、鴨肝與鴨胚」）</p>
+      <footer class="note-footer">資料來源：B06（109 學年）禽病學學生共筆，吳乃慧老師部分；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-w23">
+      <div class="section-head"><div class="section-num">9</div><h2>葡萄球菌感染症</h2></div>
+      <p class="section-desc">對應本站<a href="week23_葡萄球菌感染症.html">第 23 份筆記</a>；只列筆記沒寫的部分。</p>
+<ol><li>臍帶收縮不全的誘因之一：孵蛋箱溫度不對。（B06 共筆 1215）</li><li>剖檢看到禽類肝臟有<strong>小白點或變成綠色</strong>，常是細菌感染，一定要釣菌確認；臍炎、卵黃收縮不全沒有特異性（大腸桿菌也會），也一定要釣菌。（B06 共筆 1215）</li><li>避免傷口的細節：籠舍避免尖銳物、疫苗注射時<strong>勤換針頭</strong>（以免細菌在雞隻間傳播）、使用適合的墊料避免腳爪受傷、孵蛋箱與蛋的消毒管理。（B06 共筆 1215）</li></ol>
+<p class="quiz-explain">已插入筆記：<a href="week23_葡萄球菌感染症.html#section-dx">葡萄球菌感染症</a>（藍框「B06 共筆補充（109 學年） - 臍炎、綠肝與預防細節」）</p>
+      <footer class="note-footer">資料來源：B06（109 學年）禽病學學生共筆，吳乃慧老師部分；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-w25">
+      <div class="section-head"><div class="section-num">10</div><h2>家禽結核病</h2></div>
+      <p class="section-desc">對應本站<a href="week25_家禽結核病.html">第 25 份筆記</a>；只列筆記沒寫的部分。</p>
+<ol><li>老師強調：場內一旦發現結核，建議直接<strong>清場</strong>（雖然 5% 石炭酸、日曬可殺菌，但病菌在環境存活數年、難以清除）；剖檢若發現是結核就要停止操作。（B06 共筆 1229）</li><li>人的鳥型結核感染多來自人與人傳播或環境汙染，較少因直接接觸鳥類而發生。（B06 共筆 1229）</li><li>確診時：直接從病灶取樣做 PCR，只代表病灶上曾經有菌，不能確定是活菌；先分離細菌再做 PCR，才代表分離出來的是活菌。（B06 共筆 1229）</li></ol>
+<p class="quiz-explain">已插入筆記：<a href="week25_家禽結核病.html#section-dx">家禽結核病</a>（藍框「B06 共筆補充（109 學年） - 老師對結核雞場的處置建議」）</p>
+      <footer class="note-footer">資料來源：B06（109 學年）禽病學學生共筆，吳乃慧老師部分；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-w28">
+      <div class="section-head"><div class="section-num">11</div><h2>傳染性鼻炎</h2></div>
+      <p class="section-desc">對應本站<a href="week28_傳染性鼻炎.html">第 28 份筆記</a>；只列筆記沒寫的部分。</p>
+<ol><li>慢性帶原雞是主要保菌者，所以<strong>各齡混養場與土雞場</strong>容易爆發。（B06 共筆 1215）</li><li>鑑別：傳染性鼻炎通常是<strong>雙側</strong>，MG 的慢性呼吸器病（CRD）常是<strong>單側</strong>。（B06 共筆 1215）</li><li>從組織採樣：先把表面燙過再劃開，用接種環伸進去釣菌，避免常在菌汙染。（B06 共筆 1215）</li><li>兩種塗盤法：(1) 樣本先在血液瓊脂上來回塗，再於正中間劃一道葡萄球菌；(2) 先在正中間劃一道葡萄球菌，再把樣本塗在它旁邊。兩種都會出現衛星現象。（B06 共筆 1229）</li><li>培養時要維持菌株毒力，必須用雞胚，培養基不行（老師說不重要）。（B06 共筆 1215）</li><li>疫苗佐劑：油劑打起來比較痛，會增加緊迫、提高其他疾病發生率；B 型有變異株，B 型疫苗只有部分保護。（B06 共筆 1215）</li></ol>
+<p class="quiz-explain">已插入筆記：<a href="week28_傳染性鼻炎.html#section-dx">傳染性鼻炎</a>（藍框「B06 共筆補充（109 學年） - 易爆發的場、單雙側與塗盤法」）</p>
+      <footer class="note-footer">資料來源：B06（109 學年）禽病學學生共筆，吳乃慧老師部分；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-w29">
+      <div class="section-head"><div class="section-num">12</div><h2>大腸桿菌症</h2></div>
+      <p class="section-desc">對應本站<a href="week29_大腸桿菌症.html">第 29 份筆記</a>；只列筆記沒寫的部分。</p>
+<ol><li>致病型大腸桿菌分腸內型與腸道外型，<strong>家禽感染的多數是腸道外型</strong>；APEC 製造的毒素比感染哺乳類的菌株少。（B06 共筆 1215）</li><li>複製很快：37 °C 約 0.3 小時繁殖一代；溫度越低越慢，但 0 °C 仍能生長。血液瓊脂上為白色菌落。（B06 共筆 1215）</li><li>小雞一出生腸道就分離得到大腸桿菌，表示細菌穿過蛋殼到建立感染非常快。（B06 共筆 1215）</li><li>正常卵黃囊在出生前開始收進腹腔，提供小雞頭一兩天的營養（所以出生第一天不吃也沒關係）；1 日齡只剩一點點露在外面，2 日齡應該幾乎看不到。（B06 共筆 1215）</li><li>老師課後解釋「介蛋傳染」：這裡強調的是糞便汙染蛋殼後穿殼感染，不論在泄殖腔或產下後沾到都算，不特別區分垂直或水平；大腸桿菌也可以真正垂直感染（母雞輸卵管感染，形成蛋時把菌包進去）。（B06 共筆 1215）</li><li>急性敗血症的小雞死得很快，常看不到肉眼病變；也可能出現扭頸等神經症狀（細菌經血行到腦）。（B06 共筆 1215）</li><li>活菌苗 BT-7 不用把雞抓起來打、緊迫較少，所以近年較推行；死菌苗要逐隻抓起來注射，比較費工。（B06 共筆 1215）</li><li>要用藥先做藥敏，不要隨意投藥；近年分離的禽大腸桿菌連牛用抗生素都有抗藥性。（B06 共筆 1215）</li></ol>
+<p class="quiz-explain">已插入筆記：<a href="week29_大腸桿菌症.html#section-control">大腸桿菌症</a>（藍框「B06 共筆補充（109 學年） - 生長特性、出生時的卵黃囊與用藥」）</p>
+      <footer class="note-footer">資料來源：B06（109 學年）禽病學學生共筆，吳乃慧老師部分；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-w30">
+      <div class="section-head"><div class="section-num">13</div><h2>梭菌感染症</h2></div>
+      <p class="section-desc">對應本站<a href="week30_梭菌感染症.html">第 30 份筆記</a>；只列筆記沒寫的部分。</p>
+<ol><li>肉毒中毒是吃到被肉毒桿菌神經毒素（BoNT）汙染的食物，<strong>不一定要吃到細菌本身</strong>。（B06 共筆 1229）</li><li>梭菌病的病原菌要從<strong>腸道</strong>分離；血液只能測有沒有毒素。（B06 共筆 1229）</li><li>肉毒桿菌很難釣到；培養要厭氧（共筆描述的方法見共筆頁「差異」一節）。（B06 共筆 1215）</li></ol>
+<p class="quiz-explain">已插入筆記：<a href="week30_梭菌感染症.html#section-bot">梭菌感染症</a>（藍框「B06 共筆補充（109 學年） - 吃到毒素就會中毒、病原從哪裡分離」）</p>
+      <footer class="note-footer">資料來源：B06（109 學年）禽病學學生共筆，吳乃慧老師部分；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-w31">
+      <div class="section-head"><div class="section-num">14</div><h2>黴漿菌症</h2></div>
+      <p class="section-desc">對應本站<a href="week31_黴漿菌症.html">第 31 份筆記</a>；只列筆記沒寫的部分。</p>
+<ol><li>黴漿菌沒有細胞壁，革蘭氏染色效果差，主要用 <strong>Giemsa 染色</strong>。（B06 共筆 1229）</li><li>雞慢性呼吸器病（CRD）是 MG 單一感染；一旦出現滲出物（exudate），就可確定是共同感染（CCRD，最常見是 <em>E. coli</em>）。（B06 共筆 1229）</li><li>補充做法：把蛋泡在抗生素中去除蛋殼上的病原；抗生素添加在飼料中作預防性給予；疫苗打太多次本身也是緊迫。（B06 共筆 1229）</li><li>MS 的預防：小雞從單一來源採購、禽舍之間保持距離、不同年齡不混養；台灣有規模的白肉種雞原種雞大多沒有 MS。（B06 共筆 1229）</li></ol>
+<p class="quiz-explain">已插入筆記：<a href="week31_黴漿菌症.html#section-mgcontrol">黴漿菌症</a>（藍框「B06 共筆補充（109 學年） - 染色、共同感染判斷與預防細節」）</p>
+      <footer class="note-footer">資料來源：B06（109 學年）禽病學學生共筆，吳乃慧老師部分；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-w32">
+      <div class="section-head"><div class="section-num">15</div><h2>原蟲感染症</h2></div>
+      <p class="section-desc">對應本站<a href="week32_原蟲感染症.html">第 32 份筆記</a>；只列筆記沒寫的部分。</p>
+<ol><li>共筆記錄的球蟲疫苗給法：加在飲水或噴霧（spray），先限水讓小雞有點渴，確保每隻都喝到（第 17 份講義寫的是拌料，見共筆頁「差異」）。（B06 共筆 1124）</li><li>一開始進雛就被少量球蟲感染，通常不發病，反而產生免疫。（B06 共筆 1124）</li><li>黑頭病肝臟病灶是外圍淺黃、<strong>中央凹陷</strong>的菊花狀或錢幣狀；馬立克病、禽白血病的肝腫瘤則是<strong>白色凸起</strong>。（B06 共筆 1124）</li><li>青黑色雞冠不是黑頭病特有，家禽霍亂也會；也不是每隻黑頭病的雞冠都會變黑。（B06 共筆 1124）</li></ol>
+<p class="quiz-explain">已插入筆記：<a href="week32_原蟲感染症.html#section-compare">原蟲感染症</a>（藍框「B06 共筆補充（109 學年） - 球蟲疫苗給法、黑頭病肝病變」）</p>
+      <footer class="note-footer">資料來源：B06（109 學年）禽病學學生共筆，吳乃慧老師部分；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-w33">
+      <div class="section-head"><div class="section-num">16</div><h2>禽披衣菌病</h2></div>
+      <p class="section-desc">對應本站<a href="week33_禽披衣菌病.html">第 33 份筆記</a>；只列筆記沒寫的部分。</p>
+<ol><li>除了紫外線 3 分鐘即死，<strong>陽光直接曝曬</strong>也可殺滅本菌。（B06 共筆 1229）</li></ol>
+<p class="quiz-explain">已插入筆記：<a href="week33_禽披衣菌病.html#section-dxctrl">禽披衣菌病</a>（藍框「B06 共筆補充（109 學年） - 陽光可殺菌」）</p>
+      <footer class="note-footer">資料來源：B06（109 學年）禽病學學生共筆，吳乃慧老師部分；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-ae">
+      <div class="section-head"><div class="section-num">17</div><h2>家禽腦脊髓炎（AE）</h2></div>
+      
+<div class="alert alert-warn"><div class="alert-label">注意</div><p>本學期沒有這個病的講義，以下<strong>只有 B06 共筆</strong>（1103），沒有用講義核對；考試範圍以老師上課為準。</p></div><h3>概要</h3><ul><li>影響中樞神經的病毒病，主要發生在雛雞；1930 年美國 Rhode Island 首例（2 週齡小雞震顫），台灣 1968 年首例。</li><li>疫苗控制下近年只剩零星病例，共筆稱為「史上最成功的疫苗」之一。</li></ul><h3>病原</h3><ul><li>小 RNA 病毒科（Picornaviridae）Tremovirus 屬，(+)ssRNA、約 7 kb、24–32 nm；<strong>無封套</strong>，環境抵抗力強（耐 chloroform、酸、trypsin、pepsin），可在環境存活數週，目前只確定福馬林燻蒸可不活化。</li><li>單一血清型。</li><li>兩種病原型：親腸道型（enterotropic，野外株多為此型；汙染的水或飼料 → 消化道感染 → 糞便排毒；可水平與垂直傳播）與親神經型（neurotropic，野外株在蛋內連續繼代後突變而來；不會經口鼻水平傳播，神經症狀嚴重）。</li></ul><h3>傳播</h3><ul><li>自然宿主：雞、火雞、鵪鶉、雉雞、鴿子。</li><li><strong>介蛋傳播最重要</strong>：種雞感染後排毒約 6 週，也可能造成後期胚胎死亡；潛伏期至少 10 天，所以 10 日齡以下雛雞發病一定是介蛋傳播。</li><li>水平傳播：糞便排毒，多在 2–4 週齡發病；孵化機內汙染、機械性傳播較少。</li><li>只有雛雞會發病，所以種母雞接種疫苗即可保護雛雞。</li></ul><h3>症狀</h3><ul><li>主要在 1–3 週齡小雞；共濟失調、震顫、麻痺、沉鬱、步伐不穩，又稱傳染性震顫（epidemic tremor）。</li><li>神經症狀以 6 週齡以下為主，最常見於 1 週齡；發生率 40–60%，死亡率平均 25%（最高約 50%）；耐過雞有白內障、失明後遺症。</li><li>6 週齡以上沒有神經症狀，但產蛋下降 5–10%，約兩週恢復，期間的蛋孵化率下降。</li></ul><h3>病變</h3><ul><li>肉眼：雛雞無明顯病變，少數肌胃蒼白；耐過雞水晶體混濁。</li><li>組織（只在中樞神經，周邊神經沒有）：<strong>神經元中心性染色質溶解（central chromatolysis）</strong>一定會出現，是特徵病變，常見於腦幹神經核；Purkinje 細胞壞死減少（特異性）；血管周圍淋巴球圍管（非特異性）。期中考古 109、111 學年的腦切片題就是這個病。</li></ul><h3>診斷</h3><ul><li>RT-PCR（腦）；病毒分離：腦、胰、十二指腸乳劑接種 5–6 日齡 SPF 雞胚卵黃囊，孵出後觀察 10 天，或 18 日齡開蛋看胚胎矮小、腳爪外翻；IHC；血清 ELISA、VN、IFA。</li><li>鑑別：馬立克病、新城病、禽流感、營養缺乏（維生素 B、E、硒）、細菌感染；新城病有綠色下痢，細菌感染不會有中心性染色質溶解。</li></ul><h3>預防</h3><ul><li>無有效治療，靠種雞接種：<strong>8–16 週齡</strong>（8 週前有移行抗體干擾），而且至少在<strong>產蛋前 4 週</strong>完成，否則活毒可能經蛋傳給小雞；活毒可飲水。移行抗體可保護到 6 週齡以上。</li><li>產蛋期或產蛋前 4 週內的雞群不可接種 AE 活毒；育成期沒接種也沒感染的產蛋雞群可打死毒，但可能暫時產蛋下降。</li><li>肉雞不用接種，靠種雞移行抗體；蛋雞因產蛋下降不多，可不免疫。</li></ul>
+      <footer class="note-footer">資料來源：B06（109 學年）禽病學學生共筆，吳乃慧老師部分；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-adeno">
+      <div class="section-head"><div class="section-num">18</div><h2>禽類腺病毒</h2></div>
+      
+<div class="alert alert-warn"><div class="alert-label">注意</div><p>本學期沒有這個病的講義，以下<strong>只有 B06 共筆</strong>（1110），沒有用講義核對；考試範圍以老師上課為準。</p></div><h3>概要與分類</h3><ul><li>禽類腺病毒在健康禽類多為輕微或無症狀感染，分布很廣，抗體很常測到。</li><li>Aviadenovirus（12 個血清型）：包涵體肝炎（inclusion body hepatitis, IBH）、鵪鶉氣管炎（quail bronchitis, QB）、CELO。</li><li>Siadenovirus（turkey adenovirus A）：火雞出血性腸炎（turkey hemorrhagic enteritis, THE）、雉雞大理石脾病（marble spleen disease, MSD）、脾腫大。</li><li>Atadenovirus（duck adenovirus A）：產蛋下降症候群（egg drop syndrome, EDS76）。</li></ul><h3>病原與傳播</h3><ul><li>Adenoviridae，dsDNA、70–90 nm、<strong>無封套</strong>（對脂溶劑有抗性）；在細胞核內複製 → <strong>核內包涵體</strong>；可凝集紅血球。</li><li>水平（直接接觸、人車箱籠）與垂直（介蛋）傳播；可潛伏感染，終身帶毒。</li></ul><h3>包涵體肝炎（IBH）</h3><ul><li>多發生在 3–7 週齡成長中的肉雞；突發、持續數天的死亡率上升（2–10%）。</li><li>肝臟、胰臟蒼白腫大、壞死、出血（肝是第一個受影響的器官）；貧血、黃疸、骨髓被脂肪取代。</li><li>組織：嗜鹼性核內包涵體為主，也有嗜酸性核內包涵體。</li></ul><h3>火雞出血性腸炎（THE）</h3><ul><li>多發生在 8–12 週齡火雞（雉雞、雞、鷓鴣、珠雞也會）。</li><li>突然死亡、沉鬱、血便；病毒在胃腸道上皮生長形成核內包涵體；腸管充出血、脾臟腫大。</li></ul><h3>產蛋下降症候群（EDS76）</h3><ul><li>1976 年荷蘭首次發現；為了和黃病毒造成的鴨產蛋下降區分，稱 EDS76。期中考古 109、111 學年都考「EDS76 病原是腺病毒」。</li><li>自然界存在於鴨、鵝但不致病；在鴨胚纖維母細胞長得好、雞的細胞長不好；單一血清型；環境抵抗力不高。</li><li><strong>介蛋傳播最主要</strong>：小雞潛伏感染（不產生抗體），到產蛋高峰緊迫時病毒活化而發病；也可水平傳播。</li><li>產蛋率下降約 40%；病變主要在蛋殼（粗糙、變軟、變形），<strong>蛋白不受影響</strong>，和 IB（水樣蛋白、可能有腎病變）鑑別要開蛋看內容物；子宮炎，子宮黏膜上皮有嗜鹼性核內包涵體。</li><li>診斷：易在鴨胚、鵝胚分離，雞胚親和性低；可用 HA 試驗輔助；抗原抗體在田間普遍，存在與否不具特異性。</li><li>預防：鴨是自然保毒宿主 → 雞鴨不混養、不用鴨胚來源的疫苗；減少緊迫；市售死毒疫苗在產蛋前（約 12–18 週齡）注射（第 17 份講義：種雞 18 週齡另打 EDS76 死毒）。</li></ul>
+      <footer class="note-footer">資料來源：B06（109 學年）禽病學學生共筆，吳乃慧老師部分；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-diff">
+      <div class="section-head"><div class="section-num">19</div><h2>共筆與講義不同的地方</h2></div>
+      <p class="section-desc">共筆和本學期講義（或本站筆記）說法不同、或共筆內部前後不一的地方。</p>
+<div class="table-wrap"><table><thead><tr><th>主題</th><th>B06 共筆</th><th>本學期講義／本站筆記</th><th>判斷</th></tr></thead><tbody><tr><td>骨髓是初級還是次級淋巴器官</td><td>次級淋巴器官：脾、哈氏腺、<strong>骨髓</strong>、CALT、GALT、BALT（1110，當年由吳乃慧老師教）</td><td>第 16 份講義（王金和老師）：初級＝<strong>紅骨髓</strong>、華氏囊、胸腺；次級＝脾、哈氏腺、CALT、BALT、GALT</td><td>照本學期講義寫初級；期中考古吳老師的考題答的是胸腺＋華氏囊</td></tr><tr><td>aMPV 有沒有封套</td><td>「無封套」</td><td>第 19 份講義的病毒構造圖：SH、G、F 蛋白在<strong>封套</strong>上；Pneumoviridae 一般為有封套病毒</td><td>以講義為準；共筆可能為筆誤</td></tr><tr><td>aMPV 的 G、F 蛋白</td><td>G 蛋白「與進入細胞時的膜融合有關，作用類似流感 HA」；F 蛋白「與離開細胞時的膜融合有關，類似 NA」</td><td>講義：G＝附著、F＝融合。共筆自己的圖說也寫融合細胞由 F 蛋白造成</td><td>以講義為準；共筆的 HA／NA 類比不精確</td></tr><tr><td>aMPV 疫苗時程</td><td>蛋雞／種雞計畫 1：5–8 週齡活毒、12 週齡死毒；同一份共筆的大原則又寫 8 週活毒、18 週死毒、至少間隔 6 週</td><td>講義 p.45 例：8 週齡活毒、18 週齡死毒，間隔至少 6 週並在產蛋前完成</td><td>計畫 1 若 8 週打活毒、12 週打死毒，間隔只有 4 週，和 6 週原則不合；考試寫講義的 8／18 週</td></tr><tr><td>DVH 種鴨第二劑</td><td>產蛋前<strong>一個月</strong>再接種一次</td><td>講義 p.42：產蛋前再接種一次（沒寫一個月）</td><td>照講義寫「產蛋前」</td></tr><tr><td>水禽小病毒第二劑</td><td>產蛋期前一個月完成第二次接種</td><td>講義 p.38：產蛋期前 2–4 週完成第二次；台灣 GPV 活毒＋DPV 死毒「應在產蛋前一個月完成」</td><td>共筆把兩句合在一起；一般原則寫 2–4 週，台灣疫苗寫一個月</td></tr><tr><td>披衣菌分類</td><td>屬立克次體綱（Rickettsials）</td><td>講義 p.3 同樣這樣寫；國考 99-1 #51 官方答「披衣體」，立克次體是錯誤選項</td><td>舊分類；國考照「披衣體」答（見第 33 份筆記）</td></tr><tr><td>黃麴毒素感受性差異的原因</td><td>消化道內源性酵素不同</td><td>講義只寫「物種感受性不同」；本站筆記的補充解釋是肝臟代謝能力不同</td><td>兩者都不是講義原文；共筆記的應是老師上課口述</td></tr><tr><td>大腸桿菌與人</td><td>「大腸桿菌是人畜共通病原」（治療段）</td><td>講義：APEC 對人與其他動物風險低，要注意的是 STEC（O157:H7）</td><td>以講義為準；共筆同份前段也寫 APEC 對人致病性低</td></tr><tr><td>結核菌生長時間</td><td>「生長時間很長（3–4 週）」</td><td>講義 p.5：生長緩慢，需 7 天到 3 週</td><td>寫講義的 7 天到 3 週</td></tr><tr><td>結核菌對哺乳類</td><td>牛跟猴子感受性高，貓感受性低</td><td>講義 Table 23.4：牛多為局部感染；猴有感受性；貓、狗高度抵抗</td><td>以講義表格為準</td></tr><tr><td>球蟲疫苗給法</td><td>加在飲水或噴霧，先限水</td><td>第 17 份講義：球蟲疫苗拌料（噴在飼料上）</td><td>兩種都可能是實務做法；考試依第 17 份講義寫拌料</td></tr><tr><td>肉毒桿菌厭氧培養</td><td>把培養皿放進密封罐、點蠟燭，蠟燭熄滅「代表氧氣用光」再放培養箱</td><td>講義未寫培養方法</td><td>補充（推測）：燭罐只是降低氧氣、提高 CO2，蠟燭熄滅時仍有不少氧氣，不是嚴格厭氧；嚴格厭氧通常用厭氧罐或厭氧產氣包。共筆的說法可能有誤</td></tr><tr><td>佝僂病一句</td><td>「跟軟骨病不一樣，軟骨病會侵蝕生長板」</td><td>講義沒有這句</td><td>意思不明，可能為筆誤或上課口述的片段，不採用</td></tr><tr><td>aMPV 產蛋下降幅度</td><td>腫頭症候群產蛋率下降 70%；同一節「產能流失」又寫蛋雞與種雞產蛋下降 5–30%</td><td>本站筆記兩個數字都有，依講義頁面分列</td><td>共筆內部兩個數字並列；考試注意題目問的是哪一種情況</td></tr></tbody></table></div><div class="alert alert-info"><div class="alert-label">說明</div><p>這些差異只列在這裡，各週筆記原本的內容<strong>沒有改動</strong>。如果要依共筆修改章節筆記，請先確認。</p></div>
+      <footer class="note-footer">資料來源：B06（109 學年）禽病學學生共筆，吳乃慧老師部分；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+  </main>
+</div>
+
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  'abstract': '這頁是什麼',
+  'exam': '109 學年考試資訊',
+  'w13': '黴菌感染症',
+  'w14': '非傳染性疾病',
+  'w16': '禽類免疫系統',
+  'w19': '禽間質肺病毒感染症',
+  'w20': '禽痘',
+  'w21': '水禽疾病一',
+  'w23': '葡萄球菌感染症',
+  'w25': '家禽結核病',
+  'w28': '傳染性鼻炎',
+  'w29': '大腸桿菌症',
+  'w30': '梭菌感染症',
+  'w31': '黴漿菌症',
+  'w32': '原蟲感染症',
+  'w33': '禽披衣菌病',
+  'ae': '家禽腦脊髓炎（AE）',
+  'adeno': '禽類腺病毒',
+  'diff': '共筆與講義不同的地方',
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+</script>
+<div id="pdfPanel" aria-label="講義 PDF">
+  <div id="pdfDrag" title="拖曳調整寬度"></div>
+  <div class="pdfbar">
+    <strong id="pdfTitle">講義</strong>
+    <button type="button" id="pdfPrev" title="上一頁">‹</button>
+    <button type="button" id="pdfNext" title="下一頁">›</button>
+    <a id="pdfNewTab" href="#" target="_blank" rel="noopener" title="在新分頁開啟">↗</a>
+    <button type="button" id="pdfClose" title="關閉">✕</button>
+  </div>
+  <iframe id="pdfFrame" title="講義 PDF"></iframe>
+</div>
+<script>
+(function () {
+  var panel = document.getElementById('pdfPanel'), frame = document.getElementById('pdfFrame');
+  var cur = { file: '', page: 1 };
+  function show(file, page) {
+    cur.file = file; cur.page = page;
+    var url = file + '#page=' + page;
+    // 同一份 PDF 只改 #page 時 Safari 不會跳頁，先清空再載入
+    if (frame.dataset.file === file) { frame.src = 'about:blank'; setTimeout(function () { frame.src = url; }, 30); }
+    else { frame.src = url; frame.dataset.file = file; }
+    document.getElementById('pdfTitle').textContent = '講義 p.' + page;
+    document.getElementById('pdfNewTab').href = url;
+    document.body.classList.add('pdf-open');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.pdf-link, a.pdf-open-link');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    var m = a.getAttribute('href').match(/^(.*?)(?:#page=(\d+))?$/);
+    show(m[1], parseInt(m[2] || '1', 10));
+  });
+  document.getElementById('pdfClose').onclick = function () { document.body.classList.remove('pdf-open'); };
+  document.getElementById('pdfPrev').onclick = function () { if (cur.page > 1) show(cur.file, cur.page - 1); };
+  document.getElementById('pdfNext').onclick = function () { show(cur.file, cur.page + 1); };
+  var drag = document.getElementById('pdfDrag');
+  drag.addEventListener('mousedown', function (e) {
+    e.preventDefault(); document.body.classList.add('pdf-dragging');
+    function mv(ev) { var w = Math.min(Math.max(window.innerWidth - ev.clientX, 320), window.innerWidth - 360); document.documentElement.style.setProperty('--pdfw', w + 'px'); }
+    function up() { document.body.classList.remove('pdf-dragging'); removeEventListener('mousemove', mv); removeEventListener('mouseup', up);
+      try { localStorage.setItem('pdfw', getComputedStyle(document.documentElement).getPropertyValue('--pdfw')); } catch (_) {} }
+    addEventListener('mousemove', mv); addEventListener('mouseup', up);
+  });
+  try { var w = localStorage.getItem('pdfw'); if (w) document.documentElement.style.setProperty('--pdfw', w); } catch (_) {}
+})();
+</script>
+
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+
+</body>
+</html>

@@ -94,7 +94,7 @@ const SITE_NAV = [
     icon: "🛠️",
     url: "技術操作與SOP/index.html",
     topics: [
-      { title: "針筒幫浦稀釋給藥與延長管死腔計算", url: "技術操作與SOP/針筒幫浦稀釋給藥與延長管死腔計算.html", desc: "稀釋給藥時延長管死腔 1.5 mL 的抽量、VTBI、速率算法與計算器" }
+      { title: "上群藥物劑量計算機", url: "技術操作與SOP/針筒幫浦稀釋給藥與延長管死腔計算.html", desc: "針筒幫浦稀釋、CRI、急救用藥的劑量計算" }
     ]
   },
   {
@@ -290,14 +290,109 @@ const SITE_NAV = [
         desc: "11 個病例：FeLV 貓細菌性腹膜炎不是 FIP、子宮蓄膿續發 IHA、被當成 IHA 的焦蟲、貓 LGL 淋巴瘤、多發性骨髓瘤、淋巴母細胞、內臟肥大細胞瘤、騎士犬大血小板、非再生性 IHA、FIV 貓免疫性嗜中性球減少（FASAVA 2026 Ishida）"
       },
       {
+        title: "AI輔助臨床病理-原理採樣與病例",
+        url: "研討會/AI輔助臨床病理-原理採樣與病例.html",
+        desc: "專用影像 AI 與大型語言模型的差別；AI 訓練與驗證四階段；血液抹片、尿沉渣標準化、細胞學、糞便離心浮游的採樣重點；九個教學病例（FASAVA 2026 Eric Morissette（Zoetis））"
+      },
+      {
         title: "犬貓心臟病診斷與治療新知",
         url: "研討會/犬貓心臟病診斷與治療新知.html",
         desc: "心因性咳嗽可能被過度診斷：只有極重度左心房擴大才和咳嗽明顯相關；B2 期 MINE Score 2 等次分期；利尿劑天花板與 D 期；SGLT2 抑制劑、貓用 pimobendan、ARNI（FASAVA 2026 Hung）"
       },
       {
+        title: "貓心肌病的分類分期與擬表型",
+        url: "研討會/貓心肌病的分類分期與擬表型.html",
+        desc: "約 15% 健康貓有 HCM；HCM 是排除性診斷；ACVIM 2020 五種表現型與 A–D 分期；高血壓、甲狀腺機能亢進、心搏過速、暫時性心肌增厚等擬表型（FASAVA 2026 Etienne Côté）"
+      },
+      {
+        title: "貓心肌病的診斷",
+        url: "研討會/貓心肌病的診斷.html",
+        desc: "貓心衰竭不咳嗽、胸骨上一定要聽、奔馬律用鐘面聽；有雜音 30–40% 有 HCM；床邊 LA:Ao 與 B 線；cTnI 與 NT-proBNP 切點；VHS（FASAVA 2026 Etienne Côté）"
+      },
+      {
+        title: "貓心肌病的治療",
+        url: "研討會/貓心肌病的治療.html",
+        desc: "無症狀 HCM 沒有證實能延長存活的藥；rapamycin 與 FDA 有條件核准；clopidogrel 加 rivaroxaban 血栓預防；CHF 的 furosemide、benazepril、diltiazem、pimobendan 證據（FASAVA 2026 Etienne Côté）"
+      },
+      {
+        title: "貓心臟病例討論",
+        url: "研討會/貓心臟病例討論.html",
+        desc: "B1 HCM 的追蹤；前縱膈腫塊與壓縮前胸；PPDH 的背側間皮殘留；心室停頓造成的缺氧性抽搐與節律器（FASAVA 2026 Etienne Côté）"
+      },
+      {
+        title: "椎間盤疾病有什麼新知",
+        url: "研討會/椎間盤疾病有什麼新知.html",
+        desc: "法鬥胸腰椎間盤突出：較年輕、腰薦段多、硬膜外出血多、深部痛覺消失恢復較差、復發約五成；頸椎多處病變找最新的單一腹側開槽；水合髓核擠出（FASAVA 2026 張雅珮）"
+      },
+      {
+        title: "貓癲癇的診斷與治療新知",
+        url: "研討會/貓癲癇的診斷與治療新知.html",
+        desc: "這是癲癇嗎；聽覺誘發反射性癲癇與 levetiracetam；陣發性運動障礙；年齡與 MRI；海馬迴壞死與 LGI1 邊緣腦炎；phenobarbital、levetiracetam、zonisamide、imepitoin（FASAVA 2026 張雅珮）"
+      },
+      {
         title: "犬貓糖尿病的轉型",
         url: "研討會/犬貓糖尿病的轉型.html",
         desc: "狗胰島素缺乏、貓像第二型可緩解；貓糖尿病前期；SGLT2 抑制劑選對病患與正常血糖型 DKA；連續血糖監測；DKA 不只是降血糖；控制不佳先查保存與注射，再找生長激素過多（FASAVA 2026 Su）"
+      },
+      {
+        title: "犬慢性發炎性腸病的實務診治",
+        url: "研討會/犬慢性發炎性腸病的實務診治.html",
+        desc: "CIE 四型（FRE、MrMRE、IRE、NRE）與 PLE；臨床活性指數、血檢與超音波線索、何時內視鏡切片；處方與超低脂飲食、抗生素不再是例行步驟、免疫抑制劑選擇；無反應時重新檢查三件事（FASAVA 2026 Kim）"
+      },
+      {
+        title: "皮膚結節、膿瘍與廔管的診斷思路",
+        url: "研討會/皮膚結節膿瘍與廔管的診斷思路.html",
+        desc: "結節、膿瘍與廔管是型態不是診斷：五步驟（記錄型態、病史暴露、細胞學優先、深層切片培養 PCR、整合）；細菌、黴菌、卵菌與無菌性怪病；排除感染前不要免疫抑制（FASAVA 2026 Chi-Yen Wu）"
+      },
+      {
+        title: "犬貓皮膚科急症",
+        url: "研討會/犬貓皮膚科急症.html",
+        desc: "皮膚急症的紅旗、先穩定與止痛、針對性病史與型態推理；多形性紅斑／SJS／TEN、壞死性筋膜炎、美容後癤腫症、臉部嗜酸性癤腫症、CAEDE、肝皮症候群（FASAVA 2026 Chi-Yen Wu）"
+      },
+      {
+        title: "犬行為問題與費洛蒙",
+        url: "研討會/犬行為問題與費洛蒙.html",
+        desc: "行為描述不是診斷：多軸評估與心理生物學架構；犬安撫費洛蒙（DAP）在幼犬領養、就醫、坐車、巨大聲響與分離相關問題的證據強弱；附產品利益衝突提醒（FASAVA 2026 Fatjó）"
+      },
+      {
+        title: "貓行為問題與費洛蒙",
+        url: "研討會/貓行為問題與費洛蒙.html",
+        desc: "獸醫低估貓的行為問題；台灣貓已多於狗、公寓多貓家庭；風險因素；個體氣味、群體氣味與 F3／CAP 費洛蒙；合成費洛蒙在維持、預防、貓間攻擊與噴尿的角色；附利益衝突提醒（FASAVA 2026 Bowen）"
+      },
+      {
+        title: "行為問題的門診處理與評估架構",
+        url: "研討會/行為問題的門診處理與評估架構.html",
+        desc: "行為問題是棄養與安樂死主因；問卷與五軸評估；低緊迫保定；四大倫理原則；行為症候群不是診斷，用情境—動機—情緒（CME）架構；藥物是輔助；三種轉介層級（FASAVA 2026 Daniel S. Mills）"
+      },
+      {
+        title: "疼痛與行為問題",
+        url: "研討會/疼痛與行為問題.html",
+        desc: "專科行為病例 28–82% 有疼痛參與；檢查正常不能排除疼痛；肌肉骨骼、腸胃、牙齒皮膚耳朵、神經病理性；止痛試驗原則；跟飼主的說法；疼痛—行為檢核表（FASAVA 2026 Daniel S. Mills）"
+      },
+      {
+        title: "行為的遺傳與早期經驗迷思",
+        url: "研討會/行為的遺傳與早期經驗迷思.html",
+        desc: "遺傳影響易感性不決定命運；幼犬不是白紙；氣質可改變；社會化敏感期不是截止日；疫苗完成前的有管理社會化；alpha 迷思；幼年疼痛；創傷與 PTSD；littermate syndrome；流浪動物（FASAVA 2026 Daniel S. Mills）"
+      },
+      {
+        title: "從診斷到化療：家醫科的腫瘤照護",
+        url: "研討會/從診斷到化療-家醫科的腫瘤照護.html",
+        desc: "依 2026 AAHA 腫瘤指引：取樣、細胞學 vs 切片、淋巴結分期；化療模式、mg/m² 雙人覆核、人員與飼主安全、外滲處置；VCOG-CTCAE、ANC 與 nadir、嗜中性球低下合併發燒；止吐、食慾、腹瀉與排程式預防；復發與溝通（FASAVA 2026 Rita Ho）"
+      },
+      {
+        title: "犬貓淋巴癌的診斷與治療",
+        url: "研討會/犬貓淋巴癌的診斷與治療.html",
+        desc: "三軸定位（解剖位置、免疫型態、組織分級）；細胞學、流式、PARR；先採樣再用類固醇；犬 CHOP、THOP、LHOP、T 細胞 LOPP、T-zone 先觀察、救援與新藥；貓低惡性度消化道型口服方案；預後與溝通（FASAVA 2026 Rita Ho）"
+      },
+      {
+        title: "破解犬貓肥大細胞瘤",
+        url: "研討會/破解犬貓肥大細胞瘤.html",
+        desc: "處置前先 FNA；細胞學確診不分級；Patnaik＋Kiupel＋mitotic count＋HTFM；皮下型 Thompson；前哨淋巴結 HN 分類；比例性邊界、再切除、放療、vinblastine、toceranib；控制去顆粒化；貓皮膚、脾臟、腸道型（FASAVA 2026 Rita Ho）"
+      },
+      {
+        title: "看懂犬貓骨肉瘤",
+        url: "研討會/看懂犬貓骨肉瘤.html",
+        desc: "大型犬單肢跛行、NSAID 效果越來越短就照 X 光；破壞性骨病灶的判讀；FNA＋ALP 染色；胸腔影像在討論手術前完成；截肢＋carboplatin＋多模式止痛；保肢、SBRT、雙磷酸鹽、losartan＋toceranib；貓多數只需手術（FASAVA 2026 Rita Ho）"
       }
     ]
   }

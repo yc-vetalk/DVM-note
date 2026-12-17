@@ -1,7 +1,9 @@
 """禽病學「期末國考複習」頁：把期末範圍（第 13–33 份講義）的國考題依講義順序分章，章內依自我測驗 spec 的小節分組。
 用法（repo 根目錄）：python3 讀書筆記/scripts/exam_scraper/build_final_exam_review.py
 題目＋官方答案取自 國考題彙整.md；詳解取自 詳解/*.txt；分章取自 自我測驗/week13–31 spec 的 ('x', id)，
-week32、33 與 spec 沒引用的題目用下方 EXTRA 手動指定。產生後會自動跑 embed_exam_figs.py 嵌入看圖題截圖。"""
+week32、33 與 spec 沒引用的題目用下方 EXTRA 手動指定。產生後會自動跑 embed_exam_figs.py 嵌入看圖題截圖。
+2026-12-17 起另讀 國考專區/課程/禽病學/期末篩選/picks.tsv（六科跨科篩選新增的題，題目與詳解從 bank.resolve 讀），
+併進各章；傳染病學題的 key 仍是「年-次#題號」（沿用錯題紀錄），其他科是「科 年-次#題號」。"""
 import glob, html, json, os, re, runpy, subprocess, sys, difflib, unicodedata
 from datetime import date
 C = '國考專區/課程/禽病學/'
@@ -65,17 +67,41 @@ EXTRA = {13: ['97-2#34', '102-2#23'], 21: ['114-2#26', '114-2#31'], 24: ['100-1#
          32: ['100-1#17', '104-1#25', '102-1#71']}
 for w, ids in EXTRA.items():
     ch = next(c for c in CH if c[0] == w); ch[2].append(('其他相關題', ids))
-CH.append((99, '跨疾病比較與講義外細菌', [
+CH.append((99, '延伸：講義外的相關題', [
     ('1. 跨疾病比較', ['106-1#22', '105-2#23']),
     ('2. 講義沒教的細菌（補充）', ['97-2#26', '98-1#49', '110-2#25', '98-1#50', '108-1#28', '101-2#16', '103-1#20', '105-2#27', '108-2#27']),
 ]))
 CH.sort(key=lambda c: c[0])
 
+# ---- 六科跨科篩選新增的題（picks.tsv）----
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bank
+LONGN = {'傳染': '獸醫傳染病學', '病理': '獸醫病理學', '藥理': '獸醫藥理學', '實驗診斷': '獸醫實驗診斷學', '普通疾病': '獸醫普通疾病學', '公衛': '獸醫公共衛生學'}
+RES = {}
+SUBJ = {}   # key -> 科（只有新增題）
+def kid(k):
+    return (k.split(' ', 1)[0], k.split(' ', 1)[1]) if ' ' in k else ('傳染', k)
+for l in open(C + '期末篩選/picks.tsv', encoding='utf-8'):
+    ch, grp, sj, qid = l.split('\t')[:4]; ch = int(ch)
+    if LONGN[sj] not in RES: RES[LONGN[sj]] = bank.resolve(LONGN[sj])
+    q = RES[LONGN[sj]][qid]; f = q.get('e')
+    pp, no = qid.split('#'); y, t = pp.split('-')
+    key = qid if sj == '傳染' else f'{sj} {qid}'
+    lab = f"{y}年第{'一二'[int(t) - 1]}次・第{no}題" if sj == '傳染' else f'{sj} {pp} #{no}'
+    a = '一律給分' if q['a'] == '#' else (q['a'] or '尚未取得')
+    if key not in QS: QS[key] = (lab, q['q'], list(zip('ABCD', q['o'])), a, '')
+    if f and not EXP.get(key): EXP[key] = '|'.join(f)
+    SUBJ[key] = sj
+    chap = next(c for c in CH if c[0] == ch)
+    g = next((g for g in chap[2] if g[0] == grp), None)
+    if g is None: g = (grp, []); chap[2].append(g)
+    g[1].append(key)
+
 allids = [i for c in CH for g in c[2] for i in g[1]]
 miss = [i for i in allids if i not in QS]; noexp = [i for i in allids if not resolve(i)]
 assert not miss, ('題庫找不到', miss)
 s32 = [l.split('|')[0] for l in open(C + '詳解/s32_原蟲與寄生蟲.txt', encoding='utf-8') if l.strip()]
-assert sorted(set(s32)) == sorted({i for c in CH if c[0] == 32 for g in c[2] for i in g[1]} - set(EXTRA[32])), 'week32 分組漏題或重複'
+assert sorted(set(s32)) == sorted({i for c in CH if c[0] == 32 for g in c[2] for i in g[1]} - set(EXTRA[32]) - set(SUBJ)), 'week32 分組漏題或重複'
 
 PX_JS = r'''
 (function () {
@@ -181,20 +207,28 @@ def pdata(k, w, cn, gname):
     lab, q, opts, a, note = QS[k]
     f = resolve(k).split('|')
     letters = [L for L in 'ABCD' if L in a]
-    ans = ['ABCD'.index(L) for L in letters] or [i for i in range(4) if '正解' in f[i + 1]]
+    ans = ['ABCD'.index(L) for L in letters] or [i for i in range(4) if '正解' in f[i + 1] or '本題答案' in f[i + 1]]
     if '一律給分' in a + f[0]: ans = []            # 一律給分：選哪個都算對
-    yr, rest = k.split('-'); n_, no = rest.split('#'); img = f'{yr}-{n_}_{no}.jpg'
-    fig = os.path.relpath(os.path.join(IMGDIR, img), os.path.dirname(OUT)) if '圖' in q and os.path.exists(os.path.join(IMGDIR, img)) else None
+    sj, qid = kid(k); yr, rest = qid.split('-'); n_, no = rest.split('#'); img = f'{yr}-{n_}_{no}.jpg'
+    idir = IMGDIR if sj == '傳染' else f'DVM-note/國考/練習/img/{LONGN[sj]}'
+    fig = os.path.relpath(os.path.join(idir, img), os.path.dirname(OUT)) if '圖' in q and os.path.exists(os.path.join(idir, img)) else None
     DATA.append(dict(k=k, w=w, cn=cn, g=gname, lab=lab, q=q, o=[v for _, v in opts], ans=ans,
                      off=(a if a and a != '尚未取得' else '官方未公布') + note, s=f[0], x=f[1:5], y=int(yr), fig=fig))
 def qcard(k):
     lab, q, opts, a, note = QS[k]
-    yr = int(k.split('-')[0]); recent = '<span class="tag tag-recent">近五年</span>' if yr >= 111 else ''
-    h = (f'<div class="quiz-item"{"" if k in SEEN else f' id="q-{k.replace("#", "_")}"'}>{recent}<span class="quiz-type quiz-type-mcq">{e(lab)}</span>'
-         f'<div class="quiz-q">{e(q)}</div><ul class="quiz-options">' + ''.join(f'<li>({L}) {e(v)}</li>' for L, v in opts) + '</ul>')
+    sj, qid = kid(k); yr = int(qid.split('-')[0]); recent = '<span class="tag tag-recent">近五年</span>' if yr >= 111 else ''
+    fig = ''
+    if sj != '傳染' and '圖' in q:   # 傳染病學的截圖由 embed_exam_figs.py 嵌入；其他科在這裡嵌（class 不同，embed 不會移除）
+        img = os.path.join(f'DVM-note/國考/練習/img/{LONGN[sj]}', qid.replace('#', '_') + '.jpg')
+        if os.path.exists(img):
+            fig = (f'<div class="figure exam-fig exam-fig-x"><img src="{os.path.relpath(img, os.path.dirname(OUT))}" alt="{e(lab)} 原卷附圖" loading="lazy">'
+                   f'<div class="figure-source">來源：考選部{LONGN[sj]}試題原卷截圖</div></div>')
+    hid = k.replace('#', '_').replace(' ', '-')
+    h = (f'<div class="quiz-item"{"" if k in SEEN else f' id="q-{hid}"'}>{recent}<span class="quiz-type quiz-type-mcq">{e(lab)}</span>'
+         f'<div class="quiz-q">{e(q)}</div>' + fig + '<ul class="quiz-options">' + ''.join(f'<li>({L}) {e(v)}</li>' for L, v in opts) + '</ul>')
     ex = resolve(k); expl = ''
     if ex:
-        f = ex.split('|'); ans = a.replace('或', '').replace('、', '')
+        f = ex.split('|'); ans = a.replace('或', '').replace('、', '').replace('一律給分', '').replace('尚未取得', '')
         lis = ''.join(f'<li{" class=\"ans\"" if L in ans else ""}><strong>({L})</strong> {e(f[i + 1])}</li>' for i, L in enumerate('ABCD'))
         expl = f'<p class="quiz-explain"><strong>解析</strong>：{e(f[0])}</p><ul class="opt-explain">{lis}</ul>'
     SEEN.add(k)
@@ -206,7 +240,7 @@ n = 2
 CHIPS = []
 for w, title, groups in CH:
     sid = f'w{w}'; name = re.sub(r'^第 \d+ 份・', '', title); ids = [i for g in groups for i in g[1]]
-    names[sid] = name; recent = sum(int(i.split('-')[0]) >= 111 for i in ids)
+    names[sid] = name; recent = sum(int(kid(i)[1].split('-')[0]) >= 111 for i in ids)
     label = f'{w:02d}' if w < 99 else '＋'
     if not ids:   # 這份講義國考沒考過：只在總表列出
         rows += f'<tr><td>{label}</td><td>{e(name)}</td><td>0</td><td>0</td><td><a href="{PAGES[w]}">講義筆記</a>（國考未出過題）</td></tr>\n'
@@ -227,18 +261,22 @@ for w, title, groups in CH:
         body += f'<h3>{e(gname)}（{len(gids)}）</h3>\n' + ''.join(qcard(k) for k in gids)
     body += '</div>\n'
 total = len(allids); uniq = len(set(allids)); today = date.today().isoformat()
+_sc = {}
+for _k in set(allids): _sc[kid(_k)[0]] = _sc.get(kid(_k)[0], 0) + 1
+SUBJCOUNT = '、'.join(f'{a} {b}' for a, b in sorted(_sc.items(), key=lambda x: -x[1]))
 overview = f'''<div class="section" id="section-overview"><div class="section-head"><div class="section-num">1</div><h2>怎麼用這頁</h2></div>
 <div class="overview"><div class="overview__title overview__title--kp">KEY POINTS</div><ul>
-<li>專技高考「獸醫傳染病學」97–115 年，屬於期末範圍（第 13–33 份講義）的禽病題共 {uniq} 題，依講義順序排，章內依講義段落分小節，讀完一份講義就做那一章。</li>
+<li>專技高考獸醫師六科（傳染病學、病理學、藥理學、公共衛生學、實驗診斷學、普通疾病學）97–115 年，屬於期末範圍（第 13–33 份講義）的禽病相關題共 {uniq} 題（各科題數：{SUBJCOUNT}），依講義順序排，章內依講義段落分小節，讀完一份講義就做那一章。</li>
+<li>傳染病學以外的題目標籤會寫科目（例如「病理 103-2 #61」），放在各章的「其他科」小節或專題小節，例如第 14 份的黃麴毒素、維生素 E／硒，第 32 份的抗球蟲藥，第 33 份的鸚鵡熱公共衛生。</li>
 <li><strong>要練習請用第 2 節「條件練習」</strong>：勾章節、年份、題數，題目混在一起隨機出、一次一題，點選項才知道對錯，答錯的題會記在這個瀏覽器，下次可以只練錯題。下面各章的題目列表適合讀講義前先瀏覽出題方向。</li>
 <li>瀏覽列表時，每題先自己選，再點「顯示答案」：會看到官方答案、總評，以及 A–D 每個選項對或錯的原因；官方答案那一個選項用粗體標出。</li>
 <li>詳解有標來源：寫「講義 p.N」的是講義內容，寫「補充」的是講義沒教、為了解題補的，寫「推測」的是推論。</li>
-<li>標「近五年」的是 111–115 年的題目。最後一章是講義沒有、但國考考過的細菌（火雞可利查、豬丹毒、腸道螺旋體等），時間不夠可以最後再看。</li>
+<li>標「近五年」的是 111–115 年的題目。最後一章「延伸」是講義沒教、但國考考過的相關題（講義外細菌與病毒、痛風、蛋品與屠宰衛生等），時間不夠可以最後再看。</li>
 </ul></div>
 <div class="toolbar"><button type="button" onclick="toggleAll(true)">全部顯示答案</button><button type="button" onclick="toggleAll(false)">全部收起</button><label><input type="checkbox" id="recentOnly" onchange="filterRecent(this.checked)"> 只看近五年</label></div>
 <div class="table-wrap"><table><thead><tr><th>份</th><th>講義</th><th>題數</th><th>近五年</th><th>連結</th></tr></thead><tbody>
 {rows}</tbody></table></div>
-<div class="alert alert-info"><div class="alert-label">資訊</div><p>100 年第一次沒有官方答案，這些題的總評會寫「依知識判斷為 X」。110 年第二次第 25 題官方一律給分。少數題目同時跟兩份講義有關，會在兩章各出現一次（共 {total - uniq} 題）。全部禽病國考題（含期中範圍與寵物鳥）見 <a href="../../國考/獸醫傳染病學/禽病學統整.html">歷屆國考題統整</a>。</p></div>
+<div class="alert alert-info"><div class="alert-label">資訊</div><p>100 年第一次沒有官方答案，這些題的總評會寫「依知識判斷為 X」。官方「一律給分」的題，選哪個都算對。總評開頭寫「⚠存疑」的題，是詳解與官方答案或講義說法有出入，作答依官方答案。期中範圍與觀賞鳥的跨科題另存在 國考專區/課程/禽病學/期末篩選/，期末做完再處理。少數題目同時跟兩份講義有關，會在兩章各出現一次（共 {total - uniq} 題）。全部禽病國考題（含期中範圍與寵物鳥）見 <a href="../../國考/獸醫傳染病學/禽病學統整.html">歷屆國考題統整</a>。</p></div>
 </div>
 '''
 chips = ''.join(f'<label class="px-chip"><input type="checkbox" value="{w}" checked> <b>{lb}</b> {e(nm)} <span class="px-n">{sum(d["w"] == w for d in DATA)}</span></label>' for w, lb, nm, c in CHIPS)
@@ -319,11 +357,11 @@ page = top + f'''<section class="pagehead">
     </div>
     <div class="page-head">
       <h1 class="page-title">禽病學期末國考複習</h1>
-      <p class="page-subtitle">期末範圍 21 份講義的歷屆國考題 {uniq} 題，依講義順序分章，每個選項都有對錯原因</p>
+      <p class="page-subtitle">期末範圍 21 份講義的歷屆國考題（六科）{uniq} 題，依講義順序分章，每個選項都有對錯原因</p>
     </div>
     <div class="meta-bar">
       <div class="meta-item"><div class="meta-label">科目</div><div class="meta-value">禽病學（大四上・期末）</div></div>
-      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">考選部專技高考獸醫師「獸醫傳染病學」97–115 年試題與官方答案；詳解對照本學期講義</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">考選部專技高考獸醫師六科 97–115 年試題與官方答案；詳解對照本學期講義</div></div>
       <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">{today}</div></div>
       <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">{uniq - len(set(noexp))} / {uniq} 題有逐選項詳解</div></div>
     </div>
