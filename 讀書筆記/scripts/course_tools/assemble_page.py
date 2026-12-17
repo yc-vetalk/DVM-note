@@ -18,6 +18,8 @@
   [[F:頁碼|圖說]] → 自動展開成 .figure（含「來源：課程講義 p.N」）
   [[S:投影片號|圖說]] → 講義一頁多張投影片時用（需 @@meta slides_per_page=2）；圖檔 img/<imgdir>/<prefix>_sNNN.jpg，
                        來源寫「課程講義 p.<頁>（投影片 N）」
+  [[C:頁碼|圖說]] → 左右對照：講義原圖（<prefix>_pNNN.jpg）＋疊上使用者 GoodNotes 手寫筆記的版本（<prefix>_nNNN.jpg），
+                       窄螢幕自動上下排；點圖開新分頁看大圖
 
 功能：產生 section 與編號、左側目錄、SECTION_NAMES；內文「p.N」自動變成 PDF 側欄連結；
 模板沒有 PDF 側欄時自動插入（pdfpanel.css／pdfpanel.html）；印出沒用到的圖檔。
@@ -58,10 +60,20 @@ def sfig(m):
     used.add(fn); alt = re.sub(r'<[^>]+>', '', cap)[:60]
     return (f'<div class="figure"><img src="{fn}" alt="{html.escape(alt)}" loading="lazy">'
             f'<div class="figure-caption">{cap}</div><div class="figure-source">來源：課程講義 p.{pg}（投影片 {n}）</div></div>')
+def cfig(m):
+    p = int(m.group(1)); cap = m.group(2).strip()
+    fo = f'img/{imgdir}/{prefix}_p{p:03d}.jpg'; fn = f'img/{imgdir}/{prefix}_n{p:03d}.jpg'
+    for f in (fo, fn): assert os.path.exists(ROOT + f), '找不到圖檔 ' + f
+    used.add(fo); used.add(fn); alt = html.escape(re.sub(r'<[^>]+>', '', cap)[:60])
+    return (f'<div class="figure figure-compare"><div class="figure-compare__grid">'
+            f'<a href="{fo}" target="_blank"><img src="{fo}" alt="{alt}" loading="lazy"><span class="figure-compare__label">講義原圖</span></a>'
+            f'<a href="{fn}" target="_blank"><img src="{fn}" alt="{alt}（你的筆記）" loading="lazy"><span class="figure-compare__label figure-compare__label--mine">你的筆記</span></a></div>'
+            f'<div class="figure-caption">{cap}</div><div class="figure-source">來源：課程講義 p.{p}；右圖疊上你的 GoodNotes 手寫與打字筆記（點圖可放大）</div></div>')
 body = ''
 for s in secs:
     b = re.sub(r'\[\[F:(\d+)\|(.*?)\]\]', fig, '\n'.join(s['body']).strip('\n'), flags=re.S)
     b = re.sub(r'\[\[S:(\d+)\|(.*?)\]\]', sfig, b, flags=re.S)
+    b = re.sub(r'\[\[C:(\d+)\|(.*?)\]\]', cfig, b, flags=re.S)
     body += (f'\n    <!-- {s["id"].upper()} -->\n    <div class="section" id="section-{s["id"]}">\n'
              f'      <div class="section-head"><div class="section-num">{s["n"]}</div><h2>{s["h2"]}</h2></div>\n{b}\n    </div>\n')
 parts = re.split(r'(<a\b.*?</a>|<[^>]+>)', body, flags=re.S)
