@@ -5398,6 +5398,13 @@ const SEARCH_INDEX = [
     snippet: "期末統整的使用方式與收錄範圍（21 份講義，含細菌、原蟲、披衣菌）。"
   },
   {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "器官病變地圖",
+    url: "大四上/禽病學/器官病變地圖.html",
+    section: "map", sectionName: "器官病變地圖",
+    keywords: "器官病變地圖 解剖圖 雞 外觀 內臟 部位 病變 肉眼病變 組織切片 照片 肝臟 脾臟 心包炎 氣囊炎 盲腸 小腸 嗉囊 腎臟 卵巢 輸卵管 關節 足墊 雞冠 肉垂 眶下竇 腦 骨髓 卵黃囊 腹水",
+    snippet: "互動雞隻解剖圖：點外觀或內臟部位，列出期末 32 個疾病在該處的病變與講義照片；也可選單一疾病看它打哪些部位。"
+  },
+  {
     subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末統整",
     url: "大四上/禽病學/期末統整.html",
     section: "master", sectionName: "一頁總表",
@@ -15788,6 +15795,17 @@ const SEARCH_INDEX = [
     week: 10,
     weekTitle: "骨科理學檢查",
     url: "大四上/獸醫臨床及影像診斷學/week10_骨科理學檢查.html",
+    section: "map",
+    sectionName: "一頁抓重點：骨科檢查其實只做四件事",
+    keywords: "一頁抓重點 骨科檢查重點 速查 特殊試驗總表 Campbell FMCP 二頭肌腱 肩外展 cranial drawer tibial compression Barden Ortolani 三角試驗 拇指試驗 膝蓋骨分級 跛行分級 必背數字 哪一隻腳 點頭 兔子跳",
+    snippet: "問診縮小成幾個病 → 看站姿走路找哪一隻腳 → 觸診找哪個關節 → 特殊試驗確認哪個結構；特殊試驗總表、必背數字與老師強調的三個為什麼。"
+  },
+  {
+    subject: "獸醫臨床及影像診斷學",
+    semester: "大四上",
+    week: 10,
+    weekTitle: "骨科理學檢查",
+    url: "大四上/獸醫臨床及影像診斷學/week10_骨科理學檢查.html",
     section: "history",
     sectionName: "病史 History",
     keywords: "病史 History 運動系統的組成與檢查流程 問診重點",
@@ -17776,5 +17794,68 @@ const SEARCH_INDEX = [
     section: "final", sectionName: "考前怎麼收尾",
     keywords: "考前 收尾 期末考古 模擬考 統整 B06",
     snippet: "考前用考古、模擬考、統整收尾。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：低血糖與胰島素過量急救",
+    url: "上群/2026-12-20_專題-低血糖與胰島素過量急救.html",
+    section: "flow", sectionName: "一頁流程",
+    keywords: "低血糖 hypoglycemia 胰島素過量 insulin overdose 急救 葡萄糖 dextrose glucagon CRI 玉米糖漿 蜂蜜 誤打 10倍",
+    snippet: "測血糖→口腔給糖→IV 葡萄糖 bolus→葡萄糖 CRI→補糖不穩加 glucagon；胰島素過量要每小時盯血糖，已知或疑似過量即使無症狀也要急診。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：低血糖與胰島素過量急救",
+    url: "上群/2026-12-20_專題-低血糖與胰島素過量急救.html",
+    section: "what", sectionName: "低血糖是什麼",
+    keywords: "低血糖 60 mg/dL 40 neuroglycopenic neurogenic 抽搐 肌陣攣 myoclonus CGM 時間延遲 假性低血糖",
+    snippet: "<60 mg/dL 開始有症狀、≤40 嚴重；神經性與交感神經症狀；CGM 在血糖快速變動時有延遲。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：低血糖與胰島素過量急救",
+    url: "上群/2026-12-20_專題-低血糖與胰島素過量急救.html",
+    section: "table", sectionName: "處置表（Plumb's）",
+    keywords: "Plumb's Table 2 50% dextrose 0.5-1 g/kg 1-2 mL/kg 稀釋 1:4 5% 葡萄糖 CRI 2-3 mL/kg/h glucagon 0.05 µg/kg 0.005-0.01 µg/kg/min L-carnitine prednisone dexamethasone",
+    snippet: "Plumb's Table 2 原文與對照：葡萄糖 bolus 0.5–1 g/kg、5% CRI 2–3 mL/kg/h、glucagon bolus 0.05 µg/kg 與 CRI 0.005–0.01 µg/kg/min；胰島素過量補糖中位數犬 18 h。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：低血糖與胰島素過量急救",
+    url: "上群/2026-12-20_專題-低血糖與胰島素過量急救.html",
+    section: "overdose", sectionName: "胰島素過量",
+    keywords: "胰島素過量 insulin overdose NPH U-40 U-100 延遲性低血糖 持續時間 Whitley 糖尿病",
+    snippet: "過量多為給藥錯誤；持續時間難預測（注射量、部位、抗體、腎功能）；U-40 與 U-100 混淆是常見錯誤來源。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：低血糖與胰島素過量急救",
+    url: "上群/2026-12-20_專題-低血糖與胰島素過量急救.html",
+    section: "case", sectionName: "Park 2023 個案",
+    keywords: "Park 2023 迷你貴賓 NPH 60 U 11.1 U/kg glucagon 15-30 ng/kg/min 37 h mannitol levetiracetam midazolam 癲癇 96 h 反彈高血糖",
+    snippet: "犬 NPH 10 倍過量，補糖 24 h 仍低血糖，glucagon CRI 37 h 後穩定，96 h 重啟胰島素；6 個月無神經後遺症。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：低血糖與胰島素過量急救",
+    url: "上群/2026-12-20_專題-低血糖與胰島素過量急救.html",
+    section: "watch", sectionName: "觀察與後遺症",
+    keywords: "血糖監測 每小時 後遺症 神經損傷 皮質 海馬迴 癲癇 反彈性高血糖 低血鉀 低血磷 觀察期",
+    snippet: "每小時測血糖、延長觀察延遲性低血糖；嚴重低血糖可傷皮質與海馬迴；後遺症發生率資料缺乏。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：低血糖與胰島素過量急救",
+    url: "上群/2026-12-20_專題-低血糖與胰島素過量急救.html",
+    section: "ddx", sectionName: "其他原因",
+    keywords: "胰島素瘤 insulinoma 木糖醇 xylitol Addison 腎上腺皮質功能低下 門脈全身分流 PSVA 副腫瘤 IGF-2 幼犬空腹低血糖",
+    snippet: "胰島素瘤、木糖醇、Addison、肝衰竭與門脈分流、副腫瘤、幼犬空腹性低血糖的線索簡表。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：低血糖與胰島素過量急救",
+    url: "上群/2026-12-20_專題-低血糖與胰島素過量急救.html",
+    section: "owner", sectionName: "飼主衛教",
+    keywords: "飼主衛教 在家急救 疑似胰島素過量 急診 糖漿 被咬 暫停胰島素",
+    snippet: "已知或疑似胰島素過量即使沒症狀也要送急診；白話症狀教育與書面在家急救說明。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：低血糖與胰島素過量急救",
+    url: "上群/2026-12-20_專題-低血糖與胰島素過量急救.html",
+    section: "calc", sectionName: "計算機",
+    keywords: "計算機 胰島素 U/kg 倍數 葡萄糖 bolus mL glucagon CRI mL/h 2.4 kg",
+    snippet: "輸入體重與預計／實際胰島素劑量，算 U/kg 與倍數，並換算葡萄糖與 glucagon 劑量。"
   }
 ];

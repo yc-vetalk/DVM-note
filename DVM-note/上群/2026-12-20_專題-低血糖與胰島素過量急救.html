@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>住院醫師筆記：專題 - 低血糖與胰島素過量急救 - yc._vetalk</title>
+<link rel="stylesheet" href="../assets/nav.css">
+<link rel="stylesheet" href="../assets/ah.css?v=5">
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../index.html">
+    <h1>yc._vetalk</h1>
+    <div class="subtitle">DVM Course Notes · 大一～大四</div>
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../" data-current="上群"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../index.html">網頁筆記首頁</a><span class="sep">›</span><a href="index.html">住院醫師筆記</a><span class="sep">›</span><span class="current">專題：低血糖與胰島素過量急救</span>
+    </div>
+    <div class="page-head">
+      <h1 class="page-title">專題：低血糖與胰島素過量急救——測、補、盯、再補</h1>
+      <p class="page-subtitle">胰島素誤打 10 倍（例：2.4 kg 犬，0.5 IU 打成 5 IU）該怎麼處理、要盯多久、可能有什麼後遺症。整合 Plumb's〈Hypoglycemia〉專論與 Table 2 處置表、Park 2023 個案報告，附劑量計算機。</p>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">科別</div><div class="meta-value">急診與重症</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">Plumb's〈Hypoglycemia〉（Schermerhorn，2026-11 更新）、Plumb's Table 2、Park et al. 2023 <i>Front Vet Sci</i>（見第 10 節）</div></div>
+      <div class="meta-item"><div class="meta-label">紀錄日期</div><div class="meta-value">2026-12-20</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <a class="active" onclick="showSection('flow')" id="nav-flow"><span class="nav-icon">⭐</span> 一頁流程</a>
+    <a onclick="showSection('what')" id="nav-what"><span class="nav-icon">🧠</span> 低血糖是什麼</a>
+    <a onclick="showSection('table')" id="nav-table"><span class="nav-icon">💉</span> 處置表（Plumb's）</a>
+    <a onclick="showSection('overdose')" id="nav-overdose"><span class="nav-icon">⚠️</span> 胰島素過量</a>
+    <a onclick="showSection('case')" id="nav-case"><span class="nav-icon">📋</span> Park 2023 個案</a>
+    <a onclick="showSection('watch')" id="nav-watch"><span class="nav-icon">👀</span> 觀察與後遺症</a>
+    <a onclick="showSection('ddx')" id="nav-ddx"><span class="nav-icon">🔍</span> 其他原因</a>
+    <a onclick="showSection('owner')" id="nav-owner"><span class="nav-icon">🏠</span> 飼主衛教</a>
+    <a onclick="showSection('calc')" id="nav-calc"><span class="nav-icon">🧮</span> 計算機</a>
+    <a onclick="showSection('refs')" id="nav-refs"><span class="nav-icon">📚</span> 資料來源與差異</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <div class="section" id="section-flow">
+      <div class="section-head"><div class="section-num">1</div><h2>一頁流程</h2></div>
+      <div class="overview">
+        <div class="overview__title overview__title--kp">KEY POINTS</div>
+        <p><strong>測血糖 → 口腔給糖 → IV 葡萄糖 bolus → 葡萄糖 CRI → 補糖仍不穩才加 glucagon CRI</strong>。胰島素過量的低血糖會持續到<strong>打進去的胰島素被吸收、代謝完</strong>為止，所以「補一針糖就好」是不夠的，要<strong>長時間每小時盯血糖</strong>。已知或疑似胰島素過量，<strong>即使還沒症狀也要送急診</strong>。</p>
+      </div>
+      <ol>
+        <li><strong>先測血糖</strong>（血糖機或 CGM）；有症狀不要等數值，先處理。</li>
+        <li><strong>能吞嚥、意識清楚</strong>：玉米糖漿或蜂蜜抹在牙齦與頰黏膜（PO／口腔黏膜），再少量進食。<strong>意識不清、抽搐、無法吞嚥：不要灌</strong>，直接進 IV。</li>
+        <li><strong>建立 IV 留置針</strong>（高滲葡萄糖要走留置針，避免靜脈炎）。</li>
+        <li><strong>IV 葡萄糖 bolus</strong>：50% dextrose 0.5–1 g/kg（1–2 mL/kg），以生理食鹽水稀釋 1:4，10–15 分鐘 IV。</li>
+        <li><strong>葡萄糖 CRI</strong>：5% 葡萄糖輸液 2–3 mL/kg/h，依血糖調整。</li>
+        <li><strong>每小時測血糖</strong>，直到穩定且停止補糖後仍不再掉。</li>
+        <li><strong>補糖仍無法維持血糖 → glucagon CRI</strong>（見第 3 節）。</li>
+        <li><strong>抽搐、神經症狀</strong>：依第 5 節的個案處置（抗癲癇藥、mannitol 為個案層級證據）。</li>
+        <li><strong>血糖恢復後</strong>不要馬上打下一劑胰島素；重新決定劑量，並注意反彈性高血糖。</li>
+      </ol>
+      <div class="alert alert-info"><div class="alert-label">補充</div><p>相關頁面：<a href="../../上群AH/急重症/index.html">上群AH／急重症</a>（急診處置總覽）、<a href="急救流程_犬貓CPR.html">急救流程：犬貓 CPR</a>、<a href="../../上群AH/內科/貓糖尿病照護指南.html">貓糖尿病照護指南</a>（胰島素日常管理）。</p></div>
+    </div>
+
+    <div class="section" id="section-what">
+      <div class="section-head"><div class="section-num">2</div><h2>低血糖是什麼</h2></div>
+      <h3>1. 數值與症狀</h3>
+      <ul>
+        <li>正常血糖：平均約 <strong>90–100 mg/dL</strong>，實驗室參考範圍約 70–120 mg/dL（犬貓）。</li>
+        <li><strong>&lt; 60 mg/dL</strong> 開始出現臨床症狀；<strong>≤ 40 mg/dL</strong> 預期有嚴重症狀。</li>
+        <li><strong>下降速度也很重要</strong>：急速下降比慢性低血糖更容易出現症狀；慢性或反覆低血糖的動物可能耐受很低的數值。</li>
+        <li>嚴重程度還受<strong>低血糖持續多久</strong>影響。</li>
+      </ul>
+      <h3>2. 兩類症狀</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:26%">類型</th><th>症狀</th><th style="width:30%">意義</th></tr></thead>
+        <tbody>
+          <tr><td><strong>神經性低血糖症狀（Neuroglycopenic）</strong></td><td>虛弱、行為異常／混亂、視覺異常、共濟失調（ataxia）、嗜睡、<strong>抽搐</strong>、肌陣攣（myoclonus）、昏迷</td><td><strong>較令人擔心</strong>：神經元缺乏必要能量來源，嚴重或持續會致命</td></tr>
+          <tr><td><strong>交感神經活化症狀（Neurogenic）</strong></td><td>躁動、食慾旺盛／討食、噁心嘔吐、心搏過速、顫抖</td><td>人類的「發抖、冒汗、焦慮」在犬貓不易定義</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li>肌陣攣：一項研究中，低血糖性肌陣攣的犬約<strong>一半會進展成全身性強直—陣攣發作</strong>，另一半不會進展。</li>
+        <li>低血糖的理學檢查<strong>沒有特異性</strong>，多半反映原發疾病；心搏過速常見，嚴重神經受損時可能心搏過緩。</li>
+        <li>常規 CBC、生化、尿液檢查<strong>不會有低血糖特有的變化</strong>，反映的是原發疾病。</li>
+      </ul>
+      <h3>3. 先確認是不是真的</h3>
+      <ul>
+        <li>採樣、保存或儀器誤差可能造成<strong>假性低血糖</strong>；沒症狀又很低的數值要重測，或換方法再測。</li>
+        <li><strong>CGM（連續組織間液血糖監測）有時間延遲</strong>：血糖快速變動時，組織間液的數值會落後血糖；犬貓的影響因素尚無研究。快速變動時要搭配血糖機。</li>
+        <li>可以用血清、血漿、全血或組織間液測；血糖機優點是<strong>採血量小、立即出結果</strong>，適合頻繁監測。</li>
+      </ul>
+    </div>
+
+    <div class="section" id="section-table">
+      <div class="section-head"><div class="section-num">3</div><h2>處置表（Plumb's Table 2）</h2></div>
+      <p class="section-desc">以下英文引自 Plumb's Table 2〈Treatment of Hypoglycemia〉與專論治療段，中文為對照說明。<strong>粗體的給藥途徑與劑量不要只看中文</strong>，要回頭對原文。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:15%">處置</th><th style="width:43%">劑量與配法（原文）</th><th>臨床重點（中文）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>食物</strong></td>
+            <td>"A small snack or meal portion of a commercial balanced diet is a source of carbohydrates as well as substrates that support gluconeogenesis."</td>
+            <td>只適用<strong>輕度</strong>低血糖；病患必須清醒、能正常吞嚥；<strong>不適合急救</strong>。頻繁少量餵食可作為部分病患的管理策略。</td>
+          </tr>
+          <tr>
+            <td><strong>含糖糖漿</strong>（PO／口腔黏膜）</td>
+            <td>"Corn syrup or honey contains a high percentage of glucose as the simple sugar." "50% dextrose for injection (0.5 g glucose/mL); can be administered PO if IV access is not available." "Apply liberally along gingiva and buccal mucosa; allow ingestion if patient is able to swallow."</td>
+            <td>玉米糖漿或蜂蜜，<strong>抹在牙齦與頰黏膜</strong>，能吞才讓牠吞。沒有 IV 時，50% 葡萄糖也能口服。飼主要知道<strong>被咬的風險</strong>，無反應或不能吞時<strong>不要餵</strong>。</td>
+          </tr>
+          <tr>
+            <td><strong>IV 葡萄糖 bolus</strong></td>
+            <td>"IV injection is administered at <strong>0.5–1 g/kg (1–2 mL/kg) over 10 to 15 minutes</strong>; the dose is <strong>diluted 1:4 with 0.9% sodium chloride</strong> before administration." 〔50% dextrose：50 mL 瓶含 25 g〕</td>
+            <td>0.5–1 g/kg ＝ 50% 葡萄糖 <strong>1–2 mL/kg</strong>，稀釋後 IV。快速矯正，但在<strong>非糖尿病</strong>病患可能刺激胰島素釋放，效果很快消退，要考慮改用 CRI。</td>
+          </tr>
+          <tr>
+            <td><strong>IV 葡萄糖 CRI</strong></td>
+            <td>"A 5% glucose infusion solution is prepared by adding 25 g dextrose/500 mL isotonic fluid (eg, lactated Ringer's solution)." "The infusion rate is started at <strong>2–3 mL/kg/hour</strong> and titrated to achieve normoglycemia." "A glucose bolus may be administered at the start of the CRI."</td>
+            <td>500 mL 輸液加 50% 葡萄糖 50 mL（＝25 g）＝ 5%。起始 2–3 mL/kg/h 後依血糖調整。<strong>建議留置針</strong>，避免高滲溶液造成靜脈炎與疼痛。</td>
+          </tr>
+          <tr>
+            <td><strong>胰島素過量的補糖量</strong></td>
+            <td>"In a study of insulin overdose in dogs and cats, glucose supplementation was continued for a median of <strong>18 hours and 8.5 hours</strong>, respectively, until euglycemia was restored. The same study found that the total amount of glucose needed to restore normoglycemia was <strong>&gt;1 g/kg</strong>, with some patients requiring much greater quantities."（Whitley 1997）</td>
+            <td>犬補糖中位數約 <strong>18 小時</strong>、貓約 8.5 小時；總葡萄糖量 &gt; 1 g/kg，有些需要多很多。</td>
+          </tr>
+          <tr>
+            <td><strong>Glucagon CRI</strong>（IV）</td>
+            <td>"The infusion solution (1 µg glucagon/mL) is prepared by adding the entire reconstituted volume (containing 1 mg glucagon) to a 1-L bag of 0.9% sodium chloride solution." "A bolus injection of glucagon (<strong>0.05 µg/kg IV</strong>) can be administered before starting the CRI." "The initial CRI dose is <strong>0.005–0.01 µg/kg/min IV</strong> and is titrated to achieve normoglycemia." "Blood glucose should be monitored <strong>hourly</strong> until normoglycemia is achieved." "CRI can be maintained until blood glucose is stable and the rate tapered with monitoring to ensure normoglycemia is sustained."</td>
+            <td>1 mg 加到 1 L 生理食鹽水 ＝ 1 µg/mL。bolus 0.05 µg/kg（＝50 ng/kg）；CRI 起始 5–10 ng/kg/min。<strong>補糖無法維持血糖時才考慮</strong>；犬有胰島素過量與胰島素瘤的使用報告；<strong>貓沒有已發表資料</strong>。</td>
+          </tr>
+          <tr>
+            <td><strong>糖皮質素</strong>（輔助）</td>
+            <td>Prednisone：replacement 0.1–0.2 mg/kg PO q24h；induce insulin resistance 1–2 mg/kg PO q24h。Dexamethasone：replacement 0.01–0.02 mg/kg PO／SC／IV q24h；induce insulin resistance 0.1–0.2 mg/kg PO／SC／IV q24h。</td>
+            <td>用在<strong>腎上腺皮質功能低下症（Addison's disease, hypoadrenocorticism）</strong>的替代，以及<strong>胰島素瘤（insulinoma）</strong>誘發胰島素阻抗。<strong>Plumb's 沒有把它列為胰島素過量的處置</strong>。</td>
+          </tr>
+          <tr>
+            <td><strong>L-carnitine</strong>（PO）</td>
+            <td>"A recommended empiric dose for dogs is 50 mg/kg PO every 12 hours." 〔依據為軼事報告與作者臨床經驗〕</td>
+            <td>用於幼犬空腹低血糖、門脈全身分流（portosystemic vascular anomaly, PSVA）等的預防，<strong>不是急救藥</strong>。</td>
+          </tr>
+        </tbody>
+      </table></div>
+      <div class="alert alert-warn"><div class="alert-label">注意</div><p>Plumb's 原文：<em>"Hypoglycemia that is readily corrected by oral or infused glucose rarely poses an ongoing problem. However, persistent hypoglycemia may present significant challenges for treatment when the inciting process cannot be readily addressed. For example, massive insulin overdose may cause ongoing hypoglycemia until the injected insulin is absorbed and metabolized."</em><br>→ 胰島素過量的重點不是「補一次糖」，而是<strong>撐到胰島素代謝完</strong>。</p></div>
+      <details class="alert alert-warn study-note" style="font-size:.9em;line-height:1.65">
+        <summary>讀書補充Note - 為什麼 bolus 補糖後血糖又掉？</summary>
+        <p><strong>1. 在糖尿病犬貓：胰島素還在作用</strong></p>
+        <ol>
+          <li>外來的胰島素還在血液與皮下，持續把葡萄糖搬進細胞。</li>
+          <li>只補一次糖，血糖會短暫上升，之後又被消耗。</li>
+        </ol>
+        <p><strong>2. 在非糖尿病病患：bolus 可能刺激內源胰島素</strong></p>
+        <ol>
+          <li>Plumb's：bolus 可能刺激非糖尿病病患釋放胰島素，效果很快消退，要考慮 CRI。</li>
+          <li>專論也提到：部分犬的胰島素瘤對補糖會「過度釋放胰島素」，單靠補糖不夠時要加 glucagon。</li>
+        </ol>
+        <p><strong>3. 實務</strong></p>
+        <ol>
+          <li>用能維持血糖的<strong>最低</strong>葡萄糖速率，不要追求高血糖。</li>
+          <li>以「補糖＋每小時測血糖」為基本單位，不要補完就離開。</li>
+        </ol>
+      </details>
+    </div>
+
+    <div class="section" id="section-overdose">
+      <div class="section-head"><div class="section-num">4</div><h2>胰島素過量</h2></div>
+      <h3>1. 怎麼發生（Plumb's）</h3>
+      <ul>
+        <li>多數病患是糖尿病，但<strong>任何使用外來胰島素的情況</strong>都可能（例如急救高血鉀時搭配葡萄糖）。</li>
+        <li>處方劑量過高、<strong>給藥錯誤（劑量或種類）</strong>、或胰島素需求下降（例如貓進入糖尿病緩解）。</li>
+        <li>獸醫病患的過量<strong>幾乎都是意外</strong>。</li>
+        <li>檢查會呈現糖尿病的變化，<strong>只是血糖低（不是高），且有近期注射胰島素的病史</strong>。</li>
+      </ul>
+      <h3>2. 為什麼持續時間難預測（Park 2023 的討論）</h3>
+      <ul>
+        <li>注射途徑與部位、注射體積、溶液濃度、局部血流、注射部位的脂肪萎縮或皮膚類澱粉沉積（lipodystrophy、cutaneous amyloidosis）。</li>
+        <li><strong>體積大的注射吸收較慢</strong>，可能造成<strong>延遲性低血糖</strong>。</li>
+        <li>胰島素自體抗體、腎功能不全也可能延長低血糖。</li>
+        <li>人類報告：低血糖可持續到注射後<strong>數天</strong>。</li>
+        <li>NPH 作用時間（犬）4–10 小時；穩定的糖尿病犬平均 NPH 劑量約 0.63 U/kg q12h（0.4–0.97）。</li>
+      </ul>
+      <h3>3. 先算「到底多了幾倍」</h3>
+      <p>用第 9 節的計算機輸入「預計劑量、實際劑量、體重」，會得到 U/kg 與倍數。例：2.4 kg 犬，預計 0.5 IU、實際 5 IU → 約 <strong>2.1 U/kg</strong>、<strong>10 倍</strong>。</p>
+      <div class="alert alert-info"><div class="alert-label">補充</div><p>這類錯誤常來自 <strong>U-40 與 U-100 混淆</strong>，或 0.5 IU 在針筒上刻度太小。超小型犬可考慮稀釋胰島素或使用胰島素筆，並由第二人核對濃度、針筒型式與劑量。這一點是我的臨床建議，不是 Plumb's 與 Park 的結論。</p></div>
+    </div>
+
+    <div class="section" id="section-case">
+      <div class="section-head"><div class="section-num">5</div><h2>Park 2023 個案：10 倍 NPH 過量</h2></div>
+      <p class="section-desc"><strong>單一個案，證據等級低</strong>。標題的「fatal」指致命劑量，病患<strong>存活</strong>。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:22%">項目</th><th>內容</th></tr></thead>
+        <tbody>
+          <tr><td>病患</td><td>15 歲去勢公迷你貴賓犬，5.37 kg，第 1 型糖尿病（type 1 diabetes mellitus, T1DM），5 年前曾因 DKA＋急性胰臟炎住院</td></tr>
+          <tr><td>過量</td><td>NPH（neutral protamine Hagedorn）<strong>60 U ＝ 11.1 U/kg</strong>，是處方 6 U 的 10 倍</td></tr>
+          <tr><td>症狀</td><td>打後 <strong>3 小時</strong>出現沉鬱、定向力喪失、共濟失調、叢發性癲癇；血糖 &lt; 50 mg/dL，電解質、高血氨、尿毒已排除</td></tr>
+        </tbody>
+      </table></div>
+      <h3>處置時間軸</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:18%">時間</th><th>處置與事件</th></tr></thead>
+        <tbody>
+          <tr><td>到院</td><td>50% 葡萄糖 <strong>0.5 g/kg IV</strong>＋口服葡萄糖；之後 5% dextrose 水或 5% dextrose saline <strong>2.5 mL/kg/h</strong>；用 CGM（FreeStyle Libre）；血糖 &lt; 60 mg/dL 就再推 0.5 g/kg，直到 ≥ 90 mg/dL</td></tr>
+          <tr><td>補糖 1 h 後仍抽搐</td><td>midazolam <strong>0.2 mg/kg IV</strong>（依發作重複）；levetiracetam <strong>30 mg/kg IV q8h</strong>；mannitol <strong>0.5 g/kg IV 30 分鐘、q12h</strong>（用來處理癲癇造成的腦水腫）</td></tr>
+          <tr><td><strong>24 h</strong></td><td>補糖後<strong>仍是頑固性低血糖</strong> → 開始 glucagon：<strong>50 ng/kg IV bolus，CRI 15–30 ng/kg/min</strong>，依血糖調整；血糖 &gt; 200 mg/dL 超過 1 h 就停，降到 90 mg/dL 以 15 ng/kg/min 重啟</td></tr>
+          <tr><td>glucagon 共 <strong>37 h</strong>（約第 24–61 h）</td><td>血糖穩定後停藥；<strong>72 h 無癲癇</strong>，停 mannitol</td></tr>
+          <tr><td>72 h</td><td>已出現高血糖（前 12 h 沒有低血糖），<strong>胰島素等到 96 h 才重啟</strong></td></tr>
+          <tr><td>96 h</td><td>血糖 &gt; 500 mg/dL；NPH 0.5 U/kg SC 重啟，之後每次增加 10–20%</td></tr>
+          <tr><td>約 130 h</td><td>出院，NPH 1 U/kg SC BID；9 天後回診正常；<strong>停抗癲癇藥後 6 個月無癲癇、無神經症狀</strong></td></tr>
+        </tbody>
+      </table></div>
+      <h3>讀這篇要小心</h3>
+      <ul>
+        <li><strong>「低血糖 &gt; 96 小時」的說法和圖不完全一致</strong>：glucagon 約第 24 h 開始、用 37 h，72 h 已高血糖；實際低血糖大約到第 60 多小時。</li>
+        <li><strong>glucagon 的劑量（15–30 ng/kg/min）比 Plumb's（5–10 ng/kg/min）高</strong>，不要直接混用。</li>
+        <li><strong>補糖 24 h 才加 glucagon</strong>：作者建議的是「補糖無法穩定時考慮加」，這個 24 h 更像延遲。</li>
+        <li><strong>mannitol</strong> 的理由引用的是人類與大鼠資料，機轉不明，沒有顱內壓或影像證據。</li>
+        <li><strong>沒有報告血鉀、血磷的監測數值</strong>。</li>
+        <li><strong>重啟胰島素的時間沒有共識</strong>；本例 72 h 已高血糖卻等到 96 h，血糖衝到 &gt; 500 mg/dL，作者自己也承認是限制。</li>
+        <li>本例劑量 11.1 U/kg，約是「2.4 kg 犬 5 IU」（2.1 U/kg）的 <strong>5 倍</strong>，不能直接套用時間長度。</li>
+      </ul>
+    </div>
+
+    <div class="section" id="section-watch">
+      <div class="section-head"><div class="section-num">6</div><h2>觀察與後遺症</h2></div>
+      <h3>1. 觀察什麼</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:22%">項目</th><th>怎麼做</th><th style="width:30%">依據</th></tr></thead>
+        <tbody>
+          <tr><td><strong>血糖</strong></td><td>每小時（Plumb's：「可能需要每小時一次」）；glucagon 期間也每小時；穩定後降低頻率，停糖後仍要追蹤</td><td>Plumb's；Park 用 CGM</td></tr>
+          <tr><td>神經症狀</td><td>抽搐、肌陣攣、意識；血糖正常後仍可能續發</td><td>Park：血糖回正常後仍有抽搐</td></tr>
+          <tr><td>觀察期</td><td>至少數十小時；<strong>延遲性低血糖</strong>有報告，作者建議延長觀察</td><td>Park 討論</td></tr>
+          <tr><td>反彈性高血糖</td><td>血糖恢復後可能很高，要決定何時、用多少重啟胰島素</td><td>Park 96 h &gt; 500 mg/dL</td></tr>
+          <tr><td>電解質（K、PO₄、Mg）</td><td>臨床上合理的追蹤（胰島素把鉀帶進細胞；低血磷可能溶血）</td><td><strong>Plumb's 與 Park 都沒有數據</strong>，屬臨床推論</td></tr>
+        </tbody>
+      </table></div>
+      <h3>2. 後遺症與預後</h3>
+      <ul>
+        <li>Plumb's：預後依<strong>原發疾病</strong>與<strong>能否及時矯正低血糖</strong>而定；<strong>未處理的持續低血糖會造成嚴重神經與代謝損害，包括抽搐、昏迷與死亡</strong>。</li>
+        <li>Park（討論引用的人類與大鼠研究）：嚴重低血糖可傷害<strong>皮質與海馬迴</strong>，損傷程度與<strong>癲癇活動</strong>密切相關；糖尿病本身可能加重腦傷。</li>
+        <li>Park 個案預後佳：6 個月無神經後遺症。</li>
+        <li><strong>犬貓胰島素過量後的長期神經後遺症發生率，這兩份資料都沒有統計</strong>。</li>
+        <li>低血糖後持續的<strong>高血糖</strong>也被認為有神經損傷風險（Park 引用），所以要及時重啟胰島素。</li>
+      </ul>
+    </div>
+
+    <div class="section" id="section-ddx">
+      <div class="section-head"><div class="section-num">7</div><h2>不是胰島素過量時：其他低血糖原因（簡表）</h2></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:24%">原因</th><th>提示線索</th></tr></thead>
+        <tbody>
+          <tr><td><strong>胰島素瘤（insulinoma）</strong></td><td>低血糖時<strong>胰島素仍不被抑制</strong>（同一份樣本同時測胰島素與血糖）；胰臟腫塊；犬最常見的神經內分泌腫瘤，常惡性、轉移至淋巴結與肝</td></tr>
+          <tr><td><strong>木糖醇中毒（xylitol toxicosis）</strong>（犬）</td><td>無糖糖果、口香糖、牙膏、液體藥品；≥ 100 mg/kg 可中毒（50 mg/kg 建議處置）；30 分鐘至 12 小時出現症狀；大量（&gt; 500 mg/kg）可傷肝</td></tr>
+          <tr><td><strong>腎上腺皮質功能低下症</strong></td><td>低血鈉、高血鉀、淋巴球與嗜酸性球增多、低膽固醇、氮血症；糖皮質素替代</td></tr>
+          <tr><td><strong>肝衰竭／門脈全身分流（PSVA）</strong></td><td>低尿素、低白蛋白、低膽固醇；小肝；非再生性小球性貧血</td></tr>
+          <tr><td><strong>幼犬貓空腹性低血糖</strong></td><td>幼小型犬；肝醣儲備與糖質新生能力不足；多次少量進食</td></tr>
+          <tr><td><strong>副腫瘤性低血糖（paraneoplastic）</strong></td><td>大型腫瘤（肝癌、乳腺癌等）；<strong>IGF-2</strong> 為犬的體液性介質</td></tr>
+          <tr><td>敗血症／SIRS、其他毒物</td><td>機轉不完全清楚；乙二醇、乙醇、口服降血糖藥等</td></tr>
+        </tbody>
+      </table></div>
+      <p style="font-size:.9em">低血糖是<strong>徵象，不是診斷</strong>：恢復血糖的同時，要找原發原因。</p>
+    </div>
+
+    <div class="section" id="section-owner">
+      <div class="section-head"><div class="section-num">8</div><h2>飼主衛教（Plumb's）</h2></div>
+      <ul>
+        <li><strong>已知或疑似胰島素過量，即使沒症狀也要立刻送急診。</strong></li>
+        <li>糖尿病或高風險病患的飼主，要知道<strong>怎麼辨識低血糖</strong>、<strong>在家能做什麼</strong>、<strong>何時就醫</strong>。</li>
+        <li>用「虛弱、發抖、嗜睡」等<strong>白話症狀</strong>，比列一堆醫學名詞有效。</li>
+        <li><strong>有疑慮時寧可處理，不要不處理</strong>（低血糖會致命）。</li>
+        <li>準備<strong>書面的在家急救說明</strong>，寫清楚「成功與失敗」的預期結果，以及防止被咬的安全提醒。</li>
+        <li><strong>不要在家處理的情況</strong>：抽搐、呆滯、失去意識；或在家補糖後復發、沒恢復。</li>
+        <li>衛教也要包含<strong>什麼情況下該暫停當次胰島素注射</strong>（可能發生低血糖時）。</li>
+      </ul>
+    </div>
+
+    <div class="section" id="section-calc">
+      <div class="section-head"><div class="section-num">9</div><h2>計算機</h2></div>
+      <p class="section-desc">算「錯了幾倍」與 Plumb's Table 2 的劑量換算。<strong>只是換算工具，實際用藥依院內 SOP 與主治醫師判斷</strong>；高濃度藥請兩人複核。</p>
+      <div class="cri-wrap">
+        <div class="cri-ctrl">
+          <label>體重（kg）<input type="number" id="kBw" value="2.4" step="0.1" min="0.1"></label>
+          <label>預計胰島素劑量（IU）<input type="number" id="kIntend" value="0.5" step="0.1" min="0"></label>
+          <label>實際打進去（IU）<input type="number" id="kGiven" value="5" step="0.1" min="0"></label>
+        </div>
+        <div class="cri-out" id="kOut"></div>
+      </div>
+      <h3>劑量換算（Plumb's Table 2）</h3>
+      <div class="table-wrap"><table id="kTable"></table></div>
+      <div class="alert alert-info"><div class="alert-label">補充</div><p>「稀釋 1:4」Plumb's 沒有明講是 1 份加 3 份還是 1 份加 4 份（終濃度約 12.5% 或 10%），<strong>配法請依院內 SOP</strong>。Glucagon CRI 以 1 µg/mL 計算（1 mg 加 1 L 生理食鹽水）。</p></div>
+    </div>
+
+    <div class="section" id="section-refs">
+      <div class="section-head"><div class="section-num">10</div><h2>資料來源與差異</h2></div>
+      <h3>劑量差異對照</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:22%">項目</th><th>Plumb's</th><th>Park 2023 個案</th></tr></thead>
+        <tbody>
+          <tr><td>IV 葡萄糖 bolus</td><td>0.5–1 g/kg（1–2 mL/kg 的 50%），稀釋 1:4，10–15 分鐘</td><td>0.5 g/kg IV，血糖 &lt; 60 就重複至 ≥ 90 mg/dL</td></tr>
+          <tr><td>葡萄糖 CRI</td><td>5%，2–3 mL/kg/h 起</td><td>5% dextrose 水或 saline，2.5 mL/kg/h</td></tr>
+          <tr><td>Glucagon bolus</td><td>0.05 µg/kg IV</td><td>50 ng/kg IV（＝0.05 µg/kg）</td></tr>
+          <tr><td>Glucagon CRI</td><td><strong>0.005–0.01 µg/kg/min</strong>（5–10 ng/kg/min）</td><td><strong>15–30 ng/kg/min</strong>（較高）</td></tr>
+          <tr><td>血糖監測</td><td>每小時</td><td>CGM＋定期測</td></tr>
+          <tr><td>抗癲癇藥、mannitol</td><td>未提</td><td>midazolam、levetiracetam、mannitol（個案層級）</td></tr>
+          <tr><td>糖皮質素</td><td>僅用於胰島素瘤、Addison</td><td>未使用</td></tr>
+        </tbody>
+      </table></div>
+      <h3>這兩份資料沒有涵蓋的部分</h3>
+      <ul>
+        <li>低血鉀、低血磷的監測與補充（本頁只當臨床推論）。</li>
+        <li>犬貓胰島素過量後長期神經後遺症的發生率。</li>
+        <li>胰島素過量後「何時重啟胰島素」的標準（作者自己指出沒有共識）。</li>
+      </ul>
+      <h3>資料來源</h3>
+      <ul style="font-size:.9em">
+        <li>Schermerhorn T. <strong>Hypoglycemia</strong>（Plumb's Clinical Monograph，Standards of care，2026 年 11 月更新）；本機檔案：<code>Plumb's/Hypoglycemia.pdf</code>。</li>
+        <li><strong>Plumb's Table 2：Treatment of Hypoglycemia</strong>（Adapted with permission from <i>Clinician's Brief</i>）；本機檔案：<code>Plumb's/…Hypoglycemia_Table2_8.5x11.pdf</code>。</li>
+        <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10644660/">Park et al. 2023. Case report: Fatal insulin overdose in a dog with type 1 diabetes mellitus—characteristics and successful management. <i>Front Vet Sci</i> 10:1255701.</a></li>
+        <li>上述文獻引用：Whitley et al. 1997 <i>JAVMA</i> 211:326（犬貓胰島素過量 28 例）；Datte et al. 2016 <i>JVECC</i> 26:775（glucagon 輔助 9 例）；Fischer et al. 2000 <i>JAAHA</i> 36:27（glucagon CRI）；Harris et al. 2020 <i>Can Vet J</i> 61:737（胰島素瘤犬 glucagon）；Mégarbane et al. 2007 <i>Crit Care</i>（人類胰島素過量預後）。<strong>這些我沒有逐篇讀過原文</strong>，只引用 Plumb's 與 Park 的轉述。</li>
+      </ul>
+      <div class="alert alert-info"><div class="alert-label">資訊</div><p><strong>版權說明</strong>：第 3 節引用的 Plumb's 英文原文來自需訂閱的專論與 Table 2，僅供個人學習；<strong>若要公開發布到網站，請先確認授權或改為自行改寫</strong>。</p></div>
+      <footer class="note-footer">本頁為個人臨床學習筆記整理，僅供學習與院內討論使用，不作為正式診斷或治療依據；劑量以院內處方集與主治醫師指示為準。</footer>
+    </div>
+
+  </main>
+</div>
+
+<style>
+.cri-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;margin:12px 0}
+@media (max-width:760px){.cri-wrap{grid-template-columns:1fr}}
+.cri-ctrl label{display:block;margin:0 0 10px;font-size:.92em}
+.cri-ctrl input{display:block;width:100%;margin-top:4px;padding:6px 8px;border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--bg);color:var(--fg);font:inherit}
+.cri-out{border:1px solid var(--line-soft);border-radius:var(--radius);padding:12px 14px;line-height:1.8;background:var(--bg-soft)}
+.cri-out b{color:var(--accent-deep)}
+.cri-out .warn{color:#c0392b;font-weight:700}
+</style>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function f(x,d){return (Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toString()}
+  function calc(){
+    var bw=+$('kBw').value, a=+$('kIntend').value, g=+$('kGiven').value;
+    if(!(bw>0)){$('kOut').innerHTML='請輸入體重';$('kTable').innerHTML='';return}
+    var h='預計：<b>'+f(a/bw,2)+' U/kg</b>　實際：<b>'+f(g/bw,2)+' U/kg</b><br>';
+    if(a>0){h+='倍數：<b>'+f(g/a,1)+' 倍</b>';if(g/a>=2)h+='<br><span class="warn">超過預計劑量 2 倍以上：視為胰島素過量，立即測血糖並開始監測</span>'}
+    else{h+='預計劑量為 0，無法計算倍數'}
+    h+='<br><span style="font-size:.88em">參考：穩定的糖尿病犬 NPH 平均約 0.63 U/kg q12h（Park 引用）</span>';
+    $('kOut').innerHTML=h;
+    var rows='<thead><tr><th>項目</th><th>Plumb\'s 劑量</th><th>這隻 '+f(bw,2)+' kg</th></tr></thead><tbody>';
+    rows+='<tr><td>50% 葡萄糖 bolus（IV，稀釋 1:4，10–15 分鐘）</td><td>0.5–1 g/kg ＝ 1–2 mL/kg</td><td><b>'+f(bw*0.5,2)+'–'+f(bw,2)+' g ＝ '+f(bw*1,2)+'–'+f(bw*2,2)+' mL</b>（50%）</td></tr>';
+    rows+='<tr><td>5% 葡萄糖 CRI（IV）</td><td>2–3 mL/kg/h</td><td><b>'+f(bw*2,2)+'–'+f(bw*3,2)+' mL/h</b></td></tr>';
+    rows+='<tr><td>Glucagon bolus（IV）</td><td>0.05 µg/kg</td><td><b>'+f(bw*0.05,3)+' µg</b>（1 µg/mL ＝ '+f(bw*0.05,3)+' mL）</td></tr>';
+    rows+='<tr><td>Glucagon CRI（IV，1 µg/mL）</td><td>0.005–0.01 µg/kg/min</td><td><b>'+f(bw*0.005*60,2)+'–'+f(bw*0.01*60,2)+' mL/h</b></td></tr>';
+    rows+='<tr><td>Glucagon CRI（Park 個案）</td><td>0.015–0.03 µg/kg/min</td><td>'+f(bw*0.015*60,2)+'–'+f(bw*0.03*60,2)+' mL/h</td></tr>';
+    rows+='<tr><td>預估總葡萄糖量</td><td>&gt; 1 g/kg（Whitley）</td><td>&gt; '+f(bw,2)+' g</td></tr>';
+    $('kTable').innerHTML=rows+'</tbody>';
+  }
+  ['kBw','kIntend','kGiven'].forEach(function(i){$(i).addEventListener('input',calc)});
+  calc();
+})();
+</script>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  try { localStorage.setItem('theme', isDark ? 'light' : 'dark'); } catch (e) {}
+}
+(function(){ try { const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } } catch (e) {} })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  "flow": "1 一頁流程",
+  "what": "2 低血糖是什麼",
+  "table": "3 處置表（Plumb's）",
+  "overdose": "4 胰島素過量",
+  "case": "5 Park 2023 個案",
+  "watch": "6 觀察與後遺症",
+  "ddx": "7 其他原因",
+  "owner": "8 飼主衛教",
+  "calc": "9 計算機",
+  "refs": "10 資料來源與差異",
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+</script>
+
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+
+</body>
+</html>
