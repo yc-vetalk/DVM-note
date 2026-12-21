@@ -25,7 +25,7 @@ ab = f'''
     <strong>許凱程老師</strong>：英文填空 6 題（Freemartin、腔室症候群、髖關節脫臼、周邊神經麻痺看圖、5 項代謝疾病、Big 4 與台灣三大傳染病）。<br>
     考卷沒有印配分。題目照原卷題號打成文字，不放掃描圖。</dd>
     <dt>同資料夾的其他檔案</dt>
-    <dd>105 期中、2016 期中、反芻.jpg（季昭華是非題）已經整理在 [[kz:overview|期中考古]]。其中<strong>許凱程老師的題目（瘤胃過酸、鼓脹、髖關節、神經、四大疾病、NEFA）今年改在期末範圍</strong>（講義〈Noninfectious GI〉〈Locomotor〉〈Diseases of Dairy Cattle〉都是期末講義），所以本頁第 5 節把它們整理成一張表，連回期中考古頁的詳解。</dd>
+    <dd>105 期中、2016 期中、反芻.jpg（季昭華是非題）已經整理在 [[kz:overview|期中考古]]。其中<strong>許凱程老師的題目（瘤胃過酸、鼓脹、髖關節、神經、四大疾病、NEFA）今年改在期末範圍</strong>（講義〈Noninfectious GI〉〈Locomotor〉〈Diseases of Dairy Cattle〉都是期末講義），所以本頁第 5 節把它們整理成一張主題表；第 6、7 節再把許凱程（105–2023）與余品奐（第 11 講範圍）的歷屆原題<strong>逐題照原文列出</strong>，答案依今年期末講義。</dd>
     <dt>出題規律（依這兩份卷推測）</dt>
     <dd><ol>
       <li><strong>許凱程</strong>：<strong>英文投影片原句挖空</strong>。6 題每一句都能在講義找到一字不差的原文（{{loco:5}}、{{loco:6}}、{{repro:4}}、{{dairy:2}}、{{dairy:12}}）；6 題裡 4 題（髖關節、神經、代謝疾病、Big 4）以前期中就考過。讀法：每張文字投影片的<strong>數字、方向、專有名詞、第一句定義</strong>都要能填。</li>
@@ -205,8 +205,10 @@ BG = [
       'pCO₂ 39.0 在參考範圍內（34.6–48.8）。如果是呼吸性鹼中毒，pCO₂ 應該要<strong>低</strong>（過度換氣把 CO₂ 吹掉），這裡沒有，所以不是呼吸性。']),
  dict(id='余 12', q='是否有代償？',
   ans='<strong>沒有明顯的呼吸代償</strong>（或代償不足）',
-  ex=['代謝性鹼中毒的代償方向是<strong>呼吸變慢變淺、留住 CO₂ → pCO₂ 上升</strong>（講義 {meta:22} 的四種原發異常與代償方向表）。這隻羊 pCO₂ 39.0，還在參考範圍內，甚至略低於平均 40.6，看不出 CO₂ 有上升。',
-      '補充（估算）：常用的經驗式是 HCO₃⁻ 每升高 1，pCO₂ 約升 0.7 mmHg（此式源自犬，反芻獸只能參考）。HCO₃⁻ 比平均高約 12.7 → 預期 pCO₂ 約 40.6 + 9 ≈ 49.5 mmHg。實測 39 遠低於預期 → 沒有代償，或還在急性期來不及代償。另外疝痛的疼痛會讓呼吸變快，也可能抵消代償。'],
+  ex=['<strong>依三步驟</strong>（見 <a href="期末專題.html#section-bloodgas">期末專題：血氣判讀</a>）：原發是代謝性鹼中毒 → 看 pCO₂ → <strong>pCO₂ 39.0 在參考範圍 34.6–48.8 內 → 沒有代償</strong>。作答可寫：「pCO₂ 39.0 mmHg 在參考範圍內，未見呼吸代償。」',
+      '代謝性鹼中毒的代償方向是<strong>呼吸變慢變淺、留住 CO₂ → pCO₂ 上升</strong>（講義 {meta:22} 的四種原發異常與代償方向表）。這隻羊 pCO₂ 39.0，還在參考範圍內，甚至略低於平均 40.6，看不出 CO₂ 有上升。',
+      '補充（估算）：常用的經驗式是 HCO₃⁻ 每升高 1，pCO₂ 約升 0.7 mmHg（此式源自犬，反芻獸只能參考）。HCO₃⁻ 比平均高約 12.7 → 預期 pCO₂ 約 40.6 + 9 ≈ 49.5 mmHg。實測 39 遠低於預期 → 沒有代償，或還在急性期來不及代償。另外疝痛的疼痛會讓呼吸變快，也可能抵消代償。',
+      '為什麼沒代償（補充）：鹼中毒要靠少呼吸留 CO₂，但會缺氧（這張 pO₂ 只有 41 mmHg），身體不太願意壓低呼吸；疝痛的疼痛又讓呼吸變快；也可能還在急性期。若有預期的代償（pCO₂ 約 49.5），pH 會被拉回約 7.50；實際 pCO₂ 沒動，pH 才會是 7.63。'],
   warn='原卷答案被塗白。「沒有代償」和「代償不足」兩種寫法都合理，作答時寫出 pCO₂ 的數值和比較對象（參考範圍、預期值）最安全。'),
  dict(id='余 13', q='輸液優先選擇上述哪一種？',
   ans='<strong>0.9% NaCl</strong>（Ringer\'s solution 也可以）',
@@ -231,6 +233,7 @@ BG = [
   ex=['身體會用呼吸代償代謝性鹼中毒：<strong>減少換氣（hypoventilation）</strong>，把 CO₂ 留在體內、讓 pCO₂ 上升，把 pH 拉回來。所以預期呼吸變慢、變淺。',
       '對照：代謝性<strong>酸</strong>中毒（例如瘤胃酸中毒、羔羊下痢）會呼吸變快變深，把 CO₂ 吹掉；講義寫瘤胃酸中毒的血氣是「metabolic acidosis with respiratory compensation」（{meta:25}）。'],
   ext=['呼吸代償有上限：降低換氣會讓 pO₂ 下降，所以鹼中毒的呼吸代償通常不完全。',
+       '這裡的 pCO₂ 是<strong>靜脈血</strong>的 CO₂ 分壓（反映換氣），不是 tCO₂（≈ HCO₃⁻，代謝成分）；麻醉機的 EtCO₂ 是呼氣末氣體的 CO₂ 分壓，可估動脈 PaCO₂，正常略低 2–5 mmHg（補充）。完整比較見 <a href="期末專題.html#section-bloodgas">期末專題：血氣判讀第 6 小節</a>。',
        '臨床上疝痛的疼痛、焦躁會讓呼吸變快，可能蓋過代償的效果；這題問的是酸鹼生理上的預期。']),
 ]
 bg_body = bg + ''.join(saq(x, '題組') for x in BG)
@@ -273,7 +276,9 @@ X = [
   ext=['五條神經與神經根（{loco:29}）：Obturator <strong>L5–L6</strong>；Sciatic <strong>L6、S1–2</strong>；Peroneal <strong>L6、S1、S2</strong>；Radial <strong>C7–8、T1</strong>；Femoral <strong>L4-5-6</strong>。',
        '原因：閉孔＝<strong>胎兒過大難產</strong>（{loco:31}）；坐骨＝<strong>剛分娩後</strong>，胎兒與骨盆不相稱壓迫缺血，少數是注射膿瘍（{loco:32}）；腓＝常見產後傷害，<strong>膝外側（股骨外髁）受壓缺血</strong>（{loco:33}）；橈＝成牛長時間側臥、<strong>肱骨外側</strong>受壓（{loco:34}）；股＝股四頭肌麻痺、膝蓋骨外側脫位（{loco:35}）。',
        '閉孔神經麻痺處置：軟尼龍帶綁在兩後肢<strong>飛節下方</strong>，限制張開不超過 <strong>3 ft（1 m）</strong>，避免內收肌受傷而永久躺臥（{loco:31}）。',
-       '期中考古 105、108 問「三條神經」時有學長姐寫 Tibial／Peroneal／Sciatic；今年用圖考，答案就是講義這三頁的三條。'],
+       '期中考古 105、108 問「三條神經」時有學長姐寫 Tibial／Peroneal／Sciatic；今年用圖考，答案就是講義這三頁的三條。',
+       '<strong>英文要拼對</strong>：<strong>Obturator</strong>（ob‧tu‧ra‧tor，ob- 擋住＋tur 塞＝塞住的閉孔；結尾 -tor，常錯成 obturater）；<strong>Sciatic</strong>（sci‧at‧ic，希臘文 ischion 坐骨；sci 開頭像 science，常漏 c）；<strong>Peroneal</strong>（per‧o‧ne‧al，希臘文 perone 腓骨；常錯成 peronial；同義字 fibular）。五條神經都用旁邊的骨頭命名（閉孔、坐骨、腓骨、橈骨、股骨）。',
+       '記法：表現各取一字「<strong>開、拖、折、垂、萎</strong>」（閉孔開腳、坐骨拖腳、腓球節往前折、橈前肢下垂、股四頭肌萎縮）；神經根「股、閉、坐，從前到後」（L4–6 → L5–6 → L6、S1–2）。完整說明見 [[w10:nerve|week10 讀書補充Note]] 與 [[w10:vocab|week10 英文單字表]]。'],
   links=['[[w10:nerve|week10 周邊神經麻痺]]']),
  dict(id='許 5', q='Metabolic disorders of cattle are a group of diseases that affect dairy cows immediately after parturition. Please list 5 metabolic disorders: <span class="blank">　</span>、<span class="blank">　</span>、<span class="blank">　</span>、<span class="blank">　</span>、<span class="blank">　</span>。',
   ans='講義 12 項任選 5 項：sub-acute and acute ruminal acidosis（SARA、ARA）、laminitis、ketosis、fatty liver、left displaced abomasum（LDA）、milk fever、downer cow、retained placenta、liver abscesses、metritis、mastitis、bloat',
@@ -312,6 +317,12 @@ o_body = '<p>2025 期末這 6 題，有 4 題是以前期中就考過的。許�
 o_body += table(['題目', '出現年份', '答案要點', '講義原句', '筆記'], old)
 o_body += alert('warn', '注意', '期中考古頁有兩個學長姐版本不一致的地方，今年講義已經可以判斷：① 產後麻痺三條神經，講義 {loco:29} 紅字與 2025 期末看圖題都是 <strong>Obturator、Sciatic、Peroneal</strong>；② <em>S. dysgalactiae</em> 今年講義放在 <strong>Environmental</strong>（{dairy:5}）。')
 SECS.append(('xuold', '許凱程・歷屆題（今年在期末）', '📜', '許凱程老師', '以前出在期中、今年講義改到期末的題目：照講義原句給答案要點。', o_body))
+
+# ── 歷屆期中考古裡屬於期末範圍的原題（past_items.py）──
+from past_items import body as _past_body
+_xu_past, _yu_past = _past_body()
+SECS.append(('xupast', '許凱程・歷屆原題 105–2023', '🗂️', '歷屆考古（期末範圍）', '期中考古裡許凱程老師的題目，主題今年都在期末講義：照原題列出，答案依今年講義。', _xu_past))
+SECS.append(('yupast', '余品奐・歷屆原題 105–2022', '🗂️', '歷屆考古（期末範圍）', '期中考古裡余品奐老師屬於第 11 講（代謝疾病）的題目：照原題列出，答案依今年講義。', _yu_past))
 
 # ── 6 延伸重點 ──────────────────────────────────────────────
 ext = '<h3>1. 血氣判讀四步驟（題組 10–15 的通用解法）<span class="lv lv-must">必考</span></h3>\n'

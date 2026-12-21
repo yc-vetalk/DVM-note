@@ -94,7 +94,8 @@ const SITE_NAV = [
     icon: "🛠️",
     url: "技術操作與SOP/index.html",
     topics: [
-      { title: "上群藥物劑量計算機", url: "技術操作與SOP/針筒幫浦稀釋給藥與延長管死腔計算.html", desc: "針筒幫浦稀釋、CRI、急救用藥的劑量計算" }
+      { title: "上群藥物劑量計算機", url: "技術操作與SOP/針筒幫浦稀釋給藥與延長管死腔計算.html", desc: "針筒幫浦稀釋、CRI、急救用藥的劑量計算" },
+      { title: "PPN 配製順序", url: "技術操作與SOP/PPN配製順序.html", desc: "胺基酸 → 脂肪 → 葡萄糖、稀釋不用 LRS、配好看外觀" }
     ]
   },
   {

@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>反芻動物疾病學：病變部位地圖 - yc._vetalk</title>
+<link rel="stylesheet" href="../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/ah.css?v=5">
+<style>
+.pdf-link{color:inherit;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}
+.pdf-link:hover{color:var(--accent)}
+.exam-card .figure img{max-width:460px}
+.exam-card .quiz-type{white-space:nowrap}
+:root{--pdfw:46vw}
+#pdfPanel{position:fixed;top:0;right:0;bottom:0;width:var(--pdfw);z-index:900;display:none;flex-direction:column;background:var(--bg,#fff);border-left:1px solid var(--line,#ddd);box-shadow:-6px 0 18px rgba(0,0,0,.08)}
+body.pdf-open #pdfPanel{display:flex}
+body.pdf-open{padding-right:var(--pdfw)}
+#pdfPanel .pdfbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line,#ddd);font-size:.85rem;background:var(--bg-soft,#f7f4ef)}
+#pdfPanel .pdfbar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdfPanel .pdfbar button,#pdfPanel .pdfbar a{font:inherit;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:var(--fg,#333);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none}
+#pdfPanel iframe{flex:1;width:100%;border:0;background:#525659}
+#pdfDrag{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2}
+#pdfDrag::after{content:"";position:absolute;left:4px;top:50%;width:2px;height:48px;margin-top:-24px;border-radius:2px;background:var(--line,#bbb)}
+body.pdf-dragging iframe{pointer-events:none}
+body.pdf-dragging{user-select:none;cursor:col-resize}
+@media (max-width:900px){:root{--pdfw:100vw}body.pdf-open{padding-right:0}}
+
+.kg-ext{margin:.6rem 0;padding:.55rem .8rem;border-left:3px solid var(--accent,#8a6a4f);background:var(--bg-soft,#f7f4ef);border-radius:4px;font-size:.93em}
+.kg-ext__t{font-weight:700;font-size:.85em;letter-spacing:.04em;margin-bottom:.2rem}
+.kg-ext ul{margin:.2rem 0 0 1.1rem;padding:0}
+.kg-ref{font-size:.9em}
+.quiz-item{scroll-margin-top:80px}
+.bg-tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;align-items:start}
+.blank{display:inline-block;min-width:4.5em;border-bottom:1px solid currentColor;text-align:center;margin:0 .15em}
+</style>
+
+<style>@media (min-width:1040px){.pagewrap{max-width:none}.pagebody{max-width:none}}</style>
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../../index.html">
+    <h1>yc._vetalk</h1>
+    <div class="subtitle">DVM Course Notes · 大一～大四</div>
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../../" data-current="大四"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../../index.html">網頁筆記首頁</a><span class="sep">›</span><a href="index.html">反芻動物疾病學</a><span class="sep">›</span><span class="current">病變部位地圖</span>
+    </div>
+    <div class="page-head">
+      <h1 class="page-title">🐄 病變部位地圖 Lesion Map</h1>
+      <p class="page-subtitle">點牛的外觀或內臟部位，列出期末範圍每個病在那裡會發生什麼，附講義照片</p>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">科目</div><div class="meta-value">反芻動物疾病學（大四上・期末）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">本站第 9–13 講筆記與講義照片；講義以外的說明標「補充」</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-22</div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">跨筆記統整（互動圖）</div></div>
+    </div>
+  </div>
+</section>
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">本頁</div>
+    <a class="active" onclick="showSection('map')" id="nav-map"><span class="nav-icon">🐄</span> 病變部位地圖</a>
+    <a onclick="showSection('text')" id="nav-text"><span class="nav-icon">📄</span> 文字版對照表</a>
+    <div class="section-label" style="margin-top:8px;">相關頁面</div>
+    <a href="期末讀書地圖.html"><span class="nav-icon">🗺️</span> 期末讀書地圖</a>
+    <a href="期末專題.html"><span class="nav-icon">🧩</span> 期末專題</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <div class="section" id="section-map">
+      <div class="section-head"><div class="section-num">1</div><h2>病變部位地圖：點牛的部位，看可能發生什麼事</h2></div>
+      <p class="section-desc">期末範圍 34 個疾病、92 筆變化，依「外觀 12 處＋內臟 13 處＋全身性」標在牛身上；64 張講義照片可以直接放大。</p>
+<style>
+.om{--om-panel:var(--bg-soft,#f7f4ef)}
+.om-bar{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.2rem 0 .8rem}
+.om-bar .om-lab{font-size:.8rem;color:var(--fg-muted,#777);margin-right:.1rem}
+.om-chip{font:inherit;font-size:.84rem;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:inherit;border-radius:999px;padding:3px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem}
+.om-chip i{width:9px;height:9px;border-radius:50%;background:var(--c);display:inline-block}
+.om-chip.on{background:var(--c,var(--accent,#9a6b3f));border-color:var(--c,var(--accent,#9a6b3f));color:#fff}
+.om-chip.on i{background:#fff}
+.om-bar select{font:inherit;font-size:.86rem;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:inherit;border-radius:8px;padding:4px 8px;max-width:100%}
+.om-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+@media (max-width:980px){.om-grid{grid-template-columns:1fr}}
+.om-fig{border:1px solid var(--line,#ddd);border-radius:10px;background:var(--om-panel);padding:.6rem .7rem .8rem}
+.om-tabs{display:flex;gap:.3rem;margin-bottom:.3rem}
+.om-tab{font:inherit;font-size:.88rem;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:inherit;border-radius:8px;padding:4px 12px;cursor:pointer}
+.om-tab.on{background:var(--fg,#333);color:var(--bg,#fff);border-color:var(--fg,#333)}
+.om-tab small{opacity:.75;margin-left:.25rem}
+.om-svg{display:block;margin:0 auto;width:min(100%, calc(var(--om-z,1) * 500px));height:auto}
+.om-views{display:block}
+.om-v{margin:0}
+.om-v figcaption{display:none;font-size:.8rem;font-weight:700;color:var(--fg-muted,#777);text-align:center}
+.om-both .om-views{display:grid;grid-template-columns:1fr 1fr;gap:.3rem}
+.om-both .om-v figcaption{display:block}
+.om-both .om-tab{opacity:.55}
+.om-both .om-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.om-ih .om-orgh{font-size:.86rem;font-weight:700;background:var(--c);color:#fff}
+.om-dbox{border:1px solid var(--line,#ddd);border-radius:10px;padding:.5rem .7rem;margin:0 0 .8rem;background:var(--bg,#fff)}
+.om-dhead{display:flex;align-items:center;gap:.5rem;margin-bottom:.35rem}
+.om-dhead #omReset{margin-left:auto;font-size:.78rem;padding:2px 10px}
+.om-drow{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;padding:.18rem 0}
+.om-dcat{font-size:.72rem;font-weight:700;color:var(--c);min-width:3.6em}
+.om-dchip{font:inherit;font-size:.8rem;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 7%,transparent);color:inherit;border-radius:999px;padding:1px 9px;cursor:pointer}
+.om-dchip:hover{border-color:var(--c)}
+.om-dchip.on{background:var(--c);border-color:var(--c);color:#fff;font-weight:700}
+.om-li em{font-style:normal;font-size:.68rem;border:1px solid var(--line,#ccc);border-radius:4px;padding:0 3px;color:var(--fg-muted,#777)}
+@keyframes omPulse{0%,100%{filter:drop-shadow(0 0 2px rgba(230,126,34,.9))}50%{filter:drop-shadow(0 0 7px rgba(230,126,34,1)) drop-shadow(0 0 3px #e67e22)}}
+.om-both .om-svg .om-org.hit{animation:omPulse 1.6s ease-in-out infinite}
+.om-both .om-svg .om-org.dim{opacity:.18}
+.om-tabs{align-items:center;flex-wrap:wrap}
+.om-zoom{margin-left:auto;display:flex;align-items:center;gap:.3rem;font-size:.8rem;color:var(--fg-muted,#777)}
+.om-zoom button{font:inherit;width:26px;height:26px;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:inherit;border-radius:6px;cursor:pointer;line-height:1}
+.om-zoom input{width:90px;accent-color:#e67e22}
+.om-zoom output{min-width:2.6em;text-align:right}
+.om-svg [hidden]{display:none}
+.om-svg .om-feather{fill:#fbf6ec;stroke:#6b5848;stroke-width:1.6}
+.om-svg .om-sil,.om-svg .om-ghost{fill:#f6efe4;stroke:#a8957f;stroke-width:1.3;stroke-dasharray:5 4}
+.om-svg .om-wingf{fill:#efe4d2;stroke:#6b5848;stroke-width:1.6}
+.om-svg .om-line{fill:none;stroke:#8c7763;stroke-width:1.1;opacity:.75}
+.om-svg .om-line-l{stroke:#f2c0b8}
+.om-svg .om-comb{fill:#d9433a;stroke:#8f231c;stroke-width:1.3}
+.om-svg .om-lobe{fill:#f2ebe1;stroke:#9a8a78}
+.om-svg .om-beak{fill:#e9b949;stroke:#9b7417;stroke-width:1.3}
+.om-svg .om-eye{fill:#e39a2e;stroke:#5a3c12}
+.om-svg .om-face{fill:#f0b6a6;fill-opacity:.55;stroke:#b5523f;stroke-dasharray:3 2}
+.om-svg .om-keel{fill:none;stroke:#a07a4e;stroke-width:4;stroke-dasharray:7 4;stroke-linecap:round}
+.om-svg .om-keel-hit{fill:none;stroke:transparent;stroke-width:18}
+.om-svg .om-shank,.om-svg .om-leg2{stroke:#e0b04a;stroke-width:10;stroke-linecap:round;fill:none}
+.om-svg .om-leg2{stroke:#cfb27a}
+.om-svg .om-toe,.om-svg .om-toe2{stroke:#e0b04a;stroke-width:5;stroke-linecap:round;fill:none}
+.om-svg .om-toe2{stroke:#cfb27a}
+.om-svg .om-toe-g{stroke:#d9c7a3}
+.om-svg .om-jt{fill:#e8bd57;stroke:#8f6a14;stroke-width:1.5}
+.om-svg .om-jt2{fill:#d6bd88}
+.om-svg .om-pad{fill:#d79c39;stroke:#8f6a14}
+.om-svg .om-vent{fill:#e7a6a0;stroke:#9a4c45;stroke-width:1.3}
+.om-svg .om-air{fill:#bcd7ea;fill-opacity:.38;stroke:#5b8db8;stroke-width:1.4;stroke-dasharray:6 4}
+.om-svg .om-bone{stroke:#efe6d2;stroke-width:7;stroke-linecap:round;fill:none;filter:drop-shadow(0 0 .6px #8c7b5f)}
+.om-svg .om-bonej{fill:#efe6d2;stroke:#8c7b5f}
+.om-svg .om-brain{fill:#f3c9c2;stroke:#a5675c;stroke-width:1.2}
+.om-svg .om-oral{fill:#e8928d;stroke:#9c4a44;stroke-width:1.2}
+.om-svg .om-trach{fill:none;stroke:#a6826a;stroke-width:9;stroke-linecap:round}
+.om-svg .om-trach-r{fill:none;stroke:#f3e3d0;stroke-width:6;stroke-dasharray:3 3}
+.om-svg .om-tube{fill:none;stroke:#d99b86;stroke-width:7;stroke-linecap:round}
+.om-svg .om-crop{fill:#ecd2a8;stroke:#a27d48;stroke-width:1.4}
+.om-svg .om-lung{fill:#f2a2a4;stroke:#a44b51;stroke-width:1.3}
+.om-svg .om-kid{fill:#8b2f2f;stroke:#561a1a;stroke-width:1.2}
+.om-svg .om-ovi{fill:none;stroke:#f0b3c4;stroke-width:7;stroke-linecap:round}
+.om-svg .om-foll{fill:#f4c542;stroke:#b08414;stroke-width:1.1}
+.om-svg .om-prov{fill:#e3a88f;stroke:#9b5a44}
+.om-svg .om-giz{fill:#9b4a3a;stroke:#5e261c;stroke-width:1.3}
+.om-svg .om-liver{fill:#7d2f27;stroke:#4c1914;stroke-width:1.3}
+.om-svg .om-heart{fill:#c8372d;stroke:#7a1d16;stroke-width:1.3}
+.om-svg .om-spleen{fill:#8e3b6a;stroke:#561f40;stroke-width:1.2}
+.om-svg .om-gut{fill:none;stroke:#e9b4a0;stroke-width:8;stroke-linecap:round;filter:drop-shadow(0 0 .7px #9a6a55)}
+.om-svg .om-panc{fill:none;stroke:#f3d9a4;stroke-width:4;stroke-linecap:round}
+.om-svg .om-cec{fill:none;stroke:#d79b72;stroke-width:8;stroke-linecap:round;filter:drop-shadow(0 0 .7px #8c5a3c)}
+.om-svg .om-rect{fill:none;stroke:#d79b72;stroke-width:9;stroke-linecap:round}
+.om-svg .om-clo{fill:#c98b6a;stroke:#7d4f36}
+.om-svg .om-yolk{fill:#f6dc73;stroke:#b08414;stroke-dasharray:3 2}
+.om-svg .om-org{cursor:pointer;transition:opacity .15s}
+.om-svg .om-org:hover{filter:brightness(1.08) drop-shadow(0 0 3px rgba(230,126,34,.9))}
+.om-svg .om-org.dim{opacity:.28}
+
+.om-svg .om-org.hit{filter:drop-shadow(0 0 4px rgba(230,126,34,.95))}
+.om-svg .om-org.on{filter:drop-shadow(0 0 2.5px #e67e22) drop-shadow(0 0 6px rgba(230,126,34,.9))}
+.om-svg .om-org[data-org="skin"]:hover,.om-svg .om-org[data-org="coelom"]:hover,.om-svg .om-org[data-org="skin"].hit,.om-svg .om-org[data-org="coelom"].hit{filter:drop-shadow(0 0 2px rgba(230,126,34,.7))}
+.om-svg .om-badge{cursor:pointer}
+.om-svg .om-badge circle{fill:#3b3029;stroke:#fff;stroke-width:1.5}
+.om-svg .om-badge text{fill:#fff;font-size:10.5px;font-weight:700;text-anchor:middle;dominant-baseline:central;font-family:system-ui,sans-serif;pointer-events:none}
+.om-svg .om-badge.zero circle{fill:#b8ada2}
+.om-svg .om-badge.on circle{fill:#e67e22}
+.om-svg .om-badge.hit circle{fill:#e67e22}
+.om-leg{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:.25rem .5rem;margin-top:.45rem}
+.om-li{font:inherit;font-size:.82rem;text-align:left;border:1px solid transparent;background:none;color:inherit;border-radius:6px;padding:2px 5px;cursor:pointer;display:flex;align-items:center;gap:.4rem}
+.om-li:hover{background:var(--bg,#fff);border-color:var(--line,#ddd)}
+.om-li.on{background:#e67e22;color:#fff}
+.om-li.zero{opacity:.4}
+.om-li b{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;border-radius:50%;background:#3b3029;color:#fff;font-size:.7rem}
+.om-li.on b{background:#fff;color:#e67e22}
+.om-li span.c{margin-left:auto;font-size:.74rem;opacity:.7}
+.om-panel{border:1px solid var(--line,#ddd);border-radius:10px;padding:.8rem .9rem;max-height:calc(100vh - 110px);overflow:auto;position:sticky;top:84px;background:var(--bg,#fff)}
+@media (max-width:980px){.om-panel{position:static;max-height:none}}
+.om-ph{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap;border-bottom:1px solid var(--line,#ddd);padding-bottom:.45rem;margin-bottom:.55rem}
+.om-ph h4{margin:0;font-size:1.08rem}
+.om-ph .en{font-size:.82rem;color:var(--fg-muted,#777)}
+.om-ph .n{margin-left:auto;font-size:.78rem;color:var(--fg-muted,#777)}
+.om-item{border-left:4px solid var(--c);padding:.35rem 0 .5rem .65rem;margin:0 0 .55rem}
+.om-ih{display:flex;flex-wrap:wrap;gap:.35rem;align-items:baseline;font-size:.9rem}
+.om-ih a{font-weight:700;color:inherit}
+.om-ih .cat{font-size:.68rem;color:#fff;background:var(--c);border-radius:4px;padding:0 5px}
+.om-ih .en{font-size:.76rem;color:var(--fg-muted,#777)}
+.om-ih .pa{flex-basis:100%;font-size:.8rem;color:var(--fg-muted,#666)}
+.om-ph .pa{flex-basis:100%;font-size:.88rem;margin-top:.15rem}
+.om-ih .host{font-size:.72rem;border:1px solid var(--line,#ccc);border-radius:999px;padding:0 6px;color:var(--fg-muted,#777)}
+.om-ih .org{font-size:.75rem;border:0;background:var(--bg-soft,#f3efe8);border-radius:4px;padding:1px 6px;cursor:pointer;color:inherit;font-family:inherit}
+.om-item p{margin:.2rem 0 .3rem;font-size:.88rem;line-height:1.6}
+.om-thumbs{display:flex;gap:.35rem;flex-wrap:wrap}
+.om-thumbs button{border:1px solid var(--line,#ddd);padding:0;background:#fff;border-radius:6px;overflow:hidden;cursor:zoom-in;width:92px;height:68px}
+.om-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.om-hint{font-size:.9rem;color:var(--fg-muted,#666);line-height:1.7}
+.om-hint ol{margin:.3rem 0 .2rem 1.2rem;padding:0}
+#omLb{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;flex-direction:column;padding:2.5rem 1rem 1rem}
+#omLb.open{display:flex}
+#omLb img{max-width:min(1100px,96vw);max-height:76vh;object-fit:contain;background:#fff;border-radius:6px}
+#omLb .cap{color:#f3f3f3;max-width:min(1000px,94vw);font-size:.9rem;line-height:1.6;margin-top:.6rem;text-align:center}
+#omLb .cap a{color:#ffd27a}
+#omLb .x,#omLb .nav{position:absolute;background:rgba(255,255,255,.15);color:#fff;border:0;font-size:1.4rem;border-radius:50%;width:42px;height:42px;cursor:pointer}
+#omLb .x{top:12px;right:14px}
+#omLb .prev{left:12px;top:50%}#omLb .next{right:12px;top:50%}
+.om-text table td:first-child{white-space:nowrap;font-weight:700;vertical-align:top}
+.om-text ul{margin:0;padding-left:1.1rem}
+.om-text li{font-size:.88rem}
+</style>
+<style>
+.om-svg{width:min(100%, calc(var(--om-z,1) * 640px))}
+.om-svg .cw-skin{fill:#fbf6ee;stroke:#5c4636;stroke-width:1.6}
+.om-svg .cw-ghost{fill:#f6efe4;stroke:#a8957f;stroke-width:1.3;stroke-dasharray:5 4}
+.om-svg .cw-spot{fill:#3b2e27;opacity:.12;pointer-events:none}
+.om-svg .cw-zone{fill:#e7c9a3;fill-opacity:.35;stroke:#a27d48;stroke-width:1.2;stroke-dasharray:4 3}
+.om-svg .cw-jug{fill:none;stroke:#3f6ea8;stroke-width:3;stroke-linecap:round;opacity:.8}
+.om-svg .cw-muzzle{fill:#e8a99c;stroke:#8f5146;stroke-width:1.3}
+.om-svg .cw-eye{fill:#f4ead8;stroke:#4b3526;stroke-width:1.2}
+.om-svg .cw-leg{stroke:#e9dccb;stroke-width:22;stroke-linecap:round;fill:none;filter:drop-shadow(0 0 .8px #5c4636)}
+.om-svg .cw-legg{stroke:#efe6da;filter:drop-shadow(0 0 .6px #a8957f)}
+.om-svg .cw-leg2{stroke:#ddd0bf;stroke-width:20;stroke-linecap:round;fill:none}
+.om-svg .cw-thigh{fill:#efe2cf;stroke:#5c4636;stroke-width:1.4}
+.om-svg .cw-nerve{fill:none;stroke:#e0b100;stroke-width:3;stroke-dasharray:6 3}
+.om-svg .cw-bone{fill:#efe6d2;stroke:#8c7b5f;stroke-width:1.5}
+.om-svg .cw-joint{fill:#e8bd57;stroke:#8f6a14;stroke-width:1.5}
+.om-svg .cw-udder{fill:#f2bfb5;stroke:#9a4c45;stroke-width:1.4}
+.om-svg .cw-teat{stroke:#c97a6e;stroke-width:6;stroke-linecap:round}
+.om-svg .cw-tail{fill:none;stroke:#5c4636;stroke-width:7;stroke-linecap:round}
+.om-svg .cw-switch{fill:#3b2e27}
+.om-svg .cw-vulva{fill:#e7a6a0;stroke:#9a4c45}
+.om-svg .cw-hoof{fill:#4a3a30;stroke:#231a14}
+.om-svg .cw-hoof2{fill:#7c6a5e}
+.om-svg .cw-quad{stroke:#a8957f;stroke-dasharray:4 3;fill:none}
+.om-svg .cw-q{font-size:11px;fill:#8a7462;text-anchor:middle;pointer-events:none}
+.om-svg .cw-lab{font-size:12px;font-weight:700;fill:#8a7462;text-anchor:middle}
+.om-svg .cw-diaph{fill:none;stroke:#b49a7e;stroke-width:1.5;stroke-dasharray:6 4}
+.om-svg .cw-lung{fill:#f2c3c4;fill-opacity:.55;stroke:#c99a9c}
+.om-svg .cw-heart{fill:#c8372d;stroke:#7a1d16;stroke-width:1.3}
+.om-svg .cw-liver{fill:#7d2f27;stroke:#4c1914;stroke-width:1.3;fill-opacity:.85}
+.om-svg .cw-rumen{fill:#cfe0b4;stroke:#5c7a2e;stroke-width:1.5}
+.om-svg .cw-retic{fill:#b8cf94;stroke:#5c7a2e;stroke-width:1.4}
+.om-svg .cw-omasum{fill:#d9c49a;stroke:#8a6a2e;stroke-width:1.3}
+.om-svg .cw-abo{fill:#e9a98f;stroke:#9b5a44;stroke-width:1.4}
+.om-svg .cw-cvc{fill:none;stroke:#3f6ea8;stroke-width:5;stroke-linecap:round;opacity:.85}
+.om-svg .cw-kid{fill:#8b2f2f;stroke:#561a1a}
+.om-svg .cw-blad{fill:#f3e3a6;stroke:#a9933e}
+.om-svg .cw-ovary{fill:#f4c542;stroke:#b08414}
+.om-svg .cw-uterus{fill:none;stroke:#e48fb0;stroke-width:9;stroke-linecap:round}
+.om-svg .cw-vag{stroke:#e48fb0;stroke-width:6;stroke-linecap:round}
+.om-svg .cw-cec{fill:none;stroke:#d79b72;stroke-width:12;stroke-linecap:round}
+.om-svg .cw-colon{fill:none;stroke:#cf8f66;stroke-width:5;stroke-linecap:round}
+.om-svg .cw-gut{fill:none;stroke:#e9b4a0;stroke-width:8;stroke-linecap:round;filter:drop-shadow(0 0 .7px #9a6a55)}
+.om-svg .om-org.dim[data-org="body"],.om-svg .om-org.dim[data-org="periton"]{opacity:1}
+.om-svg .om-org[data-org="body"]:hover,.om-svg .om-org[data-org="periton"]:hover,.om-svg .om-org[data-org="body"].hit,.om-svg .om-org[data-org="periton"].hit{filter:drop-shadow(0 0 2px rgba(230,126,34,.7))}
+</style>
+      <div class="om" id="omBox">
+        <div class="om-bar"><span class="om-lab">類別</span><button type="button" class="om-chip" data-cat="all">全部</button><button type="button" class="om-chip" data-cat="gi" style="--c:#c0392b"><i></i>腸胃道（第 9 講）</button><button type="button" class="om-chip" data-cat="lo" style="--c:#2e6da4"><i></i>運動器（第 10 講）</button><button type="button" class="om-chip" data-cat="me" style="--c:#6d7f1f"><i></i>小反芻獸代謝（第 11 講）</button><button type="button" class="om-chip" data-cat="da" style="--c:#b9770e"><i></i>乳牛疾病（第 12 講）</button><button type="button" class="om-chip" data-cat="re" style="--c:#8e44ad"><i></i>生殖道（第 13 講）</button></div>
+        <div class="om-dbox"><div class="om-dhead"><span class="om-lab">點疾病 → 亮出受影響的部位</span><button type="button" class="om-chip" id="omReset">清除選擇</button></div><div id="omDList"></div></div>
+        <div class="om-grid">
+          <div class="om-fig">
+            <div class="om-tabs"><button type="button" class="om-tab" data-v="ext">外觀 External<small></small></button><button type="button" class="om-tab" data-v="int">內臟 Internal<small></small></button><div class="om-zoom" title="縮放牛的大小（Ctrl／⌘＋滾輪也可以）"><span>縮放</span><button type="button" data-z="-1" aria-label="縮小">－</button><input type="range" min="50" max="150" step="5" value="100" aria-label="縮放比例"><button type="button" data-z="1" aria-label="放大">＋</button><output>100%</output></div></div>
+            <div class="om-views"><figure class="om-v" data-v="ext"><figcaption>外觀</figcaption><svg class="om-svg" id="omExt" viewBox="30 60 740 370" role="img" aria-label="牛外觀病變部位圖">
+  
+  <path class="cw-leg2" d="M232 290 L236 398"/><path class="cw-hoof2" d="M228 398 L246 398 L246 412 L228 412 Z"/>
+  <path class="cw-leg2" d="M520 288 C534 318 540 340 532 360 L528 398"/><path class="cw-hoof2" d="M520 398 L538 398 L538 412 L520 412 Z"/>
+  <g class="om-org" data-org="body"><title>全身外觀與姿勢</title><path class="cw-skin" d="M150 120 C180 108 205 112 222 120 C300 112 420 108 500 112 C540 110 572 114 590 128 C604 156 606 206 594 240 C584 266 562 284 528 296 C460 316 350 318 270 304 C236 298 212 286 196 268 C182 250 178 222 172 202 C164 184 150 172 138 164 Z"/><path class="cw-skin" d="M150 120 C138 100 120 86 98 86 C80 86 66 98 58 118 C50 140 52 162 62 172 C74 180 90 174 102 166 C116 160 130 166 138 164 Z"/><path class="cw-skin" d="M140 104 C150 92 166 88 176 92 C168 102 156 108 144 112 Z"/></g>
+  <path class="cw-spot" d="M300 120 C330 150 380 150 400 118 Z M430 200 C460 180 500 200 490 240 C470 262 432 250 430 200 Z"/>
+  <g class="om-org" data-org="lflank"><title>左腹壁（腰旁窩、肋弓）</title><path class="cw-zone" d="M430 132 C470 128 520 132 540 150 C548 190 540 230 520 250 C490 262 450 258 430 240 C412 210 412 160 430 132 Z"/><path class="om-line" d="M396 140 C404 180 404 230 396 270 M376 142 C384 182 384 232 376 272"/></g>
+  <g class="om-org" data-org="neck"><title>頸部（食道、頸靜脈）</title><path class="cw-zone" d="M150 124 C176 118 204 122 222 132 C214 170 206 210 196 248 C182 232 176 208 172 196 C164 182 152 172 140 164 Z"/><path class="cw-jug" d="M146 162 C164 180 180 210 192 246"/></g>
+  <g class="om-org" data-org="mouth"><title>口鼻</title><path class="cw-muzzle" d="M56 140 C52 158 58 172 70 176 C82 176 90 166 88 152 C84 140 66 134 56 140 Z"/><circle cx="64" cy="152" r="3" fill="#5a3b2e"/></g>
+  <g class="om-org" data-org="eye"><title>眼</title><ellipse class="cw-eye" cx="104" cy="114" rx="8" ry="6"/><circle cx="104" cy="114" r="3" fill="#2a1d14"/></g>
+  <g class="om-org" data-org="forelimb"><title>前肢</title><path class="cw-leg" d="M200 280 L204 396"/></g>
+  <g class="om-org" data-org="hindlimb"><title>後肢肌肉與神經</title><path class="cw-thigh" d="M500 170 C540 168 584 190 590 236 C592 268 576 292 556 304 C546 330 548 352 540 364 L520 362 C522 336 514 314 500 296 C486 266 478 210 500 170 Z"/><path class="cw-nerve" d="M520 196 C530 240 532 280 528 320 C526 340 534 356 532 372"/><path class="cw-leg" d="M532 364 L530 396"/></g>
+  <g class="om-org" data-org="hip"><title>髖部與腰角</title><circle class="cw-bone" cx="508" cy="132" r="10"/><circle class="cw-joint" cx="540" cy="204" r="9"/></g>
+  <g class="om-org" data-org="udder"><title>乳房</title><path class="cw-udder" d="M410 300 C412 324 430 336 456 336 C480 336 492 322 490 300 C470 306 432 306 410 300 Z"/><path class="cw-teat" d="M426 332 L426 346 M448 336 L448 350 M470 332 L470 346"/></g>
+  <g class="om-org" data-org="tail"><title>尾根與外陰</title><path class="cw-tail" d="M590 128 C604 150 610 210 606 270 C604 292 602 306 606 318"/><path class="cw-switch" d="M600 316 C604 334 616 340 612 350 C606 344 598 336 600 316 Z"/><ellipse class="cw-vulva" cx="596" cy="196" rx="6" ry="12"/></g>
+  <g class="om-org" data-org="hoof"><title>蹄</title><path class="cw-hoof" d="M196 396 L214 396 L216 412 L194 412 Z"/><path class="cw-hoof" d="M522 396 L540 396 L542 412 L520 412 Z"/></g>
+  <text class="cw-lab" x="686" y="104">從後方看</text>
+  <g class="om-org" data-org="rear"><title>腹部輪廓（從後方看）</title><path class="cw-skin" d="M632 150 C640 126 664 116 686 116 C708 116 732 126 740 150 C752 190 752 250 738 290 C728 312 712 322 686 324 C660 322 644 312 634 290 C620 250 620 190 632 150 Z"/><path class="cw-quad" d="M686 120 L686 322 M628 216 L744 216"/><text class="cw-q" x="656" y="180">左上</text><text class="cw-q" x="716" y="180">右上</text><text class="cw-q" x="656" y="268">左下</text><text class="cw-q" x="716" y="268">右下</text></g>
+  <g class="om-badges"></g>
+</svg></figure><figure class="om-v" data-v="int"><figcaption>內臟</figcaption><svg class="om-svg" id="omInt" viewBox="30 60 740 370" role="img" aria-label="牛內臟病變部位圖">
+  
+  <path class="cw-leg2" d="M232 290 L236 398"/><path class="cw-hoof2" d="M228 398 L246 398 L246 412 L228 412 Z"/>
+  <path class="cw-leg2" d="M520 288 C534 318 540 340 532 360 L528 398"/><path class="cw-hoof2" d="M520 398 L538 398 L538 412 L520 412 Z"/>
+  <g class="om-org" data-org="periton"><title>腹膜與腹腔</title><path class="cw-ghost" d="M150 120 C180 108 205 112 222 120 C300 112 420 108 500 112 C540 110 572 114 590 128 C604 156 606 206 594 240 C584 266 562 284 528 296 C460 316 350 318 270 304 C236 298 212 286 196 268 C182 250 178 222 172 202 C164 184 150 172 138 164 Z"/><path class="cw-ghost" d="M150 120 C138 100 120 86 98 86 C80 86 66 98 58 118 C50 140 52 162 62 172 C74 180 90 174 102 166 C116 160 130 166 138 164 Z"/></g>
+  <path class="cw-leg cw-legg" d="M200 280 L204 396"/><path class="cw-leg cw-legg" d="M532 300 L530 396"/>
+  <path class="cw-diaph" d="M236 124 C222 170 218 230 234 296"/>
+  <path class="cw-lung" d="M196 140 C214 128 232 132 236 150 C232 190 226 214 214 226 C200 214 192 180 196 140 Z"/>
+  <g class="om-org" data-org="heart"><title>心臟與心包</title><path class="cw-heart" d="M196 224 C206 210 228 214 228 232 C226 252 214 268 206 274 C198 262 188 244 196 224 Z"/></g>
+  <g class="om-org" data-org="liver"><title>肝臟</title><path class="cw-liver" d="M238 150 C262 140 290 150 296 172 C298 196 284 212 262 214 C246 214 236 196 238 150 Z"/></g>
+  <g class="om-org" data-org="rumen"><title>瘤胃</title><path class="cw-rumen" d="M300 136 C346 118 440 120 480 142 C500 178 498 236 478 268 C446 296 350 298 312 280 C288 252 284 176 300 136 Z"/><path class="om-line" d="M298 208 C350 200 430 200 486 214"/></g>
+  <g class="om-org" data-org="reticulum"><title>網胃</title><circle class="cw-retic" cx="270" cy="254" r="24"/><path class="om-line" d="M256 246 L284 246 M256 256 L284 256 M262 236 L262 272 M276 236 L276 272"/></g>
+  <g class="om-org" data-org="omasum"><title>瓣胃</title><ellipse class="cw-omasum" cx="300" cy="226" rx="18" ry="15"/><path class="om-line" d="M290 218 L310 218 M288 226 L312 226 M290 234 L310 234"/></g>
+  <g class="om-org" data-org="abomasum"><title>皺胃</title><path class="cw-abo" d="M250 282 C280 300 340 306 392 300 C408 296 410 286 398 282 C350 288 296 286 262 270 Z"/></g>
+  <g class="om-org" data-org="cvc"><title>後腔靜脈</title><path class="cw-cvc" d="M530 150 C440 156 330 158 262 168 C238 176 222 196 214 214"/></g>
+  <g class="om-org" data-org="kidney"><title>腎臟與尿</title><path class="cw-kid" d="M500 128 C516 120 536 124 538 136 C536 148 516 150 502 144 Z"/><ellipse class="cw-blad" cx="566" cy="262" rx="14" ry="11"/></g>
+  <g class="om-org" data-org="ovary"><title>卵巢</title><circle class="cw-ovary" cx="530" cy="214" r="7"/><circle class="cw-ovary cw-ov2" cx="544" cy="224" r="5"/></g>
+  <g class="om-org" data-org="uterus"><title>子宮與胎兒</title><path class="cw-uterus" d="M536 222 C520 230 512 246 524 254 C540 262 560 250 576 236 L592 222"/><path class="cw-vag" d="M576 236 L600 210"/></g>
+  <g class="om-org" data-org="cecum"><title>盲腸與結腸</title><path class="cw-cec" d="M500 176 C530 176 556 186 570 204"/><path class="cw-colon" d="M512 226 C528 214 548 222 544 238 C540 250 522 250 520 240 C518 232 530 230 532 236"/></g>
+  <g class="om-org" data-org="si"><title>小腸</title><path class="cw-gut" d="M488 284 C506 300 530 296 524 280 C518 266 498 270 500 256 C502 244 524 244 530 258 M470 290 C460 304 476 312 490 304"/></g>
+  <g class="om-badges"></g>
+</svg></figure></div>
+            <div class="om-leg"></div>
+          </div>
+          <aside class="om-panel" id="omPanel"></aside>
+        </div>
+      </div>
+      <div id="omLb"><button type="button" class="x" aria-label="關閉">×</button><button type="button" class="nav prev" aria-label="上一張">‹</button><button type="button" class="nav next" aria-label="下一張">›</button><div class="cap"></div></div>
+      <div class="alert alert-info"><div class="alert-label">補充</div><p>牛的圖是示意圖（左側觀，內臟位置簡化；瓣胃、皺胃、肝臟、盲腸其實多在右側，這裡畫在同一張圖上方便點選），不是比例正確的解剖圖。文字整理自第 9–13 講筆記，照片都是講義截圖（圖說與來源見原筆記）；講義以外的說明標「補充」。</p></div>
+<script>const OM_DATA = {"cats": {"gi": {"n": "腸胃道（第 9 講）", "c": "#c0392b"}, "lo": {"n": "運動器（第 10 講）", "c": "#2e6da4"}, "me": {"n": "小反芻獸代謝（第 11 講）", "c": "#6d7f1f"}, "da": {"n": "乳牛疾病（第 12 講）", "c": "#b9770e"}, "re": {"n": "生殖道（第 13 講）", "c": "#8e44ad"}}, "dis": {"indig": {"n": "急性消化不良", "en": "Acute indigestion", "cat": "gi", "host": "牛", "p": "前胃運動減少；輕度時低血鈣是唯一預期的生化異常", "url": "week09_非傳染性腸胃道疾病.html#section-indigestion"}, "lactic": {"n": "急性乳酸酸中毒", "en": "Lactic acidosis (grain overload)", "cat": "gi", "host": "牛（吃太多精料）", "p": "精料 → S. bovis 產乳酸 → 瘤胃 pH 4.5–5.0 → 脫水、代謝性酸中毒", "url": "week09_非傳染性腸胃道疾病.html#section-lactic"}, "sara": {"n": "亞急性瘤胃酸中毒", "en": "Subacute ruminal acidosis, SARA", "cat": "gi", "host": "泌乳牛", "p": "瘤胃 pH 天天反覆偏低 → 瘤胃炎 → 肝膿瘍、後腔靜脈栓塞", "url": "week09_非傳染性腸胃道疾病.html#section-sara"}, "bloat": {"n": "瘤胃鼓脹", "en": "Ruminal bloat (frothy / free-gas)", "cat": "gi", "host": "牛", "p": "胃管能放氣＝游離氣體性；不能＝泡沫性（豆科青草）", "url": "week09_非傳染性腸胃道疾病.html#section-bloat"}, "trp": {"n": "創傷性網胃腹膜炎", "en": "Traumatic reticuloperitonitis, TRP", "cat": "gi", "host": "牛（懷孕末期易穿孔）", "p": "鐵絲 5–15 cm 刺穿網胃；低氯低鉀代謝性鹼中毒", "url": "week09_非傳染性腸胃道疾病.html#section-hardware"}, "vagus": {"n": "迷走神經性消化不良", "en": "Vagal indigestion", "cat": "gi", "host": "牛", "p": "迷走神經受損 → 前胃／皺胃排空障礙；L 形瘤胃、心搏過緩", "url": "week09_非傳染性腸胃道疾病.html#section-vagus"}, "ulcer": {"n": "皺胃潰瘍", "en": "Abomasal ulcer", "cat": "gi", "host": "泌乳前 4–6 週", "p": "出血型黑便蒼白、穿孔型腹膜炎；禁 NSAIDs 與類固醇", "url": "week09_非傳染性腸胃道疾病.html#section-abomasum"}, "impact": {"n": "皺胃阻塞", "en": "Abomasal impaction", "cat": "gi", "host": "牛（多為續發）", "p": "多續發於腹膜炎（TRP、穿孔潰瘍）；預後差", "url": "week09_非傳染性腸胃道疾病.html#section-impaction"}, "si": {"n": "小腸阻塞（含 HBS）", "en": "Small intestinal obstruction, HBS", "cat": "gi", "host": "牛（套疊多在仔牛）", "p": "急性厭食、右下腹脹、腹痛、沒有糞便；只能右側剖腹", "url": "week09_非傳染性腸胃道疾病.html#section-si"}, "cecum": {"n": "盲腸擴張與扭轉", "en": "Cecal dilatation / volvulus", "cat": "gi", "host": "泌乳早期", "p": "直腸一進去就摸到；預後好", "url": "week09_非傳染性腸胃道疾病.html#section-cecum"}, "downer": {"n": "倒牛", "en": "Downer cow syndrome", "cat": "lo", "host": "產後乳牛", "p": "治療無反應的乳熱；硬地躺 6 小時就可能永久神經損傷", "url": "week10_運動器疾病.html#section-downer"}, "compart": {"n": "腔室症候群", "en": "Compartment syndrome", "cat": "lo", "host": "長時間躺臥的牛", "p": "長時間躺臥 → 下方肢缺血（prolonged、ischemia）", "url": "week10_運動器疾病.html#section-compartment"}, "hip": {"n": "髖關節脫臼", "en": "Coxofemoral luxation", "cat": "lo", "host": "牛", "p": "前背側 80%；後腹側入閉孔傷閉孔神經；24 小時內整復", "url": "week10_運動器疾病.html#section-hip"}, "nerve": {"n": "周邊神經麻痺", "en": "Peripheral nerve paralysis", "cat": "lo", "host": "難產、產後、長時間側臥", "p": "閉孔開腳、坐骨拖腳、腓 knuckling、橈側臥、股四頭肌萎縮", "url": "week10_運動器疾病.html#section-nerve"}, "fracture": {"n": "骨折", "en": "Fractures", "cat": "lo", "host": "< 1 歲最常見", "p": "< 1 歲最常見；成牛長骨骨折通常不治療", "url": "week10_運動器疾病.html#section-fracture"}, "fpt": {"n": "被動免疫失敗", "en": "Failure of passive transfer, FPT", "cat": "me", "host": "新生羔羊", "p": "抗體不經胎盤；1 日齡 800 mg/dL；初乳 24 小時內", "url": "week11_代謝疾病.html#section-fpt"}, "sepsis": {"n": "新生兒敗血症", "en": "Neonatal sepsis", "cat": "me", "host": "新生羔羊（FPT）", "p": "FPT 為前提；腸道是主要途徑；ceftiofur＋flunixin", "url": "week11_代謝疾病.html#section-sepsis"}, "diar": {"n": "新生兒下痢", "en": "Neonatal diarrhea", "cat": "me", "host": "新生羔羊", "p": "等張液流失 → 脫水＋代謝性酸中毒；HCO₃ ＝ BD × BW × 0.6", "url": "week11_代謝疾病.html#section-diarrhea"}, "sacid": {"n": "瘤胃酸中毒（羊）", "en": "Rumen acidosis", "cat": "me", "host": "羊", "p": "12 小時內發病；尿 pH 5–6；瘤胃液 pH < 5.5；山羊少見蹄葉炎", "url": "week11_代謝疾病.html#section-acidosis"}, "entero": {"n": "腸毒血症", "en": "Enterotoxemia (C. perfringens)", "cat": "me", "host": "綿羊、山羊", "p": "C. perfringens；山羊 D 型最常見；C、D 型抗毒素", "url": "week11_代謝疾病.html#section-entero"}, "tetany": {"n": "低血鈣與低血鎂（羊）", "en": "Periparturient hypocalcemia / hypomagnesemia", "cat": "me", "host": "產前數週到產後 2 週母羊", "p": "20% 葡萄糖酸硼鈣 IV 5–7 分鐘、監測心律；常合併妊娠毒血症", "url": "week11_代謝疾病.html#section-tetany"}, "mastitis": {"n": "乳房炎", "en": "Mastitis", "cat": "da", "host": "乳牛", "p": "Big 4 之一；接觸性 vs 環境性病原；乳房內注入", "url": "week12_乳牛疾病.html#section-mastitis"}, "lame": {"n": "跛行與蹄葉炎", "en": "Lameness & laminitis", "cat": "da", "host": "乳牛", "p": "≥ 90% 在蹄；後肢外側蹄；精料多 → 蹄葉炎", "url": "week12_乳牛疾病.html#section-lameness"}, "milkfever": {"n": "乳熱", "en": "Milk fever (parturient paresis)", "cat": "da", "host": "經產乳牛", "p": "分娩前 24 小時到產後 72 小時；約 8%；產前低鉀、陰離子鹽", "url": "week12_乳牛疾病.html#section-milkfever"}, "grass": {"n": "青草痙攣", "en": "Grass tetany (hypomagnesemia)", "cat": "da", "host": "放牧牛", "p": "鉀 > 3.5% DM 干擾鎂吸收；IV 鎂＋鈣", "url": "week12_乳牛疾病.html#section-tetany"}, "ketosis": {"n": "酮症與脂肪肝", "en": "Ketosis & fatty liver", "cat": "da", "host": "產後乳牛", "p": "NEB → NEFA → BHB（酮症）／TAG 堆積（脂肪肝）", "url": "week12_乳牛疾病.html#section-ketosis"}, "da": {"n": "皺胃移位", "en": "Displaced abomasum, LDA／RDA", "cat": "da", "host": "乳牛（泌乳前 6 週）", "p": "LDA 在泌乳前 6 週；乳量降 30–50%；左側 ping", "url": "week12_乳牛疾病.html#section-da"}, "rp": {"n": "胎衣滯留", "en": "Retained placenta", "cat": "da", "host": "產後乳牛", "p": "產後 8–12 小時應排出；雙胞胎為主要原因", "url": "week12_乳牛疾病.html#section-rp"}, "freemartin": {"n": "Freemartin", "en": "Freemartinism", "cat": "re", "host": "與公牛雙胎的母犢", "p": "絨毛尿囊膜 28–30 天融合；AMH；陰道 5–8 cm", "url": "week13_牛雌性生殖道疾病.html#section-freemartin"}, "fcyst": {"n": "濾泡囊腫", "en": "Follicular cyst", "cat": "re", "host": "高產乳牛", "p": "沒有 LH 高峰；多個 25–60 mm；慕雄狂、尾根抬高", "url": "week13_牛雌性生殖道疾病.html#section-cyst"}, "lcyst": {"n": "黃體囊腫", "en": "Luteal cyst", "cat": "re", "host": "高產乳牛", "p": "LH 不足以排卵；> 25 mm、壁 > 3 mm；不發情；PGF2α", "url": "week13_牛雌性生殖道疾病.html#section-cyst"}, "dystocia": {"n": "難產", "en": "Dystocia", "cat": "re", "host": "初產 2 歲女牛", "p": "初產 2 歲女牛最多；後果：胎衣滯留、子宮感染", "url": "week13_牛雌性生殖道疾病.html#section-dystocia"}, "prolapse": {"n": "子宮脫與陰道脫", "en": "Uterine / vaginal prolapse", "cat": "re", "host": "經產牛（子宮脫）／乾乳牛（陰道脫）", "p": "子宮脫＝產後 24 小時內經產牛低血鈣；陰道脫＝乾乳牛過胖", "url": "week13_牛雌性生殖道疾病.html#section-prolapse"}, "abortion": {"n": "流產與木乃伊胎", "en": "Abortion & mummified fetus", "cat": "re", "host": "懷孕母牛", "p": "< 25% 找得到原因；木乃伊胎：BVD、Neospora", "url": "week13_牛雌性生殖道疾病.html#section-abortion"}}, "org": {"eye": {"n": "眼", "en": "Eye", "v": "ext"}, "mouth": {"n": "口鼻", "en": "Mouth & muzzle", "v": "ext"}, "neck": {"n": "頸部（食道、頸靜脈）", "en": "Neck: esophagus & jugular", "v": "ext"}, "lflank": {"n": "左腹壁（腰旁窩、肋弓）", "en": "Left flank & paralumbar fossa", "v": "ext"}, "rear": {"n": "腹部輪廓（從後方看）", "en": "Abdominal contour from behind", "v": "ext"}, "udder": {"n": "乳房", "en": "Udder", "v": "ext"}, "hoof": {"n": "蹄", "en": "Hoof / claw", "v": "ext"}, "hip": {"n": "髖部與腰角", "en": "Hip & tuber coxae", "v": "ext"}, "hindlimb": {"n": "後肢肌肉與神經", "en": "Hindlimb muscles & nerves", "v": "ext"}, "forelimb": {"n": "前肢", "en": "Forelimb", "v": "ext"}, "tail": {"n": "尾根與外陰", "en": "Tail head & vulva", "v": "ext"}, "body": {"n": "全身外觀與姿勢", "en": "Posture & body condition", "v": "ext"}, "rumen": {"n": "瘤胃", "en": "Rumen", "v": "int"}, "reticulum": {"n": "網胃", "en": "Reticulum", "v": "int"}, "omasum": {"n": "瓣胃", "en": "Omasum", "v": "int"}, "abomasum": {"n": "皺胃", "en": "Abomasum", "v": "int"}, "si": {"n": "小腸", "en": "Small intestine", "v": "int"}, "cecum": {"n": "盲腸與結腸", "en": "Cecum & spiral colon", "v": "int"}, "liver": {"n": "肝臟", "en": "Liver", "v": "int"}, "cvc": {"n": "後腔靜脈", "en": "Caudal vena cava", "v": "int"}, "heart": {"n": "心臟與心包", "en": "Heart & pericardium", "v": "int"}, "periton": {"n": "腹膜與腹腔", "en": "Peritoneum", "v": "int"}, "kidney": {"n": "腎臟與尿", "en": "Kidney & urine", "v": "int"}, "uterus": {"n": "子宮與胎兒", "en": "Uterus & fetus", "v": "int"}, "ovary": {"n": "卵巢", "en": "Ovary", "v": "int"}, "sys": {"n": "全身（血液、酸鹼、代謝）", "en": "Systemic: blood, acid–base, metabolism", "v": "sys"}}, "L": [{"o": "eye", "d": "sepsis", "t": "<strong>前房蓄膿（hypopyon）</strong>、鞏膜血管怒張：細菌經血行停在血流差的地方；看到要想到敗血症續發，先給抗生素。", "i": [{"s": "img/week11_代謝疾病/met_p012.jpg", "c": "早期診斷：預測敗血症的參數表、臨床評分各項（糞便、水合、精神、臍帶、鞏膜血管各 0–3 分）、總分與菌血症機率曲線。", "w": "week11_代謝疾病.html"}]}, {"o": "eye", "d": "diar", "t": "脫水 → 眼球凹陷、皮膚回彈延長；依精神、脫水、pH、鹼缺乏分四級。", "i": []}, {"o": "mouth", "d": "grass", "t": "第一個徵兆可能是牛死在草地上：<strong>口鼻有泡沫</strong>、地面有死前划水（paddling）的痕跡。", "i": []}, {"o": "mouth", "d": "ketosis", "t": "呼氣、乳汁、尿有<strong>甜味</strong>（丙酮揮發）。", "i": []}, {"o": "mouth", "d": "sacid", "t": "磨牙、腹痛時呻吟、回頭看腹部。", "i": []}, {"o": "neck", "d": "bloat", "t": "<strong>食道阻塞（choke）</strong>會造成游離氣體性鼓脹；經口插胃管時在左側頸靜脈溝摸到兩條硬管（氣管＋胃管）（補充）。", "i": []}, {"o": "neck", "d": "trp", "t": "續發<strong>敗血性心包炎</strong>：頸靜脈怒張、胸前水腫（補充）。", "i": [{"s": "img/week09_非傳染性腸胃道疾病/gi_p021.jpg", "c": "網胃位置緊貼橫膈與心臟（右下示意圖）：異物穿出網胃可直接傷到心包。", "w": "week09_非傳染性腸胃道疾病.html"}]}, {"o": "lflank", "d": "bloat", "t": "<strong>左腰旁窩鼓起</strong>，嚴重時越過背中線；呼吸困難。", "i": [{"s": "img/week09_非傳染性腸胃道疾病/gi_p016.jpg", "c": "急性鼓脹：左側腰旁窩鼓起的牛與從後方看的程度（輕度到危險）。", "w": "week09_非傳染性腸胃道疾病.html"}, {"s": "img/week09_非傳染性腸胃道疾病/gi_p017.jpg", "c": "泡沫性鼓脹與游離氣體性鼓脹的瘤胃剖面示意：游離氣體集中在背側（左），泡沫性則氣體分散在整個瘤胃內容物中（右）。", "w": "week09_非傳染性腸胃道疾病.html"}]}, {"o": "lflank", "d": "da", "t": "<strong>LDA：左側 ping</strong>（最後幾根肋骨區）；最後幾根肋骨向外撐（sprung rib cage）。", "i": [{"s": "img/week09_非傳染性腸胃道疾病/gi_p003.jpg", "c": "左側 ping：左方移位皺胃（LDA）的位置示意與照片；只有瘤胃氣帽、LDA 合併瘤胃氣帽的範圍。", "w": "week09_非傳染性腸胃道疾病.html"}, {"s": "img/week09_非傳染性腸胃道疾病/gi_p031.jpg", "c": "皺胃移位與扭轉：LDA 造成的肋骨外撐（Figure 5-31 A、B）、皺胃扭轉牛的「sprung」肋骨（Figure 5-41）、左腰旁窩切開看到的 LDA、剖檢的皺胃扭轉（A 皺胃、B 瘤網胃、C 十二指腸）、右腰旁窩切開看到的 RDA。", "w": "week09_非傳染性腸胃道疾病.html"}]}, {"o": "lflank", "d": "lactic", "t": "瘤胃完全停滯、晃水聲（splashy）；左腰旁窩穿刺取瘤胃液量 pH。", "i": [{"s": "img/week09_非傳染性腸胃道疾病/gi_p012.jpg", "c": "瘤胃液取樣（胃管、左腰旁窩穿刺）與 pH 試紙。", "w": "week09_非傳染性腸胃道疾病.html"}]}, {"o": "lflank", "d": "sara", "t": "左腰旁窩瘤胃穿刺量 pH，要抓最低點：分開餵在餵精料後 2–4 小時、TMR 6–8 小時。", "i": [{"s": "img/week09_非傳染性腸胃道疾病/gi_p015.jpg", "c": "24 小時瘤胃 pH 變化：只吃牧草、牧草＋穀物、TMR、部分混合日糧（PMR）；右為 TMR 攪拌車。", "w": "week09_非傳染性腸胃道疾病.html"}]}, {"o": "rear", "d": "vagus", "t": "從後方看<strong>左上、左下、右下</strong>脹＝<strong>L 形瘤胃</strong>（papple shape）；右上不脹。", "i": [{"s": "img/week09_非傳染性腸胃道疾病/gi_p026.jpg", "c": "迷走神經性消化不良：教科書圖說強調最明顯的左上（dorsal left flank）與右下；完整輪廓是講義寫的左上、左下、右下（L 形瘤胃）。右圖為皺胃扭轉矯正後出現迷走神經症狀的牛（圖說：通常預後差，這頭幸運存活）。", "w": "week09_非傳染性腸胃道疾病.html"}, {"s": "img/week09_非傳染性腸胃道疾病/gi_p002.jpg", "c": "從牛的正後方看腹部輪廓：正常、瘤胃鼓脹、腹水、氣腹、迷走神經性消化不良（左右上下四象限）。", "w": "week09_非傳染性腸胃道疾病.html"}]}, {"o": "rear", "d": "impact", "t": "腹部輪廓同迷走神經性消化不良（左上、左下、右下）。", "i": [{"s": "img/week09_非傳染性腸胃道疾病/gi_p027.jpg", "c": "皺胃阻塞（左）與迷走神經性消化不良（右）的典型腹部輪廓。", "w": "week09_非傳染性腸胃道疾病.html"}]}, {"o": "rear", "d": "bloat", "t": "<strong>只有左上</strong>明顯鼓起。", "i": [{"s": "img/week09_非傳染性腸胃道疾病/gi_p002.jpg", "c": "從牛的正後方看腹部輪廓：正常、瘤胃鼓脹、腹水、氣腹、迷走神經性消化不良（左右上下四象限）。", "w": "week09_非傳染性腸胃道疾病.html"}]}, {"o": "rear", "d": "si", "t": "<strong>右下腹脹</strong>、腹痛、沒有糞便。", "i": []}, {"o": "rear", "d": "cecum", "t": "右側（右上與右下）腹脹；右側 ping。", "i": [{"s": "img/week09_非傳染性腸胃道疾病/gi_p004.jpg", "c": "右側 ping：RDA ± 扭轉、螺旋結腸、盲腸；右下為右側腹腔臟器解剖圖（盲腸、上行結腸、十二指腸、空腸、皺胃、瓣胃）。", "w": "week09_非傳染性腸胃道疾病.html"}]}, {"o": "rear", "d": "fracture", "t": "<strong>腰角骨折</strong>：從後方看一側腰角塌陷（hip down）。", "i": [{"s": "img/week10_運動器疾病/loco_p037.jpg", "c": "腰角骨折：骨盆示意（腰角、薦結節、坐骨）與牛從後方看一側腰角塌陷（「hip down」）。", "w": "week10_運動器疾病.html"}]}, {"o": "udder", "d": "mastitis", "t": "乳汁異常（小凝塊）；患區熱、腫、硬、痛、變色；治療＝<strong>乳房內注入</strong>抗生素。高風險期：剛乾乳後、分娩前後。", "i": [{"s": "img/week12_乳牛疾病/dairy_p005.jpg", "c": "傳染性與環境性病原清單；右為乳頭管與病原入侵示意。", "w": "week12_乳牛疾病.html"}]}, {"o": "udder", "d": "sara", "t": "牛群<strong>乳脂下降</strong>（牛群篩檢看個別牛乳脂）。", "i": []}, {"o": "udder", "d": "ketosis", "t": "乳量下降；乳汁有甜味。", "i": []}, {"o": "hoof", "d": "lame", "t": "跛行 <strong>≥ 90% 在蹄</strong>，<strong>後肢外側蹄</strong>最多；蹄底出血、蹄底潰瘍；水泥地 → 機械性蹄葉炎；每年修蹄 1–2 次。", "i": [{"s": "img/week12_乳牛疾病/dairy_p009.jpg", "c": "蹄葉炎的蹄底病變：蹄底出血（Figure 4-25 等）、需修掉表層角質才會發現的蹄底潰瘍。", "w": "week12_乳牛疾病.html"}]}, {"o": "hoof", "d": "lactic", "t": "急性乳酸酸中毒後 <strong>2–6 週</strong>出現蹄葉炎。", "i": []}, {"o": "hoof", "d": "sara", "t": "慢性 SARA 也會造成蹄葉炎、跛行。", "i": []}, {"o": "hoof", "d": "fracture", "t": "<strong>遠端趾骨骨折</strong>常見、劇痛；內側趾受傷會<strong>交叉站立</strong>。", "i": []}, {"o": "hip", "d": "hip", "t": "三方向：<strong>前背側（craniodorsal，80%）</strong>、前腹側、後腹側（入閉孔，可經直腸摸到）；旋轉股骨有摩擦音；<strong>24 小時內</strong>整復預後好，Ehmer 吊帶固定。", "i": [{"s": "img/week10_運動器疾病/loco_p006.jpg", "c": "髖關節脫臼三個方向（Figure 7.15：1 前背側〔常見〕、2 前腹側、3 後腹側進入閉孔〔可觸診〕）；右為女牛左側前背側脫臼。", "w": "week10_運動器疾病.html"}, {"s": "img/week10_運動器疾病/loco_p010.jpg", "c": "骨盆與股骨：大轉子、股骨頭位置；①前上方脫臼（最多）、②前下方、③後下方（閉孔嵌入，可觸診）。", "w": "week10_運動器疾病.html"}, {"s": "img/week10_運動器疾病/loco_p013.jpg", "c": "右大轉子往前上方移位，剃毛確認位置。", "w": "week10_運動器疾病.html"}, {"s": "img/week10_運動器疾病/loco_p018.jpg", "c": "牽引整復：患肢稍外轉，向脊柱 120° 方向強力牽引，助手推膝拉飛節，術者推大轉子。", "w": "week10_運動器疾病.html"}]}, {"o": "hip", "d": "fracture", "t": "<strong>腰角（tuber coxae）骨折</strong>：窄門趕牛時撞到。", "i": [{"s": "img/week10_運動器疾病/loco_p037.jpg", "c": "腰角骨折：骨盆示意（腰角、薦結節、坐骨）與牛從後方看一側腰角塌陷（「hip down」）。", "w": "week10_運動器疾病.html"}]}, {"o": "hindlimb", "d": "compart", "t": "<strong>下方肢</strong>（通常後肢）受壓缺血，臀部與脛部腫脹。", "i": [{"s": "img/week10_運動器疾病/loco_p005.jpg", "c": "腔室症候群：臀部明顯腫脹的躺臥牛。", "w": "week10_運動器疾病.html"}]}, {"o": "hindlimb", "d": "nerve", "t": "閉孔（L5–L6，難產）→ <strong>開腳</strong>；坐骨（L6、S1–2，產後）→ 拖腳；腓（L6、S1–S2，產後常見）→ <strong>球節 knuckling、飛節不下沉</strong>；股（L4–6）→ 四頭肌萎縮、膝蓋骨外側脫位。", "i": [{"s": "img/week10_運動器疾病/loco_p031.jpg", "c": "閉孔神經麻痺：雙側閉孔神經麻痺合併續發髖或股骨損傷（7.92）；後肢外展的示意（Figure 14.15）。", "w": "week10_運動器疾病.html"}, {"s": "img/week10_運動器疾病/loco_p032.jpg", "c": "坐骨神經麻痺：拖著腳（Figure 14.12）；脛神經與腓神經是坐骨神經的分支，也可在骨盆外受傷。", "w": "week10_運動器疾病.html"}, {"s": "img/week10_運動器疾病/loco_p033.jpg", "c": "腓神經麻痺：雙側腓神經麻痺的 6 歲牛（7.144）；示意圖：趾向前屈曲壓在背側，飛節沒有下沉（Figure 14.13）。", "w": "week10_運動器疾病.html"}, {"s": "img/week10_運動器疾病/loco_p035.jpg", "c": "股神經麻痺：仔牛右側膝蓋骨外側脫位（7.114）；股四頭肌嚴重萎縮的示意（Figure 14.11）。", "w": "week10_運動器疾病.html"}]}, {"o": "hindlimb", "d": "downer", "t": "硬地躺 <strong>6 小時</strong>就可能造成後肢永久神經損傷；掙扎劈腿 → 飛節裂開（B06 共筆）。", "i": [{"s": "img/week10_運動器疾病/loco_p003.jpg", "c": "倒牛的續發傷害與 CK／AST 預後切點（括號內為參考值）。", "w": "week10_運動器疾病.html"}]}, {"o": "hindlimb", "d": "dystocia", "t": "難產 → <strong>閉孔神經麻痺</strong>。", "i": []}, {"o": "forelimb", "d": "nerve", "t": "<strong>橈神經麻痺</strong>（C7–8、T1）：長時間側臥。", "i": [{"s": "img/week10_運動器疾病/loco_p034.jpg", "c": "橈神經麻痺：示意圖與成牛照片（7.145）。", "w": "week10_運動器疾病.html"}]}, {"o": "tail", "d": "fcyst", "t": "慢性病例外陰、會陰與骨盆韌帶鬆弛 → <strong>尾根抬高</strong>；行為從頻繁發情到<strong>慕雄狂</strong>。", "i": [{"s": "img/week13_牛雌性生殖道疾病/repro_p007.jpg", "c": "濾泡囊腫：慢性病例尾根抬高（10.48）；右側卵巢的薄壁濾泡囊腫（10.47）。", "w": "week13_牛雌性生殖道疾病.html"}]}, {"o": "tail", "d": "prolapse", "t": "<strong>子宮脫</strong>：經產牛產後數小時、幾乎都在 24 小時內；<strong>陰道脫</strong>：乾乳牛、過胖或先前分娩受傷。", "i": [{"s": "img/week13_牛雌性生殖道疾病/repro_p016.jpg", "c": "子宮脫：分娩後脫出的子宮（Figure 9-4）。", "w": "week13_牛雌性生殖道疾病.html"}, {"s": "img/week13_牛雌性生殖道疾病/repro_p017.jpg", "c": "乾乳牛的陰道脫（Figure 9-12）。", "w": "week13_牛雌性生殖道疾病.html"}]}, {"o": "tail", "d": "rp", "t": "胎衣垂在陰門外；產後 <strong>8–12 小時</strong>應排出，控制在 < 10%。", "i": []}, {"o": "tail", "d": "dystocia", "t": "只露出頭、三肢一頭等胎位異常。", "i": [{"s": "img/week13_牛雌性生殖道疾病/repro_p010.jpg", "c": "難產照片：只露出頭的難產（10.55）、三肢一頭的雙胎難產（10.57）。", "w": "week13_牛雌性生殖道疾病.html"}, {"s": "img/week13_牛雌性生殖道疾病/repro_p011.jpg", "c": "常見難產原因示意：正常胎位、後位、橫位、頭側彎、頭下垂、前肢屈曲、臀位、雙胎、胎兒過大等；右為產科鏈套法。", "w": "week13_牛雌性生殖道疾病.html"}]}, {"o": "tail", "d": "freemartin", "t": "試管量<strong>陰道長度</strong>：freemartin 5–8 cm vs 正常 13–15 cm（≤ 30 日齡）。", "i": [{"s": "img/week13_牛雌性生殖道疾病/repro_p005.jpg", "c": "陰道長度測試：試管插入陰道（A）；正常女牛與 freemartin 的陰道長度比較（B）。", "w": "week13_牛雌性生殖道疾病.html"}]}, {"o": "body", "d": "downer", "t": "<strong>躺臥無法起立</strong>，血鈣正常也起不來；主因：治療無反應的乳熱。", "i": [{"s": "img/week10_運動器疾病/loco_p002.jpg", "c": "倒牛：躺臥無法起立的乳牛；右圖漫畫表示低血鈣（補鈣）與倒牛的關係。", "w": "week10_運動器疾病.html"}]}, {"o": "body", "d": "milkfever", "t": "在榨乳室跌倒、倒臥、肌肉無力、四肢冷。", "i": []}, {"o": "body", "d": "grass", "t": "不安、離群、過度敏感、運動失調、強直、痙攣。", "i": []}, {"o": "body", "d": "tetany", "t": "步態僵硬、肌肉顫抖、倒臥、強直（tetany）。", "i": []}, {"o": "body", "d": "ketosis", "t": "沉鬱、凝視、體重快速下降；少數神經型很興奮。", "i": []}, {"o": "body", "d": "diar", "t": "小羊死亡原因 46%；精神沉鬱、站不起來。", "i": []}, {"o": "rumen", "d": "indig", "t": "前胃運動減少、瘤胃收縮弱；灌健康牛瘤胃液 4–6 L（B06 共筆）。", "i": []}, {"o": "rumen", "d": "lactic", "t": "<em>S. bovis</em> 6 小時內產 D／L 乳酸 → pH <strong>4.5–5.0</strong>，其他微生物死亡、瘤胃停滯、乳酸提高滲透壓吸水 → 脫水；瘤胃炎。", "i": [{"s": "img/week09_非傳染性腸胃道疾病/gi_p010.jpg", "c": "瘤胃 pH 隨精料攝取下降的示意曲線（左上）與講義文字：6 小時內產生 D／L 乳酸，pH 4.5–5.0 時 S. bovis 以外的微生物死亡。", "w": "week09_非傳染性腸胃道疾病.html"}, {"s": "img/week09_非傳染性腸胃道疾病/gi_p011.jpg", "c": "瘤胃 pH 循環（Nocek 1997）：精料 → VFA → 乳酸，乳酸利用菌（Megasphaera elsdenii）減少；pH < 6 為 SARA、< 5.5 為急性酸中毒。右：唾液 pH 8.2，吃粗料時每天約 150 L、吃穀物精料時只有約 40 L。", "w": "week09_非傳染性腸胃道疾病.html"}]}, {"o": "rumen", "d": "sara", "t": "瘤胃 pH 天天在 6 上下反覆；小區域黏膜受損（瘤胃炎）。", "i": [{"s": "img/week09_非傳染性腸胃道疾病/gi_p014.jpg", "c": "一頭牛連續數天的瘤胃 pH 紀錄（曲線在 6 上下反覆起伏）；SARA 的定義與後果。", "w": "week09_非傳染性腸胃道疾病.html"}]}, {"o": "rumen", "d": "bloat", "t": "泡沫性：氣體被穩定泡沫包住，散在整個內容物；游離氣體性：氣體集中在背側。", "i": [{"s": "img/week09_非傳染性腸胃道疾病/gi_p017.jpg", "c": "泡沫性鼓脹與游離氣體性鼓脹的瘤胃剖面示意：游離氣體集中在背側（左），泡沫性則氣體分散在整個瘤胃內容物中（右）。", "w": "week09_非傳染性腸胃道疾病.html"}, {"s": "img/week09_非傳染性腸胃道疾病/gi_p020.jpg", "c": "瘤胃套管針與穿刺；右圖為穿刺部位感染的併發症。", "w": "week09_非傳染性腸胃道疾病.html"}]}, {"o": "rumen", "d": "vagus", "t": "瘤胃被撐大成 <strong>L 形</strong>；內容物送不出去。", "i": [{"s": "img/week09_非傳染性腸胃道疾病/gi_p029.jpg", "c": "迷走神經性消化不良的原因：創傷性網胃橫膈膜炎 → 網胃膿瘍或沾黏 → 迷走神經受損 → 網瓣胃口與皺胃幽門兩處「狹窄」。", "w": "week09_非傳染性腸胃道疾病.html"}]}, {"o": "rumen", "d": "sacid", "t": "瘤胃液 pH <strong>< 5.5</strong>；治療用<strong>瘤胃液移植</strong>。", "i": [{"s": "img/week11_代謝疾病/met_p025.jpg", "c": "瘤胃液顯微鏡檢查與床邊血氣分析。", "w": "week11_代謝疾病.html"}, {"s": "img/week11_代謝疾病/met_p027.jpg", "c": "山羊經胃管採瘤胃液與瘤胃液移植。", "w": "week11_代謝疾病.html"}]}, {"o": "reticulum", "d": "trp", "t": "<strong>鐵絲 5–15 cm</strong>、鐵釘纏在網胃黏膜上，刺穿胃壁；網胃膿瘍、纖維素沾黏；預防：口服磁鐵。", "i": [{"s": "img/week09_非傳染性腸胃道疾病/gi_p022.jpg", "c": "網胃位置示意與剖檢：網胃黏膜上的金屬異物（鐵絲、鐵釘）。", "w": "week09_非傳染性腸胃道疾病.html"}, {"s": "img/week09_非傳染性腸胃道疾病/gi_p023.jpg", "c": "剖檢與手術所見：網胃膿瘍、纖維素沾黏；右為網胃 X 光片中的金屬異物。", "w": "week09_非傳染性腸胃道疾病.html"}, {"s": "img/week09_非傳染性腸胃道疾病/gi_p025.jpg", "c": "預防用瘤胃磁鐵（口服，停留在網胃吸住金屬異物）。", "w": "week09_非傳染性腸胃道疾病.html"}]}, {"o": "reticulum", "d": "vagus", "t": "網胃膿瘍或沾黏壓迫迷走神經 → 網瓣胃口狹窄。", "i": [{"s": "img/week09_非傳染性腸胃道疾病/gi_p029.jpg", "c": "迷走神經性消化不良的原因：創傷性網胃橫膈膜炎 → 網胃膿瘍或沾黏 → 迷走神經受損 → 網瓣胃口與皺胃幽門兩處「狹窄」。", "w": "week09_非傳染性腸胃道疾病.html"}]}, {"o": "omasum", "d": "vagus", "t": "網瓣胃口（omasal transport）功能障礙 → 前胃內容物送不到後段。", "i": [{"s": "img/week09_非傳染性腸胃道疾病/gi_p029.jpg", "c": "迷走神經性消化不良的原因：創傷性網胃橫膈膜炎 → 網胃膿瘍或沾黏 → 迷走神經受損 → 網瓣胃口與皺胃幽門兩處「狹窄」。", "w": "week09_非傳染性腸胃道疾病.html"}]}, {"o": "abomasum", "d": "da", "t": "LDA 移到左側；RDA 移到右側，可能<strong>扭轉</strong>（預後較差）。病因：皺胃運動低下＋產氣。", "i": [{"s": "img/week09_非傳染性腸胃道疾病/gi_p003.jpg", "c": "左側 ping：左方移位皺胃（LDA）的位置示意與照片；只有瘤胃氣帽、LDA 合併瘤胃氣帽的範圍。", "w": "week09_非傳染性腸胃道疾病.html"}, {"s": "img/week09_非傳染性腸胃道疾病/gi_p004.jpg", "c": "右側 ping：RDA ± 扭轉、螺旋結腸、盲腸；右下為右側腹腔臟器解剖圖（盲腸、上行結腸、十二指腸、空腸、皺胃、瓣胃）。", "w": "week09_非傳染性腸胃道疾病.html"}, {"s": "img/week09_非傳染性腸胃道疾病/gi_p031.jpg", "c": "皺胃移位與扭轉：LDA 造成的肋骨外撐（Figure 5-31 A、B）、皺胃扭轉牛的「sprung」肋骨（Figure 5-41）、左腰旁窩切開看到的 LDA、剖檢的皺胃扭轉（A 皺胃、B 瘤網胃、C 十二指腸）、右腰旁窩切開看到的 RDA。", "w": "week09_非傳染性腸胃道疾病.html"}]}, {"o": "abomasum", "d": "ulcer", "t": "出血型：黑便、蒼白、PCV 低，輸全血 4–6 L；穿孔型：局部或瀰漫性腹膜炎。", "i": [{"s": "img/week09_非傳染性腸胃道疾病/gi_p032.jpg", "c": "皺胃潰瘍：小穿孔潰瘍造成的局部腹膜炎、皺胃黏膜潰瘍與出血；右為出血性潰瘍造成的黑便。", "w": "week09_非傳染性腸胃道疾病.html"}, {"s": "img/week09_非傳染性腸胃道疾病/gi_p033.jpg", "c": "出血性皺胃潰瘍：黑便（A）與蒼白黏膜（B，PCV 11%）。", "w": "week09_非傳染性腸胃道疾病.html"}]}, {"o": "abomasum", "d": "impact", "t": "內容物塞滿皺胃（沙、粗纖維、毛球）；HCl 送不出 → 低氯鹼中毒。", "i": [{"s": "img/week09_非傳染性腸胃道疾病/gi_p036.jpg", "c": "皺胃阻塞：手術中切開皺胃（Trichobezoar，毛球阻塞的仔牛皺胃）。", "w": "week09_非傳染性腸胃道疾病.html"}]}, {"o": "abomasum", "d": "vagus", "t": "皺胃幽門功能障礙（pyloric outflow）。", "i": []}, {"o": "si", "d": "si", "t": "扭轉、套疊、<strong>出血性腸道症候群（HBS）最常見</strong>；擴張的小腸、血便；右側剖腹切除病變段。", "i": [{"s": "img/week09_非傳染性腸胃道疾病/gi_p041.jpg", "c": "出血性腸道症候群：腹痛牛排出的血便（Figure 5-76，這頭牛血便不到 12 小時，經輸液與 flunixin 治療後恢復）、手術中的擴張小腸、空腸出血症候群（JHS）右腰旁窩站立剖腹看到充滿血的空腸。", "w": "week09_非傳染性腸胃道疾病.html"}, {"s": "img/week09_非傳染性腸胃道疾病/gi_p043.jpg", "c": "小腸切除示意：用腸鉗夾住正常腸管與病變段（Diseased）。", "w": "week09_非傳染性腸胃道疾病.html"}]}, {"o": "si", "d": "entero", "t": "<em>C. perfringens</em> 在腸道過度增殖產毒；山羊小羊下痢腹痛為主，可能血痢。", "i": [{"s": "img/week11_代謝疾病/met_p028.jpg", "c": "C. perfringens 各型與毒素：A 型只有 α（山羊少見）、B 型 α＋β＋ε（罕見）、C 型 α＋β（少見）、D 型 α＋ε（山羊最常見）、E 型 α＋ι（未報告）；下為革蘭氏染色的大型陽性桿菌。", "w": "week11_代謝疾病.html"}]}, {"o": "si", "d": "diar", "t": "等張液流失 → 脫水＋代謝性酸中毒。", "i": []}, {"o": "si", "d": "sepsis", "t": "新生兒腸道以胞飲作用吸收 → 細菌入血（臍帶「被過度強調」）。", "i": []}, {"o": "cecum", "d": "cecum", "t": "盲端往<strong>骨盆入口</strong>移動，再旋轉（從右看多順時針）；直腸一進去就摸到。", "i": [{"s": "img/week09_非傳染性腸胃道疾病/gi_p044.jpg", "c": "盲腸擴張與扭轉示意：盲端往骨盆方向移動與旋轉；下圖為右腰旁窩看到的擴張盲腸。", "w": "week09_非傳染性腸胃道疾病.html"}, {"s": "img/week09_非傳染性腸胃道疾病/gi_p046.jpg", "c": "直腸觸診示意：盲腸擴張時盲端在骨盆入口附近即可摸到（縱切面與橫切面）。", "w": "week09_非傳染性腸胃道疾病.html"}]}, {"o": "liver", "d": "sara", "t": "瘤胃炎 → 細菌經門脈 → <strong>肝膿瘍</strong>。", "i": []}, {"o": "liver", "d": "ketosis", "t": "NEFA 進肝：氧化、生成酮體（BHB）、酯化成 TAG；超過處理能力 → <strong>脂肪肝</strong>（腫大、變黃、邊緣圓鈍），確診靠肝臟切片。", "i": [{"s": "img/week12_乳牛疾病/dairy_p022.jpg", "c": "NEFA 進入肝臟後的去向（Figure 1）：氧化（克氏循環）、生成酮體（BHB）、酯化成三酸甘油酯（脂肪肝）或以 VLDL 輸出；酮體與 NEFA 也被肌肉與乳腺（乳脂）利用。", "w": "week12_乳牛疾病.html"}, {"s": "img/week12_乳牛疾病/dairy_p028.jpg", "c": "剖檢的脂肪肝：肝臟腫大、顏色變黃、邊緣變圓鈍。", "w": "week12_乳牛疾病.html"}]}, {"o": "cvc", "d": "sara", "t": "肝膿瘍 → <strong>後腔靜脈栓塞</strong>（caudal vena caval thrombosis）。", "i": []}, {"o": "heart", "d": "trp", "t": "網胃緊貼橫膈與心臟 → 異物穿出造成<strong>敗血性心包炎</strong>。", "i": [{"s": "img/week09_非傳染性腸胃道疾病/gi_p021.jpg", "c": "網胃位置緊貼橫膈與心臟（右下示意圖）：異物穿出網胃可直接傷到心包。", "w": "week09_非傳染性腸胃道疾病.html"}]}, {"o": "heart", "d": "vagus", "t": "<strong>心搏過緩</strong>（約 60 次/分）：反射性逆行刺激迷走神經。", "i": []}, {"o": "heart", "d": "tetany", "t": "IV 給鈣要 5–7 分鐘慢慢給、<strong>監測心律</strong>，出現心律不整就停。", "i": []}, {"o": "heart", "d": "grass", "t": "急救 IV 鎂時<strong>同時給鈣</strong>，有助控制心臟異常。", "i": []}, {"o": "periton", "d": "trp", "t": "局部腹膜炎、沾黏；慢性時蛋白流失到腹腔。", "i": [{"s": "img/week09_非傳染性腸胃道疾病/gi_p023.jpg", "c": "剖檢與手術所見：網胃膿瘍、纖維素沾黏；右為網胃 X 光片中的金屬異物。", "w": "week09_非傳染性腸胃道疾病.html"}]}, {"o": "periton", "d": "ulcer", "t": "穿孔型潰瘍 → 局部或瀰漫性腹膜炎（瀰漫性預後差）。", "i": [{"s": "img/week09_非傳染性腸胃道疾病/gi_p032.jpg", "c": "皺胃潰瘍：小穿孔潰瘍造成的局部腹膜炎、皺胃黏膜潰瘍與出血；右為出血性潰瘍造成的黑便。", "w": "week09_非傳染性腸胃道疾病.html"}]}, {"o": "periton", "d": "impact", "t": "最常見原因是 TRP 與穿孔潰瘍造成的腹膜炎。", "i": []}, {"o": "kidney", "d": "downer", "t": "肌肉壞死 → <strong>肌紅素腎病</strong>（myoglobin nephrosis）、肌紅素尿。", "i": []}, {"o": "kidney", "d": "sacid", "t": "尿 pH <strong>5–6</strong>（和血一致的酸尿）；正常反芻獸尿 7.5–8.5。", "i": []}, {"o": "kidney", "d": "impact", "t": "血鹼尿酸＝<strong>反常性酸尿</strong>（皺胃或近端腸道阻塞）。", "i": []}, {"o": "kidney", "d": "entero", "t": "腸毒血症可見尿糖；綿羊俗稱軟腎病（pulpy kidney）。", "i": []}, {"o": "uterus", "d": "rp", "t": "胎盤子葉（cotyledon）沒有分離；死亡胎盤組織與血液是細菌培養基 → 子宮炎。", "i": []}, {"o": "uterus", "d": "prolapse", "t": "經產牛<strong>低血鈣 → 子宮無力</strong>（uterine atony）。", "i": [{"s": "img/week13_牛雌性生殖道疾病/repro_p016.jpg", "c": "子宮脫：分娩後脫出的子宮（Figure 9-4）。", "w": "week13_牛雌性生殖道疾病.html"}]}, {"o": "uterus", "d": "dystocia", "t": "胎位異常、胎兒過大、雙胎。", "i": [{"s": "img/week13_牛雌性生殖道疾病/repro_p011.jpg", "c": "常見難產原因示意：正常胎位、後位、橫位、頭側彎、頭下垂、前肢屈曲、臀位、雙胎、胎兒過大等；右為產科鏈套法。", "w": "week13_牛雌性生殖道疾病.html"}]}, {"o": "uterus", "d": "abortion", "t": "細菌（<em>Brucella</em>、<em>Leptospira</em>…）、病毒（IBR、BVD、BTV）、原蟲（<em>Neospora</em>）、黴菌、非感染性；<strong>木乃伊胎</strong>：子宮頸緊閉、胎兒無菌，BVD 與 Neospora。", "i": [{"s": "img/week13_牛雌性生殖道疾病/repro_p018.jpg", "c": "流產原因分類；右上為英國 2006 年牛胎兒病診斷比例（Neospora 最多）；右下為流產胎兒。", "w": "week13_牛雌性生殖道疾病.html"}, {"s": "img/week13_牛雌性生殖道疾病/repro_p020.jpg", "c": "木乃伊胎：不同程度的木乃伊化胎兒；右為懷孕 4 個月的木乃伊胎（10.88）。", "w": "week13_牛雌性生殖道疾病.html"}]}, {"o": "uterus", "d": "freemartin", "t": "異性雙胎<strong>絨毛尿囊膜 28–30 天融合</strong>、共用血液；AMH 使穆勒氏管退化。", "i": [{"s": "img/week13_牛雌性生殖道疾病/repro_p003.jpg", "c": "雙胎的胎盤融合（10.40）。", "w": "week13_牛雌性生殖道疾病.html"}, {"s": "img/week13_牛雌性生殖道疾病/repro_p004.jpg", "c": "胎兒發育時間軸：睪丸第 45 天、卵巢第 50–60 天；AMH 使穆勒氏管退化。", "w": "week13_牛雌性生殖道疾病.html"}]}, {"o": "ovary", "d": "fcyst", "t": "<strong>薄壁</strong>、常多個、25–60 mm；沒有 LH 高峰 → 不排卵；治療 hCG、GnRH 100 µg。", "i": [{"s": "img/week13_牛雌性生殖道疾病/repro_p007.jpg", "c": "濾泡囊腫：慢性病例尾根抬高（10.48）；右側卵巢的薄壁濾泡囊腫（10.47）。", "w": "week13_牛雌性生殖道疾病.html"}, {"s": "img/week13_牛雌性生殖道疾病/repro_p006.jpg", "c": "卵巢囊腫的機轉；右下為牛動情週期荷爾蒙曲線（優勢濾泡、黃體助孕素、雌二醇、LH、FSH）。", "w": "week13_牛雌性生殖道疾病.html"}]}, {"o": "ovary", "d": "lcyst", "t": "<strong>厚壁（> 3 mm）</strong>、> 25 mm、持續 > 7 天、沒有黃體；治療 PGF2α。", "i": [{"s": "img/week13_牛雌性生殖道疾病/repro_p008.jpg", "c": "黃體囊腫：超音波影像（壁較厚）與左側卵巢的厚壁黃體囊腫。", "w": "week13_牛雌性生殖道疾病.html"}]}, {"o": "sys", "d": "lactic", "t": "<strong>代謝性酸中毒</strong>、脫水、心跳 90–120；嗜中性球減少合併左移、氮血症。", "i": []}, {"o": "sys", "d": "trp", "t": "<strong>低氯、低鉀、代謝性鹼中毒</strong>。", "i": []}, {"o": "sys", "d": "da", "t": "低氯低鉀代謝性鹼中毒（皺胃排空受阻，補充）。", "i": []}, {"o": "sys", "d": "downer", "t": "<strong>CK > 100,000 或 AST > 10,000 IU/L</strong> 預後極差；高血鉀、代謝性酸中毒。", "i": [{"s": "img/week10_運動器疾病/loco_p003.jpg", "c": "倒牛的續發傷害與 CK／AST 預後切點（括號內為參考值）。", "w": "week10_運動器疾病.html"}]}, {"o": "sys", "d": "fpt", "t": "1 日齡血中免疫球蛋白要 <strong>800 mg/dL</strong>；TP 5.5–6 g/dL（脫水偽高）。", "i": [{"s": "img/week11_代謝疾病/met_p004.jpg", "c": "被動免疫（初乳抗體，紅色虛線）出生後逐漸下降，主動免疫（藍線）慢慢上升，中間是「高風險期」。", "w": "week11_代謝疾病.html"}]}, {"o": "sys", "d": "sepsis", "t": "CBC 三項兩項達標；lactate 上升；發燒或低體溫。", "i": [{"s": "img/week11_代謝疾病/met_p012.jpg", "c": "早期診斷：預測敗血症的參數表、臨床評分各項（糞便、水合、精神、臍帶、鞏膜血管各 0–3 分）、總分與菌血症機率曲線。", "w": "week11_代謝疾病.html"}]}, {"o": "sys", "d": "diar", "t": "<strong>代謝性酸中毒</strong>；補鹼 HCO₃（mEq）＝ BD × BW × 0.6。", "i": [{"s": "img/week11_代謝疾病/met_p019.jpg", "c": "碳酸氫鹽需要量：新生兒 ×0.6、成年 ×0.3。", "w": "week11_代謝疾病.html"}, {"s": "img/week11_代謝疾病/met_p022.jpg", "c": "山羊血氣與生化（印出值與手寫複查值）；右上為山羊血氣參考值（29 頭）；中間為四種原發酸鹼異常與代償方向表。", "w": "week11_代謝疾病.html"}]}, {"o": "sys", "d": "tetany", "t": "低血鈣常和妊娠毒血症同時：同時驗血鈣與 BHB。", "i": []}, {"o": "sys", "d": "milkfever", "t": "<strong>低血鈣</strong>：分娩前 24 小時到產後 72 小時。", "i": []}, {"o": "sys", "d": "grass", "t": "<strong>低血鎂</strong>；鉀 > 3.5% DM 干擾瘤胃吸收鎂。", "i": [{"s": "img/week11_代謝疾病/met_p036.jpg", "c": "鎂的代謝（乳牛示意）：每天攝取 50 g、只吸收 12.8 g；細胞外鎂池只有約 2.5 g，卻每天從乳汁流失 6 g、尿 4 g——骨骼與組織的鎂很難動員，所以每天都要吃到。", "w": "week11_代謝疾病.html"}]}, {"o": "sys", "d": "ketosis", "t": "血中 <strong>BHB</strong> 與 <strong>NEFA</strong> 上升。", "i": [{"s": "img/week12_乳牛疾病/dairy_p024.jpg", "c": "脂肪組織與肝細胞：荷爾蒙敏感脂解酶受 glucagon、皮質類固醇、ACTH、兒茶酚胺刺激，受胰島素抑制；NEFA 進肝細胞後酯化成 TAG（儲存或以 VLDL 輸出）或在粒線體 β-氧化成乙醯 CoA → 克氏循環或酮體。", "w": "week12_乳牛疾病.html"}]}], "badge": {"eye": [104, 98], "mouth": [46, 160], "neck": [180, 160], "lflank": [482, 170], "rear": [686, 216], "udder": [450, 356], "hoof": [230, 424], "hip": [508, 112], "hindlimb": [566, 252], "forelimb": [186, 340], "tail": [620, 196], "body": [330, 280], "rumen": [392, 168], "reticulum": [270, 228], "omasum": [300, 206], "abomasum": [330, 312], "si": [512, 300], "cecum": [572, 190], "liver": [266, 180], "cvc": [420, 152], "heart": [192, 248], "periton": [300, 102], "kidney": [518, 112], "uterus": [560, 242], "ovary": [530, 200]}};</script>
+<script>
+(function(){
+const D = OM_DATA, S = {view:'ext', cat:'all', dis:'', org:null};
+const box = document.getElementById('omBox'), panel = document.getElementById('omPanel');
+const svgs = {ext: document.getElementById('omExt'), int: document.getElementById('omInt')};
+const ORDER = {ext:[], int:[]};
+Object.keys(D.org).forEach(k => { const v = D.org[k].v; if (ORDER[v]) ORDER[v].push(k); });
+const NUM = {}; ['ext','int'].forEach(v => ORDER[v].forEach((k,i) => NUM[k] = i+1));
+const catOrder = Object.keys(D.cats);
+const pass = l => (S.cat==='all' || D.dis[l.d].cat===S.cat) && (!S.dis || l.d===S.dis);
+const lesAt = o => D.L.filter(l => l.o===o && pass(l)).sort((a,b) => catOrder.indexOf(D.dis[a.d].cat)-catOrder.indexOf(D.dis[b.d].cat));
+// 編號圓點
+['ext','int'].forEach(v => {
+  const g = svgs[v].querySelector('.om-badges');
+  ORDER[v].forEach(k => {
+    const [x,y] = D.badge[k];
+    g.insertAdjacentHTML('beforeend', `<g class="om-badge" data-org="${k}"><circle cx="${x}" cy="${y}" r="9.5"/><text x="${x}" y="${y+.5}">${NUM[k]}</text></g>`);
+  });
+});
+// 疾病按鈕
+const dl = box.querySelector('#omDList');
+dl.innerHTML = catOrder.map(c => `<div class="om-drow" data-cat-row="${c}" style="--c:${D.cats[c].c}"><span class="om-dcat">${D.cats[c].n}</span>` +
+  Object.keys(D.dis).filter(k => D.dis[k].cat===c).map(k => `<button type="button" class="om-dchip" data-dis="${k}" title="${D.dis[k].p.replace(/<[^>]+>/g,'')}">${D.dis[k].n}</button>`).join('') + '</div>').join('');
+const views = {}; box.querySelectorAll('.om-v').forEach(f => views[f.dataset.v] = f);
+let LB = [], LBi = 0;
+function item(l, showOrg){
+  const d = D.dis[l.d], c = D.cats[d.cat];
+  const th = l.i.map(im => { LB.push(im); return `<button type="button" data-lb="${LB.length-1}" title="${im.c.replace(/"/g,'&quot;')}"><img loading="lazy" src="${im.s}" alt=""></button>`; }).join('');
+  const hd = showOrg
+    ? `<button type="button" class="org om-orgh" data-go="${l.o}">${D.org[l.o].v==='sys'?'全':NUM[l.o]}｜${D.org[l.o].n}</button><span class="en">${D.org[l.o].en}</span>`
+    : `<span class="cat">${c.n}</span><a href="${d.url}">${d.n}</a><span class="en">${d.en}</span><span class="host">${d.host}</span><span class="pa">重點：${d.p}</span>`;
+  return `<div class="om-item" style="--c:${c.c}"><div class="om-ih">${hd}</div><p>${l.t}</p>${th?`<div class="om-thumbs">${th}</div>`:''}</div>`;
+}
+function render(){
+  LB = [];
+  // 圖
+  ['ext','int'].forEach(v => {
+    views[v].style.display = (S.dis || S.view===v) ? '' : 'none';
+    svgs[v].querySelectorAll('[data-org]').forEach(el => {
+      const o = el.dataset.org, n = lesAt(o).length;
+      el.classList.toggle('dim', el.classList.contains('om-org') && n===0);
+      el.classList.toggle('zero', n===0);
+      el.classList.toggle('hit', !!S.dis && n>0);
+      el.classList.toggle('on', S.org===o);
+    });
+  });
+  box.querySelectorAll('.om-tab').forEach(b => {
+    b.classList.toggle('on', b.dataset.v===S.view);
+    const n = ORDER[b.dataset.v].filter(o => lesAt(o).length).length;
+    b.querySelector('small').textContent = `${n} 處`;
+  });
+  box.querySelectorAll('.om-chip[data-cat]').forEach(b => b.classList.toggle('on', b.dataset.cat===S.cat));
+  box.classList.toggle('om-both', !!S.dis);
+  box.querySelectorAll('.om-dchip').forEach(b => b.classList.toggle('on', b.dataset.dis===S.dis));
+  box.querySelectorAll('.om-drow').forEach(r => r.style.display = (S.cat==='all' || r.dataset.catRow===S.cat) ? '' : 'none');
+  // 圖例
+  const leg = box.querySelector('.om-leg');
+  const legOrgs = S.dis ? ORDER.ext.concat(ORDER.int, ['sys']).filter(o => lesAt(o).length) : ORDER[S.view].concat(['sys']);
+  leg.innerHTML = legOrgs.map(o => {
+    const n = lesAt(o).length;
+    return `<button type="button" class="om-li${S.org===o?' on':''}${n?'':' zero'}" data-go="${o}"><b>${o==='sys'?'全':NUM[o]}</b>${S.dis&&o!=='sys'?`<em>${D.org[o].v==='ext'?'外':'內'}</em>`:''}${D.org[o].n}<span class="c">${n}</span></button>`;
+  }).join('');
+  // 面板
+  let h = '';
+  if (S.org) {
+    const ls = lesAt(S.org), o = D.org[S.org];
+    h = `<div class="om-ph"><h4>${o.n}</h4><span class="en">${o.en}</span><span class="n">${ls.length} 個病${S.dis||S.cat!=='all'?'（已篩選）':''}</span></div>`;
+    h += ls.length ? ls.map(l => item(l,false)).join('') : '<p class="om-hint">目前的篩選條件下，這個部位沒有講義列出的病變。</p>';
+  } else if (S.dis) {
+    const d = D.dis[S.dis], ls = D.L.filter(l => l.d===S.dis);
+    const ord = Object.keys(D.org);
+    ls.sort((a,b) => ord.indexOf(a.o)-ord.indexOf(b.o));
+    h = `<div class="om-ph"><h4><a href="${d.url}" style="color:inherit">${d.n}</a></h4><span class="en">${d.en}</span><span class="host" style="font-size:.74rem;border:1px solid var(--line,#ccc);border-radius:999px;padding:0 6px">${d.host}</span><span class="n">${ls.length} 個部位（圖上發亮）</span><div class="pa">重點：${d.p}</div></div>`;
+    h += ls.map(l => item(l,true)).join('');
+  } else {
+    h = `<div class="om-ph"><h4>怎麼用</h4></div><div class="om-hint"><ol>
+      <li>點牛身上的<b>部位</b>或下方編號，右邊列出這個部位在期末範圍會出什麼事，附講義照片（點照片放大）。</li>
+      <li>上方切換<b>外觀／內臟</b>；外觀右邊的小圖是<b>從後方看的腹部輪廓</b>（四象限）；「全」是血液、酸鹼、代謝這類全身性變化。</li>
+      <li>反過來查：點上方的<b>疾病名稱</b>，外觀與內臟兩張圖並排，受影響的部位會發亮；再點一次或按「清除選擇」取消。</li>
+      <li>用<b>類別</b>只看某一講（腸胃道、運動器、小反芻獸代謝、乳牛、生殖道）。</li>
+      <li>病名可以點進該病的完整筆記。</li></ol>
+      <p>羊的病（第 11 講）一樣標在這頭牛的對應部位，看病名旁的標籤。</p></div>`;
+  }
+  panel.innerHTML = h;
+}
+box.addEventListener('click', e => {
+  const t = e.target.closest('[data-org],[data-go],[data-v],[data-cat],[data-dis],[data-lb],#omReset');
+  if (!t) return;
+  if (t.dataset.lb !== undefined) { openLb(+t.dataset.lb); return; }
+  if (t.id==='omReset') { S.cat='all'; S.dis=''; S.org=null; render(); return; }
+  if (t.dataset.dis) { S.dis = S.dis===t.dataset.dis ? '' : t.dataset.dis; S.org = null; render(); return; }
+  if (t.dataset.v) { S.view=t.dataset.v; S.dis=''; render(); return; }
+  if (t.dataset.cat) { S.cat=t.dataset.cat; render(); return; }
+  const o = t.dataset.org || t.dataset.go;
+  if (o) {
+    if (D.org[o].v!=='sys' && D.org[o].v!==S.view) S.view = D.org[o].v;
+    S.org = S.org===o && !t.dataset.go ? null : o; render();
+    if (window.innerWidth<=980) panel.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+});
+// 燈箱
+const lb = document.getElementById('omLb');
+function openLb(i){ LBi=i; const im=LB[i]; let el=lb.querySelector('img'); if(!el){ el=document.createElement('img'); el.alt=''; lb.insertBefore(el, lb.querySelector('.cap')); } el.src=im.s; lb.querySelector('.cap').innerHTML = im.c + ` <a href="${im.w}">（原筆記）</a>`; lb.classList.add('open'); }
+function closeLb(){ lb.classList.remove('open'); }
+lb.addEventListener('click', e => {
+  if (e.target.classList.contains('prev')) openLb((LBi-1+LB.length)%LB.length);
+  else if (e.target.classList.contains('next')) openLb((LBi+1)%LB.length);
+  else if (e.target===lb || e.target.classList.contains('x')) closeLb();
+});
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key==='Escape') closeLb(); else if (e.key==='ArrowLeft') openLb((LBi-1+LB.length)%LB.length); else if (e.key==='ArrowRight') openLb((LBi+1)%LB.length);
+});
+// 縮放
+const zr = box.querySelector('.om-zoom input'), zo = box.querySelector('.om-zoom output');
+function setZ(v){ v = Math.max(50, Math.min(150, Math.round(v/5)*5)); zr.value = v; zo.textContent = v + '%'; box.style.setProperty('--om-z', v/100); try{ localStorage.setItem('om-zoom', v); }catch(e){} }
+zr.addEventListener('input', () => setZ(+zr.value));
+box.querySelectorAll('.om-zoom button').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); setZ(+zr.value + 10*(+b.dataset.z)); }));
+box.querySelector('.om-fig').addEventListener('wheel', e => { if (!(e.ctrlKey||e.metaKey)) return; e.preventDefault(); setZ(+zr.value + (e.deltaY<0?5:-5)); }, {passive:false});
+setZ(+(localStorage.getItem('om-zoom') || 100));
+render();
+})();
+</script>
+      <footer class="note-footer">本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-text">
+      <div class="section-head"><div class="section-num">2</div><h2>文字版：依部位列出全部變化</h2></div>
+      <p class="section-desc">跟上面的地圖同一份資料，方便列印、搜尋與快速瀏覽；病名可以點進原筆記。</p>
+      <div class="table-wrap om-text"><table><thead><tr><th>部位</th><th>疾病與變化</th></tr></thead><tbody><tr><td>眼<br><span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">Eye</span></td><td><ul><li><a href="week11_代謝疾病.html#section-sepsis">新生兒敗血症</a>：<strong>前房蓄膿（hypopyon）</strong>、鞏膜血管怒張：細菌經血行停在血流差的地方；看到要想到敗血症續發，先給抗生素。</li><li><a href="week11_代謝疾病.html#section-diarrhea">新生兒下痢</a>：脫水 → 眼球凹陷、皮膚回彈延長；依精神、脫水、pH、鹼缺乏分四級。</li></ul></td></tr><tr><td>口鼻<br><span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">Mouth & muzzle</span></td><td><ul><li><a href="week12_乳牛疾病.html#section-tetany">青草痙攣</a>：第一個徵兆可能是牛死在草地上：<strong>口鼻有泡沫</strong>、地面有死前划水（paddling）的痕跡。</li><li><a href="week12_乳牛疾病.html#section-ketosis">酮症與脂肪肝</a>：呼氣、乳汁、尿有<strong>甜味</strong>（丙酮揮發）。</li><li><a href="week11_代謝疾病.html#section-acidosis">瘤胃酸中毒（羊）</a>：磨牙、腹痛時呻吟、回頭看腹部。</li></ul></td></tr><tr><td>頸部（食道、頸靜脈）<br><span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">Neck: esophagus & jugular</span></td><td><ul><li><a href="week09_非傳染性腸胃道疾病.html#section-bloat">瘤胃鼓脹</a>：<strong>食道阻塞（choke）</strong>會造成游離氣體性鼓脹；經口插胃管時在左側頸靜脈溝摸到兩條硬管（氣管＋胃管）（補充）。</li><li><a href="week09_非傳染性腸胃道疾病.html#section-hardware">創傷性網胃腹膜炎</a>：續發<strong>敗血性心包炎</strong>：頸靜脈怒張、胸前水腫（補充）。</li></ul></td></tr><tr><td>左腹壁（腰旁窩、肋弓）<br><span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">Left flank & paralumbar fossa</span></td><td><ul><li><a href="week09_非傳染性腸胃道疾病.html#section-bloat">瘤胃鼓脹</a>：<strong>左腰旁窩鼓起</strong>，嚴重時越過背中線；呼吸困難。</li><li><a href="week12_乳牛疾病.html#section-da">皺胃移位</a>：<strong>LDA：左側 ping</strong>（最後幾根肋骨區）；最後幾根肋骨向外撐（sprung rib cage）。</li><li><a href="week09_非傳染性腸胃道疾病.html#section-lactic">急性乳酸酸中毒</a>：瘤胃完全停滯、晃水聲（splashy）；左腰旁窩穿刺取瘤胃液量 pH。</li><li><a href="week09_非傳染性腸胃道疾病.html#section-sara">亞急性瘤胃酸中毒</a>：左腰旁窩瘤胃穿刺量 pH，要抓最低點：分開餵在餵精料後 2–4 小時、TMR 6–8 小時。</li></ul></td></tr><tr><td>腹部輪廓（從後方看）<br><span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">Abdominal contour from behind</span></td><td><ul><li><a href="week09_非傳染性腸胃道疾病.html#section-vagus">迷走神經性消化不良</a>：從後方看<strong>左上、左下、右下</strong>脹＝<strong>L 形瘤胃</strong>（papple shape）；右上不脹。</li><li><a href="week09_非傳染性腸胃道疾病.html#section-impaction">皺胃阻塞</a>：腹部輪廓同迷走神經性消化不良（左上、左下、右下）。</li><li><a href="week09_非傳染性腸胃道疾病.html#section-bloat">瘤胃鼓脹</a>：<strong>只有左上</strong>明顯鼓起。</li><li><a href="week09_非傳染性腸胃道疾病.html#section-si">小腸阻塞（含 HBS）</a>：<strong>右下腹脹</strong>、腹痛、沒有糞便。</li><li><a href="week09_非傳染性腸胃道疾病.html#section-cecum">盲腸擴張與扭轉</a>：右側（右上與右下）腹脹；右側 ping。</li><li><a href="week10_運動器疾病.html#section-fracture">骨折</a>：<strong>腰角骨折</strong>：從後方看一側腰角塌陷（hip down）。</li></ul></td></tr><tr><td>乳房<br><span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">Udder</span></td><td><ul><li><a href="week12_乳牛疾病.html#section-mastitis">乳房炎</a>：乳汁異常（小凝塊）；患區熱、腫、硬、痛、變色；治療＝<strong>乳房內注入</strong>抗生素。高風險期：剛乾乳後、分娩前後。</li><li><a href="week09_非傳染性腸胃道疾病.html#section-sara">亞急性瘤胃酸中毒</a>：牛群<strong>乳脂下降</strong>（牛群篩檢看個別牛乳脂）。</li><li><a href="week12_乳牛疾病.html#section-ketosis">酮症與脂肪肝</a>：乳量下降；乳汁有甜味。</li></ul></td></tr><tr><td>蹄<br><span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">Hoof / claw</span></td><td><ul><li><a href="week12_乳牛疾病.html#section-lameness">跛行與蹄葉炎</a>：跛行 <strong>≥ 90% 在蹄</strong>，<strong>後肢外側蹄</strong>最多；蹄底出血、蹄底潰瘍；水泥地 → 機械性蹄葉炎；每年修蹄 1–2 次。</li><li><a href="week09_非傳染性腸胃道疾病.html#section-lactic">急性乳酸酸中毒</a>：急性乳酸酸中毒後 <strong>2–6 週</strong>出現蹄葉炎。</li><li><a href="week09_非傳染性腸胃道疾病.html#section-sara">亞急性瘤胃酸中毒</a>：慢性 SARA 也會造成蹄葉炎、跛行。</li><li><a href="week10_運動器疾病.html#section-fracture">骨折</a>：<strong>遠端趾骨骨折</strong>常見、劇痛；內側趾受傷會<strong>交叉站立</strong>。</li></ul></td></tr><tr><td>髖部與腰角<br><span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">Hip & tuber coxae</span></td><td><ul><li><a href="week10_運動器疾病.html#section-hip">髖關節脫臼</a>：三方向：<strong>前背側（craniodorsal，80%）</strong>、前腹側、後腹側（入閉孔，可經直腸摸到）；旋轉股骨有摩擦音；<strong>24 小時內</strong>整復預後好，Ehmer 吊帶固定。</li><li><a href="week10_運動器疾病.html#section-fracture">骨折</a>：<strong>腰角（tuber coxae）骨折</strong>：窄門趕牛時撞到。</li></ul></td></tr><tr><td>後肢肌肉與神經<br><span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">Hindlimb muscles & nerves</span></td><td><ul><li><a href="week10_運動器疾病.html#section-compartment">腔室症候群</a>：<strong>下方肢</strong>（通常後肢）受壓缺血，臀部與脛部腫脹。</li><li><a href="week10_運動器疾病.html#section-nerve">周邊神經麻痺</a>：閉孔（L5–L6，難產）→ <strong>開腳</strong>；坐骨（L6、S1–2，產後）→ 拖腳；腓（L6、S1–S2，產後常見）→ <strong>球節 knuckling、飛節不下沉</strong>；股（L4–6）→ 四頭肌萎縮、膝蓋骨外側脫位。</li><li><a href="week10_運動器疾病.html#section-downer">倒牛</a>：硬地躺 <strong>6 小時</strong>就可能造成後肢永久神經損傷；掙扎劈腿 → 飛節裂開（B06 共筆）。</li><li><a href="week13_牛雌性生殖道疾病.html#section-dystocia">難產</a>：難產 → <strong>閉孔神經麻痺</strong>。</li></ul></td></tr><tr><td>前肢<br><span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">Forelimb</span></td><td><ul><li><a href="week10_運動器疾病.html#section-nerve">周邊神經麻痺</a>：<strong>橈神經麻痺</strong>（C7–8、T1）：長時間側臥。</li></ul></td></tr><tr><td>尾根與外陰<br><span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">Tail head & vulva</span></td><td><ul><li><a href="week13_牛雌性生殖道疾病.html#section-cyst">濾泡囊腫</a>：慢性病例外陰、會陰與骨盆韌帶鬆弛 → <strong>尾根抬高</strong>；行為從頻繁發情到<strong>慕雄狂</strong>。</li><li><a href="week13_牛雌性生殖道疾病.html#section-prolapse">子宮脫與陰道脫</a>：<strong>子宮脫</strong>：經產牛產後數小時、幾乎都在 24 小時內；<strong>陰道脫</strong>：乾乳牛、過胖或先前分娩受傷。</li><li><a href="week12_乳牛疾病.html#section-rp">胎衣滯留</a>：胎衣垂在陰門外；產後 <strong>8–12 小時</strong>應排出，控制在 < 10%。</li><li><a href="week13_牛雌性生殖道疾病.html#section-dystocia">難產</a>：只露出頭、三肢一頭等胎位異常。</li><li><a href="week13_牛雌性生殖道疾病.html#section-freemartin">Freemartin</a>：試管量<strong>陰道長度</strong>：freemartin 5–8 cm vs 正常 13–15 cm（≤ 30 日齡）。</li></ul></td></tr><tr><td>全身外觀與姿勢<br><span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">Posture & body condition</span></td><td><ul><li><a href="week10_運動器疾病.html#section-downer">倒牛</a>：<strong>躺臥無法起立</strong>，血鈣正常也起不來；主因：治療無反應的乳熱。</li><li><a href="week12_乳牛疾病.html#section-milkfever">乳熱</a>：在榨乳室跌倒、倒臥、肌肉無力、四肢冷。</li><li><a href="week12_乳牛疾病.html#section-tetany">青草痙攣</a>：不安、離群、過度敏感、運動失調、強直、痙攣。</li><li><a href="week11_代謝疾病.html#section-tetany">低血鈣與低血鎂（羊）</a>：步態僵硬、肌肉顫抖、倒臥、強直（tetany）。</li><li><a href="week12_乳牛疾病.html#section-ketosis">酮症與脂肪肝</a>：沉鬱、凝視、體重快速下降；少數神經型很興奮。</li><li><a href="week11_代謝疾病.html#section-diarrhea">新生兒下痢</a>：小羊死亡原因 46%；精神沉鬱、站不起來。</li></ul></td></tr><tr><td>瘤胃<br><span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">Rumen</span></td><td><ul><li><a href="week09_非傳染性腸胃道疾病.html#section-indigestion">急性消化不良</a>：前胃運動減少、瘤胃收縮弱；灌健康牛瘤胃液 4–6 L（B06 共筆）。</li><li><a href="week09_非傳染性腸胃道疾病.html#section-lactic">急性乳酸酸中毒</a>：<em>S. bovis</em> 6 小時內產 D／L 乳酸 → pH <strong>4.5–5.0</strong>，其他微生物死亡、瘤胃停滯、乳酸提高滲透壓吸水 → 脫水；瘤胃炎。</li><li><a href="week09_非傳染性腸胃道疾病.html#section-sara">亞急性瘤胃酸中毒</a>：瘤胃 pH 天天在 6 上下反覆；小區域黏膜受損（瘤胃炎）。</li><li><a href="week09_非傳染性腸胃道疾病.html#section-bloat">瘤胃鼓脹</a>：泡沫性：氣體被穩定泡沫包住，散在整個內容物；游離氣體性：氣體集中在背側。</li><li><a href="week09_非傳染性腸胃道疾病.html#section-vagus">迷走神經性消化不良</a>：瘤胃被撐大成 <strong>L 形</strong>；內容物送不出去。</li><li><a href="week11_代謝疾病.html#section-acidosis">瘤胃酸中毒（羊）</a>：瘤胃液 pH <strong>< 5.5</strong>；治療用<strong>瘤胃液移植</strong>。</li></ul></td></tr><tr><td>網胃<br><span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">Reticulum</span></td><td><ul><li><a href="week09_非傳染性腸胃道疾病.html#section-hardware">創傷性網胃腹膜炎</a>：<strong>鐵絲 5–15 cm</strong>、鐵釘纏在網胃黏膜上，刺穿胃壁；網胃膿瘍、纖維素沾黏；預防：口服磁鐵。</li><li><a href="week09_非傳染性腸胃道疾病.html#section-vagus">迷走神經性消化不良</a>：網胃膿瘍或沾黏壓迫迷走神經 → 網瓣胃口狹窄。</li></ul></td></tr><tr><td>瓣胃<br><span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">Omasum</span></td><td><ul><li><a href="week09_非傳染性腸胃道疾病.html#section-vagus">迷走神經性消化不良</a>：網瓣胃口（omasal transport）功能障礙 → 前胃內容物送不到後段。</li></ul></td></tr><tr><td>皺胃<br><span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">Abomasum</span></td><td><ul><li><a href="week12_乳牛疾病.html#section-da">皺胃移位</a>：LDA 移到左側；RDA 移到右側，可能<strong>扭轉</strong>（預後較差）。病因：皺胃運動低下＋產氣。</li><li><a href="week09_非傳染性腸胃道疾病.html#section-abomasum">皺胃潰瘍</a>：出血型：黑便、蒼白、PCV 低，輸全血 4–6 L；穿孔型：局部或瀰漫性腹膜炎。</li><li><a href="week09_非傳染性腸胃道疾病.html#section-impaction">皺胃阻塞</a>：內容物塞滿皺胃（沙、粗纖維、毛球）；HCl 送不出 → 低氯鹼中毒。</li><li><a href="week09_非傳染性腸胃道疾病.html#section-vagus">迷走神經性消化不良</a>：皺胃幽門功能障礙（pyloric outflow）。</li></ul></td></tr><tr><td>小腸<br><span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">Small intestine</span></td><td><ul><li><a href="week09_非傳染性腸胃道疾病.html#section-si">小腸阻塞（含 HBS）</a>：扭轉、套疊、<strong>出血性腸道症候群（HBS）最常見</strong>；擴張的小腸、血便；右側剖腹切除病變段。</li><li><a href="week11_代謝疾病.html#section-entero">腸毒血症</a>：<em>C. perfringens</em> 在腸道過度增殖產毒；山羊小羊下痢腹痛為主，可能血痢。</li><li><a href="week11_代謝疾病.html#section-diarrhea">新生兒下痢</a>：等張液流失 → 脫水＋代謝性酸中毒。</li><li><a href="week11_代謝疾病.html#section-sepsis">新生兒敗血症</a>：新生兒腸道以胞飲作用吸收 → 細菌入血（臍帶「被過度強調」）。</li></ul></td></tr><tr><td>盲腸與結腸<br><span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">Cecum & spiral colon</span></td><td><ul><li><a href="week09_非傳染性腸胃道疾病.html#section-cecum">盲腸擴張與扭轉</a>：盲端往<strong>骨盆入口</strong>移動，再旋轉（從右看多順時針）；直腸一進去就摸到。</li></ul></td></tr><tr><td>肝臟<br><span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">Liver</span></td><td><ul><li><a href="week09_非傳染性腸胃道疾病.html#section-sara">亞急性瘤胃酸中毒</a>：瘤胃炎 → 細菌經門脈 → <strong>肝膿瘍</strong>。</li><li><a href="week12_乳牛疾病.html#section-ketosis">酮症與脂肪肝</a>：NEFA 進肝：氧化、生成酮體（BHB）、酯化成 TAG；超過處理能力 → <strong>脂肪肝</strong>（腫大、變黃、邊緣圓鈍），確診靠肝臟切片。</li></ul></td></tr><tr><td>後腔靜脈<br><span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">Caudal vena cava</span></td><td><ul><li><a href="week09_非傳染性腸胃道疾病.html#section-sara">亞急性瘤胃酸中毒</a>：肝膿瘍 → <strong>後腔靜脈栓塞</strong>（caudal vena caval thrombosis）。</li></ul></td></tr><tr><td>心臟與心包<br><span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">Heart & pericardium</span></td><td><ul><li><a href="week09_非傳染性腸胃道疾病.html#section-hardware">創傷性網胃腹膜炎</a>：網胃緊貼橫膈與心臟 → 異物穿出造成<strong>敗血性心包炎</strong>。</li><li><a href="week09_非傳染性腸胃道疾病.html#section-vagus">迷走神經性消化不良</a>：<strong>心搏過緩</strong>（約 60 次/分）：反射性逆行刺激迷走神經。</li><li><a href="week11_代謝疾病.html#section-tetany">低血鈣與低血鎂（羊）</a>：IV 給鈣要 5–7 分鐘慢慢給、<strong>監測心律</strong>，出現心律不整就停。</li><li><a href="week12_乳牛疾病.html#section-tetany">青草痙攣</a>：急救 IV 鎂時<strong>同時給鈣</strong>，有助控制心臟異常。</li></ul></td></tr><tr><td>腹膜與腹腔<br><span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">Peritoneum</span></td><td><ul><li><a href="week09_非傳染性腸胃道疾病.html#section-hardware">創傷性網胃腹膜炎</a>：局部腹膜炎、沾黏；慢性時蛋白流失到腹腔。</li><li><a href="week09_非傳染性腸胃道疾病.html#section-abomasum">皺胃潰瘍</a>：穿孔型潰瘍 → 局部或瀰漫性腹膜炎（瀰漫性預後差）。</li><li><a href="week09_非傳染性腸胃道疾病.html#section-impaction">皺胃阻塞</a>：最常見原因是 TRP 與穿孔潰瘍造成的腹膜炎。</li></ul></td></tr><tr><td>腎臟與尿<br><span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">Kidney & urine</span></td><td><ul><li><a href="week10_運動器疾病.html#section-downer">倒牛</a>：肌肉壞死 → <strong>肌紅素腎病</strong>（myoglobin nephrosis）、肌紅素尿。</li><li><a href="week11_代謝疾病.html#section-acidosis">瘤胃酸中毒（羊）</a>：尿 pH <strong>5–6</strong>（和血一致的酸尿）；正常反芻獸尿 7.5–8.5。</li><li><a href="week09_非傳染性腸胃道疾病.html#section-impaction">皺胃阻塞</a>：血鹼尿酸＝<strong>反常性酸尿</strong>（皺胃或近端腸道阻塞）。</li><li><a href="week11_代謝疾病.html#section-entero">腸毒血症</a>：腸毒血症可見尿糖；綿羊俗稱軟腎病（pulpy kidney）。</li></ul></td></tr><tr><td>子宮與胎兒<br><span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">Uterus & fetus</span></td><td><ul><li><a href="week12_乳牛疾病.html#section-rp">胎衣滯留</a>：胎盤子葉（cotyledon）沒有分離；死亡胎盤組織與血液是細菌培養基 → 子宮炎。</li><li><a href="week13_牛雌性生殖道疾病.html#section-prolapse">子宮脫與陰道脫</a>：經產牛<strong>低血鈣 → 子宮無力</strong>（uterine atony）。</li><li><a href="week13_牛雌性生殖道疾病.html#section-dystocia">難產</a>：胎位異常、胎兒過大、雙胎。</li><li><a href="week13_牛雌性生殖道疾病.html#section-abortion">流產與木乃伊胎</a>：細菌（<em>Brucella</em>、<em>Leptospira</em>…）、病毒（IBR、BVD、BTV）、原蟲（<em>Neospora</em>）、黴菌、非感染性；<strong>木乃伊胎</strong>：子宮頸緊閉、胎兒無菌，BVD 與 Neospora。</li><li><a href="week13_牛雌性生殖道疾病.html#section-freemartin">Freemartin</a>：異性雙胎<strong>絨毛尿囊膜 28–30 天融合</strong>、共用血液；AMH 使穆勒氏管退化。</li></ul></td></tr><tr><td>卵巢<br><span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">Ovary</span></td><td><ul><li><a href="week13_牛雌性生殖道疾病.html#section-cyst">濾泡囊腫</a>：<strong>薄壁</strong>、常多個、25–60 mm；沒有 LH 高峰 → 不排卵；治療 hCG、GnRH 100 µg。</li><li><a href="week13_牛雌性生殖道疾病.html#section-cyst">黃體囊腫</a>：<strong>厚壁（> 3 mm）</strong>、> 25 mm、持續 > 7 天、沒有黃體；治療 PGF2α。</li></ul></td></tr><tr><td>全身（血液、酸鹼、代謝）<br><span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">Systemic: blood, acid–base, metabolism</span></td><td><ul><li><a href="week09_非傳染性腸胃道疾病.html#section-lactic">急性乳酸酸中毒</a>：<strong>代謝性酸中毒</strong>、脫水、心跳 90–120；嗜中性球減少合併左移、氮血症。</li><li><a href="week09_非傳染性腸胃道疾病.html#section-hardware">創傷性網胃腹膜炎</a>：<strong>低氯、低鉀、代謝性鹼中毒</strong>。</li><li><a href="week12_乳牛疾病.html#section-da">皺胃移位</a>：低氯低鉀代謝性鹼中毒（皺胃排空受阻，補充）。</li><li><a href="week10_運動器疾病.html#section-downer">倒牛</a>：<strong>CK > 100,000 或 AST > 10,000 IU/L</strong> 預後極差；高血鉀、代謝性酸中毒。</li><li><a href="week11_代謝疾病.html#section-fpt">被動免疫失敗</a>：1 日齡血中免疫球蛋白要 <strong>800 mg/dL</strong>；TP 5.5–6 g/dL（脫水偽高）。</li><li><a href="week11_代謝疾病.html#section-sepsis">新生兒敗血症</a>：CBC 三項兩項達標；lactate 上升；發燒或低體溫。</li><li><a href="week11_代謝疾病.html#section-diarrhea">新生兒下痢</a>：<strong>代謝性酸中毒</strong>；補鹼 HCO₃（mEq）＝ BD × BW × 0.6。</li><li><a href="week11_代謝疾病.html#section-tetany">低血鈣與低血鎂（羊）</a>：低血鈣常和妊娠毒血症同時：同時驗血鈣與 BHB。</li><li><a href="week12_乳牛疾病.html#section-milkfever">乳熱</a>：<strong>低血鈣</strong>：分娩前 24 小時到產後 72 小時。</li><li><a href="week12_乳牛疾病.html#section-tetany">青草痙攣</a>：<strong>低血鎂</strong>；鉀 > 3.5% DM 干擾瘤胃吸收鎂。</li><li><a href="week12_乳牛疾病.html#section-ketosis">酮症與脂肪肝</a>：血中 <strong>BHB</strong> 與 <strong>NEFA</strong> 上升。</li></ul></td></tr></tbody></table></div>
+      <footer class="note-footer">本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  map: '病變部位地圖',
+  text: '文字版對照表',
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+</script>
+<div id="pdfPanel" aria-label="講義 PDF">
+  <div id="pdfDrag" title="拖曳調整寬度"></div>
+  <div class="pdfbar">
+    <strong id="pdfTitle">講義</strong>
+    <button type="button" id="pdfPrev" title="上一頁">‹</button>
+    <button type="button" id="pdfNext" title="下一頁">›</button>
+    <a id="pdfNewTab" href="#" target="_blank" rel="noopener" title="在新分頁開啟">↗</a>
+    <button type="button" id="pdfClose" title="關閉">✕</button>
+  </div>
+  <iframe id="pdfFrame" title="講義 PDF"></iframe>
+</div>
+<script>
+(function () {
+  var panel = document.getElementById('pdfPanel'), frame = document.getElementById('pdfFrame');
+  var cur = { file: '', page: 1 };
+  function show(file, page) {
+    cur.file = file; cur.page = page;
+    var url = file + '#page=' + page;
+    // 同一份 PDF 只改 #page 時 Safari 不會跳頁，先清空再載入
+    if (frame.dataset.file === file) { frame.src = 'about:blank'; setTimeout(function () { frame.src = url; }, 30); }
+    else { frame.src = url; frame.dataset.file = file; }
+    document.getElementById('pdfTitle').textContent = '講義 p.' + page;
+    document.getElementById('pdfNewTab').href = url;
+    document.body.classList.add('pdf-open');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.pdf-link, a.pdf-open-link');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    var m = a.getAttribute('href').match(/^(.*?)(?:#page=(\d+))?$/);
+    show(m[1], parseInt(m[2] || '1', 10));
+  });
+  document.getElementById('pdfClose').onclick = function () { document.body.classList.remove('pdf-open'); };
+  document.getElementById('pdfPrev').onclick = function () { if (cur.page > 1) show(cur.file, cur.page - 1); };
+  document.getElementById('pdfNext').onclick = function () { show(cur.file, cur.page + 1); };
+  var drag = document.getElementById('pdfDrag');
+  drag.addEventListener('mousedown', function (e) {
+    e.preventDefault(); document.body.classList.add('pdf-dragging');
+    function mv(ev) { var w = Math.min(Math.max(window.innerWidth - ev.clientX, 320), window.innerWidth - 360); document.documentElement.style.setProperty('--pdfw', w + 'px'); }
+    function up() { document.body.classList.remove('pdf-dragging'); removeEventListener('mousemove', mv); removeEventListener('mouseup', up);
+      try { localStorage.setItem('pdfw', getComputedStyle(document.documentElement).getPropertyValue('--pdfw')); } catch (_) {} }
+    addEventListener('mousemove', mv); addEventListener('mouseup', up);
+  });
+  try { var w = localStorage.getItem('pdfw'); if (w) document.documentElement.style.setProperty('--pdfw', w); } catch (_) {}
+})();
+</script>
+
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+
+</body>
+</html>

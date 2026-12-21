@@ -9710,6 +9710,13 @@ const SEARCH_INDEX = [
     snippet: "NAC 補充麩胱甘肽中和 NAPQI（乙醯胺酚中毒）；噴霧時 -SH 切斷黏液雙硫鍵化痰，可能誘發支氣管收縮。"
   },
   {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "臨床小問答",
+    url: "上群/臨床小問答.html",
+    section: "drug", sectionName: "藥物與工具：PPN 配製順序",
+    keywords: "PPN TPN 腸外營養 配製順序 胺基酸 脂肪 葡萄糖 脂肪栓塞 破乳 LRS NaCl 黃色油滴 羊",
+    snippet: "胺基酸 → 脂肪 → 葡萄糖；脂肪碰到濃葡萄糖會破乳、脂肪栓塞；稀釋不用 LRS、黃色油滴丟掉。"
+  },
+  {
     subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：犬貓淋巴瘤 CHOP 化療",
     url: "上群/2026-12-08_專題-淋巴瘤CHOP化療.html",
     section: "overview", sectionName: "CHOP 的全貌",
@@ -12293,6 +12300,13 @@ const SEARCH_INDEX = [
     snippet: "先自己寫，再點開核對。"
   },
   {
+    subject: "反芻動物疾病學", semester: "大四上", week: 9, weekTitle: "非傳染性腸胃道疾病",
+    url: "大四上/反芻動物疾病學/week09_非傳染性腸胃道疾病.html",
+    section: "vocab", sectionName: "英文單字表",
+    keywords: "英文單字表 vocabulary 字根 forestomach rumen ／ reticulum ／ omasum ／ abomasum ping eructation stasis ／ atony colic indigestion lactic acidosis grain overload SARA bloat ／ tympany traumatic reticuloperitonitis vagal indigestion abomasal displacement volvulus ／ torsion ulcer ／ melena impaction intussusception hemorrhagic bowel syndrome dilatation paradoxical aciduria hypochloremic hypokalemic metabolic alkalosis laxative ／ ruminotoric rumenotomy ／ rumen lavage trocharization transfaunation laparotomy",
+    snippet: "講義與考題英文術語：字根拆解、中文、本頁重點。"
+  },
+  {
     subject: "反芻動物疾病學", semester: "大四上", week: 10, weekTitle: "運動器疾病",
     url: "大四上/反芻動物疾病學/week10_運動器疾病.html",
     section: "abstract", sectionName: "大方向與重點摘要",
@@ -12361,6 +12375,13 @@ const SEARCH_INDEX = [
     section: "quiz", sectionName: "練習題",
     keywords: "練習題 許凱程 Locomotor downer cow 倒牛 起立不能 CK AST 肌紅素尿 腔室症候群 compartment syndrome 髖關節脫臼 hip dislocation Ehmer sling Rompun xylazine Trazolin tolazoline 閉孔神經 obturator 坐骨神經 sciatic 腓神經 peroneal 橈神經 radial 股神經 femoral 骨折 fracture 腰角 tuber coxae",
     snippet: "先自己寫，再點開核對。"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 10, weekTitle: "運動器疾病",
+    url: "大四上/反芻動物疾病學/week10_運動器疾病.html",
+    section: "vocab", sectionName: "英文單字表",
+    keywords: "英文單字表 vocabulary 字根 downer cow recumbency compartment syndrome ischemia creatine kinase／aspartate aminotransferase myoglobinuria luxation ／ dislocation coxofemoral cranio-／caudo-；dorsal／ventral obturator foramen crepitus reduction ／ Ehmer sling tuber coxae distal phalanx paralysis ／ paresis obturator nerve sciatic nerve peroneal nerve radial ／ femoral nerve knuckling xylazine／tolazoline",
+    snippet: "講義與考題英文術語：字根拆解、中文、本頁重點。"
   },
   {
     subject: "反芻動物疾病學", semester: "大四上", week: 11, weekTitle: "小反芻獸常見疾病與代謝異常",
@@ -12452,6 +12473,13 @@ const SEARCH_INDEX = [
     section: "quiz", sectionName: "練習題",
     keywords: "練習題 余品奐 被動免疫失敗 FPT 初乳 新生兒敗血症 sepsis score ceftiofur flunixin 新生兒下痢 鹼缺乏 base deficit 碳酸氫鈉 輸液 維持量 瘤胃酸中毒 transfaunation 腸毒血症 enterotoxemia Clostridium perfringens 產氣莢膜梭菌 低血鈣 calcium borogluconate 低血鎂 grass tetany 草痙攣 口服輸液 PPN 腸外營養 refeeding 尿檢 USG 反常性酸尿 酮體 BHB 潛血 肌紅素",
     snippet: "先自己寫，再點開核對。計算題請寫出算式。"
+  },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 11, weekTitle: "小反芻獸常見疾病與代謝異常",
+    url: "大四上/反芻動物疾病學/week11_代謝疾病.html",
+    section: "vocab", sectionName: "英文單字表",
+    keywords: "英文單字表 vocabulary 字根 failure of passive transfer colostrum transplacental ／ epitheliochorial gut closure sepsis ／ septicemia ／ bacteremia hypopyon leukogram acidemia ／ acidosis base deficit／base excess bicarbonate mEq compensation anion gap dehydration Lactated Ringers parenteral nutrition refeeding syndrome phlebitis hyperlipemia ／ lipemia rumen acidosis ／ grain overload enterotoxemia antitoxin tetany hypocalcemia ／ hypomagnesemia periparturient pregnancy toxemia urinalysis specific gravity paradoxical aciduria hematuria ／ hemoglobinuria ／ myoglobinuria pigmenturia proteinuria ／ glucosuria ／ ketonuria β-hydroxybutyrate acetoacetate ／ acetone",
+    snippet: "講義與考題英文術語：字根拆解、中文、本頁重點。"
   },
   {
     subject: "反芻動物疾病學", semester: "大四上", week: 12, weekTitle: "乳牛疾病",
@@ -12566,6 +12594,13 @@ const SEARCH_INDEX = [
     snippet: "先自己寫，再點開核對。"
   },
   {
+    subject: "反芻動物疾病學", semester: "大四上", week: 12, weekTitle: "乳牛疾病",
+    url: "大四上/反芻動物疾病學/week12_乳牛疾病.html",
+    section: "vocab", sectionName: "英文單字表",
+    keywords: "英文單字表 vocabulary 字根 mastitis lameness ／ laminitis infertility ／ fertility metabolic diseases tuberculosis Johnes disease bovine ephemeral fever contagious ／ environmental intramammary negative energy balance dry matter intake non-esterified fatty acids lipolysis ／ lipogenesis gluconeogenesis acetate ／ propionate ／ butyrate volatile fatty acids ketosis ／ ketone bodies fatty liver triacylglycerol／VLDL milk fever anionic salts ／ DCAD grass tetany paddling displaced abomasum retained placenta／retained fetal membranes metritis ／ endometritis liver abscesses barrel theory ／ wheel theory",
+    snippet: "講義與考題英文術語：字根拆解、中文、本頁重點。"
+  },
+  {
     subject: "反芻動物疾病學", semester: "大四上", week: 13, weekTitle: "牛雌性生殖道疾病",
     url: "大四上/反芻動物疾病學/week13_牛雌性生殖道疾病.html",
     section: "abstract", sectionName: "大方向與重點摘要",
@@ -12628,6 +12663,13 @@ const SEARCH_INDEX = [
     keywords: "練習題 許凱程 freemartin 異性雙胎 中性女牛 AMH 抗穆勒氏管激素 陰道長度 卵巢囊腫 COD 濾泡囊腫 follicular cyst 黃體囊腫 luteal cyst 慕雄狂 hCG GnRH PGF2α 難產 dystocia 產後併發症 感測器 子宮脫 uterine prolapse 陰道脫 vaginal prolapse 流產 abortion Neospora 新孢子蟲 木乃伊胎 mummified fetus BVD 布氏桿菌",
     snippet: "先自己寫，再點開核對。"
   },
+  {
+    subject: "反芻動物疾病學", semester: "大四上", week: 13, weekTitle: "牛雌性生殖道疾病",
+    url: "大四上/反芻動物疾病學/week13_牛雌性生殖道疾病.html",
+    section: "vocab", sectionName: "英文單字表",
+    keywords: "英文單字表 vocabulary 字根 freemartin chorioallantois anti-Müllerian hormone Müllerian duct ／ Wolffian duct chimerism cystic ovarian disease follicular cyst ／ luteal cyst corpus luteum LH surge estrus ／ anestrus bull-like behavior GnRH ／ hCG ／ PGF2α luteolysis dystocia primiparous ／ multiparous heifer postpartum prolapse uterine atony overconditioned abortion ／ premature parturition mummified fetus brucellosis Neospora caninum arthrogryposis",
+    snippet: "講義與考題英文術語：字根拆解、中文、本頁重點。"
+  },
   {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末國考複習", "url": "大四上/反芻動物疾病學/期末國考.html", "section": "overview", "sectionName": "期末國考複習", "keywords": ["反芻 期末 國考", "普通疾病學", "病理學", "實驗診斷學", "藥理學", "鼓脹", "創傷性網胃腹膜炎", "乳酸酸中毒", "皺胃移位 LDA", "乳熱", "酮症", "青草痙攣", "胎衣滯留", "卵巢囊腫", "freemartin", "難產", "流產", "腸毒血症", "妊娠毒血症", "條件練習"], "snippet": "反芻動物疾病學第 9–13 講的歷屆國考題 464 題，跨六科，依講義順序分章，逐選項詳解與條件練習。"},
   {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "B06 共筆補充", "url": "大四上/反芻動物疾病學/B06共筆補充.html", "section": "abstract", "sectionName": "這頁是什麼", "keywords": ["B06 共筆", "109 學年", "許凱程", "余品奐", "共筆對照"], "snippet": "109 學年反芻共筆 6 份與期末講義逐條對照，講義沒寫的 91 條已插回 week09–13。"},
   {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "B06 共筆補充", "url": "大四上/反芻動物疾病學/B06共筆補充.html", "section": "exam", "sectionName": "109 學年考試資訊", "keywords": ["考試方式", "blood gas 矯正", "要會輸液", "呼吸道採樣"], "snippet": "余老師：給血氣與離子要會矯正、選輸液；呼吸道要會採樣分類；許老師 Big 4 與代謝病清單。"},
@@ -12639,12 +12681,21 @@ const SEARCH_INDEX = [
   {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "B06 共筆補充", "url": "大四上/反芻動物疾病學/B06共筆補充.html", "section": "resp", "sectionName": "小反芻獸呼吸道（余品奐）", "keywords": ["小反芻獸呼吸道", "inspiratory dyspnea", "guarded swab", "transtracheal wash", "Mycoplasma 鼻拭子 21%", "CAE 呼吸道", "tick pyaemia", "laryngeal chondritis", "Jaagsiekte", "nasal bot", "余 7 余 8 余 9"], "snippet": "今年無講義、2025 余 7–9 出處：理學檢查分吸氣呼氣、咽喉異音、採樣、黴漿菌、CAE、肺膿瘍、喉軟骨炎。"},
   {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "B06 共筆補充", "url": "大四上/反芻動物疾病學/B06共筆補充.html", "section": "brd", "sectionName": "牛呼吸道疾病 BRD（許凱程）", "keywords": ["BRD complex", "賊風", "florfenicol flunixin", "發燒最早"], "snippet": "1208 共筆：BRD 環境因素、病原、發炎造成肺損傷、治療與預防。"},
   {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "B06 共筆補充", "url": "大四上/反芻動物疾病學/B06共筆補充.html", "section": "diff", "sectionName": "共筆與講義不同的地方", "keywords": ["BE 正負號", "初乳 48 小時", "胎衣 12 小時", "乳熱 IM", "S. bovis 口誤", "紅血球有核", "套管針禁忌"], "snippet": "共筆和講義的差異：BE 正負號共筆寫反、初乳時限、乳熱時間與途徑、胎衣時間、套管針等，一律照講義。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末專題", "url": "大四上/反芻動物疾病學/期末專題.html", "section": "abstract", "sectionName": "這頁怎麼用", "keywords": ["反芻 期末專題", "跨章節"], "snippet": "期末複習跨章節概念集中頁，附各週讀書補充Note 索引。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末專題", "url": "大四上/反芻動物疾病學/期末專題.html", "section": "bloodgas", "sectionName": "血氣判讀：怎麼判讀、為什麼、怎麼考", "keywords": ["血氣判讀", "blood gas", "酸血症", "鹼血症", "代謝性酸中毒", "代謝性鹼中毒", "代償", "BE", "鹼缺乏", "陰離子間隙", "反常性酸尿", "NaCl", "LRS", "NaHCO3", "Kussmaul"], "snippet": "先 pH、再找原發、最後看代償；BE 負值才補鹼；2025 題組與 p.22 病例並排；尿 pH 對照；4 題小測驗。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末專題", "url": "大四上/反芻動物疾病學/期末專題.html", "section": "nefa", "sectionName": "NEB → NEFA → 酮症與脂肪肝", "keywords": ["NEB", "NEFA", "能量負平衡", "lipolysis", "荷爾蒙敏感脂解酶", "acetyl CoA", "Krebs", "草醯乙酸", "丙酸", "酮體", "BHB", "三酸甘油酯", "VLDL", "脂肪肝", "酮症", "NEFA 圖挖空"], "snippet": "產後 NEB → 脂肪分解 → NEFA 進肝三條路：Krebs、酮體（酮症）、TAG／VLDL（脂肪肝）；考試寫法與挖空練習。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末專題", "url": "大四上/反芻動物疾病學/期末專題.html", "section": "mastitisbug", "sectionName": "乳房炎病原：接觸性或環境性", "keywords": ["乳房炎 病原", "contagious", "environmental", "接觸性", "環境性", "金無棒黴", "Staphylococcus aureus", "Streptococcus agalactiae", "Corynebacterium bovis", "Mycoplasma", "Streptococcus uberis", "Streptococcus dysgalactiae", "Streptococcus bovis", "coliforms", "Pseudomonas", "Proteus", "Klebsiella"], "snippet": "接觸性只有金、無、棒、黴四隻，其他全部環境性；三個陷阱：S. uberis、S. bovis vs C. bovis、S. dysgalactiae。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末專題", "url": "大四上/反芻動物疾病學/期末專題.html", "section": "notes", "sectionName": "各週讀書補充Note 索引", "keywords": ["讀書補充Note", "索引"], "snippet": "week09–13 所有黃框讀書補充Note 列表。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "病變部位地圖", "url": "大四上/反芻動物疾病學/病變部位地圖.html", "section": "map", "sectionName": "病變部位地圖", "keywords": ["病變部位地圖", "lesion map", "牛 解剖圖", "瘤胃", "網胃", "瓣胃", "皺胃", "L 形瘤胃", "從後方看", "ping", "蹄", "髖關節", "神經麻痺", "卵巢", "子宮"], "snippet": "互動牛隻圖：點外觀或內臟部位，列出期末疾病在那裡的變化與講義照片；點疾病亮出受影響部位。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "病變部位地圖", "url": "大四上/反芻動物疾病學/病變部位地圖.html", "section": "text", "sectionName": "文字版對照表", "keywords": ["部位 疾病 對照"], "snippet": "依部位列出全部變化的文字版。"},
   {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末讀書地圖", "url": "大四上/反芻動物疾病學/期末讀書地圖.html", "section": "abstract", "sectionName": "大方向：這 5 份在講什麼", "keywords": ["反芻 讀書地圖", "期末範圍", "余品奐 何者錯誤", "許凱程 原句挖空", "酸鹼", "轉換期", "分娩"], "snippet": "期末 5 份講義的形狀：余品奐考理解與血氣計算、許凱程考英文原句；酸鹼與分娩兩條主線。"},
   {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末讀書地圖", "url": "大四上/反芻動物疾病學/期末讀書地圖.html", "section": "map", "sectionName": "讀書地圖", "keywords": ["互動地圖", "study map", "41 張卡片", "故事線", "自我測驗模式", "鑑別對照", "皺胃排空受阻", "低氯低鉀代謝性鹼中毒"], "snippet": "互動白板：9 群組 41 張卡片、55 條因果／鑑別／共同特徵連線、7 條故事線（轉換期、酸中毒、鹼中毒、起不來的牛…）。"},
   {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末讀書地圖", "url": "大四上/反芻動物疾病學/期末讀書地圖.html", "section": "order", "sectionName": "讀書順序", "keywords": ["讀書順序", "先酸鹼", "血氣", "前胃", "轉換期", "運動器", "生殖道"], "snippet": "七個區塊：酸鹼與輸液 → 余品奐的疾病 → 前胃 → 皺胃與腸 → 轉換期乳牛 → 起不來的牛 → 雌性生殖道。"},
   {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末讀書地圖", "url": "大四上/反芻動物疾病學/期末讀書地圖.html", "section": "method", "sectionName": "每一份怎麼讀", "keywords": ["讀書方法", "先回想再讀", "英文原句", "何者錯誤 陷阱"], "snippet": "五步讀法；許凱程遮英文關鍵字練、余品奐每個選項問為什麼錯。"},
   {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末讀書地圖", "url": "大四上/反芻動物疾病學/期末讀書地圖.html", "section": "final", "sectionName": "考前怎麼收尾", "keywords": ["考前", "期末考古", "期末模擬考", "期末國考", "自我測驗"], "snippet": "考前用考古、模擬考、各週考試方向、國考與地圖自我測驗收尾。"},
   {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末考古", "url": "大四上/反芻動物疾病學/期末考古.html", "section": "abstract", "sectionName": "怎麼用這頁", "keywords": ["反芻 期末考古", "2025", "余品奐", "許凱程", "出題規律"], "snippet": "2025 反芻期末考：余品奐單選 9 題＋血氣題組 6 題、許凱程英文填空 6 題；非官方擬答與逐選項詳解。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末考古", "url": "大四上/反芻動物疾病學/期末考古.html", "section": "xupast", "sectionName": "許凱程・歷屆原題 105–2023", "keywords": ["許凱程 歷屆", "四大疾病", "三大傳染病", "NEFA 圖", "瘤胃過酸", "髖關節脫臼", "Obturator Sciatic Peroneal", "frothy free-gas", "contagious environmental", "metabolic disorders", "瘤胃 pH 6.0–6.4"], "snippet": "期中考古 105、108、2021、2022、2023 許凱程原題 20 題，答案依今年期末講義。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末考古", "url": "大四上/反芻動物疾病學/期末考古.html", "section": "yupast", "sectionName": "余品奐・歷屆原題 105–2022", "keywords": ["余品奐 歷屆", "下痢小羊", "BE 17 3 kg", "重碳酸計算", "乳熱處置", "腎功能", "乳酸來源", "腹腔外觀", "被動免疫失敗", "rumen acidosis", "尿酮偽陰性"], "snippet": "期中考古余品奐屬第 11 講的原題 13 題，答案依今年期末講義。"},
   {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末考古", "url": "大四上/反芻動物疾病學/期末考古.html", "section": "yumcq", "sectionName": "余品奐・選擇 1–9", "keywords": ["尿 pH", "反常性酸尿 paradoxical aciduria", "色素尿", "血紅素尿", "肌紅素尿", "PPN 併發症", "MgO", "被動免疫", "初乳", "敗血症", "BD 10", "guarded swab", "Mycoplasma", "CAE", "tick pyemia", "laryngeal chondritis"], "snippet": "余品奐 2025 期末「何者錯誤」九題：尿檢、腸外營養、投藥途徑、被動免疫、小羊敗血症、呼吸道（余 7 依 B06 共筆改推定 A）。"},
   {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末考古", "url": "大四上/反芻動物疾病學/期末考古.html", "section": "yucase", "sectionName": "余品奐・血氣題組 10–15", "keywords": ["血氣判讀", "代謝性鹼中毒", "代償", "0.9% NaCl", "Ringer", "LR", "輸液量", "維持量", "小公羊 疝痛"], "snippet": "1 歲 4 kg 小公羊疝痛：pH 7.63、HCO3 37.7、BE +16；鹼血、代謝性、無代償、選 0.9% NaCl、一日 400 mL、呼吸變慢。"},
   {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末考古", "url": "大四上/反芻動物疾病學/期末考古.html", "section": "xufill", "sectionName": "許凱程・填空 1–6", "keywords": ["freemartin", "wolffian", "AMH", "compartment syndrome", "hip luxation", "cranio-dorsal", "caudo-ventral", "obturator", "sciatic", "peroneal", "metabolic disorders", "Big 4", "三大傳染病"], "snippet": "許凱程 2025 期末英文填空：講義原句挖空，freemartin day 45、prolonged／ischemia、脫臼方向、三種神經麻痺看圖。"},

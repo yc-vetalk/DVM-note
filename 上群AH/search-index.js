@@ -2594,6 +2594,18 @@ const SEARCH_INDEX = [
     snippet: "5 題情境問答"
   },
   {
+    subject: "技術操作與SOP", week: null, weekTitle: "PPN 配製順序",
+    url: "技術操作與SOP/PPN配製順序.html", section: "overview", sectionName: "一句話版",
+    keywords: "PPN TPN 腸外營養 配製順序 胺基酸 脂肪 葡萄糖 脂肪栓塞 破乳 LRS NaCl",
+    snippet: "胺基酸 → 脂肪 → 葡萄糖；脂肪碰到濃葡萄糖會破乳、脂肪栓塞"
+  },
+  {
+    subject: "技術操作與SOP", week: null, weekTitle: "PPN 配製順序",
+    url: "技術操作與SOP/PPN配製順序.html", section: "check", sectionName: "注意事項",
+    keywords: "LRS 鈣 磷 沉澱 creaming cracking 黃色油滴 避光 24 小時 專用管路 再餵食症候群 反彈性低血糖",
+    snippet: "稀釋不用 LRS、鈣磷分開、黃色油滴丟掉、管路專用、慢慢加慢慢減"
+  },
+  {
     subject: "技術操作與SOP", week: null, weekTitle: "上群藥物劑量計算機",
     url: "技術操作與SOP/針筒幫浦稀釋給藥與延長管死腔計算.html", section: "calculator", sectionName: "一般藥物（算法說明）",
     keywords: "死腔 延長管 1.5 VTBI 針筒幫浦 稀釋 填管 沖管 Acetylcysteine",
