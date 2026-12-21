@@ -183,6 +183,7 @@ abstract = f'''<div class="overview"><div class="overview__title overview__title
 <li>題目偏「跨章比較、機轉與因果鏈、集合題、手寫」：和<a href="自我測驗/index.html">自我測驗</a>（單章記憶題）、<a href="期末國考.html">期末國考</a>（歷屆國考題）互補，不重複做單章背誦題。</li>
 <li>先遮住答案自己寫，再點開：選擇題<strong>每個選項都寫了對或錯的原因</strong>；手寫題附參考答案，問答題附<strong>評分重點與配分</strong>，可以自己對著給分。點 <span class="mq-eg">p.N</span> 會在右側開講義原頁。</li>
 <li>吳乃慧老師考卷的固定問法這裡都有：血清型與交叉保護（E1）、垂直 vs 水平傳播（E2、M1）、看圖認病、包涵體位置（V8、M8）、集合題（第 6 節）、比較題、因果鏈或生活史（E3–E6）、防治措施（E11）。</li>
+<li><strong>2026-12-21 依 <a href="期末考古.html">2025 期末考古</a>的出題方式加題</strong>：看病變認病原（B22、B23、P11）、革蘭氏與好發季節、傳播媒介集合題（M14–M16）、球蟲極端值與營養病填空（L23–L25）、「為什麼」與機轉問答（E15、E16）。考古本身考過的點不重複出。</li>
 </ul></div>
 <h3>建議作答方式</h3>
 <ol>
@@ -191,7 +192,7 @@ abstract = f'''<div class="overview"><div class="overview__title overview__title
 <li>考前一天：只看第 6 節集合題、第 7 節看圖題、第 9 節問答的評分重點表。</li>
 </ol>
 <h3>題型與配分</h3>
-<p>依期中考古 109、111 學年吳乃慧老師考卷的題型：選擇每題 3 分、填空每格 2 分、問答每題 7–15 分，填空與問答都要手寫。</p>
+<p>依期中考古 109、111 學年吳乃慧老師考卷的題型：選擇每題 3 分、填空每格 2 分、問答每題 7–15 分，填空與問答都要手寫。注意 <a href="期末考古.html">2025 期末考</a>的配分不同：填充每格 1 分、單選 2 分、多選 4 分（本頁沿用舊配分，方便和兩份模擬卷對照）。</p>
 <div class="table-wrap"><table><thead><tr><th>題型</th><th>本頁題數</th><th>配分</th><th>老師考卷大約</th></tr></thead><tbody>
 <tr><td>單選</td><td>{n_single}</td><td>每題 3 分</td><td>7 題、21 分</td></tr>
 <tr><td>多選集合題</td><td>{n_multi}</td><td>每題 3 分（全對才給分）</td><td>（期中陳慧文老師有；吳老師以問答方式考）</td></tr>
@@ -214,7 +215,7 @@ abstract = f'''<div class="overview"><div class="overview__title overview__title
 <tr><td>細菌病</td><td>{wlinks(list(range(23, 32)))}</td><td>吳乃慧</td><td>第 4 節、F13–F16、F19、F21、E1、E2、E9–E11、E13、C1、C2、C4</td></tr>
 <tr><td>原蟲與披衣菌</td><td>{wlinks([32, 33])}</td><td>吳乃慧</td><td>第 5 節、F1–F4、E4–E6、C3、C5、C6</td></tr>
 </tbody></table></div>
-<div class="alert alert-warn"><div class="alert-label">注意</div><p>這是自編模擬題，不是考古題；王金和老師部分沒有期末考古，出題方向是依講義強調處推測。答案以講義為準，講義以外的背景標「補充」、自己的推論標「推測」。課表上的腺病毒與禽腦脊髓炎目前沒有期末講義，所以沒有出題。</p></div>'''
+<div class="alert alert-warn"><div class="alert-label">注意</div><p>這是自編模擬題，不是考古題；王金和老師的歷屆考古（58 題）整理在<a href="期末考古.html#section-wang">期末考古</a>，本頁王老師部分的題目是依講義強調處另外出的，和考古不重複。答案以講義為準，講義以外的背景標「補充」、自己的推論標「推測」。課表上的腺病毒與禽腦脊髓炎目前沒有期末講義，所以沒有出題。</p></div>'''
 
 def block(items, fn):
     return '\n'.join(fn(x) for x in items)
@@ -270,8 +271,8 @@ head = re.sub(r'<p class="page-subtitle">.*?</p>',
               f'<p class="page-subtitle">期末 21 份講義的模擬考卷：{len(ALLQ)} 大題，選擇、集合、看圖、填空、問答、病例整合；照吳乃慧老師的題型出，偏跨章比較與手寫，每題附詳解或評分重點</p>', head)
 head = re.sub(r'<div class="meta-bar">.*?</div>\n  </div>\n</section>', '''<div class="meta-bar">
       <div class="meta-item"><div class="meta-label">科目</div><div class="meta-value">禽病學（大四上・期末模擬考）</div></div>
-      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">本學期禽病學第 13–33 份講義（吳乃慧、王金和老師）與本站筆記；題型依期中考古 109、111 學年</div></div>
-      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-16</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">本學期禽病學第 13–33 份講義（吳乃慧、王金和老師）與本站筆記；題型依期中考古 109、111 學年與 2025 期末考古</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-21</div></div>
       <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">自編模擬題（不是考古題）</div></div>
     </div>
   </div>
@@ -296,7 +297,7 @@ tail = tail.replace('</script>\n<div id="pdfPanel"', '''function mqToggle(sec, o
 <div id="pdfPanel"''', 1)
 assert 'mqToggle(sec' in tail
 
-page = head + toc + main + '\n</div>\n' + tail
+page = head + toc + main + tail  # tail 已含 .pagewrap 的 </div>
 OUT.write_text(page, encoding='utf-8')
 
 # ---------- 檢查 ----------

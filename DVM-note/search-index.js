@@ -2311,6 +2311,13 @@ const SEARCH_INDEX = [
     snippet: "膽酸腸肝循環、膽囊物種差異、溶血性vs阻塞性黃疸。"
   },
   {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末專題",
+    url: "大四上/禽病學/期末專題.html",
+    section: "cgenus", sectionName: "C 開頭的病原",
+    keywords: "翻卡 背誦 flashcard Candida albicans Clostridium colinum perfringens botulinum septicum tetani butyricum baratii Chlamydia psittaci gallinacea Chlamydophila Campylobacter hepaticus jejuni coli Capillaria Culicoides Culex 念珠菌 梭菌 披衣菌 彎曲桿菌 斑點肝病 鵪鶉病 Colinus 字源 CRD CCRD CAV CIA CAM CALT CELO",
+    snippet: "Ca 黴菌、Cl 梭菌、Ch 披衣、Cam 彎曲；梭菌四種四病用字源記（colinum 鵪鶉、perfringens 穿破、botulinum 香腸、septicum 腐敗）；陷阱 C. colinum ≠ E. coli、肉毒不是 C. tetani；C 開頭病媒與縮寫。"
+  },
+  {
     subject: "獸醫生理學", semester: "總複習", week: null, weekTitle: "單胃動物消化生理學",
     url: "總複習/獸醫生理學/單胃動物消化生理學.html",
     section: "fat", sectionName: "脂肪消化吸收",
@@ -5405,6 +5412,132 @@ const SEARCH_INDEX = [
     snippet: "互動雞隻解剖圖：點外觀或內臟部位，列出期末 32 個疾病在該處的病變與講義照片；也可選單一疾病看它打哪些部位。"
   },
   {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末專題",
+    url: "大四上/禽病學/期末專題.html",
+    section: "membrane", sectionName: "偽膜：哪些病有、好不好剝、為什麼",
+    keywords: "偽膜 pseudomembrane 剝落 不易剝落 易剝落 diphtheritic 禽痘白喉型 ILT 維生素 A 缺乏 念珠菌 壞死性腸炎 Turkish towel 鴨瘟 偽膜性潰瘍 水禽小病毒 纖維性圓柱 包涵體 Bollinger",
+    snippet: "偽膜好不好剝看壞死多深：禽痘、NE 黏得牢；ILT、念珠菌一撥就掉；喉頭偽膜三步鑑別。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末專題",
+    url: "大四上/禽病學/期末專題.html",
+    section: "capd3", sectionName: "鈣、磷、維生素 D3：生理調控與缺乏",
+    keywords: "鈣 磷 維生素 D3 vitamin D calcitriol 1,25(OH)2D3 25(OH)D3 1α-羥化酶 副甲狀腺 PTH parathyroid hormone 續發性副甲狀腺機能亢進 羥基磷灰石 hydroxyapatite 鈣磷乘積 植酸磷 phytate 佝僂病 rickets 生長板 增殖區 肥大區 血管侵入 軟骨內骨化 骨軟化 籠飼蛋雞疲勞症 cage layer fatigue 低血鈣 鈣過多 相對性缺磷 光照不足",
+    snippet: "鈣磷是材料、D3 是讓腸道吸收的鑰匙、PTH 只看血鈣：缺鈣／D3 → 低血鈣 → 副甲狀腺增生、血管幾乎沒有侵入；缺磷血鈣不低 → 副甲狀腺小、肥大區厚、血管有侵入；附調控圖與 5 題練習。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末專題",
+    url: "大四上/禽病學/期末專題.html",
+    section: "antifungal", sectionName: "硫酸銅與 nystatin",
+    keywords: "硫酸銅 CuSO4 nystatin 耐絲菌素 多烯類 polyene 麥角固醇 ergosterol amphotericin B 抗黴菌 麴菌病 念珠菌病 墊料 飲水 2000 倍 口服不吸收 Hyamine 1622 四級銨 嗉囊黴菌病",
+    snippet: "麴菌病用 nystatin＋硫酸銅處理墊料減少孢子（無有效治療）；念珠菌病爆發時飲水加 2000 倍硫酸銅；nystatin 打麥角固醇、不抗細菌、口服不吸收；國考答 Hyamine 1622。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末專題",
+    url: "大四上/禽病學/期末專題.html",
+    section: "granuloma", sectionName: "肉芽腫：跟哪些病有關",
+    keywords: "肉芽腫 granuloma 白色結節 多核巨細胞 類上皮細胞 乾酪樣 麴菌病 aspergillosis 家禽結核病 Mycobacterium avium 抗酸 雛白痢 Pullorum 腦肉芽腫 肉芽腫性卵巢炎 Hjarre's disease coligranuloma 大腸桿菌肉芽腫 耶氏桿菌 糞腸球菌 毛滴蟲 肉芽腫性肌炎 菌苗 馬立克 腫瘤",
+    snippet: "肉芽腫是把清不掉的病原包起來的慢性炎症；麴菌病（肺氣囊）、結核（肝脾腸骨髓、成禽、抗酸）、雛白痢（雛雞多器官與腦）、Hjarre's（大腸桿菌：肝盲腸腸繫膜）；附構造圖、三步鑑別與 4 題練習。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末專題",
+    url: "大四上/禽病學/期末專題.html",
+    section: "vacspread", sectionName: "疫苗的水平傳播",
+    keywords: "疫苗 水平傳播 垂直傳播 活毒疫苗在雞群中循環 cycling 散毒 排毒 MD 馬立克 羽毛毛囊 IBD ND IB AE 平飼 籠飼 漏接 半劑量 H52 rolling reaction 死菌 MG 產蛋雞水平傳播",
+    snippet: "活毒疫苗在雞體內複製後排出、傳給同群＝水平傳播；IBD、ND、IB、AE 循環好，MD 幾乎不傳（每隻都要打）；平飼會補打、籠飼漏接就漏接；區分疫苗經蛋傳播與病原水平傳播。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末專題",
+    url: "大四上/禽病學/期末專題.html",
+    section: "mgms", sectionName: "MG vs MS 黴漿菌比較",
+    keywords: "MG MS Mycoplasma gallisepticum synoviae 黴漿菌 CRD CCRD 火雞傳染性鼻竇炎 傳染性滑膜炎 跗關節 腳墊 不化膿 蛋殼尖端異常 EAA 介蛋傳播 4-6 週 潛伏期 6-21 11-21 12-16 天 F 株 6/85 TS-11 MS-H 煎蛋樣菌落 無細胞壁 SPA 種蛋浸浴",
+    snippet: "MG 打呼吸道（CRD、CCRD、火雞鼻竇炎），MS 打關節滑膜（不化膿）與蛋殼尖端；MS 傳得更快、介蛋感染後 4–6 週最高；台灣 MG 有疫苗、MS 無；含數字整理表與跛腳鑑別。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末專題",
+    url: "大四上/禽病學/期末專題.html",
+    section: "chlamydia", sectionName: "披衣菌是什麼菌",
+    keywords: "披衣菌 Chlamydia psittaci 細菌 絕對細胞內寄生 能量寄生 ATP 原體 EB elementary body 網狀體 RB reticulate body 包涵體 四環素 氯四環素 45 天 立克次體 披衣體 黴漿菌 病毒 雞胚 小白鼠 細胞培養",
+    snippet: "披衣菌是細菌但只能住在細胞裡；EB 傳染、RB 分裂；四環素類、45 天長療程；國考分類答披衣體不是立克次體；附生活史圖與披衣菌／黴漿菌／細菌／病毒對照。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末專題",
+    url: "大四上/禽病學/期末專題.html",
+    section: "vertical", sectionName: "垂直（經蛋）傳播",
+    keywords: "垂直傳播 經蛋 經卵巢 介蛋 介卵 種蛋 雛白痢 家禽傷寒 Enteritidis Arizonae MG MS 披衣菌 水禽小病毒 家禽霍亂 傳染性鼻炎 DVH aMPV 大腸桿菌 蛋殼汙染 慢性帶原 種禽篩檢 疫苗 防治",
+    snippet: "會垂直的要跑得到卵巢或輸卵管、讓母禽慢性帶原：沙門 4、黴漿 2、披衣菌、水禽小病毒；霍亂、鼻炎、DVH、aMPV 不會；每病附有無疫苗與怎麼防。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末專題",
+    url: "大四上/禽病學/期末專題.html",
+    section: "novaccine", sectionName: "台灣沒有疫苗的病",
+    keywords: "沒有疫苗 無疫苗 不靠疫苗 未核准 禁用 麴菌病 念珠菌病 黃麴毒素 黑頭病 白冠病 坦布蘇 DVE 鴨瘟 HNEG 雛白痢 家禽傷寒 MS MS-H 披衣菌 傳染性鼻炎 球蟲 防蚊 庫蠓",
+    snippet: "依為什麼沒有分四組：黴毒蟲、靠蟲傳、水禽台灣沒有、細菌例外；每病附怎麼防；陷阱：傳染性鼻炎與球蟲有疫苗。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末專題",
+    url: "大四上/禽病學/期末專題.html",
+    section: "liver", sectionName: "肝臟壞死灶與結節",
+    keywords: "肝臟 壞死點 壞死斑 結節 家禽霍亂 白色壞死點 黑頭病 菊花狀 同心圓 火山口 潰瘍性腸炎 淺黃色壞死斑 門脈 家禽結核病 雛白痢 白冠病 出血斑 DVH DVE 黃麴毒素 葡萄球菌 綠肝 E. tenella 球蟲 肉毒 肝包膜炎 盲腸乾酪栓",
+    snippet: "血流帶來是散在小白點（霍亂、雛白痢）、門脈從腸帶來是大片有形狀壞死（黑頭病菊花、潰瘍性腸炎淺黃斑）、慢性是結節（結核）；球蟲與肉毒肝沒事；黑頭病 vs E. tenella 對照。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末專題",
+    url: "大四上/禽病學/期末專題.html",
+    section: "abstract", sectionName: "怎麼用這頁",
+    keywords: "期末專題 跨章節 概念 討論 專題目錄 讀書補充Note 索引",
+    snippet: "期末複習時問到的跨章節概念集中頁，一題一節；附期末各章讀書補充Note索引。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末專題",
+    url: "大四上/禽病學/期末專題.html",
+    section: "immuno", sectionName: "免疫抑制：IBD、CIA",
+    keywords: "免疫抑制 IBD CIA MD 傳染性華氏囊病 雞傳染性貧血 馬立克病 B 細胞 T 細胞 華氏囊 胸腺 骨髓 誘因 伺機感染 葡萄球菌 潰瘍性腸炎 壞疽性皮膚炎 球蟲 緊迫",
+    snippet: "IBD、CIA、MD 打掉雞的免疫，伺機型的病就趁虛而入，所以期末很多病把它們列為誘因；附國考 105-2 第 35 題。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末專題",
+    url: "大四上/禽病學/期末專題.html",
+    section: "types", sectionName: "幾型幾型怎麼背",
+    keywords: "血清型 毒素型 基因型 型別 肉毒 C 型 A C E 人類 A B E F 壞死性腸炎 type A C G NetB 家禽霍亂 1:A 傳染性鼻炎 Page C RA 1 2 6 10 大腸桿菌 O78 aMPV B 型 DHAV-2 披衣菌 基因型 交叉保護",
+    snippet: "每個病只抓台灣／最常見型與疫苗型；肉毒家禽看 C、人是 A B E F；型別重要是因為交叉保護。附國考 106-1、108-1、112-2 肉毒題。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末專題",
+    url: "大四上/禽病學/期末專題.html",
+    section: "gram", sectionName: "革蘭氏、芽孢、厭氧",
+    keywords: "革蘭氏陽性 革蘭氏陰性 Gram 細胞壁 肽聚糖 外膜 LPS 內毒素 結晶紫 番紅 酒精脫色 MacConkey penicillin 抗酸 無細胞壁 芽孢 endospore 厭氧 兼性厭氧 CO2 燭罐 梭菌 共同特性 芽孢化",
+    snippet: "革蘭氏看細胞壁（染色、MacConkey、內毒素、penicillin）；芽孢是耐環境的休眠型態；厭氧決定在哪裡長。附細胞壁、染色步驟、芽孢循環、氧氣需求圖與期末細菌一覽表。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末專題",
+    url: "大四上/禽病學/期末專題.html",
+    section: "tests", sectionName: "鑑定與檢驗試驗",
+    keywords: "MacConkey 膽鹽 結晶紫 腸內菌 腸道環境 不長 特殊培養條件 NAD V因子 CO2 gentamicin 含蛋培養基 活細胞 Frey 綠膿桿菌 明膠液化 gelatinase 醣類發酵 酚紅 indole 吲哚 色胺酸 Kovács ornithine decarboxylase 鳥胺酸脫羧酶 腐胺 雷氏桿菌 RA 家禽霍亂 Pasteurella 鑑別 鑑定 試驗 生化試驗 凝固酶 coagulase 甘露醇 mannitol catalase oxidase indole H2S ornithine 明膠液化 糖發酵 MacConkey XLD EMB Tergitol 血液瓊脂 溶血 衛星現象 NAD 燭罐 抗酸染色 兩端濃染 PAS GMS 浮游法 全血凝集 平板凝集 SPA 試管凝集 HA HI 力價 ELISA 中和試驗 VN IFA 雞胚 CAM 痘斑 TOC PCR RT-PCR ct 決策樹 S. aureus S. epidermidis MacConkey 腸內菌 不長 長 粉紅 無色 2025 期末多選",
+    snippet: "五類試驗各在看什麼（染色、培養基、生化、血清學、分子），期末細菌鑑定決策樹與凝集、HA、HI、ELISA 原理圖。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末專題",
+    url: "大四上/禽病學/期末專題.html",
+    section: "maternal", sectionName: "移行抗體（母源抗體）",
+    keywords: "移行抗體 母源抗體 maternal antibody MDA 被動免疫 IgY IgA IgM 卵黃 蛋白 半衰期 4 天 保護缺口 immunity gap 中和活毒疫苗 延後接種 IBD ND CIA 種雞 種鴨 DVH 卵黃抗體 aMPV 1 日齡 抗體力價",
+    snippet: "移行抗體是母雞經蛋傳給小雞的被動抗體；保護小雞也會中和活毒疫苗，半衰期約 4 天，疫苗要選在缺口與干擾之間；含傳遞與保護缺口圖、各病處理方式。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末專題",
+    url: "大四上/禽病學/期末專題.html",
+    section: "serum", sectionName: "血清、血漿與採血管",
+    keywords: "血清 血漿 serum plasma 纖維蛋白 抗凝劑 EDTA citrate oxalate 肝素 heparin 血鈣 凝固 鉀離子 總蛋白 採血管 紅頭 紫頭 綠頭 藍頭 黃頭 SST 溶血 冰塊 保溫 測離子 翼靜脈 全血 NT-proBNP cTnI fTnI 肌鈣蛋白 心臟標記 犬貓",
+    snippet: "血清是凝固後的液體、血漿是加抗凝劑的液體；EDTA、citrate、oxalate 抓血鈣，測離子用肝素；附製備示意圖、採血管對照、現場採血處理、犬貓 NT-proBNP 與肌鈣蛋白為何用黃頭管（補充）與 5 題練習。"
+  },
+  {
+    subject: "易錯題統整", semester: "國考", week: null, weekTitle: "易錯題統整",
+    url: "國考/易錯題統整.html",
+    section: "poultry", sectionName: "禽病學",
+    keywords: "易錯題 釋疑 再解釋 國考 練習題 肉毒 沒有病變 神經組織病變 乙醯膽鹼 弛緩性麻痺 馬立克病 鑑別",
+    snippet: "跨科錯題本：複習時請 Claude 再解釋一次的國考題與練習題，依科目分組；禽病學第 1 題：肉毒中毒為什麼剖檢沒有病變。"
+  },
+  {
     subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末統整",
     url: "大四上/禽病學/期末統整.html",
     section: "master", sectionName: "一頁總表",
@@ -5601,6 +5734,83 @@ const SEARCH_INDEX = [
     snippet: "考前用期末統整與地圖自我測驗收尾的方法。"
   },
   {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末考古",
+    url: "大四上/禽病學/期末考古.html",
+    section: "abstract", sectionName: "怎麼用這頁",
+    keywords: "期末考古 2025 114學年 禽病學 期末考 吳乃慧 陳慧文 配分 非官方答案 擬答",
+    snippet: "2025 期末考卷（吳乃慧 58＋8 分、陳慧文 42%）的配分、範圍與非官方答案說明。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末考古",
+    url: "大四上/禽病學/期末考古.html",
+    section: "wufill", sectionName: "吳乃慧・填充題",
+    keywords: "期末考古 填充 球蟲 芽孢化 溫度 濕度 氧氣 1:A Pasteurella 血清型 E. tenella 盲腸 白肌病 維生素E 硒 佝僂病 D3 鈣 磷 傳染性鼻炎 衛星現象 C. perfringens C. colinum 肉毒 C型 雛白痢 Pullorum",
+    snippet: "填充 9 題 18 格：病原學名、台灣血清型、芽孢化條件、營養缺乏。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末考古",
+    url: "大四上/禽病學/期末考古.html",
+    section: "wumcq", sectionName: "吳乃慧・選擇題",
+    keywords: "期末考古 Turkish towel 壞死性腸炎 E. necatrix 球蟲 梭菌 CCRD 黴漿菌 大腸桿菌 MS 產蛋 煎蛋樣 Hjarre APEC 黃麴毒素 MacConkey 不長 Riemerella Pasteurella 秋冬 好發季節 白冠病 傳染性鼻炎 麴菌病",
+    snippet: "單選 5＋多選 3，逐選項詳解；多選 3 的麴菌病季節標不確定。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末考古",
+    url: "大四上/禽病學/期末考古.html",
+    section: "wuessay", sectionName: "吳乃慧・問答與加分題",
+    keywords: "期末考古 問答 沙門氏菌 不用抗生素 巨噬細胞 排菌 益生菌 黑頭病 盲腸蟲 Heterakis 蚯蚓 組織滴蟲 菊花狀 家禽霍亂 傳播 鼻腔 雞蛋溯源 洗選廠 格子籠飼",
+    snippet: "問答 3 題擬答（條列）與加分題雞蛋溯源碼。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末考古",
+    url: "大四上/禽病學/期末考古.html",
+    section: "chen", sectionName: "陳慧文・問答（期中範圍）",
+    keywords: "期末考古 陳慧文 F0 切位 鹼性胺基酸 furin trypsin HPAI LPAI IVPI 1.2 台灣 禽流感 新城病 防疫 IB 產蛋 false layer ILT 潛伏 三叉神經節 IBV 腎臟 尿酸鹽 雞胚 尿囊腔 CAM 玻那病毒 PDD 腺胃 多瘤病毒 包涵體",
+    snippet: "期中範圍 10 小題問答擬答：切位與毒力、HPAI 定義、AI／ND 防疫、IB 衝擊、ILT 潛伏、雞胚接種、PDD、多瘤。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末考古",
+    url: "大四上/禽病學/期末考古.html",
+    section: "wang", sectionName: "王金和・確定範圍",
+    keywords: "期末考古 王金和 歷屆考古 是非題 家禽生產 A B C D 系 公系 母系 褐殼蛋 土雞蛋 生長激素 ZZ ZW 39 對 白肉種雞 平飼 籠飼 人工授精 菜鴨 鵪鶉 遺傳率 FCR 雞胸肉 脂肪 屠宰量 菁山 速羽 遲羽 孵化場 21 天 墊料 粗糠 溯源碼 鐵架 胸腺 頸部 哈氏腺 IgG 蛋黃 母源抗體 MD 水平傳播 IBD ILT 點眼 噴霧 晚上 翼膜 禽痘 take Live Killed",
+    snippet: "王金和老師歷屆考古確定在範圍內 38 題（生產、免疫、疫苗），逐選項詳解。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末考古",
+    url: "大四上/禽病學/期末考古.html",
+    section: "wang2", sectionName: "王金和・可能範圍",
+    keywords: "期末考古 王金和 紅色叢林雞 游離胸椎 FTV spur 距 choanal swab 藥物殘留 蛋黃 體溫 髓質骨 右側輸卵管 heterophil myeloperoxidase 火雞 thigh-stick Bollinger 顯性白 雁形目 公雞母 母雞公 四系 甲醛燻蒸 貯蛋",
+    snippet: "王金和老師歷屆考古可能範圍 20 題（講義以外標補充）。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末考古",
+    url: "大四上/禽病學/期末考古.html",
+    section: "analysis", sectionName: "考點分析",
+    keywords: "期末考古 考點 出題偏好 吳乃慧 陳慧文 對應講義",
+    snippet: "每題對到講義，整理兩位老師的出題偏好。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末英文速測",
+    url: "大四上/禽病學/期末英文速測.html",
+    section: "drill", sectionName: "翻卡練習",
+    keywords: "C 開頭 Candida Clostridium Chlamydia Culicoides Culex 英文速測 翻卡 flashcard 英文 學名 病原 病名 縮寫 UE NE GD MG MS CCRD DVH DVE HNEG TMUV 術語 Turkish towel satellitism Hjarre bipolar staining limberneck blackhead Leucocytozoon Eimeria Pasteurella Riemerella Avibacterium Clostridium Mycoplasma Chlamydia",
+    snippet: "只看英文自己回想：病原→病名、病名或縮寫→病原，附一句解釋；185 張翻卡，可依章節與類型篩選。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末英文速測",
+    url: "大四上/禽病學/期末英文速測.html",
+    section: "ptable", sectionName: "病原對照表",
+    keywords: "病原對照表 病原 病名 縮寫 黴菌 病毒 細菌 原蟲 雛白痢 家禽傷寒 副傷寒 潰瘍性腸炎 壞死性腸炎 肉毒 壞疽性皮膚炎 黑頭病 白冠病 Salmonella Clostridium",
+    snippet: "所有病原 ↔ 病名（含縮寫）與一句解釋，可遮住病原或病名欄自己對。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末英文速測",
+    url: "大四上/禽病學/期末英文速測.html",
+    section: "table", sectionName: "速查表",
+    keywords: "英文速測 速查表 英文 學名 病名 重點 遮答案 第13–33份",
+    snippet: "同樣的卡片依講義排成表格，答案預設遮住，可自己念一遍。"
+  },
+  {
     subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末模擬考",
     url: "大四上/禽病學/期末模擬考.html",
     section: "abstract", sectionName: "怎麼用這頁",
@@ -5625,22 +5835,22 @@ const SEARCH_INDEX = [
     subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末模擬考",
     url: "大四上/禽病學/期末模擬考.html",
     section: "mcq-bact", sectionName: "選擇題：細菌",
-    keywords: "模擬考 家禽霍亂 雷氏桿菌 傳染性鼻炎 衛星現象 大腸桿菌 Hjarre 雛白痢 家禽傷寒 全血凝集 葡萄球菌 結核 梭菌 壞死性腸炎 肉毒 MG MS 黴漿菌",
+    keywords: "模擬考 家禽霍亂 雷氏桿菌 傳染性鼻炎 衛星現象 大腸桿菌 Hjarre 雛白痢 家禽傷寒 全血凝集 葡萄球菌 結核 梭菌 壞死性腸炎 肉毒 MG MS 黴漿菌 青銅色肝 心冠狀溝出血 看病變認病原",
     snippet: "細菌病選擇題，逐選項詳解。"
   },
   {
     subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末模擬考",
     url: "大四上/禽病學/期末模擬考.html",
     section: "mcq-proto", sectionName: "選擇題：原蟲與披衣菌",
-    keywords: "模擬考 球蟲 Eimeria 裂殖體 穿梭 輪換 黑頭病 盲腸蟲 白冠病 Leucocytozoon 糠蚊 clopidol 披衣菌 鸚鵡熱 基因型",
+    keywords: "模擬考 球蟲 Eimeria 裂殖體 穿梭 輪換 黑頭病 盲腸蟲 白冠病 Leucocytozoon 糠蚊 clopidol 披衣菌 鸚鵡熱 基因型 E. necatrix ballooning salt and pepper",
     snippet: "原蟲與披衣菌選擇題，逐選項詳解。"
   },
   {
     subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末模擬考",
     url: "大四上/禽病學/期末模擬考.html",
     section: "mcq-multi", sectionName: "多選集合題",
-    keywords: "集合題 垂直傳播 人畜共通 兩端濃染 MacConkey 無疫苗 纖維素性漿膜炎 神經症狀 免疫抑制 核內包涵體 運動性",
-    snippet: "「下列哪些……」集合題 13 題，逐一說明每個選項。"
+    keywords: "集合題 垂直傳播 人畜共通 兩端濃染 MacConkey 無疫苗 纖維素性漿膜炎 神經症狀 免疫抑制 核內包涵體 運動性 革蘭氏陽性 夏季 好發季節 中間宿主 病媒",
+    snippet: "「下列哪些……」集合題 16 題，逐一說明每個選項。"
   },
   {
     subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末模擬考",
@@ -5653,15 +5863,15 @@ const SEARCH_INDEX = [
     subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末模擬考",
     url: "大四上/禽病學/期末模擬考.html",
     section: "fill", sectionName: "填空題（手寫）",
-    keywords: "填空 手寫 primary lymphoid organs 母源抗體 血清型 潛伏期 停藥期 ppm",
-    snippet: "手寫填空 22 題、68 格，附標準答案。"
+    keywords: "填空 手寫 primary lymphoid organs 母源抗體 血清型 潛伏期 停藥期 ppm 卵囊最大 prepatent 腦軟化症 腹水症 肺高壓",
+    snippet: "手寫填空 25 題、78 格，附標準答案。"
   },
   {
     subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末模擬考",
     url: "大四上/禽病學/期末模擬考.html",
     section: "essay", sectionName: "問答題（手寫）",
-    keywords: "問答 評分重點 血清型 交叉保護 垂直傳播 因果鏈 生活史 鑑別 比較 VI CV 梭菌 母源抗體",
-    snippet: "手寫問答 14 題，附評分重點與配分。"
+    keywords: "問答 評分重點 血清型 交叉保護 垂直傳播 因果鏈 生活史 鑑別 比較 VI CV 梭菌 母源抗體 葡萄球菌 誘因 藥敏 黃麴毒素 肝臟代謝",
+    snippet: "手寫問答 16 題，附評分重點與配分。"
   },
   {
     subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末模擬考",
@@ -5993,97 +6203,6 @@ const SEARCH_INDEX = [
     snippet: "18題：病毒分類、血清型、機轉、WOAH定義、MDT、病原型、鑑別、疫苗計畫、ICPI計算、三題臨床情境。"
   },
   {
-    subject: "禽病學", semester: "大四上", week: 13, weekTitle: "黴菌感染症（麴菌病、念珠菌病）",
-    url: "大四上/禽病學/week13_黴菌感染症.html",
-    section: "abstract", sectionName: "大方向與重點摘要",
-    keywords: "大方向與重點摘要 黴菌感染症 Fungal Mycotic 麴菌病 Aspergillosis Aspergillus fumigatus 念珠菌病 Candidiasis Candida albicans 嗉囊 crop mycosis",
-    snippet: "黴菌感染症的大方向 這章在講什麼 只有少數黴菌對家禽有病原性，講義只講兩個（p.2）： 麴菌病（Aspergillosis） ，是 禽類最常見的黴菌病 ；以及 …"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 13, weekTitle: "黴菌感染症（麴菌病、念珠菌病）",
-    url: "大四上/禽病學/week13_黴菌感染症.html",
-    section: "aspagent", sectionName: "麴菌病：定義與病原",
-    keywords: "麴菌病：定義與病原 麴菌病的定義與病原 Etiology 定義與流行 Aspergillus fumigatus 的型態 組織切片染色 培養 黴菌感染症 Fungal Mycotic 麴菌病 Aspergillosis Aspergillus fumigatus 念珠菌病 Candidiasis Candida albicans 嗉囊 crop mycosis",
-    snippet: "先認識病原長什麼樣子、怎麼染色、怎麼培養，診斷那一節才看得懂。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 13, weekTitle: "黴菌感染症（麴菌病、念珠菌病）",
-    url: "大四上/禽病學/week13_黴菌感染症.html",
-    section: "asphost", sectionName: "麴菌病：傳播與宿主",
-    keywords: "麴菌病：傳播與宿主 傳播、宿主與潛伏期 Transmission & Host 傳播 宿主 潛伏期 黴菌感染症 Fungal Mycotic 麴菌病 Aspergillosis Aspergillus fumigatus 念珠菌病 Candidiasis Candida albicans 嗉囊 crop mycosis",
-    snippet: "麴菌病是「環境病」：孢子一直在環境裡，墊料潮濕、雞隻緊迫時才爆發。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 13, weekTitle: "黴菌感染症（麴菌病、念珠菌病）",
-    url: "大四上/禽病學/week13_黴菌感染症.html",
-    section: "aspsign", sectionName: "麴菌病：臨床症狀",
-    keywords: "麴菌病：臨床症狀 臨床症狀 Clinical Signs 症狀 黴菌感染症 Fungal Mycotic 麴菌病 Aspergillosis Aspergillus fumigatus 念珠菌病 Candidiasis Candida albicans 嗉囊 crop mycosis",
-    snippet: "症狀以呼吸道為主，但也可能出現眼睛與神經症狀，代表黴菌擴散到眼或腦。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 13, weekTitle: "黴菌感染症（麴菌病、念珠菌病）",
-    url: "大四上/禽病學/week13_黴菌感染症.html",
-    section: "asplesion", sectionName: "麴菌病：病變",
-    keywords: "麴菌病：病變 肉眼與組織病變 Lesions 肉眼病變 組織病變 黴菌感染症 Fungal Mycotic 麴菌病 Aspergillosis Aspergillus fumigatus 念珠菌病 Candidiasis Candida albicans 嗉囊 crop mycosis",
-    snippet: "剖檢看到氣囊、肺的白色或黃色結節，是麴菌病最直接的線索；組織學上是肉芽腫加菌絲。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 13, weekTitle: "黴菌感染症（麴菌病、念珠菌病）",
-    url: "大四上/禽病學/week13_黴菌感染症.html",
-    section: "aspdx", sectionName: "麴菌病：診斷",
-    keywords: "麴菌病：診斷 診斷 Diagnosis 診斷流程 黴菌感染症 Fungal Mycotic 麴菌病 Aspergillosis Aspergillus fumigatus 念珠菌病 Candidiasis Candida albicans 嗉囊 crop mycosis",
-    snippet: "麴菌到處都有，所以診斷的關鍵是「有病變」，培養只是確認。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 13, weekTitle: "黴菌感染症（麴菌病、念珠菌病）",
-    url: "大四上/禽病學/week13_黴菌感染症.html",
-    section: "aspcontrol", sectionName: "麴菌病：預防控制",
-    keywords: "麴菌病：預防控制 預防與控制 Prevention & Control 預防控制 黴菌感染症 Fungal Mycotic 麴菌病 Aspergillosis Aspergillus fumigatus 念珠菌病 Candidiasis Candida albicans 嗉囊 crop mycosis",
-    snippet: "沒有藥可以治，所以重點全在管理：不讓墊料發霉、不讓孵化場汙染。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 13, weekTitle: "黴菌感染症（麴菌病、念珠菌病）",
-    url: "大四上/禽病學/week13_黴菌感染症.html",
-    section: "canagent", sectionName: "念珠菌病：病原",
-    keywords: "念珠菌病：病原 念珠菌病的定義與病原 Etiology 定義 病原與誘因 黴菌感染症 Fungal Mycotic 麴菌病 Aspergillosis Aspergillus fumigatus 念珠菌病 Candidiasis Candida albicans 嗉囊 crop mycosis",
-    snippet: "念珠菌本來就住在消化道，平衡被破壞時才發病，所以要問「是什麼讓雞變弱、讓菌叢失衡」。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 13, weekTitle: "黴菌感染症（麴菌病、念珠菌病）",
-    url: "大四上/禽病學/week13_黴菌感染症.html",
-    section: "canlesion", sectionName: "念珠菌病：症狀與病變",
-    keywords: "念珠菌病：症狀與病變 臨床症狀與病變 Clinical Signs & Lesions 臨床症狀 病變 鏡檢與組織 黴菌感染症 Fungal Mycotic 麴菌病 Aspergillosis Aspergillus fumigatus 念珠菌病 Candidiasis Candida albicans 嗉囊 crop mycosis",
-    snippet: "症狀不特異，靠剖檢嗉囊的偽膜與鏡檢的菌絲＋酵母來認。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 13, weekTitle: "黴菌感染症（麴菌病、念珠菌病）",
-    url: "大四上/禽病學/week13_黴菌感染症.html",
-    section: "cancontrol", sectionName: "念珠菌病：治療與控制",
-    keywords: "念珠菌病：治療與控制 治療與控制 Treatment & Control 治療與控制 黴菌感染症 Fungal Mycotic 麴菌病 Aspergillosis Aspergillus fumigatus 念珠菌病 Candidiasis Candida albicans 嗉囊 crop mycosis",
-    snippet: "念珠菌是正常菌叢，控制重點是把造成失衡的原因拿掉，爆發時再用硫酸銅飲水。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 13, weekTitle: "黴菌感染症（麴菌病、念珠菌病）",
-    url: "大四上/禽病學/week13_黴菌感染症.html",
-    section: "exam", sectionName: "相關國考題",
-    keywords: "相關國考題 相關國考題（本站國考專區） 黴菌感染症 Fungal Mycotic 麴菌病 Aspergillosis Aspergillus fumigatus 念珠菌病 Candidiasis Candida albicans 嗉囊 crop mycosis",
-    snippet: "歷屆國考中與家禽黴菌病相關的題目。只列題目重點與官方答案，完整題目見國考專區。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 13, weekTitle: "黴菌感染症（麴菌病、念珠菌病）",
-    url: "大四上/禽病學/week13_黴菌感染症.html",
-    section: "focus", sectionName: "考試方向（推測）",
-    keywords: "考試方向（推測） 黴菌感染症 Fungal Mycotic 麴菌病 Aspergillosis Aspergillus fumigatus 念珠菌病 Candidiasis Candida albicans 嗉囊 crop mycosis",
-    snippet: "注意 以下是依講義強調的內容 推測 的出題方向，不是吳乃慧老師的考古題，考試範圍以老師上課為準。 可能考法 答題重點 禽類最常見的黴菌病與病原 麴菌病； Asp…"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 13, weekTitle: "黴菌感染症（麴菌病、念珠菌病）",
-    url: "大四上/禽病學/week13_黴菌感染症.html",
-    section: "quiz", sectionName: "練習題",
-    keywords: "練習題 練習題 Practice Quiz 黴菌感染症 Fungal Mycotic 麴菌病 Aspergillosis Aspergillus fumigatus 念珠菌病 Candidiasis Candida albicans 嗉囊 crop mycosis",
-    snippet: "13 題：選擇 8、是非 2、簡答 1、臨床情境 2。答案預設隱藏，點開才看。"
-  },
-  {
     subject: "禽病學", semester: "大四上", week: 14, weekTitle: "非傳染性疾病（黃麴毒素、佝僂病、白肌病、腹水症）",
     url: "大四上/禽病學/week14_非傳染性疾病.html",
     section: "abstract", sectionName: "大方向與重點摘要",
@@ -6145,307 +6264,6 @@ const SEARCH_INDEX = [
     section: "quiz", sectionName: "練習題",
     keywords: "練習題 練習題 Practice Quiz 非傳染性疾病 Noninfectious 黴菌毒素 Mycotoxicosis 黃麴毒素 Aflatoxin Aflatoxicosis 營養性疾病 佝僂病 Rickets 維生素D3 鈣 磷 白肌病 White muscle disease 維生素E 硒 Selenium 腦軟化症 營養性肌病 腹水症 Ascites 肺高壓 Pulmonary hypertension syndrome",
     snippet: "13 題：選擇 8、是非 2、簡答 1、臨床情境 2。答案預設隱藏，點開才看。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 15, weekTitle: "家禽生產",
-    url: "大四上/禽病學/week15_家禽生產.html",
-    section: "abstract", sectionName: "大方向與重點摘要",
-    keywords: "大方向與重點摘要 家禽生產 Poultry Production 白肉雞 broiler 原種雞 GP 種雞 PS parent stock GGP pedigree 遺傳率 heritability 有色肉雞 土雞 仿土雞 蛋雞 Hy-Line 海蘭 性連遺傳 速羽 遲羽 主翼羽 覆主翼羽 孵化 強迫換羽 molting 動福蛋 溯源編碼 鴨 鵝 菜鴨 土番鴨 FCR 飼料轉換率",
-    snippet: "家禽生產的大方向 這章在講什麼 王金和老師從產業面介紹家禽（p.2）：家禽種類、世界家禽產業、 台灣白肉雞產業（GP → PS → broiler） 、有色肉雞…"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 15, weekTitle: "家禽生產",
-    url: "大四上/禽病學/week15_家禽生產.html",
-    section: "kinds", sectionName: "家禽種類與產業概況",
-    keywords: "家禽種類與產業概況 家禽的種類與世界、台灣產業 家禽的種類 Poultry vs Avian 世界家禽產業 台灣肉雞產業 家禽生產 Poultry Production 白肉雞 broiler 原種雞 GP 種雞 PS parent stock GGP pedigree 遺傳率 heritability 有色肉雞 土雞 仿土雞 蛋雞 Hy-Line 海蘭 性連遺傳 速羽 遲羽 主翼羽 覆主翼羽 孵化 強迫換羽 molting 動福蛋 溯源編碼 鴨 鵝 菜鴨 土番鴨 FCR 飼料轉換率",
-    snippet: "先分清楚「家禽」和「鳥」：一個是群體醫療，一個是個體醫療。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 15, weekTitle: "家禽生產",
-    url: "大四上/禽病學/week15_家禽生產.html",
-    section: "broiler", sectionName: "白肉雞育種與遺傳率",
-    keywords: "白肉雞育種與遺傳率 白肉雞的育種金字塔與遺傳選拔 白肉雞的特徵 育種層級 A、B、C、D 四個品系 遺傳率 Heritability 家禽生產 Poultry Production 白肉雞 broiler 原種雞 GP 種雞 PS parent stock GGP pedigree 遺傳率 heritability 有色肉雞 土雞 仿土雞 蛋雞 Hy-Line 海蘭 性連遺傳 速羽 遲羽 主翼羽 覆主翼羽 孵化 強迫換羽 molting 動福蛋 溯源編碼 鴨 鵝 菜鴨 土番鴨 FCR 飼料轉換率",
-    snippet: "白肉雞是國外育種公司育出的「洋雞」：台灣只從 GP 這一層開始養，四個品系雜交出商用肉雞。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 15, weekTitle: "家禽生產",
-    url: "大四上/禽病學/week15_家禽生產.html",
-    section: "breederfarm", sectionName: "種雞場與肉雞場",
-    keywords: "種雞場與肉雞場 種雞場的分飼與白肉雞場 公母混養分飼 白肉雞場 家禽生產 Poultry Production 白肉雞 broiler 原種雞 GP 種雞 PS parent stock GGP pedigree 遺傳率 heritability 有色肉雞 土雞 仿土雞 蛋雞 Hy-Line 海蘭 性連遺傳 速羽 遲羽 主翼羽 覆主翼羽 孵化 強迫換羽 molting 動福蛋 溯源編碼 鴨 鵝 菜鴨 土番鴨 FCR 飼料轉換率",
-    snippet: "肉種雞公母混養平飼才能自然交配，但公母需要的飼料量不同，所以要「混養分飼」。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 15, weekTitle: "家禽生產",
-    url: "大四上/禽病學/week15_家禽生產.html",
-    section: "colored", sectionName: "有色肉雞（土雞）",
-    keywords: "有色肉雞（土雞） 有色肉雞：仿土雞與土雞 仿土雞 vs 土雞 有色肉雞沒有育種計畫 特色土雞 鵪鶉 家禽生產 Poultry Production 白肉雞 broiler 原種雞 GP 種雞 PS parent stock GGP pedigree 遺傳率 heritability 有色肉雞 土雞 仿土雞 蛋雞 Hy-Line 海蘭 性連遺傳 速羽 遲羽 主翼羽 覆主翼羽 孵化 強迫換羽 molting 動福蛋 溯源編碼 鴨 鵝 菜鴨 土番鴨 FCR 飼料轉換率",
-    snippet: "有色肉雞沒有正式育種，種雞會抱蛋，所以生產方式和白肉雞完全不同。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 15, weekTitle: "家禽生產",
-    url: "大四上/禽病學/week15_家禽生產.html",
-    section: "layer", sectionName: "蛋雞產業",
-    keywords: "蛋雞產業 蛋雞品種、產業流程與光照 蛋雞品種 產業流程 強迫換羽 Forced molting 家禽生產 Poultry Production 白肉雞 broiler 原種雞 GP 種雞 PS parent stock GGP pedigree 遺傳率 heritability 有色肉雞 土雞 仿土雞 蛋雞 Hy-Line 海蘭 性連遺傳 速羽 遲羽 主翼羽 覆主翼羽 孵化 強迫換羽 molting 動福蛋 溯源編碼 鴨 鵝 菜鴨 土番鴨 FCR 飼料轉換率",
-    snippet: "台灣蛋種雞全部進口；從種雞、中雞到蛋雞是三種不同的場。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 15, weekTitle: "家禽生產",
-    url: "大四上/禽病學/week15_家禽生產.html",
-    section: "sexing", sectionName: "性連遺傳鑑別雌雄",
-    keywords: "性連遺傳鑑別雌雄 性連遺傳：用羽速和羽色鑑別雛雞雌雄 雞的性染色體 鑑別方法 怎麼看羽速 家禽生產 Poultry Production 白肉雞 broiler 原種雞 GP 種雞 PS parent stock GGP pedigree 遺傳率 heritability 有色肉雞 土雞 仿土雞 蛋雞 Hy-Line 海蘭 性連遺傳 速羽 遲羽 主翼羽 覆主翼羽 孵化 強迫換羽 molting 動福蛋 溯源編碼 鴨 鵝 菜鴨 土番鴨 FCR 飼料轉換率",
-    snippet: "雞的性染色體和人相反：公雞 ZZ、母雞 ZW。母雞只有一條 Z，所以 Z 上的基因在母雞一定表現，可以用來在出雛時分公母。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 15, weekTitle: "家禽生產",
-    url: "大四上/禽病學/week15_家禽生產.html",
-    section: "hatchery", sectionName: "孵化場與飼養方式",
-    keywords: "孵化場與飼養方式 孵化場、飼養方式與雞蛋溯源 孵化場單向流程 飼養方式與動福蛋 雞蛋溯源編碼 褐殼蛋與土雞蛋 假消息：白肉雞打荷爾蒙？ 家禽生產 Poultry Production 白肉雞 broiler 原種雞 GP 種雞 PS parent stock GGP pedigree 遺傳率 heritability 有色肉雞 土雞 仿土雞 蛋雞 Hy-Line 海蘭 性連遺傳 速羽 遲羽 主翼羽 覆主翼羽 孵化 強迫換羽 molting 動福蛋 溯源編碼 鴨 鵝 菜鴨 土番鴨 FCR 飼料轉換率",
-    snippet: "孵化場是單向流程，溫濕度分三段；蛋殼上的編碼第 7 碼就是飼養方式。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 15, weekTitle: "家禽生產",
-    url: "大四上/禽病學/week15_家禽生產.html",
-    section: "waterfowl", sectionName: "水禽產業：鴨與鵝",
-    keywords: "水禽產業：鴨與鵝 台灣的水禽產業：鴨與鵝 鴨的分類與品種 鵝 家禽生產 Poultry Production 白肉雞 broiler 原種雞 GP 種雞 PS parent stock GGP pedigree 遺傳率 heritability 有色肉雞 土雞 仿土雞 蛋雞 Hy-Line 海蘭 性連遺傳 速羽 遲羽 主翼羽 覆主翼羽 孵化 強迫換羽 molting 動福蛋 溯源編碼 鴨 鵝 菜鴨 土番鴨 FCR 飼料轉換率",
-    snippet: "鴨的品種名稱與用途很容易混；土番鴨是不同屬雜交、不能繁殖；鵝是唯一真正會吃草的家禽。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 15, weekTitle: "家禽生產",
-    url: "大四上/禽病學/week15_家禽生產.html",
-    section: "think", sectionName: "講義的問題思考",
-    keywords: "講義的問題思考 講義的「問題思考」與參考答案 家禽生產 Poultry Production 白肉雞 broiler 原種雞 GP 種雞 PS parent stock GGP pedigree 遺傳率 heritability 有色肉雞 土雞 仿土雞 蛋雞 Hy-Line 海蘭 性連遺傳 速羽 遲羽 主翼羽 覆主翼羽 孵化 強迫換羽 molting 動福蛋 溯源編碼 鴨 鵝 菜鴨 土番鴨 FCR 飼料轉換率",
-    snippet: "老師在講義最後放了兩頁問題（p.79–80），下面的答案是整理者從講義其他頁找出來的；講義沒寫答案的標「推測」。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 15, weekTitle: "家禽生產",
-    url: "大四上/禽病學/week15_家禽生產.html",
-    section: "focus", sectionName: "考試方向（推測）",
-    keywords: "考試方向（推測） 家禽生產 Poultry Production 白肉雞 broiler 原種雞 GP 種雞 PS parent stock GGP pedigree 遺傳率 heritability 有色肉雞 土雞 仿土雞 蛋雞 Hy-Line 海蘭 性連遺傳 速羽 遲羽 主翼羽 覆主翼羽 孵化 強迫換羽 molting 動福蛋 溯源編碼 鴨 鵝 菜鴨 土番鴨 FCR 飼料轉換率",
-    snippet: "注意 以下是依講義強調的內容 推測 的出題方向，不是王金和老師的考古題，考試範圍以老師上課為準。講義最後的「問題思考」最可能直接出現。 可能考法 答題重點 Po…"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 15, weekTitle: "家禽生產",
-    url: "大四上/禽病學/week15_家禽生產.html",
-    section: "quiz", sectionName: "練習題",
-    keywords: "練習題 練習題 Practice Quiz 家禽生產 Poultry Production 白肉雞 broiler 原種雞 GP 種雞 PS parent stock GGP pedigree 遺傳率 heritability 有色肉雞 土雞 仿土雞 蛋雞 Hy-Line 海蘭 性連遺傳 速羽 遲羽 主翼羽 覆主翼羽 孵化 強迫換羽 molting 動福蛋 溯源編碼 鴨 鵝 菜鴨 土番鴨 FCR 飼料轉換率",
-    snippet: "13 題：選擇 8、是非 2、簡答 1、情境 2。答案預設隱藏，點開才看。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 16, weekTitle: "禽類免疫系統",
-    url: "大四上/禽病學/week16_禽類免疫系統.html",
-    section: "abstract", sectionName: "大方向與重點摘要",
-    keywords: "大方向與重點摘要 禽類免疫 Avian immune system 華氏囊 bursa of Fabricius 胸腺 thymus 哈氏腺 Harderian gland 盲腸扁桃 cecal tonsil 梅克爾憩室 CALT BALT GALT 無淋巴結 異嗜球 heterophil H/L ratio IgY IgM IgA 母源抗體 maternal antibody 移行抗體 保護缺口 immunity gap 巴斯德 減毒 干擾素",
-    snippet: "禽類免疫系統的大方向 這章在講什麼 王金和老師介紹雞的免疫器官、血球、抗體與 母源抗體 。雞的免疫和哺乳類很像（p.2），但有幾個關鍵不同： 有華氏囊、沒有淋巴…"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 16, weekTitle: "禽類免疫系統",
-    url: "大四上/禽病學/week16_禽類免疫系統.html",
-    section: "history", sectionName: "雞是免疫學的功臣",
-    keywords: "雞是免疫學的功臣 雞對免疫學的貢獻 第一個減毒活疫苗 禽類免疫 Avian immune system 華氏囊 bursa of Fabricius 胸腺 thymus 哈氏腺 Harderian gland 盲腸扁桃 cecal tonsil 梅克爾憩室 CALT BALT GALT 無淋巴結 異嗜球 heterophil H/L ratio IgY IgM IgA 母源抗體 maternal antibody 移行抗體 保護缺口 immunity gap 巴斯德 減毒 干擾素",
-    snippet: "很多免疫學的「第一次」都是在雞身上發現的。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 16, weekTitle: "禽類免疫系統",
-    url: "大四上/禽病學/week16_禽類免疫系統.html",
-    section: "organs", sectionName: "免疫器官",
-    keywords: "免疫器官 免疫系統的解剖 Anatomy of the Immune System 初級與次級淋巴器官 其他免疫器官 胸腺 禽類免疫 Avian immune system 華氏囊 bursa of Fabricius 胸腺 thymus 哈氏腺 Harderian gland 盲腸扁桃 cecal tonsil 梅克爾憩室 CALT BALT GALT 無淋巴結 異嗜球 heterophil H/L ratio IgY IgM IgA 母源抗體 maternal antibody 移行抗體 保護缺口 immunity gap 巴斯德 減毒 干擾素",
-    snippet: "雞沒有淋巴結，取而代之的是分布在黏膜的淋巴組織；華氏囊是鳥類特有的 B 細胞初級器官。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 16, weekTitle: "禽類免疫系統",
-    url: "大四上/禽病學/week16_禽類免疫系統.html",
-    section: "bursa", sectionName: "華氏囊的發育",
-    keywords: "華氏囊的發育 華氏囊的發育與退化 發育時間軸 禽類免疫 Avian immune system 華氏囊 bursa of Fabricius 胸腺 thymus 哈氏腺 Harderian gland 盲腸扁桃 cecal tonsil 梅克爾憩室 CALT BALT GALT 無淋巴結 異嗜球 heterophil H/L ratio IgY IgM IgA 母源抗體 maternal antibody 移行抗體 保護缺口 immunity gap 巴斯德 減毒 干擾素",
-    snippet: "華氏囊在胚胎期就開始形成，出生後快速長大，10 週齡後退化、23 週齡消失，所以「成雞沒有華氏囊」。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 16, weekTitle: "禽類免疫系統",
-    url: "大四上/禽病學/week16_禽類免疫系統.html",
-    section: "cells", sectionName: "免疫機制與血球",
-    keywords: "免疫機制與血球 防禦機制與禽類血球 禽類血球 禽類免疫 Avian immune system 華氏囊 bursa of Fabricius 胸腺 thymus 哈氏腺 Harderian gland 盲腸扁桃 cecal tonsil 梅克爾憩室 CALT BALT GALT 無淋巴結 異嗜球 heterophil H/L ratio IgY IgM IgA 母源抗體 maternal antibody 移行抗體 保護缺口 immunity gap 巴斯德 減毒 干擾素",
-    snippet: "雞的白血球名稱和哺乳類不同：異嗜球取代嗜中性球，還有有核的血栓細胞。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 16, weekTitle: "禽類免疫系統",
-    url: "大四上/禽病學/week16_禽類免疫系統.html",
-    section: "antibody", sectionName: "抗體 IgY",
-    keywords: "抗體 IgY 抗體：IgY 與初次、二次免疫反應 IgY vs 哺乳類 IgG 初次與二次免疫反應 禽類免疫 Avian immune system 華氏囊 bursa of Fabricius 胸腺 thymus 哈氏腺 Harderian gland 盲腸扁桃 cecal tonsil 梅克爾憩室 CALT BALT GALT 無淋巴結 異嗜球 heterophil H/L ratio IgY IgM IgA 母源抗體 maternal antibody 移行抗體 保護缺口 immunity gap 巴斯德 減毒 干擾素",
-    snippet: "雞的主要血清抗體是 IgY，結構像 IgG 但比較大。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 16, weekTitle: "禽類免疫系統",
-    url: "大四上/禽病學/week16_禽類免疫系統.html",
-    section: "maternal", sectionName: "母源抗體",
-    keywords: "母源抗體 母源抗體 Maternal Antibodies 與保護缺口 母源抗體怎麼傳 母源抗體的消長 保護缺口 Immunity gap 禽類免疫 Avian immune system 華氏囊 bursa of Fabricius 胸腺 thymus 哈氏腺 Harderian gland 盲腸扁桃 cecal tonsil 梅克爾憩室 CALT BALT GALT 無淋巴結 異嗜球 heterophil H/L ratio IgY IgM IgA 母源抗體 maternal antibody 移行抗體 保護缺口 immunity gap 巴斯德 減毒 干擾素",
-    snippet: "母雞把抗體存在蛋裡給小雞，但這些抗體會一直掉；掉到保護不了、主動免疫又還沒起來的那段，就是「保護缺口」。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 16, weekTitle: "禽類免疫系統",
-    url: "大四上/禽病學/week16_禽類免疫系統.html",
-    section: "assay", sectionName: "抗體檢測",
-    keywords: "抗體檢測 檢測免疫的方法 Assays to Measure Immunity 常用血清學方法 禽類免疫 Avian immune system 華氏囊 bursa of Fabricius 胸腺 thymus 哈氏腺 Harderian gland 盲腸扁桃 cecal tonsil 梅克爾憩室 CALT BALT GALT 無淋巴結 異嗜球 heterophil H/L ratio IgY IgM IgA 母源抗體 maternal antibody 移行抗體 保護缺口 immunity gap 巴斯德 減毒 干擾素",
-    snippet: "抗原清除後抗體還會維持數週，所以可以用血清學看雞群「打過疫苗沒、有沒有被感染」。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 16, weekTitle: "禽類免疫系統",
-    url: "大四上/禽病學/week16_禽類免疫系統.html",
-    section: "think", sectionName: "講義的問題思考",
-    keywords: "講義的問題思考 講義的「問題思考」與參考答案 禽類免疫 Avian immune system 華氏囊 bursa of Fabricius 胸腺 thymus 哈氏腺 Harderian gland 盲腸扁桃 cecal tonsil 梅克爾憩室 CALT BALT GALT 無淋巴結 異嗜球 heterophil H/L ratio IgY IgM IgA 母源抗體 maternal antibody 移行抗體 保護缺口 immunity gap 巴斯德 減毒 干擾素",
-    snippet: "p.27 的六個問題，答案都在講義前面。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 16, weekTitle: "禽類免疫系統",
-    url: "大四上/禽病學/week16_禽類免疫系統.html",
-    section: "focus", sectionName: "考試方向（推測）",
-    keywords: "考試方向（推測） 禽類免疫 Avian immune system 華氏囊 bursa of Fabricius 胸腺 thymus 哈氏腺 Harderian gland 盲腸扁桃 cecal tonsil 梅克爾憩室 CALT BALT GALT 無淋巴結 異嗜球 heterophil H/L ratio IgY IgM IgA 母源抗體 maternal antibody 移行抗體 保護缺口 immunity gap 巴斯德 減毒 干擾素",
-    snippet: "注意 以下是依講義強調的內容 推測 的出題方向，不是王金和老師的考古題，考試範圍以老師上課為準。 可能考法 答題重點 初級與次級淋巴器官 初級：紅骨髓、華氏囊、…"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 16, weekTitle: "禽類免疫系統",
-    url: "大四上/禽病學/week16_禽類免疫系統.html",
-    section: "quiz", sectionName: "練習題",
-    keywords: "練習題 練習題 Practice Quiz 禽類免疫 Avian immune system 華氏囊 bursa of Fabricius 胸腺 thymus 哈氏腺 Harderian gland 盲腸扁桃 cecal tonsil 梅克爾憩室 CALT BALT GALT 無淋巴結 異嗜球 heterophil H/L ratio IgY IgM IgA 母源抗體 maternal antibody 移行抗體 保護缺口 immunity gap 巴斯德 減毒 干擾素",
-    snippet: "13 題：選擇 8、是非 2、簡答 1、情境 2。答案預設隱藏，點開才看。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 17, weekTitle: "疫苗與疫苗接種",
-    url: "大四上/禽病學/week17_疫苗與疫苗接種.html",
-    section: "abstract", sectionName: "大方向與重點摘要",
-    keywords: "大方向與重點摘要 疫苗 Vaccine Vaccination 活毒疫苗 死毒疫苗 不活化疫苗 MHC I MHC II CD4 CD8 接種途徑 飲水免疫 噴霧免疫 spray 點眼 點鼻 eye drop 注射 翼膜 wing web 禽痘 in ovo 胚內接種 母源抗體干擾 半衰期 病毒干擾 免疫計畫 種雞 肉雞 ND 新城病 疫苗株 Lasota B1 VG/GA 脫脂奶 氯 銅離子 氣囊",
-    snippet: "疫苗與疫苗接種的大方向 這章在講什麼 王金和老師講 怎麼把疫苗打好 ：活毒與死毒的免疫機制、各種 接種途徑 的做法與效果、 母源抗體與病毒間的干擾 、疫苗株選擇…"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 17, weekTitle: "疫苗與疫苗接種",
-    url: "大四上/禽病學/week17_疫苗與疫苗接種.html",
-    section: "immune", sectionName: "活毒與死毒疫苗",
-    keywords: "活毒與死毒疫苗 活毒與死毒疫苗的免疫反應 兩種疫苗的抗原處理 只用活毒 vs 活毒／死毒併用（以 ND 為例） 活毒疫苗在雞群中循環 疫苗 Vaccine Vaccination 活毒疫苗 死毒疫苗 不活化疫苗 MHC I MHC II CD4 CD8 接種途徑 飲水免疫 噴霧免疫 spray 點眼 點鼻 eye drop 注射 翼膜 wing web 禽痘 in ovo 胚內接種 母源抗體干擾 半衰期 病毒干擾 免疫計畫 種雞 肉雞 ND 新城病 疫苗株 Lasota B1 VG/GA 脫脂奶 氯 銅離子 氣囊",
-    snippet: "死毒疫苗不能複製，被當成外來抗原；活毒會在細胞內複製，被當成內源抗原，所以活化的 T 細胞不一樣。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 17, weekTitle: "疫苗與疫苗接種",
-    url: "大四上/禽病學/week17_疫苗與疫苗接種.html",
-    section: "route", sectionName: "接種途徑總覽",
-    keywords: "接種途徑總覽 接種途徑 Methods of Administration 七種途徑 點眼、點鼻 注射 翼膜 Wing web 拌料 In feed 胚內 In ovo 疫苗 Vaccine Vaccination 活毒疫苗 死毒疫苗 不活化疫苗 MHC I MHC II CD4 CD8 接種途徑 飲水免疫 噴霧免疫 spray 點眼 點鼻 eye drop 注射 翼膜 wing web 禽痘 in ovo 胚內接種 母源抗體干擾 半衰期 病毒干擾 免疫計畫 種雞 肉雞 ND 新城病 疫苗株 Lasota B1 VG/GA 脫脂奶 氯 銅離子 氣囊",
-    snippet: "每一種途徑都在「效果」和「人力」之間取捨。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 17, weekTitle: "疫苗與疫苗接種",
-    url: "大四上/禽病學/week17_疫苗與疫苗接種.html",
-    section: "water", sectionName: "飲水免疫",
-    keywords: "飲水免疫 飲水免疫 Drinking Water 原則 操作步驟（Pattison, Poultry Diseases） 疫苗水量 水質會殺死疫苗 疫苗 Vaccine Vaccination 活毒疫苗 死毒疫苗 不活化疫苗 MHC I MHC II CD4 CD8 接種途徑 飲水免疫 噴霧免疫 spray 點眼 點鼻 eye drop 注射 翼膜 wing web 禽痘 in ovo 胚內接種 母源抗體干擾 半衰期 病毒干擾 免疫計畫 種雞 肉雞 ND 新城病 疫苗株 Lasota B1 VG/GA 脫脂奶 氯 銅離子 氣囊",
-    snippet: "飲水免疫最省力，但水裡的氯、金屬離子、喝水不均都會讓疫苗失效，所以準備步驟很多。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 17, weekTitle: "疫苗與疫苗接種",
-    url: "大四上/禽病學/week17_疫苗與疫苗接種.html",
-    section: "spray", sectionName: "噴霧免疫與氣囊",
-    keywords: "噴霧免疫與氣囊 噴霧免疫 Spray 與雞的氣囊 噴霧原則 為什麼顆粒太細危險：雞的氣囊 疫苗 Vaccine Vaccination 活毒疫苗 死毒疫苗 不活化疫苗 MHC I MHC II CD4 CD8 接種途徑 飲水免疫 噴霧免疫 spray 點眼 點鼻 eye drop 注射 翼膜 wing web 禽痘 in ovo 胚內接種 母源抗體干擾 半衰期 病毒干擾 免疫計畫 種雞 肉雞 ND 新城病 疫苗株 Lasota B1 VG/GA 脫脂奶 氯 銅離子 氣囊",
-    snippet: "噴霧顆粒的大小決定疫苗停在哪裡：太細會深入氣囊，引起嚴重反應。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 17, weekTitle: "疫苗與疫苗接種",
-    url: "大四上/禽病學/week17_疫苗與疫苗接種.html",
-    section: "maternal", sectionName: "母源抗體干擾",
-    keywords: "母源抗體干擾 母源抗體的干擾 Interference by Maternal Antibody 哪些病靠母源抗體保護雛雞 干擾程度與半衰期 各病母源抗體半衰期與可有效免疫的最高力價 避免母源抗體干擾的建議 疫苗 Vaccine Vaccination 活毒疫苗 死毒疫苗 不活化疫苗 MHC I MHC II CD4 CD8 接種途徑 飲水免疫 噴霧免疫 spray 點眼 點鼻 eye drop 注射 翼膜 wing web 禽痘 in ovo 胚內接種 母源抗體干擾 半衰期 病毒干擾 免疫計畫 種雞 肉雞 ND 新城病 疫苗株 Lasota B1 VG/GA 脫脂奶 氯 銅離子 氣囊",
-    snippet: "母源抗體會中和活毒疫苗；不同疾病受干擾的程度不同，母源抗體也以固定速度下降。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 17, weekTitle: "疫苗與疫苗接種",
-    url: "大四上/禽病學/week17_疫苗與疫苗接種.html",
-    section: "interfere", sectionName: "病毒干擾與使用注意",
-    keywords: "病毒干擾與使用注意 病毒間干擾、疫苗株選擇與使用注意事項 病毒間的干擾 疫苗株的選擇（以 ND 為例） 使用疫苗的注意事項 選疫苗與計畫要考慮的因素 疫苗 Vaccine Vaccination 活毒疫苗 死毒疫苗 不活化疫苗 MHC I MHC II CD4 CD8 接種途徑 飲水免疫 噴霧免疫 spray 點眼 點鼻 eye drop 注射 翼膜 wing web 禽痘 in ovo 胚內接種 母源抗體干擾 半衰期 病毒干擾 免疫計畫 種雞 肉雞 ND 新城病 疫苗株 Lasota B1 VG/GA 脫脂奶 氯 銅離子 氣囊",
-    snippet: "兩種活毒疫苗打太近會互相干擾；混疫苗、稀釋水、死毒時機都有規則。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 17, weekTitle: "疫苗與疫苗接種",
-    url: "大四上/禽病學/week17_疫苗與疫苗接種.html",
-    section: "program", sectionName: "種雞與肉雞免疫計畫",
-    keywords: "種雞與肉雞免疫計畫 種雞與肉雞的免疫計畫 Vaccination Programs 種雞（breeders） 肉雞（broilers） 疫苗 Vaccine Vaccination 活毒疫苗 死毒疫苗 不活化疫苗 MHC I MHC II CD4 CD8 接種途徑 飲水免疫 噴霧免疫 spray 點眼 點鼻 eye drop 注射 翼膜 wing web 禽痘 in ovo 胚內接種 母源抗體干擾 半衰期 病毒干擾 免疫計畫 種雞 肉雞 ND 新城病 疫苗株 Lasota B1 VG/GA 脫脂奶 氯 銅離子 氣囊",
-    snippet: "把前面的原則套到實際時程：種雞要撐整個產蛋期，肉雞只要撐到 5 週上市。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 17, weekTitle: "疫苗與疫苗接種",
-    url: "大四上/禽病學/week17_疫苗與疫苗接種.html",
-    section: "think", sectionName: "講義的問題",
-    keywords: "講義的問題 講義最後的三個問題 疫苗 Vaccine Vaccination 活毒疫苗 死毒疫苗 不活化疫苗 MHC I MHC II CD4 CD8 接種途徑 飲水免疫 噴霧免疫 spray 點眼 點鼻 eye drop 注射 翼膜 wing web 禽痘 in ovo 胚內接種 母源抗體干擾 半衰期 病毒干擾 免疫計畫 種雞 肉雞 ND 新城病 疫苗株 Lasota B1 VG/GA 脫脂奶 氯 銅離子 氣囊",
-    snippet: "p.39 的三題，答案依講義其他頁推出來（推論標明）。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 17, weekTitle: "疫苗與疫苗接種",
-    url: "大四上/禽病學/week17_疫苗與疫苗接種.html",
-    section: "focus", sectionName: "考試方向（推測）",
-    keywords: "考試方向（推測） 疫苗 Vaccine Vaccination 活毒疫苗 死毒疫苗 不活化疫苗 MHC I MHC II CD4 CD8 接種途徑 飲水免疫 噴霧免疫 spray 點眼 點鼻 eye drop 注射 翼膜 wing web 禽痘 in ovo 胚內接種 母源抗體干擾 半衰期 病毒干擾 免疫計畫 種雞 肉雞 ND 新城病 疫苗株 Lasota B1 VG/GA 脫脂奶 氯 銅離子 氣囊",
-    snippet: "注意 以下是依講義強調的內容 推測 的出題方向，不是王金和老師的考古題，考試範圍以老師上課為準。 可能考法 答題重點 疫苗的目的 降罹病與死亡、減少垂直傳染、防…"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 17, weekTitle: "疫苗與疫苗接種",
-    url: "大四上/禽病學/week17_疫苗與疫苗接種.html",
-    section: "quiz", sectionName: "練習題",
-    keywords: "練習題 練習題 Practice Quiz 疫苗 Vaccine Vaccination 活毒疫苗 死毒疫苗 不活化疫苗 MHC I MHC II CD4 CD8 接種途徑 飲水免疫 噴霧免疫 spray 點眼 點鼻 eye drop 注射 翼膜 wing web 禽痘 in ovo 胚內接種 母源抗體干擾 半衰期 病毒干擾 免疫計畫 種雞 肉雞 ND 新城病 疫苗株 Lasota B1 VG/GA 脫脂奶 氯 銅離子 氣囊",
-    snippet: "14 題：選擇 9、是非 2、簡答 1、情境 2。答案預設隱藏，點開才看。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 18, weekTitle: "雞血清抗體力價判讀",
-    url: "大四上/禽病學/week18_雞血清抗體力價判讀.html",
-    section: "abstract", sectionName: "大方向與重點摘要",
-    keywords: "大方向與重點摘要 血清學 抗體力價 serology titer ELISA HI 血球凝集抑制 幾何平均 GM geomean 變異係數 CV coefficient of variance 免疫指數 Vaccination Index VI BioChek Idexx 樣本數 sample size 盛行率 信賴區間 母源抗體 基本資料 例行檢驗 種雞 肉雞 ND IBD IB ILT Reo CAV",
-    snippet: "血清抗體判讀的大方向 這章在講什麼 王金和老師教 怎麼用雞群的血清抗體做決策 ：為什麼要測、什麼時候測、要抽幾隻、怎麼算平均與變異、什麼力價算安全，以及 抗體數…"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 18, weekTitle: "雞血清抗體力價判讀",
-    url: "大四上/禽病學/week18_雞血清抗體力價判讀.html",
-    section: "why", sectionName: "為什麼測與何時測",
-    keywords: "為什麼測與何時測 為什麼要測雞群抗體、何時測、怎麼建立基本資料 為何需要測定雞群的抗體 例行檢驗的時間 為何要建立基本資料、怎麼建立 血清學 抗體力價 serology titer ELISA HI 血球凝集抑制 幾何平均 GM geomean 變異係數 CV coefficient of variance 免疫指數 Vaccination Index VI BioChek Idexx 樣本數 sample size 盛行率 信賴區間 母源抗體 基本資料 例行檢驗 種雞 肉雞 ND IBD IB ILT Reo CAV",
-    snippet: "單次的力價沒有意義，要和「這個場、這個雞齡、這個季節」的基本資料比，才知道是不是異常。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 18, weekTitle: "雞血清抗體力價判讀",
-    url: "大四上/禽病學/week18_雞血清抗體力價判讀.html",
-    section: "sample", sectionName: "樣本數",
-    keywords: "樣本數 要抽幾隻？樣本數的計算 檢出疾病（至少抓到一個陽性） 估計比例（信賴區間） 實務：一棟抽幾隻 血清學 抗體力價 serology titer ELISA HI 血球凝集抑制 幾何平均 GM geomean 變異係數 CV coefficient of variance 免疫指數 Vaccination Index VI BioChek Idexx 樣本數 sample size 盛行率 信賴區間 母源抗體 基本資料 例行檢驗 種雞 肉雞 ND IBD IB ILT Reo CAV",
-    snippet: "兩種問題用兩種公式：「有沒有病」用檢出公式，「平均值估得多準」用信賴區間公式。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 18, weekTitle: "雞血清抗體力價判讀",
-    url: "大四上/禽病學/week18_雞血清抗體力價判讀.html",
-    section: "stats", sectionName: "平均、CV 與 ELISA",
-    keywords: "平均、CV 與 ELISA ELISA 原理、平均值與變異係數 CV ELISA 原理 平均值與 CV 怎麼算 CV 的判讀與老師的提醒 不同檢驗套組結果不同 血清學 抗體力價 serology titer ELISA HI 血球凝集抑制 幾何平均 GM geomean 變異係數 CV coefficient of variance 免疫指數 Vaccination Index VI BioChek Idexx 樣本數 sample size 盛行率 信賴區間 母源抗體 基本資料 例行檢驗 種雞 肉雞 ND IBD IB ILT Reo CAV",
-    snippet: "HI 的力價是 2 的倍數，要先取對數再算；ELISA 力價直接算，但報告的平均是幾何平均。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 18, weekTitle: "雞血清抗體力價判讀",
-    url: "大四上/禽病學/week18_雞血清抗體力價判讀.html",
-    section: "standard", sectionName: "判定標準與免疫指數",
-    keywords: "判定標準與免疫指數 抗體力價的判定標準與免疫指數 VI 判定標準 免疫指數 Vaccination Index 5 週齡白肉雞 ND HI 分布（9 場） 血清學 抗體力價 serology titer ELISA HI 血球凝集抑制 幾何平均 GM geomean 變異係數 CV coefficient of variance 免疫指數 Vaccination Index VI BioChek Idexx 樣本數 sample size 盛行率 信賴區間 母源抗體 基本資料 例行檢驗 種雞 肉雞 ND IBD IB ILT Reo CAV",
-    snippet: "「多少才夠」要分雞種、分疾病；VI 把平均高低和整齊度合成一個數字。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 18, weekTitle: "雞血清抗體力價判讀",
-    url: "大四上/禽病學/week18_雞血清抗體力價判讀.html",
-    section: "profile", sectionName: "抗體曲線",
-    keywords: "抗體曲線 疫苗反應與抗體曲線 CAV 抗體 肉雞活毒疫苗後的抗體 抗體上升在臨床症狀之前 血清學 抗體力價 serology titer ELISA HI 血球凝集抑制 幾何平均 GM geomean 變異係數 CV coefficient of variance 免疫指數 Vaccination Index VI BioChek Idexx 樣本數 sample size 盛行率 信賴區間 母源抗體 基本資料 例行檢驗 種雞 肉雞 ND IBD IB ILT Reo CAV",
-    snippet: "把抗體放到時間軸上看：母源抗體下降、疫苗反應上升，野外感染會讓曲線偏離正常。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 18, weekTitle: "雞血清抗體力價判讀",
-    url: "大四上/禽病學/week18_雞血清抗體力價判讀.html",
-    section: "dx", sectionName: "抗體能不能診斷",
-    keywords: "抗體能不能診斷 可以用抗體數據診斷雞病嗎？ 講義的例子 案例：樓上樓下 IBD 抗體不同 血清學 抗體力價 serology titer ELISA HI 血球凝集抑制 幾何平均 GM geomean 變異係數 CV coefficient of variance 免疫指數 Vaccination Index VI BioChek Idexx 樣本數 sample size 盛行率 信賴區間 母源抗體 基本資料 例行檢驗 種雞 肉雞 ND IBD IB ILT Reo CAV",
-    snippet: "關鍵問題是「這個抗體從哪裡來」：母源、疫苗，還是野外感染。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 18, weekTitle: "雞血清抗體力價判讀",
-    url: "大四上/禽病學/week18_雞血清抗體力價判讀.html",
-    section: "focus", sectionName: "考試方向（推測）",
-    keywords: "考試方向（推測） 血清學 抗體力價 serology titer ELISA HI 血球凝集抑制 幾何平均 GM geomean 變異係數 CV coefficient of variance 免疫指數 Vaccination Index VI BioChek Idexx 樣本數 sample size 盛行率 信賴區間 母源抗體 基本資料 例行檢驗 種雞 肉雞 ND IBD IB ILT Reo CAV",
-    snippet: "注意 以下是依講義強調的內容 推測 的出題方向，不是王金和老師的考古題，考試範圍以老師上課為準。 可能考法 答題重點 為何測抗體 母源抗體、疫苗反應、評估計畫、…"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 18, weekTitle: "雞血清抗體力價判讀",
-    url: "大四上/禽病學/week18_雞血清抗體力價判讀.html",
-    section: "quiz", sectionName: "練習題",
-    keywords: "練習題 練習題 Practice Quiz 血清學 抗體力價 serology titer ELISA HI 血球凝集抑制 幾何平均 GM geomean 變異係數 CV coefficient of variance 免疫指數 Vaccination Index VI BioChek Idexx 樣本數 sample size 盛行率 信賴區間 母源抗體 基本資料 例行檢驗 種雞 肉雞 ND IBD IB ILT Reo CAV",
-    snippet: "13 題：選擇 7、是非 2、計算 2、情境 2。答案預設隱藏，點開才看。"
   },
   {
     subject: "禽病學", semester: "大四上", week: 19, weekTitle: "禽間質肺病毒感染症（aMPV）",
@@ -7365,60 +7183,319 @@ const SEARCH_INDEX = [
     snippet: "15 題：選擇 9、是非 2、簡答 1、計算 1、臨床情境 2。答案預設隱藏，點開才看。"
   },
   {
-    subject: "禽病學", semester: "大四上", week: 33, weekTitle: "禽披衣菌病（鸚鵡熱）",
-    url: "大四上/禽病學/week33_禽披衣菌病.html",
+    subject: "禽病學", semester: "大四上", week: 34, weekTitle: "現場調查",
+    url: "大四上/禽病學/week34_現場調查.html",
     section: "abstract", sectionName: "大方向與重點摘要",
-    keywords: "大方向與重點摘要 家禽披衣菌症 禽披衣菌病 Avian chlamydiosis 鸚鵡披衣菌 Chlamydia psittaci Chlamydophila psittaci 鸚鵡病 Psittacosis 飼鳥症 Ornithosis 鸚鵡熱 Parrot fever 人畜共通 zoonosis 絕對細胞內寄生 立克次體 基因型 genotype C. gallinacea C. avium 鴿子 火雞 鴨 不顯性感染 緊迫 運輸 Ornithobacterium rhinotracheale 垂直傳播 結膜炎 胸膜炎 肝腫大 脾腫大 心包炎 心肌炎 雞胚 細胞培養 盲目繼代 PCR DNA microarray 四環素 氯四環素 chlortetracycline 45 天",
-    snippet: "家禽披衣菌症的大方向 這是什麼病 由 鸚鵡披衣菌（ Chlamydia psittaci ） 引起的 呼吸道疾病，常為全身性感染 ，偶會致死；又稱 鸚鵡病（Ps…"
+    keywords: "大方向與重點摘要 現場調查 Field investigation 雞場 現場臨床診療 飼養管理 管理 病史 history 死亡率 mortality 發生率 morbidity 致死率 fatality 週死亡率 流行曲線 epidemiology curve 退水 退料 飼料效率 生產曲線 送檢 淘汰雞 下雞 肉雞週齡 卵黃囊感染 AE CAA 母源抗體 IBD IB ND 球蟲 大腸桿菌 suboptimal performance 氨氣 墊料 通風 保溫 採血 翼靜脈 basilic vein 肱內靜脈 頸靜脈 心臟採血 蹠底靜脈 superficial plantar metatarsal vein 隱靜脈 saphenous vein 血清 血漿 抗凝劑 EDTA citrate oxalate 肝素 heparin 溶血 呼吸道 診斷流程 HA HI 雞胚 屍體解剖 necropsy 尾脂腺 preen gland 眼窩下竇 股骨頭 馬立克 背部神經節 鸚鵡病 來蘇兒",
+    snippet: "現場調查的大方向 這章在講什麼 到雞場（或收到送檢雞）時， 怎麼有系統地把問題查清楚 ：定義問題 → 問病史 → 現場觀察 → 挑雞送檢 → 採血與實驗室檢驗 …"
   },
   {
-    subject: "禽病學", semester: "大四上", week: 33, weekTitle: "禽披衣菌病（鸚鵡熱）",
-    url: "大四上/禽病學/week33_禽披衣菌病.html",
-    section: "etiology", sectionName: "病原",
-    keywords: "病原 病原 Etiology 病原特性 家禽披衣菌症 禽披衣菌病 Avian chlamydiosis 鸚鵡披衣菌 Chlamydia psittaci Chlamydophila psittaci 鸚鵡病 Psittacosis 飼鳥症 Ornithosis 鸚鵡熱 Parrot fever 人畜共通 zoonosis 絕對細胞內寄生 立克次體 基因型 genotype C. gallinacea C. avium 鴿子 火雞 鴨 不顯性感染 緊迫 運輸 Ornithobacterium rhinotracheale 垂直傳播 結膜炎 胸膜炎 肝腫大 脾腫大 心包炎 心肌炎 雞胚 細胞培養 盲目繼代 PCR DNA microarray 四環素 氯四環素 chlortetracycline 45 天",
-    snippet: "披衣菌只能在細胞裡活，在糞便墊料可撐一個月，卻怕紫外線。"
+    subject: "禽病學", semester: "大四上", week: 34, weekTitle: "現場調查",
+    url: "大四上/禽病學/week34_現場調查.html",
+    section: "intro", sectionName: "兩類問題",
+    keywords: "兩類問題 現場問題的兩種類型 Introduction 現場調查的原則 面對兩類型的問題 現場調查 Field investigation 雞場 現場臨床診療 飼養管理 管理 病史 history 死亡率 mortality 發生率 morbidity 致死率 fatality 週死亡率 流行曲線 epidemiology curve 退水 退料 飼料效率 生產曲線 送檢 淘汰雞 下雞 肉雞週齡 卵黃囊感染 AE CAA 母源抗體 IBD IB ND 球蟲 大腸桿菌 suboptimal performance 氨氣 墊料 通風 保溫 採血 翼靜脈 basilic vein 肱內靜脈 頸靜脈 心臟採血 蹠底靜脈 superficial plantar metatarsal vein 隱靜脈 saphenous vein 血清 血漿 抗凝劑 EDTA citrate oxalate 肝素 heparin 溶血 呼吸道 診斷流程 HA HI 雞胚 屍體解剖 necropsy 尾脂腺 preen gland 眼窩下竇 股骨頭 馬立克 背部神經節 鸚鵡病 來蘇兒",
+    snippet: "沒有一套萬用流程；先分清楚眼前的問題是「病因明顯」還是「說不清楚的效能不佳」。"
   },
   {
-    subject: "禽病學", semester: "大四上", week: 33, weekTitle: "禽披衣菌病（鸚鵡熱）",
-    url: "大四上/禽病學/week33_禽披衣菌病.html",
-    section: "host", sectionName: "宿主與基因型",
-    keywords: "宿主與基因型 宿主與基因型 Host & Genotypes 宿主 以鳥類為主要宿主的披衣菌（Table 1） C. psittaci 的基因型與宿主（Table 2） 家禽披衣菌症 禽披衣菌病 Avian chlamydiosis 鸚鵡披衣菌 Chlamydia psittaci Chlamydophila psittaci 鸚鵡病 Psittacosis 飼鳥症 Ornithosis 鸚鵡熱 Parrot fever 人畜共通 zoonosis 絕對細胞內寄生 立克次體 基因型 genotype C. gallinacea C. avium 鴿子 火雞 鴨 不顯性感染 緊迫 運輸 Ornithobacterium rhinotracheale 垂直傳播 結膜炎 胸膜炎 肝腫大 脾腫大 心包炎 心肌炎 雞胚 細胞培養 盲目繼代 PCR DNA microarray 四環素 氯四環素 chlortetracycline 45 天",
-    snippet: "幾乎所有鳥都會感染，鴿子最常見；大部分是看不出來的帶原者。不同基因型各有偏好的鳥類。"
+    subject: "禽病學", semester: "大四上", week: 34, weekTitle: "現場調查",
+    url: "大四上/禽病學/week34_現場調查.html",
+    section: "define", sectionName: "定義問題與病史",
+    keywords: "定義問題與病史 定義問題與建立病史 Define the Problem & History 先定義問題 建立病史 現場調查 Field investigation 雞場 現場臨床診療 飼養管理 管理 病史 history 死亡率 mortality 發生率 morbidity 致死率 fatality 週死亡率 流行曲線 epidemiology curve 退水 退料 飼料效率 生產曲線 送檢 淘汰雞 下雞 肉雞週齡 卵黃囊感染 AE CAA 母源抗體 IBD IB ND 球蟲 大腸桿菌 suboptimal performance 氨氣 墊料 通風 保溫 採血 翼靜脈 basilic vein 肱內靜脈 頸靜脈 心臟採血 蹠底靜脈 superficial plantar metatarsal vein 隱靜脈 saphenous vein 血清 血漿 抗凝劑 EDTA citrate oxalate 肝素 heparin 溶血 呼吸道 診斷流程 HA HI 雞胚 屍體解剖 necropsy 尾脂腺 preen gland 眼窩下竇 股骨頭 馬立克 背部神經節 鸚鵡病 來蘇兒",
+    snippet: "先用數字說清楚「哪裡不正常」，再把病史問完整。"
   },
   {
-    subject: "禽病學", semester: "大四上", week: 33, weekTitle: "禽披衣菌病（鸚鵡熱）",
-    url: "大四上/禽病學/week33_禽披衣菌病.html",
-    section: "trans", sectionName: "傳播與誘因",
-    keywords: "傳播與誘因 傳播與發病誘因 Transmission 傳播 誘發發病的因子 家禽披衣菌症 禽披衣菌病 Avian chlamydiosis 鸚鵡披衣菌 Chlamydia psittaci Chlamydophila psittaci 鸚鵡病 Psittacosis 飼鳥症 Ornithosis 鸚鵡熱 Parrot fever 人畜共通 zoonosis 絕對細胞內寄生 立克次體 基因型 genotype C. gallinacea C. avium 鴿子 火雞 鴨 不顯性感染 緊迫 運輸 Ornithobacterium rhinotracheale 垂直傳播 結膜炎 胸膜炎 肝腫大 脾腫大 心包炎 心肌炎 雞胚 細胞培養 盲目繼代 PCR DNA microarray 四環素 氯四環素 chlortetracycline 45 天",
-    snippet: "看起來健康的鳥一直在排菌；運輸、擁擠這類緊迫讓潛伏感染變成發病。"
+    subject: "禽病學", semester: "大四上", week: 34, weekTitle: "現場調查",
+    url: "大四上/禽病學/week34_現場調查.html",
+    section: "invest", sectionName: "送檢與現場診療",
+    keywords: "送檢與現場診療 送檢、現場診療與環境 Investigation 送檢的原則 現場臨床診療（Field-based techniques） 肉雞各週齡常見的病 調查有發病或死亡的問題 調查效能不佳（suboptimal performance） 環境條件 現場調查 Field investigation 雞場 現場臨床診療 飼養管理 管理 病史 history 死亡率 mortality 發生率 morbidity 致死率 fatality 週死亡率 流行曲線 epidemiology curve 退水 退料 飼料效率 生產曲線 送檢 淘汰雞 下雞 肉雞週齡 卵黃囊感染 AE CAA 母源抗體 IBD IB ND 球蟲 大腸桿菌 suboptimal performance 氨氣 墊料 通風 保溫 採血 翼靜脈 basilic vein 肱內靜脈 頸靜脈 心臟採血 蹠底靜脈 superficial plantar metatarsal vein 隱靜脈 saphenous vein 血清 血漿 抗凝劑 EDTA citrate oxalate 肝素 heparin 溶血 呼吸道 診斷流程 HA HI 雞胚 屍體解剖 necropsy 尾脂腺 preen gland 眼窩下竇 股骨頭 馬立克 背部神經節 鸚鵡病 來蘇兒",
+    snippet: "送對的雞、在現場看雞群與環境；很多問題的答案是管理，不是病原。"
   },
   {
-    subject: "禽病學", semester: "大四上", week: 33, weekTitle: "禽披衣菌病（鸚鵡熱）",
-    url: "大四上/禽病學/week33_禽披衣菌病.html",
-    section: "clinical", sectionName: "症狀與病變",
-    keywords: "症狀與病變 臨床症狀與病變 鳥的臨床症狀 人的症狀 病變 家禽披衣菌症 禽披衣菌病 Avian chlamydiosis 鸚鵡披衣菌 Chlamydia psittaci Chlamydophila psittaci 鸚鵡病 Psittacosis 飼鳥症 Ornithosis 鸚鵡熱 Parrot fever 人畜共通 zoonosis 絕對細胞內寄生 立克次體 基因型 genotype C. gallinacea C. avium 鴿子 火雞 鴨 不顯性感染 緊迫 運輸 Ornithobacterium rhinotracheale 垂直傳播 結膜炎 胸膜炎 肝腫大 脾腫大 心包炎 心肌炎 雞胚 細胞培養 盲目繼代 PCR DNA microarray 四環素 氯四環素 chlortetracycline 45 天",
-    snippet: "症狀沒有特異性；剖檢看結膜、胸膜、肝脾，火雞要看心包。"
+    subject: "禽病學", semester: "大四上", week: 34, weekTitle: "現場調查",
+    url: "大四上/禽病學/week34_現場調查.html",
+    section: "checklist", sectionName: "禽場狀況清單",
+    keywords: "禽場狀況清單 禽場狀況調查清單與死亡率 Farm Checklist 禽場狀況 13 項 三種率：分母不一樣 現場調查 Field investigation 雞場 現場臨床診療 飼養管理 管理 病史 history 死亡率 mortality 發生率 morbidity 致死率 fatality 週死亡率 流行曲線 epidemiology curve 退水 退料 飼料效率 生產曲線 送檢 淘汰雞 下雞 肉雞週齡 卵黃囊感染 AE CAA 母源抗體 IBD IB ND 球蟲 大腸桿菌 suboptimal performance 氨氣 墊料 通風 保溫 採血 翼靜脈 basilic vein 肱內靜脈 頸靜脈 心臟採血 蹠底靜脈 superficial plantar metatarsal vein 隱靜脈 saphenous vein 血清 血漿 抗凝劑 EDTA citrate oxalate 肝素 heparin 溶血 呼吸道 診斷流程 HA HI 雞胚 屍體解剖 necropsy 尾脂腺 preen gland 眼窩下竇 股骨頭 馬立克 背部神經節 鸚鵡病 來蘇兒",
+    snippet: "老師的 13 項清單：照著問，不會漏。"
   },
   {
-    subject: "禽病學", semester: "大四上", week: 33, weekTitle: "禽披衣菌病（鸚鵡熱）",
-    url: "大四上/禽病學/week33_禽披衣菌病.html",
-    section: "dxctrl", sectionName: "診斷與防治",
-    keywords: "診斷與防治 診斷、預防與控制 診斷 預防與控制 家禽披衣菌症 禽披衣菌病 Avian chlamydiosis 鸚鵡披衣菌 Chlamydia psittaci Chlamydophila psittaci 鸚鵡病 Psittacosis 飼鳥症 Ornithosis 鸚鵡熱 Parrot fever 人畜共通 zoonosis 絕對細胞內寄生 立克次體 基因型 genotype C. gallinacea C. avium 鴿子 火雞 鴨 不顯性感染 緊迫 運輸 Ornithobacterium rhinotracheale 垂直傳播 結膜炎 胸膜炎 肝腫大 脾腫大 心包炎 心肌炎 雞胚 細胞培養 盲目繼代 PCR DNA microarray 四環素 氯四環素 chlortetracycline 45 天",
-    snippet: "細胞內寄生，所以一般培養基長不出來，要用活的細胞、雞胚或小鼠；沒有疫苗，靠生物安全與四環素。"
+    subject: "禽病學", semester: "大四上", week: 34, weekTitle: "現場調查",
+    url: "大四上/禽病學/week34_現場調查.html",
+    section: "blood", sectionName: "採血",
+    keywords: "採血 採血方法、血清與血漿 Blood Collection 採血部位 翼靜脈採血步驟 雛雞：頸靜脈與心臟採血 血清與血漿 現場調查 Field investigation 雞場 現場臨床診療 飼養管理 管理 病史 history 死亡率 mortality 發生率 morbidity 致死率 fatality 週死亡率 流行曲線 epidemiology curve 退水 退料 飼料效率 生產曲線 送檢 淘汰雞 下雞 肉雞週齡 卵黃囊感染 AE CAA 母源抗體 IBD IB ND 球蟲 大腸桿菌 suboptimal performance 氨氣 墊料 通風 保溫 採血 翼靜脈 basilic vein 肱內靜脈 頸靜脈 心臟採血 蹠底靜脈 superficial plantar metatarsal vein 隱靜脈 saphenous vein 血清 血漿 抗凝劑 EDTA citrate oxalate 肝素 heparin 溶血 呼吸道 診斷流程 HA HI 雞胚 屍體解剖 necropsy 尾脂腺 preen gland 眼窩下竇 股骨頭 馬立克 背部神經節 鸚鵡病 來蘇兒",
+    snippet: "採血要在生前做；依雞的大小與物種選部位，血液處理錯了，血清就做不出來。"
   },
   {
-    subject: "禽病學", semester: "大四上", week: 33, weekTitle: "禽披衣菌病（鸚鵡熱）",
-    url: "大四上/禽病學/week33_禽披衣菌病.html",
+    subject: "禽病學", semester: "大四上", week: 34, weekTitle: "現場調查",
+    url: "大四上/禽病學/week34_現場調查.html",
+    section: "lab", sectionName: "實驗室流程",
+    keywords: "實驗室流程 實驗室檢驗流程 Laboratory Procedures 流程圖怎麼讀 家禽疾病需要的技術 現場調查 Field investigation 雞場 現場臨床診療 飼養管理 管理 病史 history 死亡率 mortality 發生率 morbidity 致死率 fatality 週死亡率 流行曲線 epidemiology curve 退水 退料 飼料效率 生產曲線 送檢 淘汰雞 下雞 肉雞週齡 卵黃囊感染 AE CAA 母源抗體 IBD IB ND 球蟲 大腸桿菌 suboptimal performance 氨氣 墊料 通風 保溫 採血 翼靜脈 basilic vein 肱內靜脈 頸靜脈 心臟採血 蹠底靜脈 superficial plantar metatarsal vein 隱靜脈 saphenous vein 血清 血漿 抗凝劑 EDTA citrate oxalate 肝素 heparin 溶血 呼吸道 診斷流程 HA HI 雞胚 屍體解剖 necropsy 尾脂腺 preen gland 眼窩下竇 股骨頭 馬立克 背部神經節 鸚鵡病 來蘇兒",
+    snippet: "以呼吸道病為例：一段氣管可以同時做抹片、PCR、病毒分離、細菌培養與病理。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 34, weekTitle: "現場調查",
+    url: "大四上/禽病學/week34_現場調查.html",
+    section: "necropsy", sectionName: "屍體外觀與解剖",
+    keywords: "屍體外觀與解剖 屍體外觀與解剖步驟 Necropsy 屍體外觀要看什麼 解剖的 21 個步驟 現場調查 Field investigation 雞場 現場臨床診療 飼養管理 管理 病史 history 死亡率 mortality 發生率 morbidity 致死率 fatality 週死亡率 流行曲線 epidemiology curve 退水 退料 飼料效率 生產曲線 送檢 淘汰雞 下雞 肉雞週齡 卵黃囊感染 AE CAA 母源抗體 IBD IB ND 球蟲 大腸桿菌 suboptimal performance 氨氣 墊料 通風 保溫 採血 翼靜脈 basilic vein 肱內靜脈 頸靜脈 心臟採血 蹠底靜脈 superficial plantar metatarsal vein 隱靜脈 saphenous vein 血清 血漿 抗凝劑 EDTA citrate oxalate 肝素 heparin 溶血 呼吸道 診斷流程 HA HI 雞胚 屍體解剖 necropsy 尾脂腺 preen gland 眼窩下竇 股骨頭 馬立克 背部神經節 鸚鵡病 來蘇兒",
+    snippet: "每次都用同樣方法、依序一一檢查，才不會漏看。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 34, weekTitle: "現場調查",
+    url: "大四上/禽病學/week34_現場調查.html",
     section: "focus", sectionName: "考試方向（推測）",
-    keywords: "考試方向（推測） 家禽披衣菌症 禽披衣菌病 Avian chlamydiosis 鸚鵡披衣菌 Chlamydia psittaci Chlamydophila psittaci 鸚鵡病 Psittacosis 飼鳥症 Ornithosis 鸚鵡熱 Parrot fever 人畜共通 zoonosis 絕對細胞內寄生 立克次體 基因型 genotype C. gallinacea C. avium 鴿子 火雞 鴨 不顯性感染 緊迫 運輸 Ornithobacterium rhinotracheale 垂直傳播 結膜炎 胸膜炎 肝腫大 脾腫大 心包炎 心肌炎 雞胚 細胞培養 盲目繼代 PCR DNA microarray 四環素 氯四環素 chlortetracycline 45 天",
-    snippet: "注意 以下是依講義強調的內容 推測 的出題方向，不是吳乃慧老師的考古題，考試範圍以老師上課為準。標「國考」的列有考選部歷屆試題為根據。 可能考法 答題重點 病原…"
+    keywords: "考試方向（推測） 現場調查 Field investigation 雞場 現場臨床診療 飼養管理 管理 病史 history 死亡率 mortality 發生率 morbidity 致死率 fatality 週死亡率 流行曲線 epidemiology curve 退水 退料 飼料效率 生產曲線 送檢 淘汰雞 下雞 肉雞週齡 卵黃囊感染 AE CAA 母源抗體 IBD IB ND 球蟲 大腸桿菌 suboptimal performance 氨氣 墊料 通風 保溫 採血 翼靜脈 basilic vein 肱內靜脈 頸靜脈 心臟採血 蹠底靜脈 superficial plantar metatarsal vein 隱靜脈 saphenous vein 血清 血漿 抗凝劑 EDTA citrate oxalate 肝素 heparin 溶血 呼吸道 診斷流程 HA HI 雞胚 屍體解剖 necropsy 尾脂腺 preen gland 眼窩下竇 股骨頭 馬立克 背部神經節 鸚鵡病 來蘇兒",
+    snippet: "注意 以下是依講義強調的內容 推測 的出題方向，不是考古題，考試範圍以老師上課為準。 可能考法 答題重點 現場問題的兩類 病因明顯 vs 不明顯（次臨床、多因子…"
   },
   {
-    subject: "禽病學", semester: "大四上", week: 33, weekTitle: "禽披衣菌病（鸚鵡熱）",
-    url: "大四上/禽病學/week33_禽披衣菌病.html",
+    subject: "禽病學", semester: "大四上", week: 34, weekTitle: "現場調查",
+    url: "大四上/禽病學/week34_現場調查.html",
     section: "quiz", sectionName: "練習題",
-    keywords: "練習題 練習題 Practice Quiz 家禽披衣菌症 禽披衣菌病 Avian chlamydiosis 鸚鵡披衣菌 Chlamydia psittaci Chlamydophila psittaci 鸚鵡病 Psittacosis 飼鳥症 Ornithosis 鸚鵡熱 Parrot fever 人畜共通 zoonosis 絕對細胞內寄生 立克次體 基因型 genotype C. gallinacea C. avium 鴿子 火雞 鴨 不顯性感染 緊迫 運輸 Ornithobacterium rhinotracheale 垂直傳播 結膜炎 胸膜炎 肝腫大 脾腫大 心包炎 心肌炎 雞胚 細胞培養 盲目繼代 PCR DNA microarray 四環素 氯四環素 chlortetracycline 45 天",
+    keywords: "練習題 練習題 Practice Quiz 現場調查 Field investigation 雞場 現場臨床診療 飼養管理 管理 病史 history 死亡率 mortality 發生率 morbidity 致死率 fatality 週死亡率 流行曲線 epidemiology curve 退水 退料 飼料效率 生產曲線 送檢 淘汰雞 下雞 肉雞週齡 卵黃囊感染 AE CAA 母源抗體 IBD IB ND 球蟲 大腸桿菌 suboptimal performance 氨氣 墊料 通風 保溫 採血 翼靜脈 basilic vein 肱內靜脈 頸靜脈 心臟採血 蹠底靜脈 superficial plantar metatarsal vein 隱靜脈 saphenous vein 血清 血漿 抗凝劑 EDTA citrate oxalate 肝素 heparin 溶血 呼吸道 診斷流程 HA HI 雞胚 屍體解剖 necropsy 尾脂腺 preen gland 眼窩下竇 股骨頭 馬立克 背部神經節 鸚鵡病 來蘇兒",
     snippet: "12 題：選擇 7、是非 2、簡答 1、臨床情境 2。答案預設隱藏，點開才看。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 35, weekTitle: "依器官系統診斷家禽疾病",
+    url: "大四上/禽病學/week35_器官系統疾病診斷.html",
+    section: "abstract", sectionName: "大方向與重點摘要",
+    keywords: "大方向與重點摘要 講義用的縮寫 器官系統 病理診斷 鑑別診斷 糞便 盲腸便 尿酸鹽 綠色下痢 膽綠素 biliverdin 濕墊料 wet litter 菌群失調 dysbacteriosis 足墊炎 喙 口炎 嗉囊 腺胃 腺胃炎 TVP CPNV 肌胃 肌胃糜爛 GEU 吐黑症 gizzerosine 組織胺 伏馬毒素 腸套疊 腸扭轉 腸炎 雞小病毒 runting stunting 盲腸 胰臟 肝包膜炎 心包炎 腹膜炎 肝炎 鏈球菌 心內膜炎 呼吸系統 氣囊 parabronchus air capillary choana 二段式呼吸 體溫調節 ORT 鳥鼻氣管桿菌 鐵氟龍 PTFE 氣管病變 IB ND AI ILT 大腸桿菌 腎炎 尿酸鹽沉積 痛風 腎衰竭 貝氏定理 華氏囊 胸腺 萎縮 神經 歪頭 斜頸 細菌性腦炎 卵黃囊感染 維生素E 硫胺素 thiamin 觀星望斗 核黃素 riboflavin 捲趾 AE 跛腳 關節炎 腱鞘炎 里奧病毒 腸球菌脊椎炎 Enterococcus cecorum 游離胸椎 FTV 脛骨軟骨發育不良 脫腱病 錳 ionophore salinomycin tiamulin",
+    snippet: "依器官系統診斷的大方向 這章在講什麼 把前面一個病一個病學的東西 反過來用 ：解剖時看到某個器官的某種病變（例如腺胃出血、肝包膜炎、小雞歪頭），要能列出所有可能…"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 35, weekTitle: "依器官系統診斷家禽疾病",
+    url: "大四上/禽病學/week35_器官系統疾病診斷.html",
+    section: "litter", sectionName: "糞便與濕墊料",
+    keywords: "糞便與濕墊料 糞便與濕墊料 Feces & Wet Litter 正常的雞糞 綠色下痢便 濕墊料的原因 器官系統 病理診斷 鑑別診斷 糞便 盲腸便 尿酸鹽 綠色下痢 膽綠素 biliverdin 濕墊料 wet litter 菌群失調 dysbacteriosis 足墊炎 喙 口炎 嗉囊 腺胃 腺胃炎 TVP CPNV 肌胃 肌胃糜爛 GEU 吐黑症 gizzerosine 組織胺 伏馬毒素 腸套疊 腸扭轉 腸炎 雞小病毒 runting stunting 盲腸 胰臟 肝包膜炎 心包炎 腹膜炎 肝炎 鏈球菌 心內膜炎 呼吸系統 氣囊 parabronchus air capillary choana 二段式呼吸 體溫調節 ORT 鳥鼻氣管桿菌 鐵氟龍 PTFE 氣管病變 IB ND AI ILT 大腸桿菌 腎炎 尿酸鹽沉積 痛風 腎衰竭 貝氏定理 華氏囊 胸腺 萎縮 神經 歪頭 斜頸 細菌性腦炎 卵黃囊感染 維生素E 硫胺素 thiamin 觀星望斗 核黃素 riboflavin 捲趾 AE 跛腳 關節炎 腱鞘炎 里奧病毒 腸球菌脊椎炎 Enterococcus cecorum 游離胸椎 FTV 脛骨軟骨發育不良 脫腱病 錳 ionophore salinomycin tiamulin",
+    snippet: "先會看正常的雞糞，才看得出異常；墊料濕不濕，是很多問題的起點。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 35, weekTitle: "依器官系統診斷家禽疾病",
+    url: "大四上/禽病學/week35_器官系統疾病診斷.html",
+    section: "upperGI", sectionName: "喙、嗉囊、腺胃、肌胃",
+    keywords: "喙、嗉囊、腺胃、肌胃 喙、嗉囊、食道、腺胃與肌胃 喙、口、嗉囊、食道 腺胃（Proventriculus） 肌胃（Gizzard） 兩個討論案例 器官系統 病理診斷 鑑別診斷 糞便 盲腸便 尿酸鹽 綠色下痢 膽綠素 biliverdin 濕墊料 wet litter 菌群失調 dysbacteriosis 足墊炎 喙 口炎 嗉囊 腺胃 腺胃炎 TVP CPNV 肌胃 肌胃糜爛 GEU 吐黑症 gizzerosine 組織胺 伏馬毒素 腸套疊 腸扭轉 腸炎 雞小病毒 runting stunting 盲腸 胰臟 肝包膜炎 心包炎 腹膜炎 肝炎 鏈球菌 心內膜炎 呼吸系統 氣囊 parabronchus air capillary choana 二段式呼吸 體溫調節 ORT 鳥鼻氣管桿菌 鐵氟龍 PTFE 氣管病變 IB ND AI ILT 大腸桿菌 腎炎 尿酸鹽沉積 痛風 腎衰竭 貝氏定理 華氏囊 胸腺 萎縮 神經 歪頭 斜頸 細菌性腦炎 卵黃囊感染 維生素E 硫胺素 thiamin 觀星望斗 核黃素 riboflavin 捲趾 AE 跛腳 關節炎 腱鞘炎 里奧病毒 腸球菌脊椎炎 Enterococcus cecorum 游離胸椎 FTV 脛骨軟骨發育不良 脫腱病 錳 ionophore salinomycin tiamulin",
+    snippet: "上消化道各段的病變，各有一張鑑別清單。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 35, weekTitle: "依器官系統診斷家禽疾病",
+    url: "大四上/禽病學/week35_器官系統疾病診斷.html",
+    section: "intestine", sectionName: "腸、盲腸、胰",
+    keywords: "腸、盲腸、胰 腸、盲腸與胰臟 Intestine, Ceca & Pancreas 腸阻塞 腸：出血、壞死、肉芽腫、腫瘤 腸炎 盲腸 菌群失調（dysbacteriosis）的原因 胰臟 器官系統 病理診斷 鑑別診斷 糞便 盲腸便 尿酸鹽 綠色下痢 膽綠素 biliverdin 濕墊料 wet litter 菌群失調 dysbacteriosis 足墊炎 喙 口炎 嗉囊 腺胃 腺胃炎 TVP CPNV 肌胃 肌胃糜爛 GEU 吐黑症 gizzerosine 組織胺 伏馬毒素 腸套疊 腸扭轉 腸炎 雞小病毒 runting stunting 盲腸 胰臟 肝包膜炎 心包炎 腹膜炎 肝炎 鏈球菌 心內膜炎 呼吸系統 氣囊 parabronchus air capillary choana 二段式呼吸 體溫調節 ORT 鳥鼻氣管桿菌 鐵氟龍 PTFE 氣管病變 IB ND AI ILT 大腸桿菌 腎炎 尿酸鹽沉積 痛風 腎衰竭 貝氏定理 華氏囊 胸腺 萎縮 神經 歪頭 斜頸 細菌性腦炎 卵黃囊感染 維生素E 硫胺素 thiamin 觀星望斗 核黃素 riboflavin 捲趾 AE 跛腳 關節炎 腱鞘炎 里奧病毒 腸球菌脊椎炎 Enterococcus cecorum 游離胸椎 FTV 脛骨軟骨發育不良 脫腱病 錳 ionophore salinomycin tiamulin",
+    snippet: "腸道病變依型態分組：出血、壞死、肉芽腫、腫瘤、腸炎。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 35, weekTitle: "依器官系統診斷家禽疾病",
+    url: "大四上/禽病學/week35_器官系統疾病診斷.html",
+    section: "serosa", sectionName: "肝包膜炎、心包炎、腹膜炎",
+    keywords: "肝包膜炎、心包炎、腹膜炎 肝包膜炎、心包炎、肝炎與腹膜炎 肝包膜炎、心包炎 肝炎（肝腫大、局部壞死） 腹膜炎 器官系統 病理診斷 鑑別診斷 糞便 盲腸便 尿酸鹽 綠色下痢 膽綠素 biliverdin 濕墊料 wet litter 菌群失調 dysbacteriosis 足墊炎 喙 口炎 嗉囊 腺胃 腺胃炎 TVP CPNV 肌胃 肌胃糜爛 GEU 吐黑症 gizzerosine 組織胺 伏馬毒素 腸套疊 腸扭轉 腸炎 雞小病毒 runting stunting 盲腸 胰臟 肝包膜炎 心包炎 腹膜炎 肝炎 鏈球菌 心內膜炎 呼吸系統 氣囊 parabronchus air capillary choana 二段式呼吸 體溫調節 ORT 鳥鼻氣管桿菌 鐵氟龍 PTFE 氣管病變 IB ND AI ILT 大腸桿菌 腎炎 尿酸鹽沉積 痛風 腎衰竭 貝氏定理 華氏囊 胸腺 萎縮 神經 歪頭 斜頸 細菌性腦炎 卵黃囊感染 維生素E 硫胺素 thiamin 觀星望斗 核黃素 riboflavin 捲趾 AE 跛腳 關節炎 腱鞘炎 里奧病毒 腸球菌脊椎炎 Enterococcus cecorum 游離胸椎 FTV 脛骨軟骨發育不良 脫腱病 錳 ionophore salinomycin tiamulin",
+    snippet: "漿膜的纖維素性炎症幾乎都是細菌；肝的壞死灶則細菌、病毒、原蟲都有。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 35, weekTitle: "依器官系統診斷家禽疾病",
+    url: "大四上/禽病學/week35_器官系統疾病診斷.html",
+    section: "respanat", sectionName: "呼吸系統構造",
+    keywords: "呼吸系統構造 呼吸系統的構造與生理 Respiratory Anatomy 構造 氣囊（Air sacs） 二段式呼吸與體溫調節 器官系統 病理診斷 鑑別診斷 糞便 盲腸便 尿酸鹽 綠色下痢 膽綠素 biliverdin 濕墊料 wet litter 菌群失調 dysbacteriosis 足墊炎 喙 口炎 嗉囊 腺胃 腺胃炎 TVP CPNV 肌胃 肌胃糜爛 GEU 吐黑症 gizzerosine 組織胺 伏馬毒素 腸套疊 腸扭轉 腸炎 雞小病毒 runting stunting 盲腸 胰臟 肝包膜炎 心包炎 腹膜炎 肝炎 鏈球菌 心內膜炎 呼吸系統 氣囊 parabronchus air capillary choana 二段式呼吸 體溫調節 ORT 鳥鼻氣管桿菌 鐵氟龍 PTFE 氣管病變 IB ND AI ILT 大腸桿菌 腎炎 尿酸鹽沉積 痛風 腎衰竭 貝氏定理 華氏囊 胸腺 萎縮 神經 歪頭 斜頸 細菌性腦炎 卵黃囊感染 維生素E 硫胺素 thiamin 觀星望斗 核黃素 riboflavin 捲趾 AE 跛腳 關節炎 腱鞘炎 里奧病毒 腸球菌脊椎炎 Enterococcus cecorum 游離胸椎 FTV 脛骨軟骨發育不良 脫腱病 錳 ionophore salinomycin tiamulin",
+    snippet: "鳥的呼吸系統和哺乳類很不一樣，這些差異正是它容易得氣囊病的原因。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 35, weekTitle: "依器官系統診斷家禽疾病",
+    url: "大四上/禽病學/week35_器官系統疾病診斷.html",
+    section: "respdx", sectionName: "呼吸道病因與氣管診斷",
+    keywords: "呼吸道病因與氣管診斷 呼吸道疾病的病因與由氣管病變診斷 呼吸道症狀 病因清單 台灣由氣管病變初步診斷 器官系統 病理診斷 鑑別診斷 糞便 盲腸便 尿酸鹽 綠色下痢 膽綠素 biliverdin 濕墊料 wet litter 菌群失調 dysbacteriosis 足墊炎 喙 口炎 嗉囊 腺胃 腺胃炎 TVP CPNV 肌胃 肌胃糜爛 GEU 吐黑症 gizzerosine 組織胺 伏馬毒素 腸套疊 腸扭轉 腸炎 雞小病毒 runting stunting 盲腸 胰臟 肝包膜炎 心包炎 腹膜炎 肝炎 鏈球菌 心內膜炎 呼吸系統 氣囊 parabronchus air capillary choana 二段式呼吸 體溫調節 ORT 鳥鼻氣管桿菌 鐵氟龍 PTFE 氣管病變 IB ND AI ILT 大腸桿菌 腎炎 尿酸鹽沉積 痛風 腎衰竭 貝氏定理 華氏囊 胸腺 萎縮 神經 歪頭 斜頸 細菌性腦炎 卵黃囊感染 維生素E 硫胺素 thiamin 觀星望斗 核黃素 riboflavin 捲趾 AE 跛腳 關節炎 腱鞘炎 里奧病毒 腸球菌脊椎炎 Enterococcus cecorum 游離胸椎 FTV 脛骨軟骨發育不良 脫腱病 錳 ionophore salinomycin tiamulin",
+    snippet: "呼吸道症狀的病因清單很長；台灣現場最實用的是「看氣管」的五分法。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 35, weekTitle: "依器官系統診斷家禽疾病",
+    url: "大四上/禽病學/week35_器官系統疾病診斷.html",
+    section: "urinary", sectionName: "泌尿",
+    keywords: "泌尿 泌尿系統：腎炎與尿酸鹽沉積 腎炎與尿酸鹽沉積的原因 為什麼鳥排尿酸 急性腎衰竭與內臟痛風的原因 用貝氏定理思考診斷 器官系統 病理診斷 鑑別診斷 糞便 盲腸便 尿酸鹽 綠色下痢 膽綠素 biliverdin 濕墊料 wet litter 菌群失調 dysbacteriosis 足墊炎 喙 口炎 嗉囊 腺胃 腺胃炎 TVP CPNV 肌胃 肌胃糜爛 GEU 吐黑症 gizzerosine 組織胺 伏馬毒素 腸套疊 腸扭轉 腸炎 雞小病毒 runting stunting 盲腸 胰臟 肝包膜炎 心包炎 腹膜炎 肝炎 鏈球菌 心內膜炎 呼吸系統 氣囊 parabronchus air capillary choana 二段式呼吸 體溫調節 ORT 鳥鼻氣管桿菌 鐵氟龍 PTFE 氣管病變 IB ND AI ILT 大腸桿菌 腎炎 尿酸鹽沉積 痛風 腎衰竭 貝氏定理 華氏囊 胸腺 萎縮 神經 歪頭 斜頸 細菌性腦炎 卵黃囊感染 維生素E 硫胺素 thiamin 觀星望斗 核黃素 riboflavin 捲趾 AE 跛腳 關節炎 腱鞘炎 里奧病毒 腸球菌脊椎炎 Enterococcus cecorum 游離胸椎 FTV 脛骨軟骨發育不良 脫腱病 錳 ionophore salinomycin tiamulin",
+    snippet: "鳥排的是尿酸；腎一壞，尿酸就沉積在腎與內臟表面。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 35, weekTitle: "依器官系統診斷家禽疾病",
+    url: "大四上/禽病學/week35_器官系統疾病診斷.html",
+    section: "bursa", sectionName: "華氏囊與胸腺",
+    keywords: "華氏囊與胸腺 華氏囊與胸腺 Bursa of Fabricius & Thymus 華氏囊的發育 華氏囊與胸腺的病變 器官系統 病理診斷 鑑別診斷 糞便 盲腸便 尿酸鹽 綠色下痢 膽綠素 biliverdin 濕墊料 wet litter 菌群失調 dysbacteriosis 足墊炎 喙 口炎 嗉囊 腺胃 腺胃炎 TVP CPNV 肌胃 肌胃糜爛 GEU 吐黑症 gizzerosine 組織胺 伏馬毒素 腸套疊 腸扭轉 腸炎 雞小病毒 runting stunting 盲腸 胰臟 肝包膜炎 心包炎 腹膜炎 肝炎 鏈球菌 心內膜炎 呼吸系統 氣囊 parabronchus air capillary choana 二段式呼吸 體溫調節 ORT 鳥鼻氣管桿菌 鐵氟龍 PTFE 氣管病變 IB ND AI ILT 大腸桿菌 腎炎 尿酸鹽沉積 痛風 腎衰竭 貝氏定理 華氏囊 胸腺 萎縮 神經 歪頭 斜頸 細菌性腦炎 卵黃囊感染 維生素E 硫胺素 thiamin 觀星望斗 核黃素 riboflavin 捲趾 AE 跛腳 關節炎 腱鞘炎 里奧病毒 腸球菌脊椎炎 Enterococcus cecorum 游離胸椎 FTV 脛骨軟骨發育不良 脫腱病 錳 ionophore salinomycin tiamulin",
+    snippet: "華氏囊的大小隨週齡改變；看到萎縮，要先想到正常退化，再想到病。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 35, weekTitle: "依器官系統診斷家禽疾病",
+    url: "大四上/禽病學/week35_器官系統疾病診斷.html",
+    section: "nervous", sectionName: "神經系統",
+    keywords: "神經系統 神經系統疾病：小雞歪頭 Nervous System 病例：小雞 1 週死亡率偏高、很多歪頭 小雞歪頭的鑑別順序 神經症狀的病因清單 兩個典型的維生素缺乏姿勢 器官系統 病理診斷 鑑別診斷 糞便 盲腸便 尿酸鹽 綠色下痢 膽綠素 biliverdin 濕墊料 wet litter 菌群失調 dysbacteriosis 足墊炎 喙 口炎 嗉囊 腺胃 腺胃炎 TVP CPNV 肌胃 肌胃糜爛 GEU 吐黑症 gizzerosine 組織胺 伏馬毒素 腸套疊 腸扭轉 腸炎 雞小病毒 runting stunting 盲腸 胰臟 肝包膜炎 心包炎 腹膜炎 肝炎 鏈球菌 心內膜炎 呼吸系統 氣囊 parabronchus air capillary choana 二段式呼吸 體溫調節 ORT 鳥鼻氣管桿菌 鐵氟龍 PTFE 氣管病變 IB ND AI ILT 大腸桿菌 腎炎 尿酸鹽沉積 痛風 腎衰竭 貝氏定理 華氏囊 胸腺 萎縮 神經 歪頭 斜頸 細菌性腦炎 卵黃囊感染 維生素E 硫胺素 thiamin 觀星望斗 核黃素 riboflavin 捲趾 AE 跛腳 關節炎 腱鞘炎 里奧病毒 腸球菌脊椎炎 Enterococcus cecorum 游離胸椎 FTV 脛骨軟骨發育不良 脫腱病 錳 ionophore salinomycin tiamulin",
+    snippet: "小雞歪頭是最常見的神經問題；第一個要想的是細菌，不是新城病。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 35, weekTitle: "依器官系統診斷家禽疾病",
+    url: "大四上/禽病學/week35_器官系統疾病診斷.html",
+    section: "locomotor", sectionName: "運動障礙與跛腳",
+    keywords: "運動障礙與跛腳 運動障礙與跛腳 Locomotor Disorders 關節炎、滑膜炎、腱鞘炎的病因 跛腳：傳染性 跛腳：非傳染性與營養性 腸球菌脊椎炎（Enterococcus cecorum） 器官系統 病理診斷 鑑別診斷 糞便 盲腸便 尿酸鹽 綠色下痢 膽綠素 biliverdin 濕墊料 wet litter 菌群失調 dysbacteriosis 足墊炎 喙 口炎 嗉囊 腺胃 腺胃炎 TVP CPNV 肌胃 肌胃糜爛 GEU 吐黑症 gizzerosine 組織胺 伏馬毒素 腸套疊 腸扭轉 腸炎 雞小病毒 runting stunting 盲腸 胰臟 肝包膜炎 心包炎 腹膜炎 肝炎 鏈球菌 心內膜炎 呼吸系統 氣囊 parabronchus air capillary choana 二段式呼吸 體溫調節 ORT 鳥鼻氣管桿菌 鐵氟龍 PTFE 氣管病變 IB ND AI ILT 大腸桿菌 腎炎 尿酸鹽沉積 痛風 腎衰竭 貝氏定理 華氏囊 胸腺 萎縮 神經 歪頭 斜頸 細菌性腦炎 卵黃囊感染 維生素E 硫胺素 thiamin 觀星望斗 核黃素 riboflavin 捲趾 AE 跛腳 關節炎 腱鞘炎 里奧病毒 腸球菌脊椎炎 Enterococcus cecorum 游離胸椎 FTV 脛骨軟骨發育不良 脫腱病 錳 ionophore salinomycin tiamulin",
+    snippet: "跛腳是多因子的：感染、營養、環境、遺傳、中毒都要想。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 35, weekTitle: "依器官系統診斷家禽疾病",
+    url: "大四上/禽病學/week35_器官系統疾病診斷.html",
+    section: "focus", sectionName: "考試方向（推測）",
+    keywords: "考試方向（推測） 器官系統 病理診斷 鑑別診斷 糞便 盲腸便 尿酸鹽 綠色下痢 膽綠素 biliverdin 濕墊料 wet litter 菌群失調 dysbacteriosis 足墊炎 喙 口炎 嗉囊 腺胃 腺胃炎 TVP CPNV 肌胃 肌胃糜爛 GEU 吐黑症 gizzerosine 組織胺 伏馬毒素 腸套疊 腸扭轉 腸炎 雞小病毒 runting stunting 盲腸 胰臟 肝包膜炎 心包炎 腹膜炎 肝炎 鏈球菌 心內膜炎 呼吸系統 氣囊 parabronchus air capillary choana 二段式呼吸 體溫調節 ORT 鳥鼻氣管桿菌 鐵氟龍 PTFE 氣管病變 IB ND AI ILT 大腸桿菌 腎炎 尿酸鹽沉積 痛風 腎衰竭 貝氏定理 華氏囊 胸腺 萎縮 神經 歪頭 斜頸 細菌性腦炎 卵黃囊感染 維生素E 硫胺素 thiamin 觀星望斗 核黃素 riboflavin 捲趾 AE 跛腳 關節炎 腱鞘炎 里奧病毒 腸球菌脊椎炎 Enterococcus cecorum 游離胸椎 FTV 脛骨軟骨發育不良 脫腱病 錳 ionophore salinomycin tiamulin",
+    snippet: "注意 以下是依講義強調的內容 推測 的出題方向，不是考古題，考試範圍以老師上課為準。 可能考法 答題重點 正常雞糞 腸便褐色帶白色尿酸鹽帽、一天 12–16 次…"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 35, weekTitle: "依器官系統診斷家禽疾病",
+    url: "大四上/禽病學/week35_器官系統疾病診斷.html",
+    section: "quiz", sectionName: "練習題",
+    keywords: "練習題 練習題 Practice Quiz 器官系統 病理診斷 鑑別診斷 糞便 盲腸便 尿酸鹽 綠色下痢 膽綠素 biliverdin 濕墊料 wet litter 菌群失調 dysbacteriosis 足墊炎 喙 口炎 嗉囊 腺胃 腺胃炎 TVP CPNV 肌胃 肌胃糜爛 GEU 吐黑症 gizzerosine 組織胺 伏馬毒素 腸套疊 腸扭轉 腸炎 雞小病毒 runting stunting 盲腸 胰臟 肝包膜炎 心包炎 腹膜炎 肝炎 鏈球菌 心內膜炎 呼吸系統 氣囊 parabronchus air capillary choana 二段式呼吸 體溫調節 ORT 鳥鼻氣管桿菌 鐵氟龍 PTFE 氣管病變 IB ND AI ILT 大腸桿菌 腎炎 尿酸鹽沉積 痛風 腎衰竭 貝氏定理 華氏囊 胸腺 萎縮 神經 歪頭 斜頸 細菌性腦炎 卵黃囊感染 維生素E 硫胺素 thiamin 觀星望斗 核黃素 riboflavin 捲趾 AE 跛腳 關節炎 腱鞘炎 里奧病毒 腸球菌脊椎炎 Enterococcus cecorum 游離胸椎 FTV 脛骨軟骨發育不良 脫腱病 錳 ionophore salinomycin tiamulin",
+    snippet: "14 題：選擇 9、是非 2、簡答 1、臨床情境 2。答案預設隱藏，點開才看。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 36, weekTitle: "禽病病例討論（一）",
+    url: "大四上/禽病學/week36_病例討論一.html",
+    section: "abstract", sectionName: "大方向與病例清單",
+    keywords: "大方向與病例清單 病例清單 病例討論 case 肉毒中毒 botulism 小鼠試驗 成雞球蟲 Eimeria necatrix 搬雞 通風 里奧病毒 腱鞘炎 ELISA 腸球菌脊椎炎 Enterococcus cecorum 疫苗失敗 Mycoplasma synoviae 蛋殼頂端變薄 EAA 種蛋浸浴 MS-H 周圍神經病變 peripheral neuropathy 馬立克 A 型 B 型 背根神經節 Guillain-Barré IBD 禽流感疫苗 免疫抑制 IB 畸形蛋 輸卵管 QX 假蛋雞 HPAI 野鳥 天鵝 胰壞死 雞場常見的病變探討 AE 半劑量 CAV 雞貧血 種雞抗體 腫頭 壞死性肝炎 產氣莢膜梭菌 無抗 蛋雞死亡原因 後院雞 ORT 出血性肝病症候群 菌苗 包涵體肝炎 FAdV 8b Georgia 08 false layer 里奧病毒關節炎 Campylobacter hepaticus spotty liver Avibacterium endocarditidis 肉垂腫脹 cage layer fatigue 籠飼蛋雞疲勞症 股骨頭壞死 礦物質中毒 鉀 木質化胸肌 wooden breast 腸套疊 限飼 腺胃套疊 猝死症候群 外寄生蟲 白冠病 Leucocytozoon caulleryi 配子體 Haemoproteus",
+    snippet: "這份病例討論的大方向 這章在講什麼 王金和老師的 實際送檢病例 （編號如 #4231）與國際期刊、研討會（AAAP 2020）的病例。每個病例都在練習同一件事：…"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 36, weekTitle: "禽病病例討論（一）",
+    url: "大四上/禽病學/week36_病例討論一.html",
+    section: "gut", sectionName: "肉毒與成雞球蟲",
+    keywords: "肉毒與成雞球蟲 肉毒中毒與成雞球蟲 病例：肉毒中毒（#2050、2055、#2776） 病例：成雞也會感染球蟲病死亡（#4231、#4272） 病例討論 case 肉毒中毒 botulism 小鼠試驗 成雞球蟲 Eimeria necatrix 搬雞 通風 里奧病毒 腱鞘炎 ELISA 腸球菌脊椎炎 Enterococcus cecorum 疫苗失敗 Mycoplasma synoviae 蛋殼頂端變薄 EAA 種蛋浸浴 MS-H 周圍神經病變 peripheral neuropathy 馬立克 A 型 B 型 背根神經節 Guillain-Barré IBD 禽流感疫苗 免疫抑制 IB 畸形蛋 輸卵管 QX 假蛋雞 HPAI 野鳥 天鵝 胰壞死 雞場常見的病變探討 AE 半劑量 CAV 雞貧血 種雞抗體 腫頭 壞死性肝炎 產氣莢膜梭菌 無抗 蛋雞死亡原因 後院雞 ORT 出血性肝病症候群 菌苗 包涵體肝炎 FAdV 8b Georgia 08 false layer 里奧病毒關節炎 Campylobacter hepaticus spotty liver Avibacterium endocarditidis 肉垂腫脹 cage layer fatigue 籠飼蛋雞疲勞症 股骨頭壞死 礦物質中毒 鉀 木質化胸肌 wooden breast 腸套疊 限飼 腺胃套疊 猝死症候群 外寄生蟲 白冠病 Leucocytozoon caulleryi 配子體 Haemoproteus",
+    snippet: "兩個「年齡、環境」很關鍵的病例：肉毒看環境，成雞球蟲看種類與通風。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 36, weekTitle: "禽病病例討論（一）",
+    url: "大四上/禽病學/week36_病例討論一.html",
+    section: "limb", sectionName: "跛腳與蛋殼",
+    keywords: "跛腳與蛋殼 里奧病毒、腸球菌脊椎炎與 MS 蛋殼異常 病例：里奧病毒感染白肉雞 病例：腸球菌脊椎炎（enterococcal spondylitis） 病例：MS 感染母雞產的蛋，蛋殼頂端變薄 病例討論 case 肉毒中毒 botulism 小鼠試驗 成雞球蟲 Eimeria necatrix 搬雞 通風 里奧病毒 腱鞘炎 ELISA 腸球菌脊椎炎 Enterococcus cecorum 疫苗失敗 Mycoplasma synoviae 蛋殼頂端變薄 EAA 種蛋浸浴 MS-H 周圍神經病變 peripheral neuropathy 馬立克 A 型 B 型 背根神經節 Guillain-Barré IBD 禽流感疫苗 免疫抑制 IB 畸形蛋 輸卵管 QX 假蛋雞 HPAI 野鳥 天鵝 胰壞死 雞場常見的病變探討 AE 半劑量 CAV 雞貧血 種雞抗體 腫頭 壞死性肝炎 產氣莢膜梭菌 無抗 蛋雞死亡原因 後院雞 ORT 出血性肝病症候群 菌苗 包涵體肝炎 FAdV 8b Georgia 08 false layer 里奧病毒關節炎 Campylobacter hepaticus spotty liver Avibacterium endocarditidis 肉垂腫脹 cage layer fatigue 籠飼蛋雞疲勞症 股骨頭壞死 礦物質中毒 鉀 木質化胸肌 wooden breast 腸套疊 限飼 腺胃套疊 猝死症候群 外寄生蟲 白冠病 Leucocytozoon caulleryi 配子體 Haemoproteus",
+    snippet: "跛腳的三種新面孔，加上 MS 的蛋殼問題。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 36, weekTitle: "禽病病例討論（一）",
+    url: "大四上/禽病學/week36_病例討論一.html",
+    section: "neuro", sectionName: "神經病變與免疫抑制",
+    keywords: "神經病變與免疫抑制 周圍神經病變與 IBD 免疫抑制 病例：蛋中雞的周圍神經病變（peripheral neuropathy, PN） 傳染性華氏囊病使禽流感疫苗無效 病例討論 case 肉毒中毒 botulism 小鼠試驗 成雞球蟲 Eimeria necatrix 搬雞 通風 里奧病毒 腱鞘炎 ELISA 腸球菌脊椎炎 Enterococcus cecorum 疫苗失敗 Mycoplasma synoviae 蛋殼頂端變薄 EAA 種蛋浸浴 MS-H 周圍神經病變 peripheral neuropathy 馬立克 A 型 B 型 背根神經節 Guillain-Barré IBD 禽流感疫苗 免疫抑制 IB 畸形蛋 輸卵管 QX 假蛋雞 HPAI 野鳥 天鵝 胰壞死 雞場常見的病變探討 AE 半劑量 CAV 雞貧血 種雞抗體 腫頭 壞死性肝炎 產氣莢膜梭菌 無抗 蛋雞死亡原因 後院雞 ORT 出血性肝病症候群 菌苗 包涵體肝炎 FAdV 8b Georgia 08 false layer 里奧病毒關節炎 Campylobacter hepaticus spotty liver Avibacterium endocarditidis 肉垂腫脹 cage layer fatigue 籠飼蛋雞疲勞症 股骨頭壞死 礦物質中毒 鉀 木質化胸肌 wooden breast 腸套疊 限飼 腺胃套疊 猝死症候群 外寄生蟲 白冠病 Leucocytozoon caulleryi 配子體 Haemoproteus",
+    snippet: "腿麻痺不一定是馬立克病；免疫抑制會讓好疫苗也沒用。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 36, weekTitle: "禽病病例討論（一）",
+    url: "大四上/禽病學/week36_病例討論一.html",
+    section: "repro", sectionName: "IB 生殖道與野鳥 HPAI",
+    keywords: "IB 生殖道與野鳥 HPAI IB 生殖道傷害、野鳥 HPAI 與病變對照表 病例：感染 IB 後的畸形蛋 病例：野鳥的 HPAI 雞場常見的病變探討（防檢署家禽場衛生管理手冊 39） 病例討論 case 肉毒中毒 botulism 小鼠試驗 成雞球蟲 Eimeria necatrix 搬雞 通風 里奧病毒 腱鞘炎 ELISA 腸球菌脊椎炎 Enterococcus cecorum 疫苗失敗 Mycoplasma synoviae 蛋殼頂端變薄 EAA 種蛋浸浴 MS-H 周圍神經病變 peripheral neuropathy 馬立克 A 型 B 型 背根神經節 Guillain-Barré IBD 禽流感疫苗 免疫抑制 IB 畸形蛋 輸卵管 QX 假蛋雞 HPAI 野鳥 天鵝 胰壞死 雞場常見的病變探討 AE 半劑量 CAV 雞貧血 種雞抗體 腫頭 壞死性肝炎 產氣莢膜梭菌 無抗 蛋雞死亡原因 後院雞 ORT 出血性肝病症候群 菌苗 包涵體肝炎 FAdV 8b Georgia 08 false layer 里奧病毒關節炎 Campylobacter hepaticus spotty liver Avibacterium endocarditidis 肉垂腫脹 cage layer fatigue 籠飼蛋雞疲勞症 股骨頭壞死 礦物質中毒 鉀 木質化胸肌 wooden breast 腸套疊 限飼 腺胃套疊 猝死症候群 外寄生蟲 白冠病 Leucocytozoon caulleryi 配子體 Haemoproteus",
+    snippet: "IB 不只是呼吸道病；禽流感在野鳥的病變；一張整理好的雞場病變對照表。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 36, weekTitle: "禽病病例討論（一）",
+    url: "大四上/禽病學/week36_病例討論一.html",
+    section: "serology", sectionName: "種雞抗體判讀",
+    keywords: "種雞抗體判讀 AE、CAV 種雞抗體與白肉雞腫頭 種雞免疫半劑量 AE 疫苗，可以嗎？ 免疫後雞貧血病毒（CAV）抗體力價不高，怎麼辦？ 病例：白肉雞腫頭的病因 病例討論 case 肉毒中毒 botulism 小鼠試驗 成雞球蟲 Eimeria necatrix 搬雞 通風 里奧病毒 腱鞘炎 ELISA 腸球菌脊椎炎 Enterococcus cecorum 疫苗失敗 Mycoplasma synoviae 蛋殼頂端變薄 EAA 種蛋浸浴 MS-H 周圍神經病變 peripheral neuropathy 馬立克 A 型 B 型 背根神經節 Guillain-Barré IBD 禽流感疫苗 免疫抑制 IB 畸形蛋 輸卵管 QX 假蛋雞 HPAI 野鳥 天鵝 胰壞死 雞場常見的病變探討 AE 半劑量 CAV 雞貧血 種雞抗體 腫頭 壞死性肝炎 產氣莢膜梭菌 無抗 蛋雞死亡原因 後院雞 ORT 出血性肝病症候群 菌苗 包涵體肝炎 FAdV 8b Georgia 08 false layer 里奧病毒關節炎 Campylobacter hepaticus spotty liver Avibacterium endocarditidis 肉垂腫脹 cage layer fatigue 籠飼蛋雞疲勞症 股骨頭壞死 礦物質中毒 鉀 木質化胸肌 wooden breast 腸套疊 限飼 腺胃套疊 猝死症候群 外寄生蟲 白冠病 Leucocytozoon caulleryi 配子體 Haemoproteus",
+    snippet: "種雞的抗體夠不夠，決定下游小雞有沒有母源抗體保護。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 36, weekTitle: "禽病病例討論（一）",
+    url: "大四上/禽病學/week36_病例討論一.html",
+    section: "intl", sectionName: "美國病例",
+    keywords: "美國病例 美國的病例：無抗飼養、蛋雞死因與出血性肝病 美國喬治亞雛雞的壞死性肝炎（產氣莢膜梭菌） 美國蛋雞一般死亡的原因 後院養雞的呼吸道疾病 蛋雞的出血性肝病症候群（Hemorrhagic Hepatopathy Syndrome） 病例討論 case 肉毒中毒 botulism 小鼠試驗 成雞球蟲 Eimeria necatrix 搬雞 通風 里奧病毒 腱鞘炎 ELISA 腸球菌脊椎炎 Enterococcus cecorum 疫苗失敗 Mycoplasma synoviae 蛋殼頂端變薄 EAA 種蛋浸浴 MS-H 周圍神經病變 peripheral neuropathy 馬立克 A 型 B 型 背根神經節 Guillain-Barré IBD 禽流感疫苗 免疫抑制 IB 畸形蛋 輸卵管 QX 假蛋雞 HPAI 野鳥 天鵝 胰壞死 雞場常見的病變探討 AE 半劑量 CAV 雞貧血 種雞抗體 腫頭 壞死性肝炎 產氣莢膜梭菌 無抗 蛋雞死亡原因 後院雞 ORT 出血性肝病症候群 菌苗 包涵體肝炎 FAdV 8b Georgia 08 false layer 里奧病毒關節炎 Campylobacter hepaticus spotty liver Avibacterium endocarditidis 肉垂腫脹 cage layer fatigue 籠飼蛋雞疲勞症 股骨頭壞死 礦物質中毒 鉀 木質化胸肌 wooden breast 腸套疊 限飼 腺胃套疊 猝死症候群 外寄生蟲 白冠病 Leucocytozoon caulleryi 配子體 Haemoproteus",
+    snippet: "國外的趨勢：減用抗菌劑後梭菌病增加；蛋雞的日常死因；菌苗引起的新病。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 36, weekTitle: "禽病病例討論（一）",
+    url: "大四上/禽病學/week36_病例討論一.html",
+    section: "aaap", sectionName: "AAAP 2020 病例",
+    keywords: "AAAP 2020 病例 2020 年 AAAP 研討會的 11 個病例 病例討論 case 肉毒中毒 botulism 小鼠試驗 成雞球蟲 Eimeria necatrix 搬雞 通風 里奧病毒 腱鞘炎 ELISA 腸球菌脊椎炎 Enterococcus cecorum 疫苗失敗 Mycoplasma synoviae 蛋殼頂端變薄 EAA 種蛋浸浴 MS-H 周圍神經病變 peripheral neuropathy 馬立克 A 型 B 型 背根神經節 Guillain-Barré IBD 禽流感疫苗 免疫抑制 IB 畸形蛋 輸卵管 QX 假蛋雞 HPAI 野鳥 天鵝 胰壞死 雞場常見的病變探討 AE 半劑量 CAV 雞貧血 種雞抗體 腫頭 壞死性肝炎 產氣莢膜梭菌 無抗 蛋雞死亡原因 後院雞 ORT 出血性肝病症候群 菌苗 包涵體肝炎 FAdV 8b Georgia 08 false layer 里奧病毒關節炎 Campylobacter hepaticus spotty liver Avibacterium endocarditidis 肉垂腫脹 cage layer fatigue 籠飼蛋雞疲勞症 股骨頭壞死 礦物質中毒 鉀 木質化胸肌 wooden breast 腸套疊 限飼 腺胃套疊 猝死症候群 外寄生蟲 白冠病 Leucocytozoon caulleryi 配子體 Haemoproteus",
+    snippet: "老師半夜參加美國禽病學會（AAAP）線上討論的病例；每一個都對應一個前面學過的病。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 36, weekTitle: "禽病病例討論（一）",
+    url: "大四上/禽病學/week36_病例討論一.html",
+    section: "other", sectionName: "木質化胸肌、腸套疊、白冠病",
+    keywords: "木質化胸肌、腸套疊、白冠病 木質化胸肌、腸套疊、猝死症候群與白冠病 木質化胸肌（Wooden breast） 腸套疊的原因 病例：漢德克蛋雞的白冠病（#Pv107-2，2018） 病例討論 case 肉毒中毒 botulism 小鼠試驗 成雞球蟲 Eimeria necatrix 搬雞 通風 里奧病毒 腱鞘炎 ELISA 腸球菌脊椎炎 Enterococcus cecorum 疫苗失敗 Mycoplasma synoviae 蛋殼頂端變薄 EAA 種蛋浸浴 MS-H 周圍神經病變 peripheral neuropathy 馬立克 A 型 B 型 背根神經節 Guillain-Barré IBD 禽流感疫苗 免疫抑制 IB 畸形蛋 輸卵管 QX 假蛋雞 HPAI 野鳥 天鵝 胰壞死 雞場常見的病變探討 AE 半劑量 CAV 雞貧血 種雞抗體 腫頭 壞死性肝炎 產氣莢膜梭菌 無抗 蛋雞死亡原因 後院雞 ORT 出血性肝病症候群 菌苗 包涵體肝炎 FAdV 8b Georgia 08 false layer 里奧病毒關節炎 Campylobacter hepaticus spotty liver Avibacterium endocarditidis 肉垂腫脹 cage layer fatigue 籠飼蛋雞疲勞症 股骨頭壞死 礦物質中毒 鉀 木質化胸肌 wooden breast 腸套疊 限飼 腺胃套疊 猝死症候群 外寄生蟲 白冠病 Leucocytozoon caulleryi 配子體 Haemoproteus",
+    snippet: "生長太快帶來的新病、限飼與腸套疊，最後是一個完整的白冠病病例。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 36, weekTitle: "禽病病例討論（一）",
+    url: "大四上/禽病學/week36_病例討論一.html",
+    section: "focus", sectionName: "考試方向（推測）",
+    keywords: "考試方向（推測） 病例討論 case 肉毒中毒 botulism 小鼠試驗 成雞球蟲 Eimeria necatrix 搬雞 通風 里奧病毒 腱鞘炎 ELISA 腸球菌脊椎炎 Enterococcus cecorum 疫苗失敗 Mycoplasma synoviae 蛋殼頂端變薄 EAA 種蛋浸浴 MS-H 周圍神經病變 peripheral neuropathy 馬立克 A 型 B 型 背根神經節 Guillain-Barré IBD 禽流感疫苗 免疫抑制 IB 畸形蛋 輸卵管 QX 假蛋雞 HPAI 野鳥 天鵝 胰壞死 雞場常見的病變探討 AE 半劑量 CAV 雞貧血 種雞抗體 腫頭 壞死性肝炎 產氣莢膜梭菌 無抗 蛋雞死亡原因 後院雞 ORT 出血性肝病症候群 菌苗 包涵體肝炎 FAdV 8b Georgia 08 false layer 里奧病毒關節炎 Campylobacter hepaticus spotty liver Avibacterium endocarditidis 肉垂腫脹 cage layer fatigue 籠飼蛋雞疲勞症 股骨頭壞死 礦物質中毒 鉀 木質化胸肌 wooden breast 腸套疊 限飼 腺胃套疊 猝死症候群 外寄生蟲 白冠病 Leucocytozoon caulleryi 配子體 Haemoproteus",
+    snippet: "注意 以下是依講義強調的內容 推測 的出題方向，不是考古題，考試範圍以老師上課為準。病例討論多半會以情境題出現。 可能考法 答題重點 大雞也會得哪種球蟲 E. …"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 36, weekTitle: "禽病病例討論（一）",
+    url: "大四上/禽病學/week36_病例討論一.html",
+    section: "quiz", sectionName: "練習題",
+    keywords: "練習題 練習題 Practice Quiz 病例討論 case 肉毒中毒 botulism 小鼠試驗 成雞球蟲 Eimeria necatrix 搬雞 通風 里奧病毒 腱鞘炎 ELISA 腸球菌脊椎炎 Enterococcus cecorum 疫苗失敗 Mycoplasma synoviae 蛋殼頂端變薄 EAA 種蛋浸浴 MS-H 周圍神經病變 peripheral neuropathy 馬立克 A 型 B 型 背根神經節 Guillain-Barré IBD 禽流感疫苗 免疫抑制 IB 畸形蛋 輸卵管 QX 假蛋雞 HPAI 野鳥 天鵝 胰壞死 雞場常見的病變探討 AE 半劑量 CAV 雞貧血 種雞抗體 腫頭 壞死性肝炎 產氣莢膜梭菌 無抗 蛋雞死亡原因 後院雞 ORT 出血性肝病症候群 菌苗 包涵體肝炎 FAdV 8b Georgia 08 false layer 里奧病毒關節炎 Campylobacter hepaticus spotty liver Avibacterium endocarditidis 肉垂腫脹 cage layer fatigue 籠飼蛋雞疲勞症 股骨頭壞死 礦物質中毒 鉀 木質化胸肌 wooden breast 腸套疊 限飼 腺胃套疊 猝死症候群 外寄生蟲 白冠病 Leucocytozoon caulleryi 配子體 Haemoproteus",
+    snippet: "12 題：選擇 7、是非 2、簡答 1、臨床情境 2。答案預設隱藏，點開才看。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 37, weekTitle: "禽病病例討論（二）",
+    url: "大四上/禽病學/week37_病例討論二.html",
+    section: "abstract", sectionName: "大方向與病例清單",
+    keywords: "大方向與病例清單 病例討論 What is your diagnosis 暫時性麻痺 transient paralysis 馬立克病 淋巴球性白血病 lymphoid leukosis 華氏囊結節 骨髓球性白血病 myeloid leukosis myelocytomatosis ALV-J J 亞群 胸骨 肋骨 1245 宜蘭 白肉雞 血比容 myelocyte AE 家禽腦脊髓炎 流行性震顫 epidemic tremor 歪頭 禽痘 新城病 A970 腺胃乳突 移行部 盲腸扁桃 3971 種雞 產蛋下降 孵化率 B1 clone 30 加州新城病 IBD 力價 氣管病變 RT-PCR 多引子 multiplex PCR H5 H6 TW-I TW-II 誤診 球菌 鏈球菌 腸球菌 溶血 IB 抗體 3788 Blastn 蛋白水樣 EDS 家禽霍亂 肉垂腫脹 胰壞死 柬埔寨 增強免疫力 咳嗽聲 ILT 越南 抗生素 黑羽土雞 大腸桿菌腦膜炎 敗血症 環狀帶出血 兩極染色 潰瘍性腸炎 紅蟎 北方雞蟎 浮游法 卵囊 白冠 Leucocytozoon caulleryi andrewsi sabrazesi 隱孢子蟲 維生素E 硫胺素 核黃素 腹水症 右心室 限飼 鈉 salinomycin tiamulin 翻毛雞",
+    snippet: "這份病例討論的大方向 這章在講什麼 王金和老師的送檢病例照片與切片，大多以「 What is your diagnosis? 」的形式出現：先看圖、自己下診斷，…"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 37, weekTitle: "禽病病例討論（二）",
+    url: "大四上/禽病學/week37_病例討論二.html",
+    section: "tumor", sectionName: "腫瘤",
+    keywords: "腫瘤 腫瘤：馬立克病、白血病與骨髓球性白血病 Case 698：What is your diagnosis? 暫時性麻痺（Transient paralysis, TP） 馬立克病 vs 淋巴球性白血病（LL） 家禽白血病 J 亞群：骨髓球性白血病 Case 1245：宜蘭白肉雞（1992） 病例討論 What is your diagnosis 暫時性麻痺 transient paralysis 馬立克病 淋巴球性白血病 lymphoid leukosis 華氏囊結節 骨髓球性白血病 myeloid leukosis myelocytomatosis ALV-J J 亞群 胸骨 肋骨 1245 宜蘭 白肉雞 血比容 myelocyte AE 家禽腦脊髓炎 流行性震顫 epidemic tremor 歪頭 禽痘 新城病 A970 腺胃乳突 移行部 盲腸扁桃 3971 種雞 產蛋下降 孵化率 B1 clone 30 加州新城病 IBD 力價 氣管病變 RT-PCR 多引子 multiplex PCR H5 H6 TW-I TW-II 誤診 球菌 鏈球菌 腸球菌 溶血 IB 抗體 3788 Blastn 蛋白水樣 EDS 家禽霍亂 肉垂腫脹 胰壞死 柬埔寨 增強免疫力 咳嗽聲 ILT 越南 抗生素 黑羽土雞 大腸桿菌腦膜炎 敗血症 環狀帶出血 兩極染色 潰瘍性腸炎 紅蟎 北方雞蟎 浮游法 卵囊 白冠 Leucocytozoon caulleryi andrewsi sabrazesi 隱孢子蟲 維生素E 硫胺素 核黃素 腹水症 右心室 限飼 鈉 salinomycin tiamulin 翻毛雞",
+    snippet: "雞的三大病毒性腫瘤：怎麼從神經、華氏囊、骨頭的位置分出來。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 37, weekTitle: "禽病病例討論（二）",
+    url: "大四上/禽病學/week37_病例討論二.html",
+    section: "neuro", sectionName: "AE、歪頭與維生素",
+    keywords: "AE、歪頭與維生素 AE、小雞歪頭與維生素缺乏 Case 1512：麻痺、震顫 → 家禽腦脊髓炎（AE，流行性震顫） 小雞歪頭（Torticollis）的鑑別 維生素缺乏 病例討論 What is your diagnosis 暫時性麻痺 transient paralysis 馬立克病 淋巴球性白血病 lymphoid leukosis 華氏囊結節 骨髓球性白血病 myeloid leukosis myelocytomatosis ALV-J J 亞群 胸骨 肋骨 1245 宜蘭 白肉雞 血比容 myelocyte AE 家禽腦脊髓炎 流行性震顫 epidemic tremor 歪頭 禽痘 新城病 A970 腺胃乳突 移行部 盲腸扁桃 3971 種雞 產蛋下降 孵化率 B1 clone 30 加州新城病 IBD 力價 氣管病變 RT-PCR 多引子 multiplex PCR H5 H6 TW-I TW-II 誤診 球菌 鏈球菌 腸球菌 溶血 IB 抗體 3788 Blastn 蛋白水樣 EDS 家禽霍亂 肉垂腫脹 胰壞死 柬埔寨 增強免疫力 咳嗽聲 ILT 越南 抗生素 黑羽土雞 大腸桿菌腦膜炎 敗血症 環狀帶出血 兩極染色 潰瘍性腸炎 紅蟎 北方雞蟎 浮游法 卵囊 白冠 Leucocytozoon caulleryi andrewsi sabrazesi 隱孢子蟲 維生素E 硫胺素 核黃素 腹水症 右心室 限飼 鈉 salinomycin tiamulin 翻毛雞",
+    snippet: "雛雞的神經症狀：先排除細菌，再想 AE、維生素。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 37, weekTitle: "禽病病例討論（二）",
+    url: "大四上/禽病學/week37_病例討論二.html",
+    section: "nd", sectionName: "新城病與禽痘",
+    keywords: "新城病與禽痘 禽痘與新城病病例 病例 A970：3 月齡、未免疫的來航蛋雞 病例 #3971：36 週齡肉種雞的新城病 下游肉雞：免疫後仍發生 5 週齡肉雞 IBD 力價：樓下低、樓上高，代表什麼？ 病例討論 What is your diagnosis 暫時性麻痺 transient paralysis 馬立克病 淋巴球性白血病 lymphoid leukosis 華氏囊結節 骨髓球性白血病 myeloid leukosis myelocytomatosis ALV-J J 亞群 胸骨 肋骨 1245 宜蘭 白肉雞 血比容 myelocyte AE 家禽腦脊髓炎 流行性震顫 epidemic tremor 歪頭 禽痘 新城病 A970 腺胃乳突 移行部 盲腸扁桃 3971 種雞 產蛋下降 孵化率 B1 clone 30 加州新城病 IBD 力價 氣管病變 RT-PCR 多引子 multiplex PCR H5 H6 TW-I TW-II 誤診 球菌 鏈球菌 腸球菌 溶血 IB 抗體 3788 Blastn 蛋白水樣 EDS 家禽霍亂 肉垂腫脹 胰壞死 柬埔寨 增強免疫力 咳嗽聲 ILT 越南 抗生素 黑羽土雞 大腸桿菌腦膜炎 敗血症 環狀帶出血 兩極染色 潰瘍性腸炎 紅蟎 北方雞蟎 浮游法 卵囊 白冠 Leucocytozoon caulleryi andrewsi sabrazesi 隱孢子蟲 維生素E 硫胺素 核黃素 腹水症 右心室 限飼 鈉 salinomycin tiamulin 翻毛雞",
+    snippet: "新城病的典型病變、種雞發病時的陷阱、免疫後仍發生的肉雞場。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 37, weekTitle: "禽病病例討論（二）",
+    url: "大四上/禽病學/week37_病例討論二.html",
+    section: "resp", sectionName: "呼吸道診斷",
+    keywords: "呼吸道診斷 由氣管病變與 RT-PCR 診斷呼吸道疾病 由氣管病變初步推測 由氣管病變＋其他病變診斷 RT-PCR 診斷流程 最新病例：5 週齡 IB＋球菌 IB 抗體比平常高 Case 3788：傳染性支氣管炎 病例討論 What is your diagnosis 暫時性麻痺 transient paralysis 馬立克病 淋巴球性白血病 lymphoid leukosis 華氏囊結節 骨髓球性白血病 myeloid leukosis myelocytomatosis ALV-J J 亞群 胸骨 肋骨 1245 宜蘭 白肉雞 血比容 myelocyte AE 家禽腦脊髓炎 流行性震顫 epidemic tremor 歪頭 禽痘 新城病 A970 腺胃乳突 移行部 盲腸扁桃 3971 種雞 產蛋下降 孵化率 B1 clone 30 加州新城病 IBD 力價 氣管病變 RT-PCR 多引子 multiplex PCR H5 H6 TW-I TW-II 誤診 球菌 鏈球菌 腸球菌 溶血 IB 抗體 3788 Blastn 蛋白水樣 EDS 家禽霍亂 肉垂腫脹 胰壞死 柬埔寨 增強免疫力 咳嗽聲 ILT 越南 抗生素 黑羽土雞 大腸桿菌腦膜炎 敗血症 環狀帶出血 兩極染色 潰瘍性腸炎 紅蟎 北方雞蟎 浮游法 卵囊 白冠 Leucocytozoon caulleryi andrewsi sabrazesi 隱孢子蟲 維生素E 硫胺素 核黃素 腹水症 右心室 限飼 鈉 salinomycin tiamulin 翻毛雞",
+    snippet: "先看氣管，再看其他器官；最後用分子診斷確認並分型。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 37, weekTitle: "禽病病例討論（二）",
+    url: "大四上/禽病學/week37_病例討論二.html",
+    section: "fcai", sectionName: "家禽霍亂、禽流感、ILT",
+    keywords: "家禽霍亂、禽流感、ILT 家禽霍亂、禽流感與 ILT 病例 What is your diagnosis? 家禽霍亂：肉垂腫脹 禽流感病例 農民聽咳嗽聲就知道是什麼病？（+5254） ILT（4143） 越南的肉雞病例（4315） Case 3993：黑羽土種雞 病例討論 What is your diagnosis 暫時性麻痺 transient paralysis 馬立克病 淋巴球性白血病 lymphoid leukosis 華氏囊結節 骨髓球性白血病 myeloid leukosis myelocytomatosis ALV-J J 亞群 胸骨 肋骨 1245 宜蘭 白肉雞 血比容 myelocyte AE 家禽腦脊髓炎 流行性震顫 epidemic tremor 歪頭 禽痘 新城病 A970 腺胃乳突 移行部 盲腸扁桃 3971 種雞 產蛋下降 孵化率 B1 clone 30 加州新城病 IBD 力價 氣管病變 RT-PCR 多引子 multiplex PCR H5 H6 TW-I TW-II 誤診 球菌 鏈球菌 腸球菌 溶血 IB 抗體 3788 Blastn 蛋白水樣 EDS 家禽霍亂 肉垂腫脹 胰壞死 柬埔寨 增強免疫力 咳嗽聲 ILT 越南 抗生素 黑羽土雞 大腸桿菌腦膜炎 敗血症 環狀帶出血 兩極染色 潰瘍性腸炎 紅蟎 北方雞蟎 浮游法 卵囊 白冠 Leucocytozoon caulleryi andrewsi sabrazesi 隱孢子蟲 維生素E 硫胺素 核黃素 腹水症 右心室 限飼 鈉 salinomycin tiamulin 翻毛雞",
+    snippet: "看圖下診斷，再加上流行病學判斷：一棟一棟傳，還是同時發生？"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 37, weekTitle: "禽病病例討論（二）",
+    url: "大四上/禽病學/week37_病例討論二.html",
+    section: "bact", sectionName: "敗血症與細菌病",
+    keywords: "敗血症與細菌病 敗血症、家禽霍亂與潰瘍性腸炎 敗血症與內毒素血症 家禽霍亂 病例討論 What is your diagnosis 暫時性麻痺 transient paralysis 馬立克病 淋巴球性白血病 lymphoid leukosis 華氏囊結節 骨髓球性白血病 myeloid leukosis myelocytomatosis ALV-J J 亞群 胸骨 肋骨 1245 宜蘭 白肉雞 血比容 myelocyte AE 家禽腦脊髓炎 流行性震顫 epidemic tremor 歪頭 禽痘 新城病 A970 腺胃乳突 移行部 盲腸扁桃 3971 種雞 產蛋下降 孵化率 B1 clone 30 加州新城病 IBD 力價 氣管病變 RT-PCR 多引子 multiplex PCR H5 H6 TW-I TW-II 誤診 球菌 鏈球菌 腸球菌 溶血 IB 抗體 3788 Blastn 蛋白水樣 EDS 家禽霍亂 肉垂腫脹 胰壞死 柬埔寨 增強免疫力 咳嗽聲 ILT 越南 抗生素 黑羽土雞 大腸桿菌腦膜炎 敗血症 環狀帶出血 兩極染色 潰瘍性腸炎 紅蟎 北方雞蟎 浮游法 卵囊 白冠 Leucocytozoon caulleryi andrewsi sabrazesi 隱孢子蟲 維生素E 硫胺素 核黃素 腹水症 右心室 限飼 鈉 salinomycin tiamulin 翻毛雞",
+    snippet: "敗血症的心臟出血、家禽霍亂在雞與鴨的病變、潰瘍性腸炎。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 37, weekTitle: "禽病病例討論（二）",
+    url: "大四上/禽病學/week37_病例討論二.html",
+    section: "parasite", sectionName: "寄生蟲",
+    keywords: "寄生蟲 外寄生蟲、球蟲檢查與白冠病 外寄生蟲 檢查球蟲 農民 LINE 傳來的照片 白冠（#343） 病例討論 What is your diagnosis 暫時性麻痺 transient paralysis 馬立克病 淋巴球性白血病 lymphoid leukosis 華氏囊結節 骨髓球性白血病 myeloid leukosis myelocytomatosis ALV-J J 亞群 胸骨 肋骨 1245 宜蘭 白肉雞 血比容 myelocyte AE 家禽腦脊髓炎 流行性震顫 epidemic tremor 歪頭 禽痘 新城病 A970 腺胃乳突 移行部 盲腸扁桃 3971 種雞 產蛋下降 孵化率 B1 clone 30 加州新城病 IBD 力價 氣管病變 RT-PCR 多引子 multiplex PCR H5 H6 TW-I TW-II 誤診 球菌 鏈球菌 腸球菌 溶血 IB 抗體 3788 Blastn 蛋白水樣 EDS 家禽霍亂 肉垂腫脹 胰壞死 柬埔寨 增強免疫力 咳嗽聲 ILT 越南 抗生素 黑羽土雞 大腸桿菌腦膜炎 敗血症 環狀帶出血 兩極染色 潰瘍性腸炎 紅蟎 北方雞蟎 浮游法 卵囊 白冠 Leucocytozoon caulleryi andrewsi sabrazesi 隱孢子蟲 維生素E 硫胺素 核黃素 腹水症 右心室 限飼 鈉 salinomycin tiamulin 翻毛雞",
+    snippet: "蟎、球蟲與住血原蟲：怎麼看、怎麼檢查。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 37, weekTitle: "禽病病例討論（二）",
+    url: "大四上/禽病學/week37_病例討論二.html",
+    section: "nutri", sectionName: "腹水症與中毒",
+    keywords: "腹水症與中毒 腹水症、ionophore 中毒與翻毛雞 腹水症的病變 腹水症的控制 Salinomycin 與 tiamulin 混用中毒（#2060） 病例討論 What is your diagnosis 暫時性麻痺 transient paralysis 馬立克病 淋巴球性白血病 lymphoid leukosis 華氏囊結節 骨髓球性白血病 myeloid leukosis myelocytomatosis ALV-J J 亞群 胸骨 肋骨 1245 宜蘭 白肉雞 血比容 myelocyte AE 家禽腦脊髓炎 流行性震顫 epidemic tremor 歪頭 禽痘 新城病 A970 腺胃乳突 移行部 盲腸扁桃 3971 種雞 產蛋下降 孵化率 B1 clone 30 加州新城病 IBD 力價 氣管病變 RT-PCR 多引子 multiplex PCR H5 H6 TW-I TW-II 誤診 球菌 鏈球菌 腸球菌 溶血 IB 抗體 3788 Blastn 蛋白水樣 EDS 家禽霍亂 肉垂腫脹 胰壞死 柬埔寨 增強免疫力 咳嗽聲 ILT 越南 抗生素 黑羽土雞 大腸桿菌腦膜炎 敗血症 環狀帶出血 兩極染色 潰瘍性腸炎 紅蟎 北方雞蟎 浮游法 卵囊 白冠 Leucocytozoon caulleryi andrewsi sabrazesi 隱孢子蟲 維生素E 硫胺素 核黃素 腹水症 右心室 限飼 鈉 salinomycin tiamulin 翻毛雞",
+    snippet: "生長快的肉雞的腹水症，以及兩種藥混用的中毒。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 37, weekTitle: "禽病病例討論（二）",
+    url: "大四上/禽病學/week37_病例討論二.html",
+    section: "focus", sectionName: "考試方向（推測）",
+    keywords: "考試方向（推測） 病例討論 What is your diagnosis 暫時性麻痺 transient paralysis 馬立克病 淋巴球性白血病 lymphoid leukosis 華氏囊結節 骨髓球性白血病 myeloid leukosis myelocytomatosis ALV-J J 亞群 胸骨 肋骨 1245 宜蘭 白肉雞 血比容 myelocyte AE 家禽腦脊髓炎 流行性震顫 epidemic tremor 歪頭 禽痘 新城病 A970 腺胃乳突 移行部 盲腸扁桃 3971 種雞 產蛋下降 孵化率 B1 clone 30 加州新城病 IBD 力價 氣管病變 RT-PCR 多引子 multiplex PCR H5 H6 TW-I TW-II 誤診 球菌 鏈球菌 腸球菌 溶血 IB 抗體 3788 Blastn 蛋白水樣 EDS 家禽霍亂 肉垂腫脹 胰壞死 柬埔寨 增強免疫力 咳嗽聲 ILT 越南 抗生素 黑羽土雞 大腸桿菌腦膜炎 敗血症 環狀帶出血 兩極染色 潰瘍性腸炎 紅蟎 北方雞蟎 浮游法 卵囊 白冠 Leucocytozoon caulleryi andrewsi sabrazesi 隱孢子蟲 維生素E 硫胺素 核黃素 腹水症 右心室 限飼 鈉 salinomycin tiamulin 翻毛雞",
+    snippet: "注意 以下是依講義強調的內容 推測 的出題方向，不是考古題，考試範圍以老師上課為準。看圖題很可能直接用講義照片。 可能考法 答題重點 暫時性麻痺 MDV、8–1…"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 37, weekTitle: "禽病病例討論（二）",
+    url: "大四上/禽病學/week37_病例討論二.html",
+    section: "quiz", sectionName: "練習題",
+    keywords: "練習題 練習題 Practice Quiz 病例討論 What is your diagnosis 暫時性麻痺 transient paralysis 馬立克病 淋巴球性白血病 lymphoid leukosis 華氏囊結節 骨髓球性白血病 myeloid leukosis myelocytomatosis ALV-J J 亞群 胸骨 肋骨 1245 宜蘭 白肉雞 血比容 myelocyte AE 家禽腦脊髓炎 流行性震顫 epidemic tremor 歪頭 禽痘 新城病 A970 腺胃乳突 移行部 盲腸扁桃 3971 種雞 產蛋下降 孵化率 B1 clone 30 加州新城病 IBD 力價 氣管病變 RT-PCR 多引子 multiplex PCR H5 H6 TW-I TW-II 誤診 球菌 鏈球菌 腸球菌 溶血 IB 抗體 3788 Blastn 蛋白水樣 EDS 家禽霍亂 肉垂腫脹 胰壞死 柬埔寨 增強免疫力 咳嗽聲 ILT 越南 抗生素 黑羽土雞 大腸桿菌腦膜炎 敗血症 環狀帶出血 兩極染色 潰瘍性腸炎 紅蟎 北方雞蟎 浮游法 卵囊 白冠 Leucocytozoon caulleryi andrewsi sabrazesi 隱孢子蟲 維生素E 硫胺素 核黃素 腹水症 右心室 限飼 鈉 salinomycin tiamulin 翻毛雞",
+    snippet: "13 題：選擇 8、是非 2、簡答 1、臨床情境 2。答案預設隱藏，點開才看。"
   },
   {
     subject: "獸醫臨床及影像診斷學", semester: "大四上", week: 2, weekTitle: "超音波診斷入門",
@@ -12552,6 +12629,37 @@ const SEARCH_INDEX = [
     snippet: "先自己寫，再點開核對。"
   },
   {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末國考複習", "url": "大四上/反芻動物疾病學/期末國考.html", "section": "overview", "sectionName": "期末國考複習", "keywords": ["反芻 期末 國考", "普通疾病學", "病理學", "實驗診斷學", "藥理學", "鼓脹", "創傷性網胃腹膜炎", "乳酸酸中毒", "皺胃移位 LDA", "乳熱", "酮症", "青草痙攣", "胎衣滯留", "卵巢囊腫", "freemartin", "難產", "流產", "腸毒血症", "妊娠毒血症", "條件練習"], "snippet": "反芻動物疾病學第 9–13 講的歷屆國考題 464 題，跨六科，依講義順序分章，逐選項詳解與條件練習。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "B06 共筆補充", "url": "大四上/反芻動物疾病學/B06共筆補充.html", "section": "abstract", "sectionName": "這頁是什麼", "keywords": ["B06 共筆", "109 學年", "許凱程", "余品奐", "共筆對照"], "snippet": "109 學年反芻共筆 6 份與期末講義逐條對照，講義沒寫的 91 條已插回 week09–13。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "B06 共筆補充", "url": "大四上/反芻動物疾病學/B06共筆補充.html", "section": "exam", "sectionName": "109 學年考試資訊", "keywords": ["考試方式", "blood gas 矯正", "要會輸液", "呼吸道採樣"], "snippet": "余老師：給血氣與離子要會矯正、選輸液；呼吸道要會採樣分類；許老師 Big 4 與代謝病清單。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "B06 共筆補充", "url": "大四上/反芻動物疾病學/B06共筆補充.html", "section": "w09", "sectionName": "腸胃道（week09）", "keywords": ["瘤胃液移植 4–6 L", "補鈣前心跳 60–90", "TMR 挑料", "套管針", "磁鐵 12–14 月齡", "15 L 淘汰", "torsion volvulus"], "snippet": "1027 共筆補充：瘤胃液移植、補鈣前聽心跳、小牛鼓脹、磁鐵預防、潰瘍好發牛、torsion vs volvulus。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "B06 共筆補充", "url": "大四上/反芻動物疾病學/B06共筆補充.html", "section": "w10", "sectionName": "運動器（week10）", "keywords": ["倒牛原因 38% 25%", "飛節", "針灸", "吊帶"], "snippet": "1208 共筆：倒牛代謝性 38%、外傷 25%；胖牛劈腿飛節受傷；早期針灸有效。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "B06 共筆補充", "url": "大四上/反芻動物疾病學/B06共筆補充.html", "section": "w11", "sectionName": "代謝疾病（week11）", "keywords": ["空窗期 6 週", "搶奶", "CBC 一小時", "lactate", "休閒農場", "尿石症", "鎂兩成", "PPN 時機", "潛血 離心"], "snippet": "1020 共筆：被動免疫失敗原因與問診、敗血症 CBC、下痢治療順序、羊酸中毒鑑別、PPN 時機、尿檢判讀。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "B06 共筆補充", "url": "大四上/反芻動物疾病學/B06共筆補充.html", "section": "w12", "sectionName": "乳牛疾病（week12）", "keywords": ["榨乳流程", "chromogenic agar", "懷孕 220 天乾乳", "後肢先起", "自願等待期", "隔半天配種", "DMI 20–21", "血酮 1.4"], "snippet": "1006、1208 共筆：乳房炎管理、外側蹄原因、配種時機、DMI、乳熱補鈣、血酮監測。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "B06 共筆補充", "url": "大四上/反芻動物疾病學/B06共筆補充.html", "section": "w13", "sectionName": "生殖道（week13）", "keywords": ["子宮內膜炎", "惡露", "子宮蓄膿 PGF2α"], "snippet": "1208 共筆：產後 3 週仍惡臭紅褐色膿＝子宮內膜炎；蓄膿給 PGF2α。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "B06 共筆補充", "url": "大四上/反芻動物疾病學/B06共筆補充.html", "section": "resp", "sectionName": "小反芻獸呼吸道（余品奐）", "keywords": ["小反芻獸呼吸道", "inspiratory dyspnea", "guarded swab", "transtracheal wash", "Mycoplasma 鼻拭子 21%", "CAE 呼吸道", "tick pyaemia", "laryngeal chondritis", "Jaagsiekte", "nasal bot", "余 7 余 8 余 9"], "snippet": "今年無講義、2025 余 7–9 出處：理學檢查分吸氣呼氣、咽喉異音、採樣、黴漿菌、CAE、肺膿瘍、喉軟骨炎。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "B06 共筆補充", "url": "大四上/反芻動物疾病學/B06共筆補充.html", "section": "brd", "sectionName": "牛呼吸道疾病 BRD（許凱程）", "keywords": ["BRD complex", "賊風", "florfenicol flunixin", "發燒最早"], "snippet": "1208 共筆：BRD 環境因素、病原、發炎造成肺損傷、治療與預防。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "B06 共筆補充", "url": "大四上/反芻動物疾病學/B06共筆補充.html", "section": "diff", "sectionName": "共筆與講義不同的地方", "keywords": ["BE 正負號", "初乳 48 小時", "胎衣 12 小時", "乳熱 IM", "S. bovis 口誤", "紅血球有核", "套管針禁忌"], "snippet": "共筆和講義的差異：BE 正負號共筆寫反、初乳時限、乳熱時間與途徑、胎衣時間、套管針等，一律照講義。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末讀書地圖", "url": "大四上/反芻動物疾病學/期末讀書地圖.html", "section": "abstract", "sectionName": "大方向：這 5 份在講什麼", "keywords": ["反芻 讀書地圖", "期末範圍", "余品奐 何者錯誤", "許凱程 原句挖空", "酸鹼", "轉換期", "分娩"], "snippet": "期末 5 份講義的形狀：余品奐考理解與血氣計算、許凱程考英文原句；酸鹼與分娩兩條主線。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末讀書地圖", "url": "大四上/反芻動物疾病學/期末讀書地圖.html", "section": "map", "sectionName": "讀書地圖", "keywords": ["互動地圖", "study map", "41 張卡片", "故事線", "自我測驗模式", "鑑別對照", "皺胃排空受阻", "低氯低鉀代謝性鹼中毒"], "snippet": "互動白板：9 群組 41 張卡片、55 條因果／鑑別／共同特徵連線、7 條故事線（轉換期、酸中毒、鹼中毒、起不來的牛…）。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末讀書地圖", "url": "大四上/反芻動物疾病學/期末讀書地圖.html", "section": "order", "sectionName": "讀書順序", "keywords": ["讀書順序", "先酸鹼", "血氣", "前胃", "轉換期", "運動器", "生殖道"], "snippet": "七個區塊：酸鹼與輸液 → 余品奐的疾病 → 前胃 → 皺胃與腸 → 轉換期乳牛 → 起不來的牛 → 雌性生殖道。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末讀書地圖", "url": "大四上/反芻動物疾病學/期末讀書地圖.html", "section": "method", "sectionName": "每一份怎麼讀", "keywords": ["讀書方法", "先回想再讀", "英文原句", "何者錯誤 陷阱"], "snippet": "五步讀法；許凱程遮英文關鍵字練、余品奐每個選項問為什麼錯。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末讀書地圖", "url": "大四上/反芻動物疾病學/期末讀書地圖.html", "section": "final", "sectionName": "考前怎麼收尾", "keywords": ["考前", "期末考古", "期末模擬考", "期末國考", "自我測驗"], "snippet": "考前用考古、模擬考、各週考試方向、國考與地圖自我測驗收尾。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末考古", "url": "大四上/反芻動物疾病學/期末考古.html", "section": "abstract", "sectionName": "怎麼用這頁", "keywords": ["反芻 期末考古", "2025", "余品奐", "許凱程", "出題規律"], "snippet": "2025 反芻期末考：余品奐單選 9 題＋血氣題組 6 題、許凱程英文填空 6 題；非官方擬答與逐選項詳解。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末考古", "url": "大四上/反芻動物疾病學/期末考古.html", "section": "yumcq", "sectionName": "余品奐・選擇 1–9", "keywords": ["尿 pH", "反常性酸尿 paradoxical aciduria", "色素尿", "血紅素尿", "肌紅素尿", "PPN 併發症", "MgO", "被動免疫", "初乳", "敗血症", "BD 10", "guarded swab", "Mycoplasma", "CAE", "tick pyemia", "laryngeal chondritis"], "snippet": "余品奐 2025 期末「何者錯誤」九題：尿檢、腸外營養、投藥途徑、被動免疫、小羊敗血症、呼吸道（余 7 依 B06 共筆改推定 A）。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末考古", "url": "大四上/反芻動物疾病學/期末考古.html", "section": "yucase", "sectionName": "余品奐・血氣題組 10–15", "keywords": ["血氣判讀", "代謝性鹼中毒", "代償", "0.9% NaCl", "Ringer", "LR", "輸液量", "維持量", "小公羊 疝痛"], "snippet": "1 歲 4 kg 小公羊疝痛：pH 7.63、HCO3 37.7、BE +16；鹼血、代謝性、無代償、選 0.9% NaCl、一日 400 mL、呼吸變慢。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末考古", "url": "大四上/反芻動物疾病學/期末考古.html", "section": "xufill", "sectionName": "許凱程・填空 1–6", "keywords": ["freemartin", "wolffian", "AMH", "compartment syndrome", "hip luxation", "cranio-dorsal", "caudo-ventral", "obturator", "sciatic", "peroneal", "metabolic disorders", "Big 4", "三大傳染病"], "snippet": "許凱程 2025 期末英文填空：講義原句挖空，freemartin day 45、prolonged／ischemia、脫臼方向、三種神經麻痺看圖。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末考古", "url": "大四上/反芻動物疾病學/期末考古.html", "section": "xuold", "sectionName": "許凱程・歷屆題（今年在期末）", "keywords": ["NEFA", "瘤胃過酸", "鼓脹 frothy free-gas", "乳房炎 contagious environmental", "瘤胃 pH 6.0-6.4"], "snippet": "以前出在期中、今年改到期末範圍的許凱程考古：答案要點與講義原句頁碼。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末考古", "url": "大四上/反芻動物疾病學/期末考古.html", "section": "extend", "sectionName": "延伸重點", "keywords": ["血氣判讀四步驟", "依酸鹼選輸液", "何者錯誤 陷阱", "投影片原句"], "snippet": "血氣判讀、輸液選擇、余品奐選擇題陷阱、許凱程必背原句。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末考古", "url": "大四上/反芻動物疾病學/期末考古.html", "section": "analysis", "sectionName": "考點分析", "keywords": ["出題偏好", "準備重點"], "snippet": "每題對到哪份講義，依考古推測今年準備重點。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末模擬考", "url": "大四上/反芻動物疾病學/期末模擬考.html", "section": "abstract", "sectionName": "怎麼用這頁", "keywords": ["反芻 期末模擬考", "模擬題"], "snippet": "依 2025 期末考古出題方式自擬 83 題，五份期末講義重點各出一遍。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末模擬考", "url": "大四上/反芻動物疾病學/期末模擬考.html", "section": "ymcq", "sectionName": "余品奐式單選", "keywords": ["被動免疫", "敗血症", "下痢分級", "碳酸氫鹽計算", "腸毒血症", "低血鈣", "低血鎂", "腸外營養", "尿檢", "尿酮", "紅色尿"], "snippet": "week11 每一節的「何者錯誤」單選 18 題，逐選項理由。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末模擬考", "url": "大四上/反芻動物疾病學/期末模擬考.html", "section": "ycase", "sectionName": "血氣與輸液題組", "keywords": ["羔羊下痢 代謝性酸中毒", "迷走神經性消化不良", "代謝性鹼中毒", "反常性酸尿", "產前低血鈣", "妊娠毒血症"], "snippet": "三個題組：羔羊酸中毒計算、乳牛鹼中毒選輸液、產前母羊倒臥。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末模擬考", "url": "大四上/反芻動物疾病學/期末模擬考.html", "section": "xgi", "sectionName": "挖空：非傳染性腸胃道", "keywords": ["乳酸酸中毒", "SARA", "鼓脹", "TRP", "迷走神經", "皺胃潰瘍", "小腸阻塞", "盲腸擴張"], "snippet": "〈Noninfectious GI〉講義原句英文挖空 14 題。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末模擬考", "url": "大四上/反芻動物疾病學/期末模擬考.html", "section": "xlo", "sectionName": "挖空：運動器疾病", "keywords": ["downer cow", "CK AST", "神經根", "obturator", "peroneal", "radial", "femoral", "骨折"], "snippet": "〈Locomotor disorders〉講義原句英文挖空 7 題。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末模擬考", "url": "大四上/反芻動物疾病學/期末模擬考.html", "section": "xda", "sectionName": "挖空：乳牛疾病", "keywords": ["乳房炎", "跛行", "BCS", "乳熱", "青草痙攣", "酮症", "脂肪肝", "瘤胃 pH", "LDA", "胎衣滯留", "VFA"], "snippet": "〈Diseases of Dairy Cattle〉講義原句英文挖空 13 題。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末模擬考", "url": "大四上/反芻動物疾病學/期末模擬考.html", "section": "xre", "sectionName": "挖空：雌性生殖道", "keywords": ["freemartin", "濾泡囊腫", "黃體囊腫", "難產", "子宮脫", "陰道脫", "流產", "木乃伊胎"], "snippet": "〈Reproductive Diseases of Cattle〉講義原句英文挖空 7 題。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末模擬考", "url": "大四上/反芻動物疾病學/期末模擬考.html", "section": "saq", "sectionName": "簡答與比較", "keywords": ["NEFA 圖", "frothy vs free-gas", "盲腸擴張 內科 手術", "濾泡 vs 黃體囊腫", "低血鈣 併發症", "倒牛"], "snippet": "簡答 6 題：NEFA 圖挖空、兩種鼓脹、盲腸擴張、兩種囊腫、低血鈣連鎖、倒牛。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末模擬考", "url": "大四上/反芻動物疾病學/期末模擬考.html", "section": "map", "sectionName": "題號與講義對照", "keywords": ["題號 對照"], "snippet": "每題對應的講義與主題。"},
   {
     subject: "獸醫臨床及影像診斷學", semester: "大四上", week: 5, weekTitle: "神經影像課前預習",
     url: "大四上/獸醫臨床及影像診斷學/week05_神經影像課前預習.html",
@@ -15042,6 +15150,496 @@ const SEARCH_INDEX = [
     section: "cross", sectionName: "同一件事在各科怎麼出現",
     keywords: "瘤胃酸中毒 生理 內科 普通疾病學 病理 藥理 實驗診斷 傳染病學 腸毒血症 D-乳酸 反芻動物疾病學 國考 跨科",
     snippet: "瘤胃酸中毒在各科的出現面向與可能考法（推測）。"
+  },
+  {
+    subject: "跨科專題", semester: "國考", week: null, weekTitle: "大腸桿菌致病型",
+    url: "國考/專題/大腸桿菌致病型.html",
+    section: "two", sectionName: "兩套分法",
+    keywords: "大腸桿菌 血清型 致病型 pathotype serotype O K H F 抗原 O157:H7 ETEC EPEC AEEC STEC EDEC 國考 跨科",
+    snippet: "血清型（O、K、H、F）看表面抗原；致病型看怎麼致病。"
+  },
+  {
+    subject: "跨科專題", semester: "國考", week: null, weekTitle: "大腸桿菌致病型",
+    url: "國考/專題/大腸桿菌致病型.html",
+    section: "types", sectionName: "致病型總表",
+    keywords: "ETEC EPEC AEEC STEC EDEC EIEC EAEC EAggEC ExPEC APEC UPEC 腸毒素 LT STa Stx2e A/E 病灶 線毛 F4 F5 F6 F18 F41 K88 K99 987P",
+    snippet: "各致病型的致病方式、腸道黏膜變化與代表疾病。"
+  },
+  {
+    subject: "跨科專題", semester: "國考", week: null, weekTitle: "大腸桿菌致病型",
+    url: "國考/專題/大腸桿菌致病型.html",
+    section: "severity", sectionName: "腸道侵略程度",
+    keywords: "腸道 侵入 破壞絨毛 微絨毛 分泌性下痢 hypersecretion 水腫病 血痢 輪狀病毒 絨毛萎縮 嚴重度",
+    snippet: "ETEC 不傷黏膜、EPEC 抹除微絨毛、STEC 毒素入血、ExPEC 在腸外；不是嚴重度排名。"
+  },
+  {
+    subject: "跨科專題", semester: "國考", week: null, weekTitle: "大腸桿菌致病型",
+    url: "國考/專題/大腸桿菌致病型.html",
+    section: "pig", sectionName: "豬：依日齡",
+    keywords: "新生仔豬下痢 離乳後下痢 水腫病 尿道感染 乳房炎 F18 Stx2e type 1 P 線毛 仔牛 ETEC 家禽 APEC",
+    snippet: "豬依日齡想哪一型；仔牛、家禽、人各怎麼出現。"
+  },
+  {
+    subject: "跨科專題", semester: "國考", week: null, weekTitle: "大腸桿菌致病型",
+    url: "國考/專題/大腸桿菌致病型.html",
+    section: "exam", sectionName: "國考題",
+    keywords: "國考 大腸桿菌 豬水腫病 新生仔豬下痢 LT cholera toxin hypersecretion attaching effacing 14 題",
+    snippet: "歷屆國考 14 題逐選項詳解。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: null, weekTitle: "期末專題",
+    url: "大四上/禽病學/期末專題.html",
+    section: "ecoli_sal", sectionName: "多處發炎：大腸桿菌 vs 沙門氏菌",
+    keywords: "F14 看圖題 纖維素性心包炎 肝包膜炎 氣囊炎 多發性漿膜炎 呼吸道源敗血症 氣囊病 纖毛 灰塵 12-16 天 骨髓 RA 幼鴨 大腸桿菌 沙門氏菌 雛白痢 Pullorum 心臟 關節 多處發炎 纖維素性心包炎 白色結節 肉芽腫 MacConkey 粉紅 無色 CCRD 氣囊炎 肝包膜炎",
+    snippet: "心包肝包膜纖維素膜＝大腸桿菌；多器官白色結節＋2–3 週齡白色下痢＝雛白痢。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 15, weekTitle: "家禽生產",
+    url: "大四上/禽病學/week15_家禽生產.html",
+    section: "abstract", sectionName: "大方向與重點摘要",
+    keywords: "大方向與重點摘要 家禽生產 Poultry Production 白肉雞 broiler 原種雞 GP 種雞 PS parent stock GGP pedigree 遺傳率 heritability 有色肉雞 土雞 仿土雞 蛋雞 Hy-Line 海蘭 性連遺傳 速羽 遲羽 主翼羽 覆主翼羽 孵化 強迫換羽 molting 動福蛋 溯源編碼 鴨 鵝 菜鴨 土番鴨 FCR 飼料轉換率",
+    snippet: "家禽生產的大方向 這章在講什麼 王金和老師從產業面介紹家禽（p.2）：家禽種類、世界家禽產業、 台灣白肉雞產業（GP → PS → broiler） 、有色肉雞…"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 15, weekTitle: "家禽生產",
+    url: "大四上/禽病學/week15_家禽生產.html",
+    section: "kinds", sectionName: "家禽種類與產業概況",
+    keywords: "家禽種類與產業概況 家禽的種類與世界、台灣產業 家禽的種類 Poultry vs Avian 世界家禽產業 台灣肉雞產業 家禽生產 Poultry Production 白肉雞 broiler 原種雞 GP 種雞 PS parent stock GGP pedigree 遺傳率 heritability 有色肉雞 土雞 仿土雞 蛋雞 Hy-Line 海蘭 性連遺傳 速羽 遲羽 主翼羽 覆主翼羽 孵化 強迫換羽 molting 動福蛋 溯源編碼 鴨 鵝 菜鴨 土番鴨 FCR 飼料轉換率",
+    snippet: "先分清楚「家禽」和「鳥」：一個是群體醫療，一個是個體醫療。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 15, weekTitle: "家禽生產",
+    url: "大四上/禽病學/week15_家禽生產.html",
+    section: "broiler", sectionName: "白肉雞育種與遺傳率",
+    keywords: "白肉雞育種與遺傳率 白肉雞的育種金字塔與遺傳選拔 白肉雞的特徵 育種層級 A、B、C、D 四個品系 遺傳率 Heritability 家禽生產 Poultry Production 白肉雞 broiler 原種雞 GP 種雞 PS parent stock GGP pedigree 遺傳率 heritability 有色肉雞 土雞 仿土雞 蛋雞 Hy-Line 海蘭 性連遺傳 速羽 遲羽 主翼羽 覆主翼羽 孵化 強迫換羽 molting 動福蛋 溯源編碼 鴨 鵝 菜鴨 土番鴨 FCR 飼料轉換率",
+    snippet: "白肉雞是國外育種公司育出的「洋雞」：台灣只從 GP 這一層開始養，四個品系雜交出商用肉雞。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 15, weekTitle: "家禽生產",
+    url: "大四上/禽病學/week15_家禽生產.html",
+    section: "breederfarm", sectionName: "種雞場與肉雞場",
+    keywords: "種雞場與肉雞場 種雞場的分飼與白肉雞場 公母混養分飼 白肉雞場 家禽生產 Poultry Production 白肉雞 broiler 原種雞 GP 種雞 PS parent stock GGP pedigree 遺傳率 heritability 有色肉雞 土雞 仿土雞 蛋雞 Hy-Line 海蘭 性連遺傳 速羽 遲羽 主翼羽 覆主翼羽 孵化 強迫換羽 molting 動福蛋 溯源編碼 鴨 鵝 菜鴨 土番鴨 FCR 飼料轉換率",
+    snippet: "肉種雞公母混養平飼才能自然交配，但公母需要的飼料量不同，所以要「混養分飼」。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 15, weekTitle: "家禽生產",
+    url: "大四上/禽病學/week15_家禽生產.html",
+    section: "colored", sectionName: "有色肉雞（土雞）",
+    keywords: "有色肉雞（土雞） 有色肉雞：仿土雞與土雞 仿土雞 vs 土雞 有色肉雞沒有育種計畫 特色土雞 鵪鶉 家禽生產 Poultry Production 白肉雞 broiler 原種雞 GP 種雞 PS parent stock GGP pedigree 遺傳率 heritability 有色肉雞 土雞 仿土雞 蛋雞 Hy-Line 海蘭 性連遺傳 速羽 遲羽 主翼羽 覆主翼羽 孵化 強迫換羽 molting 動福蛋 溯源編碼 鴨 鵝 菜鴨 土番鴨 FCR 飼料轉換率",
+    snippet: "有色肉雞沒有正式育種，種雞會抱蛋，所以生產方式和白肉雞完全不同。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 15, weekTitle: "家禽生產",
+    url: "大四上/禽病學/week15_家禽生產.html",
+    section: "layer", sectionName: "蛋雞產業",
+    keywords: "蛋雞產業 蛋雞品種、產業流程與光照 蛋雞品種 產業流程 強迫換羽 Forced molting 家禽生產 Poultry Production 白肉雞 broiler 原種雞 GP 種雞 PS parent stock GGP pedigree 遺傳率 heritability 有色肉雞 土雞 仿土雞 蛋雞 Hy-Line 海蘭 性連遺傳 速羽 遲羽 主翼羽 覆主翼羽 孵化 強迫換羽 molting 動福蛋 溯源編碼 鴨 鵝 菜鴨 土番鴨 FCR 飼料轉換率",
+    snippet: "台灣蛋種雞全部進口；從種雞、中雞到蛋雞是三種不同的場。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 15, weekTitle: "家禽生產",
+    url: "大四上/禽病學/week15_家禽生產.html",
+    section: "sexing", sectionName: "性連遺傳鑑別雌雄",
+    keywords: "性連遺傳鑑別雌雄 性連遺傳：用羽速和羽色鑑別雛雞雌雄 雞的性染色體 鑑別方法 怎麼看羽速 家禽生產 Poultry Production 白肉雞 broiler 原種雞 GP 種雞 PS parent stock GGP pedigree 遺傳率 heritability 有色肉雞 土雞 仿土雞 蛋雞 Hy-Line 海蘭 性連遺傳 速羽 遲羽 主翼羽 覆主翼羽 孵化 強迫換羽 molting 動福蛋 溯源編碼 鴨 鵝 菜鴨 土番鴨 FCR 飼料轉換率",
+    snippet: "雞的性染色體和人相反：公雞 ZZ、母雞 ZW。母雞只有一條 Z，所以 Z 上的基因在母雞一定表現，可以用來在出雛時分公母。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 15, weekTitle: "家禽生產",
+    url: "大四上/禽病學/week15_家禽生產.html",
+    section: "hatchery", sectionName: "孵化場與飼養方式",
+    keywords: "孵化場與飼養方式 孵化場、飼養方式與雞蛋溯源 孵化場單向流程 飼養方式與動福蛋 雞蛋溯源編碼 褐殼蛋與土雞蛋 假消息：白肉雞打荷爾蒙？ 家禽生產 Poultry Production 白肉雞 broiler 原種雞 GP 種雞 PS parent stock GGP pedigree 遺傳率 heritability 有色肉雞 土雞 仿土雞 蛋雞 Hy-Line 海蘭 性連遺傳 速羽 遲羽 主翼羽 覆主翼羽 孵化 強迫換羽 molting 動福蛋 溯源編碼 鴨 鵝 菜鴨 土番鴨 FCR 飼料轉換率",
+    snippet: "孵化場是單向流程，溫濕度分三段；蛋殼上的編碼第 7 碼就是飼養方式。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 15, weekTitle: "家禽生產",
+    url: "大四上/禽病學/week15_家禽生產.html",
+    section: "waterfowl", sectionName: "水禽產業：鴨與鵝",
+    keywords: "水禽產業：鴨與鵝 台灣的水禽產業：鴨與鵝 鴨的分類與品種 鵝 家禽生產 Poultry Production 白肉雞 broiler 原種雞 GP 種雞 PS parent stock GGP pedigree 遺傳率 heritability 有色肉雞 土雞 仿土雞 蛋雞 Hy-Line 海蘭 性連遺傳 速羽 遲羽 主翼羽 覆主翼羽 孵化 強迫換羽 molting 動福蛋 溯源編碼 鴨 鵝 菜鴨 土番鴨 FCR 飼料轉換率",
+    snippet: "鴨的品種名稱與用途很容易混；土番鴨是不同屬雜交、不能繁殖；鵝是唯一真正會吃草的家禽。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 15, weekTitle: "家禽生產",
+    url: "大四上/禽病學/week15_家禽生產.html",
+    section: "think", sectionName: "講義的問題思考",
+    keywords: "講義的問題思考 講義的「問題思考」與參考答案 家禽生產 Poultry Production 白肉雞 broiler 原種雞 GP 種雞 PS parent stock GGP pedigree 遺傳率 heritability 有色肉雞 土雞 仿土雞 蛋雞 Hy-Line 海蘭 性連遺傳 速羽 遲羽 主翼羽 覆主翼羽 孵化 強迫換羽 molting 動福蛋 溯源編碼 鴨 鵝 菜鴨 土番鴨 FCR 飼料轉換率",
+    snippet: "老師在講義最後放了兩頁問題（p.79–80），下面的答案是整理者從講義其他頁找出來的；講義沒寫答案的標「推測」。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 15, weekTitle: "家禽生產",
+    url: "大四上/禽病學/week15_家禽生產.html",
+    section: "focus", sectionName: "考試方向（推測）",
+    keywords: "考試方向（推測） 家禽生產 Poultry Production 白肉雞 broiler 原種雞 GP 種雞 PS parent stock GGP pedigree 遺傳率 heritability 有色肉雞 土雞 仿土雞 蛋雞 Hy-Line 海蘭 性連遺傳 速羽 遲羽 主翼羽 覆主翼羽 孵化 強迫換羽 molting 動福蛋 溯源編碼 鴨 鵝 菜鴨 土番鴨 FCR 飼料轉換率",
+    snippet: "注意 以下是依講義強調的內容 推測 的出題方向，不是王金和老師的考古題，考試範圍以老師上課為準。講義最後的「問題思考」最可能直接出現。 資訊 王金和老師的歷屆考…"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 15, weekTitle: "家禽生產",
+    url: "大四上/禽病學/week15_家禽生產.html",
+    section: "quiz", sectionName: "練習題",
+    keywords: "練習題 練習題 Practice Quiz 家禽生產 Poultry Production 白肉雞 broiler 原種雞 GP 種雞 PS parent stock GGP pedigree 遺傳率 heritability 有色肉雞 土雞 仿土雞 蛋雞 Hy-Line 海蘭 性連遺傳 速羽 遲羽 主翼羽 覆主翼羽 孵化 強迫換羽 molting 動福蛋 溯源編碼 鴨 鵝 菜鴨 土番鴨 FCR 飼料轉換率",
+    snippet: "13 題：選擇 8、是非 2、簡答 1、情境 2。答案預設隱藏，點開才看。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 16, weekTitle: "禽類免疫系統",
+    url: "大四上/禽病學/week16_禽類免疫系統.html",
+    section: "abstract", sectionName: "大方向與重點摘要",
+    keywords: "大方向與重點摘要 禽類免疫 Avian immune system 華氏囊 bursa of Fabricius 胸腺 thymus 哈氏腺 Harderian gland 盲腸扁桃 cecal tonsil 梅克爾憩室 CALT BALT GALT 無淋巴結 異嗜球 heterophil H/L ratio IgY IgM IgA 母源抗體 maternal antibody 移行抗體 保護缺口 immunity gap 巴斯德 減毒 干擾素",
+    snippet: "禽類免疫系統的大方向 這章在講什麼 王金和老師介紹雞的免疫器官、血球、抗體與 母源抗體 。雞的免疫和哺乳類很像（p.2），但有幾個關鍵不同： 有華氏囊、沒有淋巴…"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 16, weekTitle: "禽類免疫系統",
+    url: "大四上/禽病學/week16_禽類免疫系統.html",
+    section: "history", sectionName: "雞是免疫學的功臣",
+    keywords: "雞是免疫學的功臣 雞對免疫學的貢獻 第一個減毒活疫苗 禽類免疫 Avian immune system 華氏囊 bursa of Fabricius 胸腺 thymus 哈氏腺 Harderian gland 盲腸扁桃 cecal tonsil 梅克爾憩室 CALT BALT GALT 無淋巴結 異嗜球 heterophil H/L ratio IgY IgM IgA 母源抗體 maternal antibody 移行抗體 保護缺口 immunity gap 巴斯德 減毒 干擾素",
+    snippet: "很多免疫學的「第一次」都是在雞身上發現的。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 16, weekTitle: "禽類免疫系統",
+    url: "大四上/禽病學/week16_禽類免疫系統.html",
+    section: "organs", sectionName: "免疫器官",
+    keywords: "免疫器官 免疫系統的解剖 Anatomy of the Immune System 初級與次級淋巴器官 其他免疫器官 胸腺 禽類免疫 Avian immune system 華氏囊 bursa of Fabricius 胸腺 thymus 哈氏腺 Harderian gland 盲腸扁桃 cecal tonsil 梅克爾憩室 CALT BALT GALT 無淋巴結 異嗜球 heterophil H/L ratio IgY IgM IgA 母源抗體 maternal antibody 移行抗體 保護缺口 immunity gap 巴斯德 減毒 干擾素",
+    snippet: "雞沒有淋巴結，取而代之的是分布在黏膜的淋巴組織；華氏囊是鳥類特有的 B 細胞初級器官。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 16, weekTitle: "禽類免疫系統",
+    url: "大四上/禽病學/week16_禽類免疫系統.html",
+    section: "bursa", sectionName: "華氏囊的發育",
+    keywords: "華氏囊的發育 華氏囊的發育與退化 發育時間軸 禽類免疫 Avian immune system 華氏囊 bursa of Fabricius 胸腺 thymus 哈氏腺 Harderian gland 盲腸扁桃 cecal tonsil 梅克爾憩室 CALT BALT GALT 無淋巴結 異嗜球 heterophil H/L ratio IgY IgM IgA 母源抗體 maternal antibody 移行抗體 保護缺口 immunity gap 巴斯德 減毒 干擾素",
+    snippet: "華氏囊在胚胎期就開始形成，出生後快速長大，10 週齡後退化、23 週齡消失，所以「成雞沒有華氏囊」。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 16, weekTitle: "禽類免疫系統",
+    url: "大四上/禽病學/week16_禽類免疫系統.html",
+    section: "cells", sectionName: "免疫機制與血球",
+    keywords: "免疫機制與血球 防禦機制與禽類血球 禽類血球 禽類免疫 Avian immune system 華氏囊 bursa of Fabricius 胸腺 thymus 哈氏腺 Harderian gland 盲腸扁桃 cecal tonsil 梅克爾憩室 CALT BALT GALT 無淋巴結 異嗜球 heterophil H/L ratio IgY IgM IgA 母源抗體 maternal antibody 移行抗體 保護缺口 immunity gap 巴斯德 減毒 干擾素",
+    snippet: "雞的白血球名稱和哺乳類不同：異嗜球取代嗜中性球，還有有核的血栓細胞。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 16, weekTitle: "禽類免疫系統",
+    url: "大四上/禽病學/week16_禽類免疫系統.html",
+    section: "antibody", sectionName: "抗體 IgY",
+    keywords: "抗體 IgY 抗體：IgY 與初次、二次免疫反應 IgY vs 哺乳類 IgG 初次與二次免疫反應 禽類免疫 Avian immune system 華氏囊 bursa of Fabricius 胸腺 thymus 哈氏腺 Harderian gland 盲腸扁桃 cecal tonsil 梅克爾憩室 CALT BALT GALT 無淋巴結 異嗜球 heterophil H/L ratio IgY IgM IgA 母源抗體 maternal antibody 移行抗體 保護缺口 immunity gap 巴斯德 減毒 干擾素",
+    snippet: "雞的主要血清抗體是 IgY，結構像 IgG 但比較大。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 16, weekTitle: "禽類免疫系統",
+    url: "大四上/禽病學/week16_禽類免疫系統.html",
+    section: "maternal", sectionName: "母源抗體",
+    keywords: "母源抗體 母源抗體 Maternal Antibodies 與保護缺口 母源抗體怎麼傳 母源抗體的消長 保護缺口 Immunity gap 禽類免疫 Avian immune system 華氏囊 bursa of Fabricius 胸腺 thymus 哈氏腺 Harderian gland 盲腸扁桃 cecal tonsil 梅克爾憩室 CALT BALT GALT 無淋巴結 異嗜球 heterophil H/L ratio IgY IgM IgA 母源抗體 maternal antibody 移行抗體 保護缺口 immunity gap 巴斯德 減毒 干擾素",
+    snippet: "母雞把抗體存在蛋裡給小雞，但這些抗體會一直掉；掉到保護不了、主動免疫又還沒起來的那段，就是「保護缺口」。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 16, weekTitle: "禽類免疫系統",
+    url: "大四上/禽病學/week16_禽類免疫系統.html",
+    section: "assay", sectionName: "抗體檢測",
+    keywords: "抗體檢測 檢測免疫的方法 Assays to Measure Immunity 常用血清學方法 禽類免疫 Avian immune system 華氏囊 bursa of Fabricius 胸腺 thymus 哈氏腺 Harderian gland 盲腸扁桃 cecal tonsil 梅克爾憩室 CALT BALT GALT 無淋巴結 異嗜球 heterophil H/L ratio IgY IgM IgA 母源抗體 maternal antibody 移行抗體 保護缺口 immunity gap 巴斯德 減毒 干擾素",
+    snippet: "抗原清除後抗體還會維持數週，所以可以用血清學看雞群「打過疫苗沒、有沒有被感染」。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 16, weekTitle: "禽類免疫系統",
+    url: "大四上/禽病學/week16_禽類免疫系統.html",
+    section: "think", sectionName: "講義的問題思考",
+    keywords: "講義的問題思考 講義的「問題思考」與參考答案 禽類免疫 Avian immune system 華氏囊 bursa of Fabricius 胸腺 thymus 哈氏腺 Harderian gland 盲腸扁桃 cecal tonsil 梅克爾憩室 CALT BALT GALT 無淋巴結 異嗜球 heterophil H/L ratio IgY IgM IgA 母源抗體 maternal antibody 移行抗體 保護缺口 immunity gap 巴斯德 減毒 干擾素",
+    snippet: "p.27 的六個問題，答案都在講義前面。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 16, weekTitle: "禽類免疫系統",
+    url: "大四上/禽病學/week16_禽類免疫系統.html",
+    section: "focus", sectionName: "考試方向（推測）",
+    keywords: "考試方向（推測） 禽類免疫 Avian immune system 華氏囊 bursa of Fabricius 胸腺 thymus 哈氏腺 Harderian gland 盲腸扁桃 cecal tonsil 梅克爾憩室 CALT BALT GALT 無淋巴結 異嗜球 heterophil H/L ratio IgY IgM IgA 母源抗體 maternal antibody 移行抗體 保護缺口 immunity gap 巴斯德 減毒 干擾素",
+    snippet: "注意 以下是依講義強調的內容 推測 的出題方向，不是王金和老師的考古題，考試範圍以老師上課為準。 資訊 王金和老師的歷屆考古 已整理在 期末考古・王金和老師 （…"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 16, weekTitle: "禽類免疫系統",
+    url: "大四上/禽病學/week16_禽類免疫系統.html",
+    section: "quiz", sectionName: "練習題",
+    keywords: "練習題 練習題 Practice Quiz 禽類免疫 Avian immune system 華氏囊 bursa of Fabricius 胸腺 thymus 哈氏腺 Harderian gland 盲腸扁桃 cecal tonsil 梅克爾憩室 CALT BALT GALT 無淋巴結 異嗜球 heterophil H/L ratio IgY IgM IgA 母源抗體 maternal antibody 移行抗體 保護缺口 immunity gap 巴斯德 減毒 干擾素",
+    snippet: "13 題：選擇 8、是非 2、簡答 1、情境 2。答案預設隱藏，點開才看。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 17, weekTitle: "疫苗與疫苗接種",
+    url: "大四上/禽病學/week17_疫苗與疫苗接種.html",
+    section: "abstract", sectionName: "大方向與重點摘要",
+    keywords: "大方向與重點摘要 疫苗 Vaccine Vaccination 活毒疫苗 死毒疫苗 不活化疫苗 MHC I MHC II CD4 CD8 接種途徑 飲水免疫 噴霧免疫 spray 點眼 點鼻 eye drop 注射 翼膜 wing web 禽痘 in ovo 胚內接種 母源抗體干擾 半衰期 病毒干擾 免疫計畫 種雞 肉雞 ND 新城病 疫苗株 Lasota B1 VG/GA 脫脂奶 氯 銅離子 氣囊",
+    snippet: "疫苗與疫苗接種的大方向 這章在講什麼 王金和老師講 怎麼把疫苗打好 ：活毒與死毒的免疫機制、各種 接種途徑 的做法與效果、 母源抗體與病毒間的干擾 、疫苗株選擇…"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 17, weekTitle: "疫苗與疫苗接種",
+    url: "大四上/禽病學/week17_疫苗與疫苗接種.html",
+    section: "immune", sectionName: "活毒與死毒疫苗",
+    keywords: "活毒與死毒疫苗 活毒與死毒疫苗的免疫反應 兩種疫苗的抗原處理 只用活毒 vs 活毒／死毒併用（以 ND 為例） 活毒疫苗在雞群中循環 疫苗 Vaccine Vaccination 活毒疫苗 死毒疫苗 不活化疫苗 MHC I MHC II CD4 CD8 接種途徑 飲水免疫 噴霧免疫 spray 點眼 點鼻 eye drop 注射 翼膜 wing web 禽痘 in ovo 胚內接種 母源抗體干擾 半衰期 病毒干擾 免疫計畫 種雞 肉雞 ND 新城病 疫苗株 Lasota B1 VG/GA 脫脂奶 氯 銅離子 氣囊",
+    snippet: "死毒疫苗不能複製，被當成外來抗原；活毒會在細胞內複製，被當成內源抗原，所以活化的 T 細胞不一樣。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 17, weekTitle: "疫苗與疫苗接種",
+    url: "大四上/禽病學/week17_疫苗與疫苗接種.html",
+    section: "route", sectionName: "接種途徑總覽",
+    keywords: "接種途徑總覽 接種途徑 Methods of Administration 七種途徑 點眼、點鼻 注射 翼膜 Wing web 拌料 In feed 胚內 In ovo 疫苗 Vaccine Vaccination 活毒疫苗 死毒疫苗 不活化疫苗 MHC I MHC II CD4 CD8 接種途徑 飲水免疫 噴霧免疫 spray 點眼 點鼻 eye drop 注射 翼膜 wing web 禽痘 in ovo 胚內接種 母源抗體干擾 半衰期 病毒干擾 免疫計畫 種雞 肉雞 ND 新城病 疫苗株 Lasota B1 VG/GA 脫脂奶 氯 銅離子 氣囊",
+    snippet: "每一種途徑都在「效果」和「人力」之間取捨。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 17, weekTitle: "疫苗與疫苗接種",
+    url: "大四上/禽病學/week17_疫苗與疫苗接種.html",
+    section: "water", sectionName: "飲水免疫",
+    keywords: "飲水免疫 飲水免疫 Drinking Water 原則 操作步驟（Pattison, Poultry Diseases） 疫苗水量 水質會殺死疫苗 疫苗 Vaccine Vaccination 活毒疫苗 死毒疫苗 不活化疫苗 MHC I MHC II CD4 CD8 接種途徑 飲水免疫 噴霧免疫 spray 點眼 點鼻 eye drop 注射 翼膜 wing web 禽痘 in ovo 胚內接種 母源抗體干擾 半衰期 病毒干擾 免疫計畫 種雞 肉雞 ND 新城病 疫苗株 Lasota B1 VG/GA 脫脂奶 氯 銅離子 氣囊",
+    snippet: "飲水免疫最省力，但水裡的氯、金屬離子、喝水不均都會讓疫苗失效，所以準備步驟很多。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 17, weekTitle: "疫苗與疫苗接種",
+    url: "大四上/禽病學/week17_疫苗與疫苗接種.html",
+    section: "spray", sectionName: "噴霧免疫與氣囊",
+    keywords: "噴霧免疫與氣囊 噴霧免疫 Spray 與雞的氣囊 噴霧原則 為什麼顆粒太細危險：雞的氣囊 疫苗 Vaccine Vaccination 活毒疫苗 死毒疫苗 不活化疫苗 MHC I MHC II CD4 CD8 接種途徑 飲水免疫 噴霧免疫 spray 點眼 點鼻 eye drop 注射 翼膜 wing web 禽痘 in ovo 胚內接種 母源抗體干擾 半衰期 病毒干擾 免疫計畫 種雞 肉雞 ND 新城病 疫苗株 Lasota B1 VG/GA 脫脂奶 氯 銅離子 氣囊",
+    snippet: "噴霧顆粒的大小決定疫苗停在哪裡：太細會深入氣囊，引起嚴重反應。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 17, weekTitle: "疫苗與疫苗接種",
+    url: "大四上/禽病學/week17_疫苗與疫苗接種.html",
+    section: "maternal", sectionName: "母源抗體干擾",
+    keywords: "母源抗體干擾 母源抗體的干擾 Interference by Maternal Antibody 哪些病靠母源抗體保護雛雞 干擾程度與半衰期 各病母源抗體半衰期與可有效免疫的最高力價 避免母源抗體干擾的建議 疫苗 Vaccine Vaccination 活毒疫苗 死毒疫苗 不活化疫苗 MHC I MHC II CD4 CD8 接種途徑 飲水免疫 噴霧免疫 spray 點眼 點鼻 eye drop 注射 翼膜 wing web 禽痘 in ovo 胚內接種 母源抗體干擾 半衰期 病毒干擾 免疫計畫 種雞 肉雞 ND 新城病 疫苗株 Lasota B1 VG/GA 脫脂奶 氯 銅離子 氣囊",
+    snippet: "母源抗體會中和活毒疫苗；不同疾病受干擾的程度不同，母源抗體也以固定速度下降。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 17, weekTitle: "疫苗與疫苗接種",
+    url: "大四上/禽病學/week17_疫苗與疫苗接種.html",
+    section: "interfere", sectionName: "病毒干擾與使用注意",
+    keywords: "病毒干擾與使用注意 病毒間干擾、疫苗株選擇與使用注意事項 病毒間的干擾 疫苗株的選擇（以 ND 為例） 使用疫苗的注意事項 選疫苗與計畫要考慮的因素 疫苗 Vaccine Vaccination 活毒疫苗 死毒疫苗 不活化疫苗 MHC I MHC II CD4 CD8 接種途徑 飲水免疫 噴霧免疫 spray 點眼 點鼻 eye drop 注射 翼膜 wing web 禽痘 in ovo 胚內接種 母源抗體干擾 半衰期 病毒干擾 免疫計畫 種雞 肉雞 ND 新城病 疫苗株 Lasota B1 VG/GA 脫脂奶 氯 銅離子 氣囊",
+    snippet: "兩種活毒疫苗打太近會互相干擾；混疫苗、稀釋水、死毒時機都有規則。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 17, weekTitle: "疫苗與疫苗接種",
+    url: "大四上/禽病學/week17_疫苗與疫苗接種.html",
+    section: "program", sectionName: "種雞與肉雞免疫計畫",
+    keywords: "種雞與肉雞免疫計畫 種雞與肉雞的免疫計畫 Vaccination Programs 種雞（breeders） 肉雞（broilers） 疫苗 Vaccine Vaccination 活毒疫苗 死毒疫苗 不活化疫苗 MHC I MHC II CD4 CD8 接種途徑 飲水免疫 噴霧免疫 spray 點眼 點鼻 eye drop 注射 翼膜 wing web 禽痘 in ovo 胚內接種 母源抗體干擾 半衰期 病毒干擾 免疫計畫 種雞 肉雞 ND 新城病 疫苗株 Lasota B1 VG/GA 脫脂奶 氯 銅離子 氣囊",
+    snippet: "把前面的原則套到實際時程：種雞要撐整個產蛋期，肉雞只要撐到 5 週上市。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 17, weekTitle: "疫苗與疫苗接種",
+    url: "大四上/禽病學/week17_疫苗與疫苗接種.html",
+    section: "think", sectionName: "講義的問題",
+    keywords: "講義的問題 講義最後的三個問題 老師上課加問的是非題 疫苗 Vaccine Vaccination 活毒疫苗 死毒疫苗 不活化疫苗 MHC I MHC II CD4 CD8 接種途徑 飲水免疫 噴霧免疫 spray 點眼 點鼻 eye drop 注射 翼膜 wing web 禽痘 in ovo 胚內接種 母源抗體干擾 半衰期 病毒干擾 免疫計畫 種雞 肉雞 ND 新城病 疫苗株 Lasota B1 VG/GA 脫脂奶 氯 銅離子 氣囊",
+    snippet: "p.39 的三題，答案依講義其他頁推出來（推論標明）。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 17, weekTitle: "疫苗與疫苗接種",
+    url: "大四上/禽病學/week17_疫苗與疫苗接種.html",
+    section: "focus", sectionName: "考試方向（推測）",
+    keywords: "考試方向（推測） 名詞對照：病名＋英文＋縮寫＋這頁的疫苗重點 關聯題型：病、疫苗、途徑、時間怎麼對起來 疫苗 Vaccine Vaccination 活毒疫苗 死毒疫苗 不活化疫苗 MHC I MHC II CD4 CD8 接種途徑 飲水免疫 噴霧免疫 spray 點眼 點鼻 eye drop 注射 翼膜 wing web 禽痘 in ovo 胚內接種 母源抗體干擾 半衰期 病毒干擾 免疫計畫 種雞 肉雞 ND 新城病 疫苗株 Lasota B1 VG/GA 脫脂奶 氯 銅離子 氣囊",
+    snippet: "注意 以下是依講義強調的內容 推測 的出題方向，不是王金和老師的考古題，考試範圍以老師上課為準。 資訊 王金和老師的歷屆考古 已整理在 期末考古・王金和老師 （…"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 17, weekTitle: "疫苗與疫苗接種",
+    url: "大四上/禽病學/week17_疫苗與疫苗接種.html",
+    section: "quiz", sectionName: "練習題",
+    keywords: "練習題 練習題 Practice Quiz 疫苗 Vaccine Vaccination 活毒疫苗 死毒疫苗 不活化疫苗 MHC I MHC II CD4 CD8 接種途徑 飲水免疫 噴霧免疫 spray 點眼 點鼻 eye drop 注射 翼膜 wing web 禽痘 in ovo 胚內接種 母源抗體干擾 半衰期 病毒干擾 免疫計畫 種雞 肉雞 ND 新城病 疫苗株 Lasota B1 VG/GA 脫脂奶 氯 銅離子 氣囊",
+    snippet: "14 題：選擇 9、是非 2、簡答 1、情境 2。答案預設隱藏，點開才看。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 18, weekTitle: "雞血清抗體力價判讀",
+    url: "大四上/禽病學/week18_雞血清抗體力價判讀.html",
+    section: "abstract", sectionName: "大方向與重點摘要",
+    keywords: "大方向與重點摘要 血清學 抗體力價 serology titer ELISA HI 血球凝集抑制 幾何平均 GM geomean 變異係數 CV coefficient of variance 免疫指數 Vaccination Index VI BioChek Idexx 樣本數 sample size 盛行率 信賴區間 母源抗體 基本資料 例行檢驗 種雞 肉雞 ND IBD IB ILT Reo CAV",
+    snippet: "血清抗體判讀的大方向 這章在講什麼 王金和老師教 怎麼用雞群的血清抗體做決策 ：為什麼要測、什麼時候測、要抽幾隻、怎麼算平均與變異、什麼力價算安全，以及 抗體數…"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 18, weekTitle: "雞血清抗體力價判讀",
+    url: "大四上/禽病學/week18_雞血清抗體力價判讀.html",
+    section: "why", sectionName: "為什麼測與何時測",
+    keywords: "為什麼測與何時測 為什麼要測雞群抗體、何時測、怎麼建立基本資料 為何需要測定雞群的抗體 例行檢驗的時間 為何要建立基本資料、怎麼建立 血清學 抗體力價 serology titer ELISA HI 血球凝集抑制 幾何平均 GM geomean 變異係數 CV coefficient of variance 免疫指數 Vaccination Index VI BioChek Idexx 樣本數 sample size 盛行率 信賴區間 母源抗體 基本資料 例行檢驗 種雞 肉雞 ND IBD IB ILT Reo CAV",
+    snippet: "單次的力價沒有意義，要和「這個場、這個雞齡、這個季節」的基本資料比，才知道是不是異常。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 18, weekTitle: "雞血清抗體力價判讀",
+    url: "大四上/禽病學/week18_雞血清抗體力價判讀.html",
+    section: "sample", sectionName: "樣本數",
+    keywords: "樣本數 要抽幾隻？樣本數的計算 檢出疾病（至少抓到一個陽性） 估計比例（信賴區間） 實務：一棟抽幾隻 血清學 抗體力價 serology titer ELISA HI 血球凝集抑制 幾何平均 GM geomean 變異係數 CV coefficient of variance 免疫指數 Vaccination Index VI BioChek Idexx 樣本數 sample size 盛行率 信賴區間 母源抗體 基本資料 例行檢驗 種雞 肉雞 ND IBD IB ILT Reo CAV",
+    snippet: "兩種問題用兩種公式：「有沒有病」用檢出公式，「平均值估得多準」用信賴區間公式。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 18, weekTitle: "雞血清抗體力價判讀",
+    url: "大四上/禽病學/week18_雞血清抗體力價判讀.html",
+    section: "stats", sectionName: "平均、CV 與 ELISA",
+    keywords: "平均、CV 與 ELISA ELISA 原理、平均值與變異係數 CV ELISA 原理 平均值與 CV 怎麼算 CV 的判讀與老師的提醒 不同檢驗套組結果不同 血清學 抗體力價 serology titer ELISA HI 血球凝集抑制 幾何平均 GM geomean 變異係數 CV coefficient of variance 免疫指數 Vaccination Index VI BioChek Idexx 樣本數 sample size 盛行率 信賴區間 母源抗體 基本資料 例行檢驗 種雞 肉雞 ND IBD IB ILT Reo CAV",
+    snippet: "HI 的力價是 2 的倍數，要先取對數再算；ELISA 力價直接算，但報告的平均是幾何平均。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 18, weekTitle: "雞血清抗體力價判讀",
+    url: "大四上/禽病學/week18_雞血清抗體力價判讀.html",
+    section: "standard", sectionName: "判定標準與免疫指數",
+    keywords: "判定標準與免疫指數 抗體力價的判定標準與免疫指數 VI 判定標準 免疫指數 Vaccination Index 5 週齡白肉雞 ND HI 分布（9 場） 血清學 抗體力價 serology titer ELISA HI 血球凝集抑制 幾何平均 GM geomean 變異係數 CV coefficient of variance 免疫指數 Vaccination Index VI BioChek Idexx 樣本數 sample size 盛行率 信賴區間 母源抗體 基本資料 例行檢驗 種雞 肉雞 ND IBD IB ILT Reo CAV",
+    snippet: "「多少才夠」要分雞種、分疾病；VI 把平均高低和整齊度合成一個數字。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 18, weekTitle: "雞血清抗體力價判讀",
+    url: "大四上/禽病學/week18_雞血清抗體力價判讀.html",
+    section: "profile", sectionName: "抗體曲線",
+    keywords: "抗體曲線 疫苗反應與抗體曲線 CAV 抗體 肉雞活毒疫苗後的抗體 抗體上升在臨床症狀之前 血清學 抗體力價 serology titer ELISA HI 血球凝集抑制 幾何平均 GM geomean 變異係數 CV coefficient of variance 免疫指數 Vaccination Index VI BioChek Idexx 樣本數 sample size 盛行率 信賴區間 母源抗體 基本資料 例行檢驗 種雞 肉雞 ND IBD IB ILT Reo CAV",
+    snippet: "把抗體放到時間軸上看：母源抗體下降、疫苗反應上升，野外感染會讓曲線偏離正常。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 18, weekTitle: "雞血清抗體力價判讀",
+    url: "大四上/禽病學/week18_雞血清抗體力價判讀.html",
+    section: "dx", sectionName: "抗體能不能診斷",
+    keywords: "抗體能不能診斷 可以用抗體數據診斷雞病嗎？ 講義的例子 案例：樓上樓下 IBD 抗體不同 血清學 抗體力價 serology titer ELISA HI 血球凝集抑制 幾何平均 GM geomean 變異係數 CV coefficient of variance 免疫指數 Vaccination Index VI BioChek Idexx 樣本數 sample size 盛行率 信賴區間 母源抗體 基本資料 例行檢驗 種雞 肉雞 ND IBD IB ILT Reo CAV",
+    snippet: "關鍵問題是「這個抗體從哪裡來」：母源、疫苗，還是野外感染。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 18, weekTitle: "雞血清抗體力價判讀",
+    url: "大四上/禽病學/week18_雞血清抗體力價判讀.html",
+    section: "focus", sectionName: "考試方向（推測）",
+    keywords: "考試方向（推測） 血清學 抗體力價 serology titer ELISA HI 血球凝集抑制 幾何平均 GM geomean 變異係數 CV coefficient of variance 免疫指數 Vaccination Index VI BioChek Idexx 樣本數 sample size 盛行率 信賴區間 母源抗體 基本資料 例行檢驗 種雞 肉雞 ND IBD IB ILT Reo CAV",
+    snippet: "注意 以下是依講義強調的內容 推測 的出題方向，不是王金和老師的考古題，考試範圍以老師上課為準。 資訊 王金和老師的歷屆考古 已整理在 期末考古・王金和老師 （…"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 18, weekTitle: "雞血清抗體力價判讀",
+    url: "大四上/禽病學/week18_雞血清抗體力價判讀.html",
+    section: "quiz", sectionName: "練習題",
+    keywords: "練習題 練習題 Practice Quiz 血清學 抗體力價 serology titer ELISA HI 血球凝集抑制 幾何平均 GM geomean 變異係數 CV coefficient of variance 免疫指數 Vaccination Index VI BioChek Idexx 樣本數 sample size 盛行率 信賴區間 母源抗體 基本資料 例行檢驗 種雞 肉雞 ND IBD IB ILT Reo CAV",
+    snippet: "13 題：選擇 7、是非 2、計算 2、情境 2。答案預設隱藏，點開才看。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 13, weekTitle: "黴菌感染症（麴菌病、念珠菌病）",
+    url: "大四上/禽病學/week13_黴菌感染症.html",
+    section: "abstract", sectionName: "大方向與重點摘要",
+    keywords: "大方向與重點摘要 黴菌感染症 Fungal Mycotic 麴菌病 Aspergillosis Aspergillus fumigatus 念珠菌病 Candidiasis Candida albicans 嗉囊 crop mycosis",
+    snippet: "黴菌感染症的大方向 這章在講什麼 只有少數黴菌對家禽有病原性，講義只講兩個（p.2）： 麴菌病（Aspergillosis） ，是 禽類最常見的黴菌病 ；以及 …"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 13, weekTitle: "黴菌感染症（麴菌病、念珠菌病）",
+    url: "大四上/禽病學/week13_黴菌感染症.html",
+    section: "aspagent", sectionName: "麴菌病：定義與病原",
+    keywords: "麴菌病：定義與病原 麴菌病的定義與病原 Etiology 定義與流行 Aspergillus fumigatus 的型態 組織切片染色 培養 黴菌感染症 Fungal Mycotic 麴菌病 Aspergillosis Aspergillus fumigatus 念珠菌病 Candidiasis Candida albicans 嗉囊 crop mycosis",
+    snippet: "先認識病原長什麼樣子、怎麼染色、怎麼培養，診斷那一節才看得懂。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 13, weekTitle: "黴菌感染症（麴菌病、念珠菌病）",
+    url: "大四上/禽病學/week13_黴菌感染症.html",
+    section: "asphost", sectionName: "麴菌病：傳播與宿主",
+    keywords: "麴菌病：傳播與宿主 傳播、宿主與潛伏期 Transmission & Host 傳播 宿主 潛伏期 黴菌感染症 Fungal Mycotic 麴菌病 Aspergillosis Aspergillus fumigatus 念珠菌病 Candidiasis Candida albicans 嗉囊 crop mycosis",
+    snippet: "麴菌病是「環境病」：孢子一直在環境裡，墊料潮濕、雞隻緊迫時才爆發。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 13, weekTitle: "黴菌感染症（麴菌病、念珠菌病）",
+    url: "大四上/禽病學/week13_黴菌感染症.html",
+    section: "aspsign", sectionName: "麴菌病：臨床症狀",
+    keywords: "麴菌病：臨床症狀 臨床症狀 Clinical Signs 症狀 黴菌感染症 Fungal Mycotic 麴菌病 Aspergillosis Aspergillus fumigatus 念珠菌病 Candidiasis Candida albicans 嗉囊 crop mycosis",
+    snippet: "症狀以呼吸道為主，但也可能出現眼睛與神經症狀，代表黴菌擴散到眼或腦。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 13, weekTitle: "黴菌感染症（麴菌病、念珠菌病）",
+    url: "大四上/禽病學/week13_黴菌感染症.html",
+    section: "asplesion", sectionName: "麴菌病：病變",
+    keywords: "麴菌病：病變 肉眼與組織病變 Lesions 肉眼病變 組織病變 黴菌感染症 Fungal Mycotic 麴菌病 Aspergillosis Aspergillus fumigatus 念珠菌病 Candidiasis Candida albicans 嗉囊 crop mycosis",
+    snippet: "剖檢看到氣囊、肺的白色或黃色結節，是麴菌病最直接的線索；組織學上是肉芽腫加菌絲。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 13, weekTitle: "黴菌感染症（麴菌病、念珠菌病）",
+    url: "大四上/禽病學/week13_黴菌感染症.html",
+    section: "aspdx", sectionName: "麴菌病：診斷",
+    keywords: "麴菌病：診斷 診斷 Diagnosis 診斷流程 黴菌感染症 Fungal Mycotic 麴菌病 Aspergillosis Aspergillus fumigatus 念珠菌病 Candidiasis Candida albicans 嗉囊 crop mycosis",
+    snippet: "麴菌到處都有，所以診斷的關鍵是「有病變」，培養只是確認。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 13, weekTitle: "黴菌感染症（麴菌病、念珠菌病）",
+    url: "大四上/禽病學/week13_黴菌感染症.html",
+    section: "aspcontrol", sectionName: "麴菌病：預防控制",
+    keywords: "麴菌病：預防控制 預防與控制 Prevention & Control 預防控制 黴菌感染症 Fungal Mycotic 麴菌病 Aspergillosis Aspergillus fumigatus 念珠菌病 Candidiasis Candida albicans 嗉囊 crop mycosis",
+    snippet: "沒有藥可以治，所以重點全在管理：不讓墊料發霉、不讓孵化場汙染。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 13, weekTitle: "黴菌感染症（麴菌病、念珠菌病）",
+    url: "大四上/禽病學/week13_黴菌感染症.html",
+    section: "canagent", sectionName: "念珠菌病：病原",
+    keywords: "念珠菌病：病原 念珠菌病的定義與病原 Etiology 定義 病原與誘因 黴菌感染症 Fungal Mycotic 麴菌病 Aspergillosis Aspergillus fumigatus 念珠菌病 Candidiasis Candida albicans 嗉囊 crop mycosis",
+    snippet: "念珠菌本來就住在消化道，平衡被破壞時才發病，所以要問「是什麼讓雞變弱、讓菌叢失衡」。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 13, weekTitle: "黴菌感染症（麴菌病、念珠菌病）",
+    url: "大四上/禽病學/week13_黴菌感染症.html",
+    section: "canlesion", sectionName: "念珠菌病：症狀與病變",
+    keywords: "念珠菌病：症狀與病變 臨床症狀與病變 Clinical Signs & Lesions 臨床症狀 病變 鏡檢與組織 黴菌感染症 Fungal Mycotic 麴菌病 Aspergillosis Aspergillus fumigatus 念珠菌病 Candidiasis Candida albicans 嗉囊 crop mycosis",
+    snippet: "症狀不特異，靠剖檢嗉囊的偽膜與鏡檢的菌絲＋酵母來認。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 13, weekTitle: "黴菌感染症（麴菌病、念珠菌病）",
+    url: "大四上/禽病學/week13_黴菌感染症.html",
+    section: "cancontrol", sectionName: "念珠菌病：治療與控制",
+    keywords: "念珠菌病：治療與控制 治療與控制 Treatment & Control 治療與控制 黴菌感染症 Fungal Mycotic 麴菌病 Aspergillosis Aspergillus fumigatus 念珠菌病 Candidiasis Candida albicans 嗉囊 crop mycosis",
+    snippet: "念珠菌是正常菌叢，控制重點是把造成失衡的原因拿掉，爆發時再用硫酸銅飲水。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 13, weekTitle: "黴菌感染症（麴菌病、念珠菌病）",
+    url: "大四上/禽病學/week13_黴菌感染症.html",
+    section: "exam", sectionName: "相關國考題",
+    keywords: "相關國考題 相關國考題（本站國考專區） 黴菌感染症 Fungal Mycotic 麴菌病 Aspergillosis Aspergillus fumigatus 念珠菌病 Candidiasis Candida albicans 嗉囊 crop mycosis",
+    snippet: "歷屆國考中與家禽黴菌病相關的題目。只列題目重點與官方答案，完整題目見國考專區。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 13, weekTitle: "黴菌感染症（麴菌病、念珠菌病）",
+    url: "大四上/禽病學/week13_黴菌感染症.html",
+    section: "focus", sectionName: "考試方向（推測）",
+    keywords: "考試方向（推測） 黴菌感染症 Fungal Mycotic 麴菌病 Aspergillosis Aspergillus fumigatus 念珠菌病 Candidiasis Candida albicans 嗉囊 crop mycosis",
+    snippet: "注意 以下是依講義強調的內容 推測 的出題方向，不是吳乃慧老師的考古題，考試範圍以老師上課為準。 可能考法 答題重點 禽類最常見的黴菌病與病原 麴菌病； Asp…"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 13, weekTitle: "黴菌感染症（麴菌病、念珠菌病）",
+    url: "大四上/禽病學/week13_黴菌感染症.html",
+    section: "quiz", sectionName: "練習題",
+    keywords: "練習題 練習題 Practice Quiz 黴菌感染症 Fungal Mycotic 麴菌病 Aspergillosis Aspergillus fumigatus 念珠菌病 Candidiasis Candida albicans 嗉囊 crop mycosis",
+    snippet: "13 題：選擇 8、是非 2、簡答 1、臨床情境 2。答案預設隱藏，點開才看。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 33, weekTitle: "禽披衣菌病（鸚鵡熱）",
+    url: "大四上/禽病學/week33_禽披衣菌病.html",
+    section: "abstract", sectionName: "大方向與重點摘要",
+    keywords: "大方向與重點摘要 家禽披衣菌症 禽披衣菌病 Avian chlamydiosis 鸚鵡披衣菌 Chlamydia psittaci Chlamydophila psittaci 鸚鵡病 Psittacosis 飼鳥症 Ornithosis 鸚鵡熱 Parrot fever 人畜共通 zoonosis 絕對細胞內寄生 立克次體 基因型 genotype C. gallinacea C. avium 鴿子 火雞 鴨 不顯性感染 緊迫 運輸 Ornithobacterium rhinotracheale 垂直傳播 結膜炎 胸膜炎 肝腫大 脾腫大 心包炎 心肌炎 雞胚 細胞培養 盲目繼代 PCR DNA microarray 四環素 氯四環素 chlortetracycline 45 天",
+    snippet: "家禽披衣菌症的大方向 這是什麼病 由 鸚鵡披衣菌（ Chlamydia psittaci ） 引起的 呼吸道疾病，常為全身性感染 ，偶會致死；又稱 鸚鵡病（Ps…"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 33, weekTitle: "禽披衣菌病（鸚鵡熱）",
+    url: "大四上/禽病學/week33_禽披衣菌病.html",
+    section: "etiology", sectionName: "病原",
+    keywords: "病原 病原 Etiology 病原特性 家禽披衣菌症 禽披衣菌病 Avian chlamydiosis 鸚鵡披衣菌 Chlamydia psittaci Chlamydophila psittaci 鸚鵡病 Psittacosis 飼鳥症 Ornithosis 鸚鵡熱 Parrot fever 人畜共通 zoonosis 絕對細胞內寄生 立克次體 基因型 genotype C. gallinacea C. avium 鴿子 火雞 鴨 不顯性感染 緊迫 運輸 Ornithobacterium rhinotracheale 垂直傳播 結膜炎 胸膜炎 肝腫大 脾腫大 心包炎 心肌炎 雞胚 細胞培養 盲目繼代 PCR DNA microarray 四環素 氯四環素 chlortetracycline 45 天",
+    snippet: "披衣菌只能在細胞裡活，在糞便墊料可撐一個月，卻怕紫外線。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 33, weekTitle: "禽披衣菌病（鸚鵡熱）",
+    url: "大四上/禽病學/week33_禽披衣菌病.html",
+    section: "host", sectionName: "宿主與基因型",
+    keywords: "宿主與基因型 宿主與基因型 Host & Genotypes 宿主 以鳥類為主要宿主的披衣菌（Table 1） C. psittaci 的基因型與宿主（Table 2） 家禽披衣菌症 禽披衣菌病 Avian chlamydiosis 鸚鵡披衣菌 Chlamydia psittaci Chlamydophila psittaci 鸚鵡病 Psittacosis 飼鳥症 Ornithosis 鸚鵡熱 Parrot fever 人畜共通 zoonosis 絕對細胞內寄生 立克次體 基因型 genotype C. gallinacea C. avium 鴿子 火雞 鴨 不顯性感染 緊迫 運輸 Ornithobacterium rhinotracheale 垂直傳播 結膜炎 胸膜炎 肝腫大 脾腫大 心包炎 心肌炎 雞胚 細胞培養 盲目繼代 PCR DNA microarray 四環素 氯四環素 chlortetracycline 45 天",
+    snippet: "幾乎所有鳥都會感染，鴿子最常見；大部分是看不出來的帶原者。不同基因型各有偏好的鳥類。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 33, weekTitle: "禽披衣菌病（鸚鵡熱）",
+    url: "大四上/禽病學/week33_禽披衣菌病.html",
+    section: "trans", sectionName: "傳播與誘因",
+    keywords: "傳播與誘因 傳播與發病誘因 Transmission 傳播 誘發發病的因子 家禽披衣菌症 禽披衣菌病 Avian chlamydiosis 鸚鵡披衣菌 Chlamydia psittaci Chlamydophila psittaci 鸚鵡病 Psittacosis 飼鳥症 Ornithosis 鸚鵡熱 Parrot fever 人畜共通 zoonosis 絕對細胞內寄生 立克次體 基因型 genotype C. gallinacea C. avium 鴿子 火雞 鴨 不顯性感染 緊迫 運輸 Ornithobacterium rhinotracheale 垂直傳播 結膜炎 胸膜炎 肝腫大 脾腫大 心包炎 心肌炎 雞胚 細胞培養 盲目繼代 PCR DNA microarray 四環素 氯四環素 chlortetracycline 45 天",
+    snippet: "看起來健康的鳥一直在排菌；運輸、擁擠這類緊迫讓潛伏感染變成發病。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 33, weekTitle: "禽披衣菌病（鸚鵡熱）",
+    url: "大四上/禽病學/week33_禽披衣菌病.html",
+    section: "clinical", sectionName: "症狀與病變",
+    keywords: "症狀與病變 臨床症狀與病變 鳥的臨床症狀 人的症狀 病變 家禽披衣菌症 禽披衣菌病 Avian chlamydiosis 鸚鵡披衣菌 Chlamydia psittaci Chlamydophila psittaci 鸚鵡病 Psittacosis 飼鳥症 Ornithosis 鸚鵡熱 Parrot fever 人畜共通 zoonosis 絕對細胞內寄生 立克次體 基因型 genotype C. gallinacea C. avium 鴿子 火雞 鴨 不顯性感染 緊迫 運輸 Ornithobacterium rhinotracheale 垂直傳播 結膜炎 胸膜炎 肝腫大 脾腫大 心包炎 心肌炎 雞胚 細胞培養 盲目繼代 PCR DNA microarray 四環素 氯四環素 chlortetracycline 45 天",
+    snippet: "症狀沒有特異性；剖檢看結膜、胸膜、肝脾，火雞要看心包。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 33, weekTitle: "禽披衣菌病（鸚鵡熱）",
+    url: "大四上/禽病學/week33_禽披衣菌病.html",
+    section: "dxctrl", sectionName: "診斷與防治",
+    keywords: "診斷與防治 診斷、預防與控制 診斷 預防與控制 家禽披衣菌症 禽披衣菌病 Avian chlamydiosis 鸚鵡披衣菌 Chlamydia psittaci Chlamydophila psittaci 鸚鵡病 Psittacosis 飼鳥症 Ornithosis 鸚鵡熱 Parrot fever 人畜共通 zoonosis 絕對細胞內寄生 立克次體 基因型 genotype C. gallinacea C. avium 鴿子 火雞 鴨 不顯性感染 緊迫 運輸 Ornithobacterium rhinotracheale 垂直傳播 結膜炎 胸膜炎 肝腫大 脾腫大 心包炎 心肌炎 雞胚 細胞培養 盲目繼代 PCR DNA microarray 四環素 氯四環素 chlortetracycline 45 天",
+    snippet: "細胞內寄生，所以一般培養基長不出來，要用活的細胞、雞胚或小鼠；沒有疫苗，靠生物安全與四環素。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 33, weekTitle: "禽披衣菌病（鸚鵡熱）",
+    url: "大四上/禽病學/week33_禽披衣菌病.html",
+    section: "focus", sectionName: "考試方向（推測）",
+    keywords: "考試方向（推測） 家禽披衣菌症 禽披衣菌病 Avian chlamydiosis 鸚鵡披衣菌 Chlamydia psittaci Chlamydophila psittaci 鸚鵡病 Psittacosis 飼鳥症 Ornithosis 鸚鵡熱 Parrot fever 人畜共通 zoonosis 絕對細胞內寄生 立克次體 基因型 genotype C. gallinacea C. avium 鴿子 火雞 鴨 不顯性感染 緊迫 運輸 Ornithobacterium rhinotracheale 垂直傳播 結膜炎 胸膜炎 肝腫大 脾腫大 心包炎 心肌炎 雞胚 細胞培養 盲目繼代 PCR DNA microarray 四環素 氯四環素 chlortetracycline 45 天",
+    snippet: "注意 以下是依講義強調的內容 推測 的出題方向，不是吳乃慧老師的考古題，考試範圍以老師上課為準。標「國考」的列有考選部歷屆試題為根據。 可能考法 答題重點 病原…"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 33, weekTitle: "禽披衣菌病（鸚鵡熱）",
+    url: "大四上/禽病學/week33_禽披衣菌病.html",
+    section: "quiz", sectionName: "練習題",
+    keywords: "練習題 練習題 Practice Quiz 家禽披衣菌症 禽披衣菌病 Avian chlamydiosis 鸚鵡披衣菌 Chlamydia psittaci Chlamydophila psittaci 鸚鵡病 Psittacosis 飼鳥症 Ornithosis 鸚鵡熱 Parrot fever 人畜共通 zoonosis 絕對細胞內寄生 立克次體 基因型 genotype C. gallinacea C. avium 鴿子 火雞 鴨 不顯性感染 緊迫 運輸 Ornithobacterium rhinotracheale 垂直傳播 結膜炎 胸膜炎 肝腫大 脾腫大 心包炎 心肌炎 雞胚 細胞培養 盲目繼代 PCR DNA microarray 四環素 氯四環素 chlortetracycline 45 天",
+    snippet: "12 題：選擇 7、是非 2、簡答 1、臨床情境 2。答案預設隱藏，點開才看。"
   },
   {
     subject: "跨科專題", semester: "國考", week: null, weekTitle: "瘤胃蛋白質與氮代謝",

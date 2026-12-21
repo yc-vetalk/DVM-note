@@ -5,7 +5,7 @@
 資料在同資料夾 data.py；圖片沿用週次筆記已嵌入的講義截圖，圖說自動從週次頁抓。"""
 import html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from data import CATS, DIS, ORG, L
+from data import CATS, DIS, ORG, L, PATHO
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '..', '..'))
 SITE = os.path.join(ROOT, 'DVM-note', '大四上', '禽病學')
@@ -40,7 +40,7 @@ for o, d, t, ims in L:
     assert (o, d) not in seen, ('重複', o, d); seen.add((o, d))
 data = {
     'cats': {k: {'n': v[0], 'c': v[1]} for k, v in CATS.items()},
-    'dis': {k: {'n': v[0], 'en': v[1], 'cat': v[2], 'host': v[3], 'url': f'{v[4]}#section-{v[5]}'} for k, v in DIS.items()},
+    'dis': {k: {'n': v[0], 'en': v[1], 'cat': v[2], 'host': v[3], 'p': PATHO[k], 'url': f'{v[4]}#section-{v[5]}'} for k, v in DIS.items()},
     'org': {k: {'n': v[0], 'en': v[1], 'v': v[2]} for k, v in ORG.items()},
     'L': [{'o': o, 'd': d, 't': t, 'i': [img(x) for x in ims]} for o, d, t, ims in L],
 }
@@ -242,6 +242,8 @@ CSS = r'''<style>
 .om-ih a{font-weight:700;color:inherit}
 .om-ih .cat{font-size:.68rem;color:#fff;background:var(--c);border-radius:4px;padding:0 5px}
 .om-ih .en{font-size:.76rem;color:var(--fg-muted,#777)}
+.om-ih .pa{flex-basis:100%;font-size:.8rem;color:var(--fg-muted,#666)}
+.om-ph .pa{flex-basis:100%;font-size:.88rem;margin-top:.15rem}
 .om-ih .host{font-size:.72rem;border:1px solid var(--line,#ccc);border-radius:999px;padding:0 6px;color:var(--fg-muted,#777)}
 .om-ih .org{font-size:.75rem;border:0;background:var(--bg-soft,#f3efe8);border-radius:4px;padding:1px 6px;cursor:pointer;color:inherit;font-family:inherit}
 .om-item p{margin:.2rem 0 .3rem;font-size:.88rem;line-height:1.6}
@@ -285,7 +287,7 @@ const lesAt = o => D.L.filter(l => l.o===o && pass(l)).sort((a,b) => catOrder.in
 // 疾病按鈕
 const dl = box.querySelector('#omDList');
 dl.innerHTML = catOrder.map(c => `<div class="om-drow" data-cat-row="${c}" style="--c:${D.cats[c].c}"><span class="om-dcat">${D.cats[c].n}</span>` +
-  Object.keys(D.dis).filter(k => D.dis[k].cat===c).map(k => `<button type="button" class="om-dchip" data-dis="${k}">${D.dis[k].n}</button>`).join('') + '</div>').join('');
+  Object.keys(D.dis).filter(k => D.dis[k].cat===c).map(k => `<button type="button" class="om-dchip" data-dis="${k}" title="${D.dis[k].p.replace(/<[^>]+>/g,'')}">${D.dis[k].n}</button>`).join('') + '</div>').join('');
 const views = {}; box.querySelectorAll('.om-v').forEach(f => views[f.dataset.v] = f);
 let LB = [], LBi = 0;
 function item(l, showOrg){
@@ -293,7 +295,7 @@ function item(l, showOrg){
   const th = l.i.map(im => { LB.push(im); return `<button type="button" data-lb="${LB.length-1}" title="${im.c.replace(/"/g,'&quot;')}"><img loading="lazy" src="${im.s}" alt=""></button>`; }).join('');
   const hd = showOrg
     ? `<button type="button" class="org om-orgh" data-go="${l.o}">${D.org[l.o].v==='sys'?'全':NUM[l.o]}｜${D.org[l.o].n}</button><span class="en">${D.org[l.o].en}</span>`
-    : `<span class="cat">${c.n}</span><a href="${d.url}">${d.n}</a><span class="en">${d.en}</span><span class="host">${d.host}</span>`;
+    : `<span class="cat">${c.n}</span><a href="${d.url}">${d.n}</a><span class="en">${d.en}</span><span class="host">${d.host}</span><span class="pa">病原：${d.p}</span>`;
   return `<div class="om-item" style="--c:${c.c}"><div class="om-ih">${hd}</div><p>${l.t}</p>${th?`<div class="om-thumbs">${th}</div>`:''}</div>`;
 }
 function render(){
@@ -335,7 +337,7 @@ function render(){
     const d = D.dis[S.dis], ls = D.L.filter(l => l.d===S.dis);
     const ord = Object.keys(D.org);
     ls.sort((a,b) => ord.indexOf(a.o)-ord.indexOf(b.o));
-    h = `<div class="om-ph"><h4><a href="${d.url}" style="color:inherit">${d.n}</a></h4><span class="en">${d.en}</span><span class="host" style="font-size:.74rem;border:1px solid var(--line,#ccc);border-radius:999px;padding:0 6px">${d.host}</span><span class="n">${ls.length} 個部位（圖上發亮）</span></div>`;
+    h = `<div class="om-ph"><h4><a href="${d.url}" style="color:inherit">${d.n}</a></h4><span class="en">${d.en}</span><span class="host" style="font-size:.74rem;border:1px solid var(--line,#ccc);border-radius:999px;padding:0 6px">${d.host}</span><span class="n">${ls.length} 個部位（圖上發亮）</span><div class="pa">病原：${d.p}</div></div>`;
     h += ls.map(l => item(l,true)).join('');
   } else {
     h = `<div class="om-ph"><h4>怎麼用</h4></div><div class="om-hint"><ol>
@@ -392,7 +394,7 @@ def text_table():
     rows = []
     for o, (zh, en, v) in ORG.items():
         ls = [x for x in L if x[0] == o]
-        lis = ''.join(f'<li><a href="{DIS[d][4]}#section-{DIS[d][5]}">{DIS[d][0]}</a>：{t}</li>' for _, d, t, _ in ls)
+        lis = ''.join(f'<li><a href="{DIS[d][4]}#section-{DIS[d][5]}">{DIS[d][0]}</a>（{PATHO[d]}）：{t}</li>' for _, d, t, _ in ls)
         rows.append(f'<tr><td>{zh}<br><span style="font-weight:400;font-size:.8em;color:var(--fg-muted)">{en}</span></td><td><ul>{lis}</ul></td></tr>')
     return ''.join(rows)
 

@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>反芻動物疾病學：期末讀書地圖 - yc._vetalk</title>
+<link rel="stylesheet" href="../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/ah.css?v=5">
+<style>
+.pdf-link{color:inherit;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}
+.pdf-link:hover{color:var(--accent)}
+.exam-card .figure img{max-width:460px}
+.exam-card .quiz-type{white-space:nowrap}
+:root{--pdfw:46vw}
+#pdfPanel{position:fixed;top:0;right:0;bottom:0;width:var(--pdfw);z-index:900;display:none;flex-direction:column;background:var(--bg,#fff);border-left:1px solid var(--line,#ddd);box-shadow:-6px 0 18px rgba(0,0,0,.08)}
+body.pdf-open #pdfPanel{display:flex}
+body.pdf-open{padding-right:var(--pdfw)}
+#pdfPanel .pdfbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line,#ddd);font-size:.85rem;background:var(--bg-soft,#f7f4ef)}
+#pdfPanel .pdfbar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdfPanel .pdfbar button,#pdfPanel .pdfbar a{font:inherit;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:var(--fg,#333);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none}
+#pdfPanel iframe{flex:1;width:100%;border:0;background:#525659}
+#pdfDrag{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2}
+#pdfDrag::after{content:"";position:absolute;left:4px;top:50%;width:2px;height:48px;margin-top:-24px;border-radius:2px;background:var(--line,#bbb)}
+body.pdf-dragging iframe{pointer-events:none}
+body.pdf-dragging{user-select:none;cursor:col-resize}
+@media (max-width:900px){:root{--pdfw:100vw}body.pdf-open{padding-right:0}}
+</style>
+
+<style>/* 統整表格很寬：這頁放寬內文欄 */
+@media (min-width:1040px){.pagewrap{max-width:none}.pagebody{max-width:none}}
+.pagebody .table-wrap table th,.pagebody .table-wrap table td{padding:.5rem .6rem}
+</style>
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../../index.html">
+    <h1>yc._vetalk</h1>
+    <div class="subtitle">DVM Course Notes · 大一～大四</div>
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../../" data-current="大四"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../../index.html">網頁筆記首頁</a><span class="sep">›</span><a href="index.html">反芻動物疾病學</a><span class="sep">›</span><span class="current">期末讀書地圖</span>
+    </div>
+    <div class="page-head">
+      <h1 class="page-title">反芻動物疾病學期末讀書地圖 Study Map</h1>
+      <p class="page-subtitle">期末 5 份講義怎麼開始讀、彼此怎麼連起來：兩位老師的考法、一個骨架、九個群組、七條故事線，加上讀書順序與自我測驗模式</p>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">科目</div><div class="meta-value">反芻動物疾病學（大四上・期末）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">本站第 9–13 週筆記與<a href="期末考古.html">期末考古</a>；讀書方法為整理者建議</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-22</div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">讀書指引（互動地圖）</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 大方向</a>
+    <a onclick="showSection('map')" id="nav-map"><span class="nav-icon">🗺️</span> 讀書地圖</a>
+    <div class="section-label" style="margin-top:8px;">怎麼讀</div>
+    <a onclick="showSection('order')" id="nav-order"><span class="nav-icon">🧭</span> 讀書順序</a>
+    <a onclick="showSection('method')" id="nav-method"><span class="nav-icon">📖</span> 每一份怎麼讀</a>
+    <a onclick="showSection('final')" id="nav-final"><span class="nav-icon">🏁</span> 考前怎麼收尾</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>大方向：這 5 份在講什麼</h2></div>
+      <p class="section-desc">先不要一份一份讀。先知道整個期末範圍的形狀，和兩位老師各考什麼，再把每份講義放進對的格子裡。</p>
+      <div class="overview">
+        <div class="overview__title overview__title--kp">KEY POINTS</div>
+        <dl>
+          <dt>兩位老師、兩種考法</dt>
+          <dd><ol>
+            <li><strong>余品奐（第 11 份：代謝疾病）</strong>：選擇題全部問「<strong>何者錯誤</strong>」，加一組<strong>血氣題組</strong>（判讀 → 選輸液 → 算量 → 預測呼吸）。要真的懂、要會算，背原句沒用。2025 有 3 題考呼吸道，今年期末講義沒有這一講（見下方補充）。</li>
+            <li><strong>許凱程（第 9、10、12、13 份）</strong>：<strong>講義英文原句挖空</strong>，答案是關鍵英文字或數字（45、wolffian、Cranio-dorsal、Obturator、ischemia…），加看圖判斷。歷屆重複率高：2025 的 6 題有 4 題期中考過。</li>
+          </ol></dd>
+          <dt>一個骨架：每個病都問同樣 6 題</dt>
+          <dd><strong>誰、何時 → 機轉 → 看到什麼 → 怎麼確認（含酸鹼電解質）→ 怎麼處理 → 怎麼考</strong>。地圖上每張卡片就是這 6 格；許凱程的題目多半出在「誰、何時」與「機轉」的原句，余品奐的題目多半出在「怎麼確認」與「怎麼處理」。</dd>
+          <dt>三個貫穿全部的觀念</dt>
+          <dd><ol>
+            <li><strong>酸鹼是兩位老師的交集</strong>：精料 → 乳酸 → <strong>代謝性酸中毒</strong>（尿也酸，一致）；皺胃排空受阻（TRP、迷走、皺胃阻塞、移位）→ <strong>低氯低鉀代謝性鹼中毒</strong>（尿反而酸，反常）；新生兒下痢 → HCO₃ 流失 → 酸中毒。看懂這條線，week09 的病和 week11 的血氣題一起拿分。</li>
+            <li><strong>分娩是轉換期的總開關</strong>：DMI 下降＋鈣需求暴增 → NEB（酮症、脂肪肝）與乳熱 → LDA、胎衣滯留、子宮脫、倒牛、卵巢囊腫。week10、12、13 三份講義其實是同一條鏈的不同段。</li>
+            <li><strong>成對記</strong>：兩種鼓脹（胃管能不能放氣）、兩種囊腫（慕雄狂 vs 不發情）、子宮脫 vs 陰道脫、乳熱 vs 青草痙攣（鉀）、坐骨 vs 腓神經。地圖上的虛線就是這些配對。</li>
+          </ol></dd>
+          <dt>這頁怎麼用</dt>
+          <dd>先看<a href="#section-map">讀書地圖</a>有個整體印象 → 照<a href="#section-order">讀書順序</a>一塊一塊讀 → 每讀完一塊，回地圖開「自我測驗模式」點卡片回想 6 格 → 最後寫<a href="期末考古.html">期末考古</a>與<a href="期末模擬考.html">期末模擬考</a>。</dd>
+        </dl>
+      </div>
+      <div class="alert alert-warn"><div class="alert-label">補充說明</div>
+        <p>地圖上的卡片內容都取自本站各週筆記（講義內容）；分群方式、故事線、讀書順序與方法是整理者的建議，不是老師的分類。考試範圍與重點以老師上課為準。2025 余品奐卷第 7–9 題考反芻獸呼吸道（診斷、病原、治療），今年收到的期末講義沒有這一講；109 學年余老師同一堂課的共筆整理在 <a href="B06共筆補充.html#section-resp">B06 共筆補充・小反芻獸呼吸道</a>。布氏桿菌症與早產犢講義只列在大綱、沒有內容頁，地圖上沒有。</p>
+      </div>
+      <footer class="note-footer">本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-map">
+      <div class="section-head"><div class="section-num">2</div><h2>讀書地圖</h2></div>
+      <p class="section-desc">像白板一樣：卡片是病，顏色框是群組，線是關係。點一張卡片看它的 6 格與它連到誰；點上方的故事線，看一整條因果鏈。</p>
+      <div class="map-legend">
+        <span><svg width="34" height="10"><line x1="2" y1="5" x2="26" y2="5" class="lg-cause"/><path d="M26 1 L33 5 L26 9 Z" class="lg-arrow"/></svg>因果／誘因</span>
+        <span><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" class="lg-diff"/></svg>鑑別配對</span>
+        <span><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" class="lg-share"/></svg>共同特徵</span>
+      </div>
+      <div class="map-bar">
+        <div class="map-chains" id="mapChains"><span class="map-bar__label">故事線</span></div>
+        <div class="map-tools">
+          <label class="map-quiz"><input type="checkbox" id="mapQuiz"> 自我測驗模式</label>
+          <button type="button" id="mapZoomOut" aria-label="縮小">－</button>
+          <button type="button" id="mapZoomFit">適合寬度</button>
+          <button type="button" id="mapZoomIn" aria-label="放大">＋</button>
+        </div>
+      </div>
+      <div class="map-layout">
+        <div class="map-wrap" id="mapWrap"><div class="map-sizer" id="mapSizer"><div class="map-board" id="mapBoard"><svg class="map-svg" id="mapSvg"></svg></div></div></div>
+        <aside class="map-detail" id="mapDetail"></aside>
+      </div>
+      <p style="font-size:.9em; color:var(--fg-muted);">手機上可以左右、上下滑動白板；點白板空白處取消選取。</p>
+      <footer class="note-footer">資料來源：本課程第 9–13 週講義筆記；分群與連線為整理者歸納。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-order">
+      <div class="section-head"><div class="section-num">3</div><h2>讀書順序：七個區塊</h2></div>
+      <p class="section-desc">不照講義編號，照「先打通酸鹼、再依器官系統、最後轉換期一條鏈」。前一塊讀到的概念，後一塊會用到。</p>
+      <div class="table-wrap"><table><thead><tr><th>區塊</th><th>讀哪裡</th><th>為什麼放這裡</th><th>讀完要能說出</th></tr></thead><tbody>
+<tr><td>1. 酸鹼與輸液（余）</td><td><a href="week11_代謝疾病.html#section-calc">代謝疾病：輸液與 HCO₃ 計算</a>、<a href="week11_代謝疾病.html#section-ua">尿檢</a>、<a href="week11_代謝疾病.html#section-fluid">口服輸液與腸外營養</a>；搭配 <a href="期末考古.html#section-yucase">2025 血氣題組</a></td><td>余品奐的題組每年都有，而且後面 week09 每個病都要說出酸鹼方向</td><td>拿到 pH、HCO₃、pCO₂、BE 能判讀；0.6／0.3 係數；補水＋維持；酸中毒 vs 鹼中毒選什麼液；尿 pH 一致 vs 反常</td></tr>
+<tr><td>2. 余品奐的疾病</td><td><a href="week11_代謝疾病.html#section-fpt">被動免疫失敗</a>、<a href="week11_代謝疾病.html#section-sepsis">敗血症</a>、<a href="week11_代謝疾病.html#section-diarrhea">新生兒下痢</a>、<a href="week11_代謝疾病.html#section-acidosis">羊瘤胃酸中毒</a>、<a href="week11_代謝疾病.html#section-entero">腸毒血症</a>、<a href="week11_代謝疾病.html#section-tetany">低血鈣與低血鎂</a></td><td>考「何者錯誤」，每個數字與例外都可能是選項</td><td>800 mg/dL、體重 5%、第 4 與 12 小時；ceftiofur／flunixin 劑量與途徑；D 型；綿羊 vs 山羊症狀；鈣劑濃度、量、速度、監測心律</td></tr>
+<tr><td>3. 前胃（許）</td><td><a href="week09_非傳染性腸胃道疾病.html#section-pe">腸胃道：理學檢查</a>、<a href="week09_非傳染性腸胃道疾病.html#section-indigestion">消化不良</a>、<a href="week09_非傳染性腸胃道疾病.html#section-lactic">乳酸酸中毒</a>、<a href="week09_非傳染性腸胃道疾病.html#section-sara">SARA</a>、<a href="week09_非傳染性腸胃道疾病.html#section-bloat">鼓脹</a>、<a href="week09_非傳染性腸胃道疾病.html#section-hardware">TRP</a>、<a href="week09_非傳染性腸胃道疾病.html#section-vagus">迷走</a></td><td>2025 期末沒考 week09，但歷屆許凱程題（瘤胃過酸、鼓脹）都在這裡，今年機會高</td><td>S. bovis、pH 4.5–5.0、2–6 週蹄葉炎；SARA 量 pH 時機；兩種鼓脹與套管針禁忌；鐵絲 5–15 cm；L 形瘤胃＋心搏過緩</td></tr>
+<tr><td>4. 皺胃與腸（許）</td><td><a href="week09_非傳染性腸胃道疾病.html#section-abomasum">皺胃潰瘍</a>、<a href="week09_非傳染性腸胃道疾病.html#section-impaction">皺胃阻塞</a>、<a href="week09_非傳染性腸胃道疾病.html#section-si">小腸阻塞</a>、<a href="week09_非傳染性腸胃道疾病.html#section-cecum">盲腸</a>、<a href="week09_非傳染性腸胃道疾病.html#section-compare">鑑別比較</a></td><td>和區塊 3 一起讀「哪一側開刀、酸還是鹼」</td><td>潰瘍禁 NSAIDs 與類固醇、輸血 4–6 L；小腸阻塞沒有糞便、只能右側；盲腸預後好</td></tr>
+<tr><td>5. 轉換期乳牛（許）</td><td><a href="week12_乳牛疾病.html#section-big4">乳牛疾病</a>全份</td><td>許 5、許 6 都出在這；NEFA 圖是歷屆挖空題</td><td>Big 4 與台灣三大傳染病英文；12 種代謝病；NEB → BHB／NEFA 圖；乳熱時間與預防；鉀的兩個角色；LDA 時間；胎衣 8–12 小時與危險因子</td></tr>
+<tr><td>6. 起不來的牛（許）</td><td><a href="week10_運動器疾病.html#section-downer">運動器疾病</a>全份</td><td>接在乳熱後面讀，因果最順；2025 許 2–4 三題都在這</td><td>6 小時、CK／AST 切點；compartment 的 prolonged、ischemia；三個脫臼方向與 80%；五條神經姿勢（看圖）</td></tr>
+<tr><td>7. 雌性生殖道（許）</td><td><a href="week13_牛雌性生殖道疾病.html#section-freemartin">牛雌性生殖道疾病</a>全份</td><td>最短的一份，原句密度高</td><td>28–30 天、45 天、AMH、wolffian、陰道長度；兩種囊腫比較；初產女牛；子宮脫 vs 陰道脫；&lt; 25%；BVD 與 Neospora</td></tr>
+      </tbody></table></div>
+      <div class="alert alert-info"><div class="alert-label">補充</div><p>時間不夠時，每塊先只讀各週筆記第 1 節「大方向與重點摘要」和最後的「考試方向」，把 5 份的骨架都過一次，再回頭補細節。許凱程的部分建議讀英文講義原句（筆記每節都有 PDF 頁碼連結），因為答案要寫英文。</p></div>
+      <footer class="note-footer">本節為整理者建議的讀書順序，不是老師的上課順序。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-method">
+      <div class="section-head"><div class="section-num">4</div><h2>每一份怎麼讀：五個步驟</h2></div>
+      <p class="section-desc">目標不是「看過」，而是闔上筆記還能把 6 格說出來；許凱程的部分還要寫得出英文關鍵字。</p>
+      <div class="flow">
+        <div class="flow-node"><strong>1. 看地圖</strong><br>這個病在哪一群、連到誰</div><div class="flow-arrow">→</div>
+        <div class="flow-node"><strong>2. 讀大方向</strong><br>筆記第 1 節，5 分鐘</div><div class="flow-arrow">→</div>
+        <div class="flow-node"><strong>3. 闔上填 6 格</strong><br>想不起來的格子打問號</div><div class="flow-arrow">→</div>
+        <div class="flow-node"><strong>4. 讀細節</strong><br>只補有問號的格子</div><div class="flow-arrow">→</div>
+        <div class="flow-node"><strong>5. 做題</strong><br>錯的那格隔天再測</div>
+      </div>
+      <h3>兩位老師分開練</h3>
+      <ul>
+        <li><strong>許凱程：讀英文原句、遮關鍵字</strong>。點筆記裡的 PDF 頁碼看原投影片，遮住數字與專有名詞自己填；<a href="期末模擬考.html#section-xgi">模擬考挖空題</a>就是照這個方式出的。拼字要練（Cranio-dorsal、Obturator、Peroneal、wolffian）。</li>
+        <li><strong>余品奐：每個選項都問「為什麼錯」</strong>。「何者錯誤」的陷阱多在數字、方向（酸／鹼、高／低）和例外；<a href="期末考古.html#section-extend">期末考古延伸重點</a>整理了常見陷阱。血氣題組照固定順序寫：pH → 原發 → 代償 → 輸液 → 算量。</li>
+      </ul>
+      <h3>為什麼這樣讀</h3>
+      <ul>
+        <li><strong>先回想再讀</strong>（第 3 步）：自己先試著寫出來，比重讀三遍記得牢；想不起來的地方，就是第 4 步要專心讀的地方。</li>
+        <li><strong>用病例句子記，不要背清單</strong>：「產後 2 天經產牛倒臥、補鈣後還是起不來 → 倒牛，查 CK」「乳牛左側 ping、產後 3 週 → LDA，低氯低鉀鹼中毒、反常性酸尿」「小羊下痢、pH 7.1 → 代謝性酸中毒，HCO₃ ＝ BD × BW × 0.6」。</li>
+        <li><strong>新的病一定要找一個舊的病比</strong>：讀 SARA 時想急性乳酸酸中毒，讀黃體囊腫時想濾泡囊腫，讀腓神經時想坐骨神經。</li>
+        <li><strong>數字只記會出選項或填空的</strong>：天數、mm、%、劑量、CK／AST 切點、pH。</li>
+      </ul>
+      <h3>每天的節奏（建議）</h3>
+      <ul>
+        <li>開始前 10 分鐘：用地圖的自我測驗模式，點昨天讀過的卡片，回想 6 格。</li>
+        <li>主要時間：讀今天的區塊（上面五步）。</li>
+        <li>結束前 10 分鐘：點今天區塊的故事線，用自己的話把整條鏈講一遍；余品奐的部分隨手出一組血氣數字自己判讀。</li>
+      </ul>
+      <footer class="note-footer">本節為整理者建議的讀書方法。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-final">
+      <div class="section-head"><div class="section-num">5</div><h2>考前怎麼收尾</h2></div>
+      <p class="section-desc">最後幾天不要再讀新東西，換成「考古」與「跨病」的角度把 5 份重新洗一次。</p>
+      <div class="table-wrap"><table><thead><tr><th>用什麼</th><th>怎麼用</th></tr></thead><tbody>
+<tr><td><a href="期末考古.html">期末考古（2025）</a></td><td>先限時寫一次（余 15 題、許 6 題），再看每個選項的原因；「許凱程・歷屆題」那節的原句全部默寫一次</td></tr>
+<tr><td><a href="期末模擬考.html">期末模擬考</a></td><td>83 題照老師分：余品奐式選擇與三組血氣題組、許凱程式挖空、簡答比較；錯的回原筆記</td></tr>
+<tr><td>各週筆記「考試方向」節</td><td><a href="week09_非傳染性腸胃道疾病.html#section-exam">腸胃道</a>、<a href="week10_運動器疾病.html#section-exam">運動器</a>、<a href="week11_代謝疾病.html#section-exam">代謝</a>、<a href="week12_乳牛疾病.html#section-exam">乳牛</a>、<a href="week13_牛雌性生殖道疾病.html#section-exam">生殖</a>：每一條推測題自己答一遍</td></tr>
+<tr><td><a href="期末國考.html">期末國考複習</a></td><td>只做錯過的題，或用條件練習抽題</td></tr>
+<tr><td><a href="自我測驗/index.html">自我測驗</a></td><td>只做第 9–13 章錯過的題</td></tr>
+<tr><td><a href="期中考古.html">期中考古</a></td><td>許凱程期中舊題有一部分今年移到期末（瘤胃過酸、鼓脹、NEFA），考古頁已整理；期中頁可看當年的原卷脈絡</td></tr>
+<tr><td><a href="B06共筆補充.html">B06 共筆補充</a></td><td>109 學年同兩位老師的共筆：各週筆記裡的藍框快速掃過；差異表確認考試照講義寫（BE 正負號、乳熱時間、胎衣 8–12 小時）；小反芻獸呼吸道一節是 2025 余 7–9 的出處</td></tr>
+<tr><td>本頁地圖・自我測驗模式</td><td>隨機點卡片，6 格說不完整的，回原筆記補；點「鑑別對照」故事線，每一對說出關鍵差別</td></tr>
+      </tbody></table></div>
+      <footer class="note-footer">本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+  </main>
+</div>
+
+<style>
+.map-legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.85em;color:var(--fg-muted);margin:.4rem 0 .6rem}
+.map-legend span{display:inline-flex;align-items:center;gap:6px}
+.lg-cause{stroke:var(--accent);stroke-width:2}.lg-arrow{fill:var(--accent)}
+.lg-diff{stroke:var(--fg-muted);stroke-width:2;stroke-dasharray:6 4}
+.lg-share{stroke:var(--fg-muted);stroke-width:2;stroke-dasharray:2 4}
+.map-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:8px}
+.map-chains,.map-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.map-bar__label{font-size:.8em;color:var(--fg-muted);margin-right:2px}
+.map-bar button{font:inherit;font-size:.85em;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:3px 11px;cursor:pointer}
+.map-bar button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.map-quiz{font-size:.85em;display:inline-flex;align-items:center;gap:4px;margin-right:6px;cursor:pointer}
+.map-layout{display:grid;grid-template-columns:1fr;gap:12px}
+.map-layout>*{min-width:0}
+#section-map{min-width:0;max-width:100%}
+@media (min-width:1180px){.map-layout{grid-template-columns:minmax(0,1fr) 320px}.map-detail{position:sticky;top:80px;max-height:calc(100vh - 100px);overflow:auto}}
+.map-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;height:min(76vh,760px);background-color:var(--bg-soft);background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px;-webkit-overflow-scrolling:touch}
+.map-sizer{position:relative}
+.map-board{position:absolute;left:0;top:0;transform-origin:0 0}
+.map-svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.mframe{position:absolute;border-radius:16px;border:1.5px dashed;opacity:.95}
+.mframe span{position:absolute;left:12px;top:7px;font-size:13px;font-weight:700;letter-spacing:.02em}
+.mf-slate{background:var(--slate-100);border-color:var(--slate-700)}.mf-slate span{color:var(--slate-700)}
+.mf-rust{background:var(--rust-100);border-color:var(--rust-700)}.mf-rust span{color:var(--rust-700)}
+.mf-green{background:var(--green-100);border-color:var(--green-700)}.mf-green span{color:var(--green-700)}
+.mf-amber{background:var(--amber-100);border-color:var(--amber-700)}.mf-amber span{color:var(--amber-700)}
+.mf-gold{background:var(--gold-100);border-color:var(--gold)}.mf-gold span{color:var(--gold)}
+.mcard{position:absolute;width:176px;height:74px;box-sizing:border-box;text-align:left;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-left:5px solid var(--fg-muted);border-radius:10px;padding:7px 10px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.06);transition:opacity .15s,box-shadow .15s,transform .15s;z-index:2}
+.mcard:hover{box-shadow:0 3px 10px rgba(0,0,0,.14);transform:translateY(-1px)}
+.mcard .t{display:block;font-size:13.5px;font-weight:700;line-height:1.3}
+.mcard .s{display:block;font-size:12px;color:var(--fg-muted);margin-top:3px;line-height:1.35}
+.mc-slate{border-left-color:var(--slate-700)}.mc-rust{border-left-color:var(--rust-700)}.mc-green{border-left-color:var(--green-700)}.mc-amber{border-left-color:var(--amber-700)}.mc-gold{border-left-color:var(--gold)}
+.mcard.sel{outline:2.5px solid var(--accent);outline-offset:1px}
+.map-board.focus .mcard:not(.hl){opacity:.25}
+.map-board.quiz .mcard .s{visibility:hidden}
+.medge{stroke:var(--fg-muted);stroke-width:1.4;opacity:.28;fill:none}
+.medge.diff{stroke-dasharray:6 5}.medge.share{stroke-dasharray:2 5}
+.medge.cause{stroke:var(--accent)}
+.medge.hl{opacity:1;stroke-width:2.4}
+.map-board.focus .medge:not(.hl){opacity:.06}
+.mlabel{font-size:12px;fill:var(--fg);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;display:none;font-weight:600}
+.mlabel.hl{display:block}
+.map-detail{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg);font-size:.92em}
+.map-detail h4{margin:.1rem 0 .2rem;font-size:1.05em}
+.map-detail .grp{font-size:.8em;color:var(--fg-muted);margin-bottom:.5rem}
+.map-detail dl{margin:.3rem 0}.map-detail dt{font-weight:700;font-size:.85em;color:var(--fg-muted);margin-top:.45rem}.map-detail dd{margin:.1rem 0 0}
+.map-detail details{margin:.35rem 0;border-bottom:1px dashed var(--line);padding-bottom:.3rem}
+.map-detail summary{cursor:pointer;font-weight:700;font-size:.9em}
+.map-detail ul{padding-left:1.1rem;margin:.3rem 0}
+.map-detail .open{display:inline-block;margin-top:.6rem;font-weight:700}
+</style>
+<script>
+const MAP_CL={"tool": {"n": "余品奐・酸鹼、輸液、尿檢", "col": "slate"}, "neo": {"n": "余品奐・新生仔畜", "col": "green"}, "sheep": {"n": "余品奐・羊的營養代謝", "col": "amber"}, "fore": {"n": "前胃（瘤胃、網胃）", "col": "rust"}, "abo": {"n": "皺胃、小腸、盲腸", "col": "amber"}, "trans": {"n": "轉換期乳牛", "col": "gold"}, "loco": {"n": "起不來的牛（運動器）", "col": "slate"}, "repro": {"n": "雌性生殖道", "col": "green"}, "hub": {"n": "共同起點", "col": "rust"}};
+const MAP_N=[{"id": "calc", "t": "血氣判讀與 HCO₃ 計算", "s": "pH → 原發 → 代償", "c": "tool", "x": 40, "y": 60, "href": "week11_代謝疾病.html#section-calc", "d": [["判讀順序", "pH（酸血／鹼血）→ 看 HCO₃ 與 pCO₂ 誰跟 pH 同方向（代謝性／呼吸性）→ 另一個有沒有往反方向動（代償）"], ["公式", "HCO₃（mEq）＝鹼缺乏 × 體重 × <strong>0.6（新生兒）／0.3（成年）</strong>"], ["補水", "脫水 % × 體重（kg）＝L；維持量 2–4 mL/kg/hr 或 50 mL/kg/day"], ["選輸液", "酸中毒 → 含鹼（Lactated Ringer’s、HCO₃）；鹼中毒 → 0.9% NaCl（高氯）"], ["怎麼考", "2025 余 10–15 整組題組：pH 7.63、HCO₃ 37.7、BE +16 → 代謝性鹼中毒、選 NaCl、算一日量、預估呼吸變慢"]]}, {"id": "fluid", "t": "口服輸液與腸外營養", "s": "口服便宜安全、PPN 併發症", "c": "tool", "x": 236, "y": 60, "href": "week11_代謝疾病.html#section-fluid", "d": [["口服輸液", "輕中度缺失有效、便宜、<strong>比 IV 安全</strong>（不易低血鉀、低血磷）"], ["腸外營養", "適應症＝厭食 &gt; 3 天"], ["併發症", "高血糖、脂血症、低血鉀、再餵食症候群、敗血症、靜脈炎"], ["怎麼考", "2025 余 3「何者不是 PPN 併發症」；余 4 投藥途徑"]]}, {"id": "ua", "t": "尿檢", "s": "反芻獸尿是鹼性", "c": "tool", "x": 432, "y": 60, "href": "week11_代謝疾病.html#section-ua", "d": [["正常", "USG &gt; 1.025 有濃縮能力；pH <strong>7.5–8.5</strong>（鹼性）"], ["反常性酸尿", "代謝性鹼中毒卻排酸尿 → <strong>皺胃或近端腸道阻塞</strong>（不是盲腸結腸）"], ["陷阱", "鹼性尿 → 蛋白偽陽性；腎糖閾 81 mg/dL；試紙驗不到 BHB"], ["怎麼考", "2025 余 1 尿 pH、余 2 色素尿"]]}, {"id": "fpt", "t": "被動免疫失敗 FPT", "s": "不經胎盤、800 mg/dL", "c": "neo", "x": 668, "y": 60, "href": "week11_代謝疾病.html#section-fpt", "d": [["誰、何時", "新生犢牛、羔羊；生後 24 小時內"], ["機轉", "反芻獸免疫球蛋白<strong>不經胎盤</strong>，全靠初乳"], ["看到什麼", "易感染、敗血症、下痢"], ["怎麼確認", "1 日齡 IgG 要 800 mg/dL"], ["怎麼處理", "口服初乳 24 小時內、體重 5%、第 4 與 12 小時；IV／IP 免疫球蛋白或血漿 10% 體重"], ["怎麼考", "2025 余 5 被動免疫何者錯誤"]]}, {"id": "sepsis", "t": "新生兒敗血症", "s": "腸道是主要途徑", "c": "neo", "x": 864, "y": 60, "href": "week11_代謝疾病.html#section-sepsis", "d": [["誰、何時", "被動免疫失敗的新生兒"], ["機轉", "腸道是主要入侵途徑（臍帶「被過度強調」）"], ["看到什麼", "精神差、吸乳差、關節、眼前房、腦膜"], ["怎麼確認", "不等培養結果先治療"], ["怎麼處理", "ceftiofur 1–2.2 mg/kg IM SID–BID；flunixin 1–2 mg/kg IM SID 2–3 天"], ["怎麼考", "藥物劑量與途徑"]]}, {"id": "diarrhea", "t": "新生兒下痢", "s": "脫水＋代謝性酸中毒", "c": "neo", "x": 1060, "y": 60, "href": "week11_代謝疾病.html#section-diarrhea", "d": [["誰、何時", "小羊死亡原因 46%"], ["機轉", "等張液流失 → 脫水；HCO₃ 流失 → <strong>代謝性酸中毒</strong>"], ["看到什麼", "脫水、精神沉鬱、站不起來"], ["怎麼確認", "依精神、脫水、pH、鹼缺乏分四級；脫水白蛋白「高」"], ["怎麼處理", "輕中度口服輸液；重度 IV、補 HCO₃（係數 0.6）"], ["怎麼考", "算補水與 HCO₃"]]}, {"id": "sacid", "t": "瘤胃酸中毒（羊）", "s": "尿 pH 5–6", "c": "sheep", "x": 1296, "y": 60, "href": "week11_代謝疾病.html#section-acidosis", "d": [["誰、何時", "吃太多精料後 12 小時內"], ["機轉", "同牛的乳酸酸中毒"], ["看到什麼", "瘤胃停滯、脫水；山羊少見蹄葉炎"], ["怎麼確認", "瘤胃液 pH &lt; 5.5；尿 pH 5–6（<strong>一致性</strong>酸尿）"], ["怎麼處理", "處理病因、<strong>瘤胃液移植</strong>、矯正酸中毒"], ["怎麼考", "2025 余 6 小羊代謝病"]]}, {"id": "entero", "t": "腸毒血症", "s": "C. perfringens D 型", "c": "sheep", "x": 1492, "y": 60, "href": "week11_代謝疾病.html#section-entero", "d": [["誰、何時", "綿羊、山羊；常在菌過度增殖"], ["機轉", "<em>Clostridium perfringens</em>（G+ 桿菌）；山羊 <strong>D 型最常見</strong>"], ["看到什麼", "綿羊小羊神經症狀為主；山羊小羊下痢腹痛為主"], ["怎麼確認", "病史＋剖檢"], ["怎麼處理", "C、D 型抗毒素；疫苗"], ["怎麼考", "綿羊 vs 山羊症狀"]]}, {"id": "stetany", "t": "低血鈣與低血鎂（羊）", "s": "產前後、妊娠毒血症", "c": "sheep", "x": 1688, "y": 60, "href": "week11_代謝疾病.html#section-tetany", "d": [["誰、何時", "產前數週到產後 2 週，發生率 5%；常和妊娠毒血症同時"], ["機轉", "低血鎂＝高鉀低鈉飼料、高乳量"], ["看到什麼", "顫抖、倒臥、抽搐"], ["怎麼確認", "血鈣、血鎂"], ["怎麼處理", "20% 葡萄糖酸硼鈣 30–60 mL，<strong>5–7 分鐘 IV、監測心律</strong>，或 SC；低血鎂：4–5% 氯化鎂＋20% 葡萄糖酸硼鈣 50 mL IV"], ["怎麼考", "濃度、量、速度、監測"]]}, {"id": "indig", "t": "急性消化不良", "s": "輕度只有低血鈣", "c": "fore", "x": 40, "y": 250, "href": "week09_非傳染性腸胃道疾病.html#section-indigestion", "d": [["誰、何時", "換料、飼料品質差"], ["機轉", "前胃運動減少"], ["看到什麼", "食慾、乳量下降，瘤胃收縮弱"], ["怎麼確認", "輕度：<strong>低血鈣是唯一預期的生化異常</strong>"], ["怎麼處理", "口服瀉劑／瘤胃促動劑＋注射鈣（講義未寫途徑）"], ["怎麼考", "鑑別：原發性酮症"]]}, {"id": "lactic", "t": "急性乳酸酸中毒", "s": "S. bovis、pH 4.5–5.0", "c": "fore", "x": 236, "y": 250, "href": "week09_非傳染性腸胃道疾病.html#section-lactic", "d": [["誰、何時", "突然吃太多易發酵精料"], ["機轉", "<em>Streptococcus bovis</em> 產乳酸 → 瘤胃 pH 4.5–5.0 → 滲透壓吸水"], ["看到什麼", "脫水、瘤胃停滯；<strong>2–6 週後蹄葉炎</strong>"], ["怎麼確認", "瘤胃 pH；<strong>代謝性酸中毒</strong>；存活 &gt; 24 小時 pH 回 6.5–7.0"], ["怎麼處理", "依嚴重度：瘤胃切開、輸液與 HCO₃"], ["怎麼考", "許凱程歷屆：瘤胃過酸"]]}, {"id": "sara", "t": "SARA", "s": "亞急性、量最低點", "c": "fore", "x": 432, "y": 250, "href": "week09_非傳染性腸胃道疾病.html#section-sara", "d": [["誰、何時", "泌乳牛"], ["機轉", "瘤胃 pH 反覆偏低 → 小區域黏膜受損"], ["看到什麼", "<strong>肝膿瘍、後腔靜脈栓塞</strong>、乳脂下降、蹄葉炎"], ["怎麼確認", "量 pH 抓最低點：分開餵 2–4 小時、TMR 6–8 小時"], ["怎麼處理", "調整精粗比與有效纖維"], ["怎麼考", "量 pH 時機"]]}, {"id": "bloat", "t": "瘤胃鼓脹", "s": "泡沫性 vs 游離氣體性", "c": "fore", "x": 40, "y": 360, "href": "week09_非傳染性腸胃道疾病.html#section-bloat", "d": [["誰、何時", "泡沫性＝豆科青草；游離氣體性＝食道阻塞等"], ["機轉", "泡沫包住氣體排不出 vs 氣體排出路徑受阻"], ["看到什麼", "左腹上方脹"], ["怎麼確認", "<strong>胃管能放氣＝游離氣體性；不能＝泡沫性</strong>"], ["怎麼處理", "泡沫性：界面活性劑、緊急瘤胃切開；套管針穿刺原則上<strong>禁忌</strong>"], ["怎麼考", "許凱程歷屆：鼓脹"]]}, {"id": "trp", "t": "創傷性網胃腹膜炎 TRP", "s": "鐵絲 5–15 cm", "c": "fore", "x": 236, "y": 360, "href": "week09_非傳染性腸胃道疾病.html#section-hardware", "d": [["誰、何時", "懷孕末期易穿孔"], ["機轉", "鐵絲 5–15 cm、鐵釘穿出網胃"], ["看到什麼", "疼痛、拱背、不願走"], ["怎麼確認", "<strong>低氯、低鉀、代謝性鹼中毒</strong>"], ["怎麼處理", "口服磁鐵、抗生素、限制活動"], ["怎麼考", "後遺症：心包炎、迷走神經性消化不良"]]}, {"id": "vagus", "t": "迷走神經性消化不良", "s": "L 形瘤胃、心搏過緩", "c": "fore", "x": 432, "y": 360, "href": "week09_非傳染性腸胃道疾病.html#section-vagus", "d": [["誰、何時", "TRP 等損傷迷走神經後"], ["機轉", "前胃／皺胃排空受阻"], ["看到什麼", "從後面看<strong>左上、左下、右下</strong>脹；<strong>心搏過緩</strong>"], ["怎麼確認", "左側剖腹＋瘤胃切開確診；鹼中毒"], ["怎麼處理", "依病因"], ["怎麼考", "腹部輪廓與心跳"]]}, {"id": "lda", "t": "皺胃移位 LDA／RDA", "s": "泌乳前 6 週", "c": "abo", "x": 668, "y": 250, "href": "week12_乳牛疾病.html#section-da", "d": [["誰、何時", "幾乎只見於乳牛；LDA 在泌乳前 6 週"], ["機轉", "皺胃運動低下＋產氣"], ["看到什麼", "乳量降 30–50%；左側 ping"], ["怎麼確認", "ping 位置（week09 只有照片）"], ["怎麼處理", "RDA 後可能扭轉（講義照片）"], ["怎麼考", "LDA 發生時間與病因"]]}, {"id": "ulcer", "t": "皺胃潰瘍", "s": "黑便、禁 NSAIDs", "c": "abo", "x": 864, "y": 250, "href": "week09_非傳染性腸胃道疾病.html#section-abomasum", "d": [["誰、何時", "泌乳前 4–6 週最多"], ["機轉", "出血型 vs 穿孔型"], ["看到什麼", "出血型＝黑便、蒼白、PCV 低；穿孔型＝腹膜炎"], ["怎麼確認", "PCV、糞便潛血"], ["怎麼處理", "<strong>禁用皮質類固醇與 NSAIDs</strong>；大量出血輸全血 4–6 L"], ["怎麼考", "禁忌藥物"]]}, {"id": "impact", "t": "皺胃阻塞", "s": "續發較多、預後差", "c": "abo", "x": 1060, "y": 250, "href": "week09_非傳染性腸胃道疾病.html#section-impaction", "d": [["誰、何時", "續發性較常見"], ["機轉", "TRP、穿孔潰瘍造成的腹膜炎最常見"], ["看到什麼", "右下腹脹、少糞"], ["怎麼確認", "低氯低鉀代謝性鹼中毒"], ["怎麼處理", "腹膜炎續發者預後差"], ["怎麼考", "原發 vs 續發"]]}, {"id": "si", "t": "小腸阻塞", "s": "右下腹脹、沒有糞便", "c": "abo", "x": 668, "y": 360, "href": "week09_非傳染性腸胃道疾病.html#section-si", "d": [["誰、何時", "扭轉、套疊、出血性腸道症候群（HBS 最常見）"], ["機轉", "腸道完全阻塞"], ["看到什麼", "急性厭食、<strong>右下腹脹</strong>、腹痛、<strong>沒有糞便</strong>"], ["怎麼確認", "還有大量排便的牛不是小腸阻塞"], ["怎麼處理", "<strong>只能右側剖腹</strong>"], ["怎麼考", "與消化不良鑑別"]]}, {"id": "cecum", "t": "盲腸擴張與扭轉", "s": "直腸一進去就摸到", "c": "abo", "x": 864, "y": 360, "href": "week09_非傳染性腸胃道疾病.html#section-cecum", "d": [["誰、何時", "泌乳早期"], ["機轉", "盲腸氣體與內容物蓄積"], ["看到什麼", "右側 ping"], ["怎麼確認", "直腸檢查一進去就摸到"], ["怎麼處理", "依心跳、糞便、脫水、腹脹、腹痛決定內科或右側剖腹；<strong>預後好</strong>"], ["怎麼考", "內科 vs 手術條件"]]}, {"id": "big4", "t": "四大疾病與三大傳染病", "s": "Big 4、TB／Johne’s／BEF", "c": "trans", "x": 1296, "y": 250, "href": "week12_乳牛疾病.html#section-big4", "d": [["Big 4", "乳房炎（mastitis）、跛行（lameness）、繁殖（fertility）、代謝疾病（metabolic diseases）"], ["USDA 2007", "生產者認為最重要：臨床型乳房炎 16.5%、跛行 14.0%、不孕 12.9%"], ["台灣三大傳染病", "結核病（TB）、副結核病（Johne’s）、牛流行熱（BEF）"], ["怎麼考", "2025 許 6 英文填空"]]}, {"id": "lame", "t": "跛行與蹄葉炎", "s": "後肢外側蹄", "c": "trans", "x": 1492, "y": 250, "href": "week12_乳牛疾病.html#section-lameness", "d": [["重點", "<strong>≥ 90% 在蹄</strong>；後肢外側蹄最多；水泥地 → 機械性蹄葉炎"], ["預防", "每年修蹄 1–2 次；精粗比太低 → 蹄葉炎"], ["連到", "乳酸酸中毒 2–6 週後、SARA 都會造成蹄葉炎"]]}, {"id": "neb", "t": "NEB 生化機轉", "s": "丙酸、NEFA、乙醯 CoA", "c": "trans", "x": 1688, "y": 250, "href": "week12_乳牛疾病.html#section-neb", "d": [["起點", "反芻獸<strong>不從腸道吸收葡萄糖</strong>，靠<strong>丙酸</strong>糖質新生"], ["酮體", "丙酸不夠 → 草醯乙酸不足 → 乙醯 CoA 堆積 → 丙酮、乙醯乙酸、BHB"], ["脂肪肝", "脂肪分解 → NEFA 進肝；超過處理能力 → TAG 堆積"], ["怎麼考", "許凱程歷屆 NEFA 圖挖空（模擬考 S 題）"]]}, {"id": "ketosis", "t": "酮症與脂肪肝", "s": "BHB vs NEFA", "c": "trans", "x": 1296, "y": 360, "href": "week12_乳牛疾病.html#section-ketosis", "d": [["誰、何時", "產後牛約 15%"], ["機轉", "NEB → 酮體（BHB）；NEFA 過量 → 脂肪肝"], ["看到什麼", "食慾降、乳量降；呼氣甜味"], ["怎麼確認", "酮症看 BHB；脂肪肝確診靠<strong>肝臟切片</strong>"], ["怎麼處理", "補充：50% 葡萄糖 IV、丙二醇 PO"], ["怎麼考", "酮症 vs 脂肪肝"]]}, {"id": "milkfever", "t": "乳熱", "s": "分娩前 24 h 到產後 72 h", "c": "trans", "x": 1492, "y": 360, "href": "week12_乳牛疾病.html#section-milkfever", "d": [["誰、何時", "經產乳牛；分娩前 24 小時到產後 72 小時；約 8%"], ["機轉", "泌乳開始的大量鈣需求"], ["看到什麼", "倒臥、肌肉無力、冷"], ["怎麼確認", "血鈣"], ["怎麼處理", "預防：產前一個月調鈣磷比、<strong>產前低鉀</strong>、陰離子鹽"], ["怎麼考", "發生時間與預防"]]}, {"id": "grass", "t": "青草痙攣", "s": "鉀干擾鎂吸收", "c": "trans", "x": 1688, "y": 360, "href": "week12_乳牛疾病.html#section-tetany", "d": [["誰、何時", "放牧牛"], ["機轉", "單純型＝缺鎂；複雜型＝<strong>鉀干擾瘤胃吸收鎂</strong>（鉀 &gt; 3.5% DM）"], ["看到什麼", "興奮、痙攣"], ["怎麼確認", "血鎂"], ["怎麼處理", "急救 IV 鎂＋鈣，80% 一次治療恢復"], ["怎麼考", "鉀的角色"]]}, {"id": "rp", "t": "胎衣滯留", "s": "產後 8–12 小時", "c": "trans", "x": 1296, "y": 470, "href": "week12_乳牛疾病.html#section-rp", "d": [["誰、何時", "控制在 &lt; 10%"], ["機轉", "應在產後 8–12 小時排出"], ["看到什麼", "胎衣垂在陰門外"], ["怎麼確認", "超過 8–12 小時未排出"], ["怎麼處理", "預防：45–60 天乾乳期均衡飼料、運動、乾淨產房"], ["怎麼考", "危險因子：子宮感染、<strong>雙胞胎（主要原因）</strong>、低血鈣、熱緊迫、難產、皮質類固醇引產"]]}, {"id": "downer", "t": "倒牛 Downer cow", "s": "治療無反應的乳熱", "c": "loco", "x": 40, "y": 640, "href": "week10_運動器疾病.html#section-downer", "d": [["誰、何時", "主因：治療無反應的乳熱（低血鈣）；難產、外傷"], ["機轉", "硬地躺 <strong>6 小時</strong>就可能後肢永久神經損傷"], ["看到什麼", "血鈣正常也起不來"], ["怎麼確認", "<strong>CK &gt; 100,000 或 AST &gt; 10,000 IU/L 預後極差</strong>"], ["怎麼處理", "軟墊、翻身、吊起；處理續發症"], ["怎麼考", "定義、主因、預後切點"]]}, {"id": "compart", "t": "腔室症候群", "s": "下方肢缺血", "c": "loco", "x": 236, "y": 640, "href": "week10_運動器疾病.html#section-compartment", "d": [["誰、何時", "長時間躺臥的續發症"], ["機轉", "下方肢（通常後肢）受壓 → <strong>缺血</strong>"], ["看到什麼", "臀部與脛部腫脹"], ["怎麼確認", "病史＋腫脹位置"], ["怎麼處理", "縮短躺臥、翻身"], ["怎麼考", "2025 許 2：prolonged、ischemia"]]}, {"id": "hip", "t": "髖關節脫臼", "s": "前背側 80%", "c": "loco", "x": 432, "y": 640, "href": "week10_運動器疾病.html#section-hip", "d": [["誰、何時", "倒牛掙扎滑倒"], ["機轉", "三方向：<strong>Cranio-dorsal（80%）</strong>、Cranio-ventral、Caudo-ventral（入閉孔、可經直腸摸到 → 傷閉孔神經）"], ["看到什麼", "患肢長短改變、大轉子位置異常"], ["怎麼確認", "旋轉股骨有摩擦音；後腹側可經直腸摸到"], ["怎麼處理", "<strong>24 小時內</strong>整復預後好；xylazine 鎮靜 → 牽引 → tolazoline IV 催醒；Ehmer 吊帶"], ["怎麼考", "2025 許 3 填方向"]]}, {"id": "nerve", "t": "周邊神經麻痺", "s": "閉孔、坐骨、腓、橈、股", "c": "loco", "x": 40, "y": 750, "href": "week10_運動器疾病.html#section-nerve", "d": [["誰、何時", "閉孔＝難產；坐骨、腓＝產後；橈＝長時間側臥"], ["機轉", "神經受壓或拉傷"], ["看到什麼", "閉孔：<strong>開腳</strong>；坐骨：拖腳；腓：<strong>球節 knuckling、飛節不下沉</strong>；股：四頭肌萎縮"], ["怎麼確認", "看姿勢"], ["怎麼處理", "防滑、限制外展"], ["怎麼考", "2025 許 4 看圖：Obturator／Sciatic／Peroneal"]]}, {"id": "fracture", "t": "骨折", "s": "&lt; 1 歲最常見", "c": "loco", "x": 236, "y": 750, "href": "week10_運動器疾病.html#section-fracture", "d": [["誰、何時", "&lt; 1 歲最常見"], ["機轉", "外傷；窄門趕牛 → 腰角骨折"], ["看到什麼", "遠端趾骨骨折劇痛，內側趾受傷 → <strong>交叉站立</strong>"], ["怎麼確認", "觸診、X 光"], ["怎麼處理", "成牛主要長骨骨折通常不治療"], ["怎麼考", "好發年齡、哪些不治療"]]}, {"id": "freemartin", "t": "Freemartin", "s": "異性雙胎的母牛", "c": "repro", "x": 668, "y": 640, "href": "week13_牛雌性生殖道疾病.html#section-freemartin", "d": [["誰、何時", "與公牛雙胎的母犢"], ["機轉", "絨毛尿囊膜 28–30 天融合；睪丸（第 45 天）比卵巢先 → AMH 讓穆勒氏管退化、<strong>wolffian</strong> 管發育"], ["看到什麼", "不孕"], ["怎麼確認", "試管量陰道：5–8 cm vs 正常 13–15 cm（≤ 30 日齡）；最精確＝染色體"], ["怎麼處理", "淘汰（不孕）"], ["怎麼考", "2025 許 1：45、wolffian"]]}, {"id": "fcyst", "t": "濾泡囊腫", "s": "沒有 LH 高峰、慕雄狂", "c": "repro", "x": 864, "y": 640, "href": "week13_牛雌性生殖道疾病.html#section-cyst", "d": [["誰、何時", "高產、NEB、緊迫"], ["機轉", "雌激素正回饋失敗 → <strong>沒有 LH 高峰</strong> → 不排卵"], ["看到什麼", "多個、25–60 mm；頻繁發情到<strong>慕雄狂</strong>；尾根抬高"], ["怎麼確認", "直腸觸診、超音波；壁薄"], ["怎麼處理", "hCG、<strong>GnRH 100 µg</strong>、同步化程式、徒手擠破"], ["怎麼考", "兩種囊腫比較"]]}, {"id": "lcyst", "t": "黃體囊腫", "s": "LH 不足以排卵", "c": "repro", "x": 1060, "y": 640, "href": "week13_牛雌性生殖道疾病.html#section-cyst", "d": [["誰、何時", "同濾泡囊腫"], ["機轉", "LH 足以黃體化、不足以排卵"], ["看到什麼", "<strong>不發情</strong>"], ["怎麼確認", "&gt; 25 mm、持續 &gt; 7 天、無黃體、壁 &gt; 3 mm；超音波"], ["怎麼處理", "確診前提下 <strong>PGF2α</strong>、徒手擠破"], ["怎麼考", "兩種囊腫比較"]]}, {"id": "dystocia", "t": "難產", "s": "初產 2 歲女牛", "c": "repro", "x": 668, "y": 750, "href": "week13_牛雌性生殖道疾病.html#section-dystocia", "d": [["誰、何時", "<strong>初產 2 歲女牛</strong>最多"], ["機轉", "胎兒過大、胎位異常"], ["看到什麼", "分娩過程延長"], ["怎麼確認", "產道檢查"], ["怎麼處理", "助產、剖腹"], ["怎麼考", "後果：胎衣滯留、子宮感染、產犢間隔延長"]]}, {"id": "prolapse", "t": "子宮脫與陰道脫", "s": "產後 24 h vs 乾乳牛", "c": "repro", "x": 864, "y": 750, "href": "week13_牛雌性生殖道疾病.html#section-prolapse", "d": [["誰、何時", "子宮脫＝經產牛產後數小時、幾乎都在 24 小時內；陰道脫＝<strong>乾乳牛</strong>"], ["機轉", "子宮脫＝低血鈣 → 子宮無力；陰道脫＝過胖、先前分娩受傷"], ["看到什麼", "陰門外脫出物"], ["怎麼確認", "看脫出的是什麼、時間點"], ["怎麼處理", "整復（細節見筆記）"], ["怎麼考", "兩者好發時間與族群"]]}, {"id": "abortion", "t": "流產與木乃伊胎", "s": "&lt; 25% 找得到原因", "c": "repro", "x": 1060, "y": 750, "href": "week13_牛雌性生殖道疾病.html#section-abortion", "d": [["誰、何時", "任何懷孕期"], ["機轉", "細菌（Brucella、Leptospira…）、病毒（IBR、BVD、BTV）、原蟲（Neospora）、黴菌、非感染性"], ["看到什麼", "流產、早產、木乃伊胎"], ["怎麼確認", "只有 <strong>&lt; 25%</strong> 找得到原因；木乃伊胎子宮頸緊閉、胎兒無菌"], ["怎麼處理", "依病因"], ["怎麼考", "木乃伊胎兩大原因：<strong>BVD、Neospora</strong>"]]}, {"id": "calving", "t": "分娩、開始泌乳", "s": "轉換期的總開關", "c": "hub", "x": 472, "y": 500, "href": "week12_乳牛疾病.html#section-abstract", "d": [["發生什麼", "DMI 下降 → 能量負平衡；鈣、鎂需求暴增"], ["會引出", "酮症、脂肪肝、乳熱 → LDA、胎衣滯留、子宮脫、倒牛；NEB 也和卵巢囊腫有關"], ["記法", "產後第一個月出事，先想這條鏈"]]}, {"id": "grain", "t": "精料多、纖維少", "s": "酸中毒的起點", "c": "hub", "x": 668, "y": 500, "href": "week09_非傳染性腸胃道疾病.html#section-lactic", "d": [["發生什麼", "易發酵碳水化合物 → 乳酸 → 瘤胃 pH 下降"], ["會引出", "急性乳酸酸中毒、SARA、羊的瘤胃酸中毒、蹄葉炎"], ["酸鹼", "<strong>代謝性酸中毒</strong>，尿 pH 也酸（一致）"]]}, {"id": "alk", "t": "皺胃排空受阻", "s": "低氯低鉀代謝性鹼中毒", "c": "hub", "x": 864, "y": 500, "href": "week09_非傳染性腸胃道疾病.html#section-compare", "d": [["發生什麼", "HCl 分泌到皺胃卻送不到小腸回收 → Cl⁻、K⁺ 流失，HCO₃ 上升"], ["哪些病", "TRP、迷走神經性消化不良、皺胃阻塞、皺胃移位、十二指腸阻塞"], ["尿", "<strong>反常性酸尿</strong>（尿檢余 1）"], ["輸液", "0.9% NaCl 補氯（血氣題組余 13）"]]}];
+const MAP_E=[["grain", "lactic", "cause", "突然吃太多精料"], ["grain", "sara", "cause", "精粗比失衡"], ["grain", "sacid", "cause", "羊的版本"], ["lactic", "lame", "cause", "2–6 週後蹄葉炎"], ["sara", "lame", "cause", "蹄葉炎"], ["lactic", "calc", "cause", "代謝性酸中毒"], ["sacid", "ua", "cause", "一致性酸尿 pH 5–6"], ["trp", "vagus", "cause", "傷到迷走神經"], ["trp", "impact", "cause", "腹膜炎續發"], ["ulcer", "impact", "cause", "穿孔潰瘍腹膜炎"], ["trp", "alk", "cause", "排空受阻"], ["vagus", "alk", "cause", "排空受阻"], ["impact", "alk", "cause", "排空受阻"], ["lda", "alk", "cause", "排空受阻"], ["alk", "ua", "cause", "反常性酸尿"], ["alk", "calc", "cause", "選 0.9% NaCl"], ["fpt", "sepsis", "cause", "敗血症的前提"], ["diarrhea", "calc", "cause", "HCO₃ 流失 → 算補鹼"], ["diarrhea", "fluid", "cause", "輕中度口服"], ["calving", "neb", "cause", "DMI ↓、需求 ↑"], ["calving", "milkfever", "cause", "鈣需求暴增"], ["neb", "ketosis", "cause", "BHB、NEFA"], ["neb", "fcyst", "cause", "NEB 與卵巢囊腫"], ["milkfever", "downer", "cause", "治療無反應 → 倒牛"], ["milkfever", "prolapse", "cause", "子宮無力 → 子宮脫"], ["milkfever", "rp", "cause", "危險因子"], ["milkfever", "indig", "cause", "低血鈣 → 前胃停滯"], ["ketosis", "lda", "cause", "產後同時出現（補充）"], ["dystocia", "rp", "cause", "後果"], ["dystocia", "nerve", "cause", "閉孔神經麻痺"], ["dystocia", "downer", "cause", "原發原因之一"], ["downer", "compart", "cause", "長時間躺臥"], ["downer", "nerve", "cause", "硬地躺 6 小時"], ["downer", "hip", "cause", "掙扎滑倒"], ["hip", "nerve", "cause", "後腹側入閉孔 → 閉孔神經"], ["lactic", "sara", "diff", "急性全身 vs 亞急性、肝膿瘍"], ["bloat", "vagus", "diff", "左上脹 vs L 形三區脹"], ["si", "cecum", "diff", "沒有糞便 vs 直腸摸到"], ["si", "indig", "diff", "還有大量排便就不是小腸阻塞"], ["lda", "cecum", "diff", "左側 vs 右側 ping"], ["indig", "ketosis", "diff", "原發性酮症"], ["fcyst", "lcyst", "diff", "慕雄狂 vs 不發情；GnRH vs PGF2α"], ["milkfever", "grass", "diff", "產前鉀高 → 乳熱；放牧鉀高 → 低血鎂"], ["ketosis", "neb", "share", "同一條機轉"], ["sepsis", "diarrhea", "share", "新生兒、FPT"], ["ua", "fluid", "share", "余品奐「何者錯誤」常客"], ["sacid", "lactic", "share", "同一病：羊 vs 牛"], ["stetany", "milkfever", "share", "低血鈣"], ["stetany", "grass", "share", "低血鎂"], ["big4", "lame", "share", "Big 4 之一"], ["big4", "fcyst", "share", "不孕（Big 4）"], ["abortion", "big4", "share", "繁殖障礙"], ["compart", "nerve", "share", "躺臥續發"], ["fracture", "hip", "share", "血鈣正常也起不來"], ["prolapse", "rp", "share", "產後子宮問題"]];
+const MAP_CH=[["trans", "轉換期連鎖", "calving neb ketosis milkfever lda rp prolapse downer fcyst"], ["acid", "酸中毒（精料）", "grain lactic sara lame sacid calc ua"], ["alk", "鹼中毒（皺胃排空受阻）", "trp vagus impact lda alk ua calc ulcer"], ["down", "起不來的牛", "milkfever dystocia downer compart hip nerve fracture"], ["yu", "余品奐：新生仔畜與輸液", "fpt sepsis diarrhea calc fluid ua sacid entero stetany"], ["xu", "2025 許凱程考過", "freemartin compart hip nerve big4 ketosis milkfever"], ["diff", "鑑別對照", "__diff__"]];
+
+(function(){
+  const CW=176, CH=74, PAD=18, TOPPAD=34;
+  const board=document.getElementById('mapBoard'), svg=document.getElementById('mapSvg'),
+        sizer=document.getElementById('mapSizer'), wrap=document.getElementById('mapWrap'),
+        detail=document.getElementById('mapDetail'), quiz=document.getElementById('mapQuiz');
+  const byId={}; MAP_N.forEach(n=>byId[n.id]=n);
+  let W=0,H=0;
+  MAP_N.forEach(n=>{W=Math.max(W,n.x+CW+40);H=Math.max(H,n.y+CH+40);});
+  board.style.width=W+'px'; board.style.height=H+'px';
+  svg.setAttribute('width',W); svg.setAttribute('height',H);
+  const NS='http://www.w3.org/2000/svg';
+  // frames
+  Object.keys(MAP_CL).forEach(k=>{
+    const ns=MAP_N.filter(n=>n.c===k); if(!ns.length) return;
+    const x0=Math.min(...ns.map(n=>n.x))-PAD, y0=Math.min(...ns.map(n=>n.y))-TOPPAD,
+          x1=Math.max(...ns.map(n=>n.x+CW))+PAD, y1=Math.max(...ns.map(n=>n.y+CH))+PAD;
+    const f=document.createElement('div'); f.className='mframe mf-'+MAP_CL[k].col;
+    Object.assign(f.style,{left:x0+'px',top:y0+'px',width:(x1-x0)+'px',height:(y1-y0)+'px'});
+    f.innerHTML='<span>'+MAP_CL[k].n+'</span>'; board.insertBefore(f,svg);
+  });
+  // edges
+  const defs=document.createElementNS(NS,'defs');
+  defs.innerHTML='<marker id="mArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--accent)"/></marker>';
+  svg.appendChild(defs);
+  function clip(cx,cy,dx,dy){const s=Math.min((CW/2+4)/Math.abs(dx||1e-9),(CH/2+4)/Math.abs(dy||1e-9));return [cx+dx*s,cy+dy*s];}
+  const edgeEls=[];
+  MAP_E.forEach(([a,b,type,label])=>{
+    const A=byId[a],B=byId[b];
+    const ax=A.x+CW/2,ay=A.y+CH/2,bx=B.x+CW/2,by=B.y+CH/2,dx=bx-ax,dy=by-ay;
+    const p1=clip(ax,ay,dx,dy), p2=clip(bx,by,-dx,-dy);
+    const ln=document.createElementNS(NS,'line');
+    ln.setAttribute('x1',p1[0]);ln.setAttribute('y1',p1[1]);ln.setAttribute('x2',p2[0]);ln.setAttribute('y2',p2[1]);
+    ln.setAttribute('class','medge '+type);
+    if(type==='cause') ln.setAttribute('marker-end','url(#mArrow)');
+    const tx=document.createElementNS(NS,'text');
+    tx.setAttribute('x',(p1[0]+p2[0])/2);tx.setAttribute('y',(p1[1]+p2[1])/2-4);
+    tx.setAttribute('text-anchor','middle');tx.setAttribute('class','mlabel');tx.textContent=label;
+    svg.appendChild(ln); edgeEls.push({a,b,type,label,ln,tx});
+  });
+  edgeEls.forEach(e=>svg.appendChild(e.tx)); // labels above lines
+  // cards
+  const cardEls={};
+  MAP_N.forEach(n=>{
+    const c=document.createElement('button'); c.type='button';
+    c.className='mcard mc-'+MAP_CL[n.c].col; c.style.left=n.x+'px'; c.style.top=n.y+'px';
+    c.innerHTML='<span class="t">'+n.t+'</span><span class="s">'+n.s+'</span>';
+    c.addEventListener('click',ev=>{ev.stopPropagation();select(n.id);});
+    board.appendChild(c); cardEls[n.id]=c;
+  });
+  // chains
+  const chainBox=document.getElementById('mapChains'); const chainBtns={};
+  const all=document.createElement('button'); all.type='button'; all.textContent='全部'; all.className='on';
+  all.onclick=()=>clear(); chainBox.appendChild(all);
+  MAP_CH.forEach(([id,name])=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>chain(id);chainBox.appendChild(b);chainBtns[id]=b;});
+  function reset(){
+    board.classList.remove('focus');
+    Object.values(cardEls).forEach(c=>c.classList.remove('hl','sel'));
+    edgeEls.forEach(e=>{e.ln.classList.remove('hl');e.tx.classList.remove('hl');});
+    all.classList.remove('on'); Object.values(chainBtns).forEach(b=>b.classList.remove('on'));
+  }
+  function clear(){reset();all.classList.add('on');showIntro();}
+  function chain(id){
+    reset(); chainBtns[id].classList.add('on'); board.classList.add('focus');
+    const spec=MAP_CH.find(c=>c[0]===id)[2];
+    let set;
+    if(spec==='__diff__'){set=new Set();edgeEls.forEach(e=>{if(e.type==='diff'){set.add(e.a);set.add(e.b);}});}
+    else set=new Set(spec.split(' '));
+    set.forEach(i=>cardEls[i].classList.add('hl'));
+    const lines=[];
+    edgeEls.forEach(e=>{if(set.has(e.a)&&set.has(e.b)&&(spec!=='__diff__'||e.type==='diff')){e.ln.classList.add('hl');e.tx.classList.add('hl');lines.push(e);}});
+    detail.innerHTML='<h4>'+chainBtns[id].textContent+'</h4><div class="grp">點卡片看各病的 6 格</div><ul>'+
+      lines.map(e=>'<li><strong>'+byId[e.a].t+'</strong>'+(e.type==='cause'?' → ':' ↔ ')+'<strong>'+byId[e.b].t+'</strong>：'+e.label+'</li>').join('')+'</ul>';
+  }
+  function select(id){
+    reset(); board.classList.add('focus');
+    const n=byId[id]; cardEls[id].classList.add('hl','sel');
+    const rel=[];
+    edgeEls.forEach(e=>{if(e.a===id||e.b===id){e.ln.classList.add('hl');e.tx.classList.add('hl');cardEls[e.a].classList.add('hl');cardEls[e.b].classList.add('hl');rel.push(e);}});
+    const q=quiz.checked;
+    const fields=n.d.map(([k,v])=>q?'<details><summary>'+k+'？</summary>'+v+'</details>':'<dt>'+k+'</dt><dd>'+v+'</dd>').join('');
+    detail.innerHTML='<h4>'+n.t+'</h4><div class="grp">'+MAP_CL[n.c].n+(q?'・自我測驗：先自己想，再點開':'')+'</div>'+
+      (q?fields:'<dl>'+fields+'</dl>')+
+      (rel.length?'<div class="grp" style="margin-top:.7rem">連到</div><ul>'+rel.map(e=>{const o=e.a===id?e.b:e.a;const arrow=e.type==='cause'?(e.a===id?'→ ':'← '):'↔ ';return '<li>'+arrow+'<a href="#" data-go="'+o+'">'+byId[o].t+'</a>：'+e.label+'</li>';}).join('')+'</ul>':'')+
+      '<a class="open" href="'+n.href+'">開啟筆記 →</a>';
+    detail.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();select(a.dataset.go);}));
+    if(window.innerWidth<1180) detail.scrollIntoView({block:'nearest',behavior:'smooth'});
+  }
+  function showIntro(){
+    detail.innerHTML='<h4>怎麼用這張地圖</h4><ul>'+
+      '<li><strong>點卡片</strong>：看這個病的 6 格（誰何時、機轉、看到什麼、怎麼確認、怎麼處理、怎麼考）和它連到誰。</li>'+
+      '<li><strong>點故事線</strong>：只亮一條因果鏈或一組鑑別。</li>'+
+      '<li><strong>自我測驗模式</strong>：卡片副標題藏起來，6 格改成點開才看。</li>'+
+      '<li>實線箭頭＝誘因或因果；虛線＝要鑑別的配對；點線＝共同特徵。</li></ul>';
+  }
+  board.addEventListener('click',()=>clear());
+  quiz.addEventListener('change',()=>{board.classList.toggle('quiz',quiz.checked);const s=board.querySelector('.mcard.sel');if(s){const id=Object.keys(cardEls).find(k=>cardEls[k]===s);select(id);}});
+  // zoom
+  let scale=1;
+  function setScale(v){scale=Math.max(.4,Math.min(1.4,v));board.style.transform='scale('+scale+')';sizer.style.width=(W*scale)+'px';sizer.style.height=(H*scale)+'px';}
+  function fit(){setScale(Math.min(1,(wrap.clientWidth-4)/W));}
+  document.getElementById('mapZoomIn').onclick=()=>setScale(scale+.15);
+  document.getElementById('mapZoomOut').onclick=()=>setScale(scale-.15);
+  document.getElementById('mapZoomFit').onclick=fit;
+  fit(); if(scale<.55) setScale(.55);
+  showIntro();
+})();
+</script>
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  abstract: '大方向：這 5 份在講什麼',
+  map: '讀書地圖',
+  order: '讀書順序',
+  method: '每一份怎麼讀',
+  final: '考前怎麼收尾',
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+</script>
+<div id="pdfPanel" aria-label="講義 PDF">
+  <div id="pdfDrag" title="拖曳調整寬度"></div>
+  <div class="pdfbar">
+    <strong id="pdfTitle">講義</strong>
+    <button type="button" id="pdfPrev" title="上一頁">‹</button>
+    <button type="button" id="pdfNext" title="下一頁">›</button>
+    <a id="pdfNewTab" href="#" target="_blank" rel="noopener" title="在新分頁開啟">↗</a>
+    <button type="button" id="pdfClose" title="關閉">✕</button>
+  </div>
+  <iframe id="pdfFrame" title="講義 PDF"></iframe>
+</div>
+<script>
+(function () {
+  var panel = document.getElementById('pdfPanel'), frame = document.getElementById('pdfFrame');
+  var cur = { file: '', page: 1 };
+  function show(file, page) {
+    cur.file = file; cur.page = page;
+    var url = file + '#page=' + page;
+    // 同一份 PDF 只改 #page 時 Safari 不會跳頁，先清空再載入
+    if (frame.dataset.file === file) { frame.src = 'about:blank'; setTimeout(function () { frame.src = url; }, 30); }
+    else { frame.src = url; frame.dataset.file = file; }
+    document.getElementById('pdfTitle').textContent = '講義 p.' + page;
+    document.getElementById('pdfNewTab').href = url;
+    document.body.classList.add('pdf-open');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.pdf-link, a.pdf-open-link');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    var m = a.getAttribute('href').match(/^(.*?)(?:#page=(\d+))?$/);
+    show(m[1], parseInt(m[2] || '1', 10));
+  });
+  document.getElementById('pdfClose').onclick = function () { document.body.classList.remove('pdf-open'); };
+  document.getElementById('pdfPrev').onclick = function () { if (cur.page > 1) show(cur.file, cur.page - 1); };
+  document.getElementById('pdfNext').onclick = function () { show(cur.file, cur.page + 1); };
+  var drag = document.getElementById('pdfDrag');
+  drag.addEventListener('mousedown', function (e) {
+    e.preventDefault(); document.body.classList.add('pdf-dragging');
+    function mv(ev) { var w = Math.min(Math.max(window.innerWidth - ev.clientX, 320), window.innerWidth - 360); document.documentElement.style.setProperty('--pdfw', w + 'px'); }
+    function up() { document.body.classList.remove('pdf-dragging'); removeEventListener('mousemove', mv); removeEventListener('mouseup', up);
+      try { localStorage.setItem('pdfw', getComputedStyle(document.documentElement).getPropertyValue('--pdfw')); } catch (_) {} }
+    addEventListener('mousemove', mv); addEventListener('mouseup', up);
+  });
+  try { var w = localStorage.getItem('pdfw'); if (w) document.documentElement.style.setProperty('--pdfw', w); } catch (_) {}
+})();
+</script>
+
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+
+</body>
+</html>

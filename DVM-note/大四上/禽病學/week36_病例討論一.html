@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>禽病學：禽病病例討論（一） - yc._vetalk</title>
+<link rel="stylesheet" href="../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/ah.css?v=5">
+<style>
+.pdf-link{color:inherit;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}
+.pdf-link:hover{color:var(--accent)}
+.exam-card .figure img{max-width:460px}
+.exam-card .quiz-type{white-space:nowrap}
+:root{--pdfw:46vw}
+#pdfPanel{position:fixed;top:0;right:0;bottom:0;width:var(--pdfw);z-index:900;display:none;flex-direction:column;background:var(--bg,#fff);border-left:1px solid var(--line,#ddd);box-shadow:-6px 0 18px rgba(0,0,0,.08)}
+body.pdf-open #pdfPanel{display:flex}
+body.pdf-open{padding-right:var(--pdfw)}
+#pdfPanel .pdfbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line,#ddd);font-size:.85rem;background:var(--bg-soft,#f7f4ef)}
+#pdfPanel .pdfbar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdfPanel .pdfbar button,#pdfPanel .pdfbar a{font:inherit;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:var(--fg,#333);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none}
+#pdfPanel iframe{flex:1;width:100%;border:0;background:#525659}
+#pdfDrag{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2}
+#pdfDrag::after{content:"";position:absolute;left:4px;top:50%;width:2px;height:48px;margin-top:-24px;border-radius:2px;background:var(--line,#bbb)}
+body.pdf-dragging iframe{pointer-events:none}
+body.pdf-dragging{user-select:none;cursor:col-resize}
+@media (max-width:900px){:root{--pdfw:100vw}body.pdf-open{padding-right:0}}
+</style>
+
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../../index.html">
+    <h1>yc._vetalk</h1>
+    <div class="subtitle">DVM Course Notes · 大一～大四</div>
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../../" data-current="大四"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../../index.html">網頁筆記首頁</a><span class="sep">›</span><a href="index.html">禽病學</a><span class="sep">›</span><span class="current">病例討論一</span>
+    </div>
+    <div class="page-head">
+      <h1 class="page-title">禽病病例討論（一） Case Discussion I</h1>
+      <p class="page-subtitle">老師的實際病例與國際報告：肉毒中毒、20 週齡成雞的 E. necatrix 球蟲、里奧病毒腱鞘炎、腸球菌脊椎炎、MS 蛋殼頂端異常、蛋中雞周圍神經病變、IBD 讓禽流感疫苗失效、IB 生殖道傷害、野鳥 HPAI、AE 與 CAV 種雞抗體、白肉雞腫頭、出血性肝病症候群、AAAP 2020 的 11 個病例、木質化胸肌、腸套疊、白冠病</p>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">科目</div><div class="meta-value">禽病學（大四上・課堂）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">《禽病學》課程講義〈禽病病例討論〉（王金和 名譽教授）</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-21</div></div>
+      <div class="meta-item"><div class="meta-label">講義 PDF</div><div class="meta-value"><a class="pdf-open-link" href="pdf/病例討論一.pdf#page=1">在右側開啟講義</a></div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">完整筆記（期末考導向）</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 大方向與病例清單</a>
+    <div class="section-label" style="margin-top:8px;">病例</div>
+    <a onclick="showSection('gut')" id="nav-gut"><span class="nav-icon">🦠</span> 肉毒與成雞球蟲</a>
+    <a onclick="showSection('limb')" id="nav-limb"><span class="nav-icon">🦵</span> 跛腳與蛋殼</a>
+    <a onclick="showSection('neuro')" id="nav-neuro"><span class="nav-icon">🧠</span> 神經病變與免疫抑制</a>
+    <a onclick="showSection('repro')" id="nav-repro"><span class="nav-icon">🥚</span> IB 生殖道與野鳥 HPAI</a>
+    <a onclick="showSection('serology')" id="nav-serology"><span class="nav-icon">📊</span> 種雞抗體判讀</a>
+    <a onclick="showSection('intl')" id="nav-intl"><span class="nav-icon">🌎</span> 美國病例</a>
+    <a onclick="showSection('aaap')" id="nav-aaap"><span class="nav-icon">📢</span> AAAP 2020 病例</a>
+    <a onclick="showSection('other')" id="nav-other"><span class="nav-icon">📌</span> 木質化胸肌、腸套疊、白冠病</a>
+    <div class="section-label" style="margin-top:8px;">複習</div>
+    <a onclick="showSection('focus')" id="nav-focus"><span class="nav-icon">🎯</span> 考試方向（推測）</a>
+    <a onclick="showSection('quiz')" id="nav-quiz"><span class="nav-icon">✏️</span> 練習題</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <!-- ABSTRACT -->
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>大方向與病例清單</h2></div>
+      <div class="overview">
+        <div class="overview__title">這份病例討論的大方向</div>
+        <dl>
+          <dt>這章在講什麼</dt>
+          <dd>王金和老師的<strong>實際送檢病例</strong>（編號如 #4231）與國際期刊、研討會（AAAP 2020）的病例。每個病例都在練習同一件事：<strong>從病史、症狀、病變、抗體或檢驗數據，推回病因，並想到怎麼處理</strong>。</dd>
+          <dt>為什麼重要</dt>
+          <dd>期末前面 21 份講義是一個病一個病學；這份把它們<strong>混在真實情境裡</strong>，也帶出很多講義沒有的新病（腸球菌脊椎炎、周圍神經病變、出血性肝病症候群、木質化胸肌）。考試的情境題就是這種形式（推測）。</dd>
+          <dt>這章要抓的重點</dt>
+          <dd>
+            <ol>
+              <li><a href="#section-gut">成雞也會得球蟲</a>：20 週齡移舍後血便 → <strong><em>E. necatrix</em></strong>（小腸中段＋大雞，因為 necatrix 免疫性不好）；兩棟死亡率差很多 → <strong>通風</strong>。</li>
+              <li><a href="#section-limb">跛腳與蛋殼</a>：里奧病毒雙側腱鞘炎；<strong>腸球菌脊椎炎</strong>（疫苗失敗）；<strong>MS 造成蛋殼頂端變薄（EAA）</strong>與種蛋處理。</li>
+              <li><a href="#section-neuro">神經與免疫</a>：蛋中雞<strong>周圍神經病變</strong>像馬立克但 <strong>MD PCR 陰性、B 型病變</strong>；<strong>IBD 讓禽流感疫苗 HI 從 47.5× 掉到 1.7×</strong>。</li>
+              <li><a href="#section-repro">生殖道與禽流感</a>：IB 造成畸形蛋與輸卵管病變；野鳥 HPAI 的胰壞死；雞場常見病變對照表。</li>
+              <li><a href="#section-serology">抗體判讀</a>：AE 半劑量可不可以、<strong>CAV 種雞抗體不夠怎麼補救（8 週免疫、12–16 週測）</strong>、白肉雞腫頭的病原組合。</li>
+              <li><a href="#section-intl">國外病例</a>：無抗飼養後壞死性肝炎增加、蛋雞死因、後院雞呼吸道病、<strong>菌苗引起的出血性肝病症候群</strong>。</li>
+              <li><a href="#section-aaap">AAAP 2020 的 11 個病例</a>：包涵體肝炎、IB 假蛋雞症、肉垂腫脹不是家禽霍亂、籠飼蛋雞疲勞症、飼料鉀過高中毒…</li>
+              <li><a href="#section-other">其他</a>：木質化胸肌、腸套疊、猝死症候群、<strong>蛋雞白冠病病例</strong>。</li>
+            </ol>
+          </dd>
+          <dt>讀法</dt>
+          <dd>每個病例先看「病史與發現」，自己想診斷，再看「重點」與「看點（補充）」；看點會連回前面講義的對應章節。</dd>
+        </dl>
+        <div class="lv-legend"><span><span class="lv lv-must">必考</span>要能寫出來</span><span><span class="lv lv-know">理解</span>懂原理，不必逐字背</span><span><span class="lv lv-skim">看過</span>知道有這件事就好</span></div>
+      </div>
+      <div class="alert alert-warn">
+        <div class="alert-label">補充說明</div>
+        <p>內容以老師講義為主體；講義很多頁只有照片或表格、沒有文字說明，圖說照實寫「講義未說明」，推論標「推測」。「看點（補充）」是把病例連回前面講義的整理，不是講義內容。考試範圍以老師上課為準。圖片為老師講義截圖（含講義引用的期刊圖片）。</p>
+      </div>
+      <h3>病例清單<span class="lv lv-know">理解</span></h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>頁</th><th>病例</th><th>一句話</th></tr></thead>
+        <tbody>
+          <tr><td><a class="pdf-link" href="pdf/病例討論一.pdf#page=2">p.2–4</a></td><td>肉毒中毒（#2050、2055、#2776）</td><td>軟頸、腐屍環境</td></tr>
+          <tr><td><a class="pdf-link" href="pdf/病例討論一.pdf#page=5">p.5–8</a></td><td>20 週齡成雞球蟲（#4231、#4272）</td><td>移舍後血便 → <em>E. necatrix</em>；通風差的棟死得多</td></tr>
+          <tr><td><a class="pdf-link" href="pdf/病例討論一.pdf#page=9">p.9–10</a></td><td>里奧病毒</td><td>4 週齡白肉雞雙側腱鞘炎；五場 ELISA 比較</td></tr>
+          <tr><td><a class="pdf-link" href="pdf/病例討論一.pdf#page=11">p.11–15</a></td><td>腸球菌脊椎炎</td><td>3–4 週後腳弱；疫苗失敗</td></tr>
+          <tr><td><a class="pdf-link" href="pdf/病例討論一.pdf#page=16">p.16</a></td><td>MS 蛋殼頂端變薄</td><td>EAA；種蛋浸浴、加熱</td></tr>
+          <tr><td><a class="pdf-link" href="pdf/病例討論一.pdf#page=17">p.17–21</a></td><td>蛋中雞周圍神經病變</td><td>像馬立克但 PCR 陰性</td></tr>
+          <tr><td><a class="pdf-link" href="pdf/病例討論一.pdf#page=22">p.22</a></td><td>IBD 讓禽流感疫苗無效</td><td>HI 47.5× → 1.7×</td></tr>
+          <tr><td><a class="pdf-link" href="pdf/病例討論一.pdf#page=23">p.23–25</a></td><td>IB 與畸形蛋、輸卵管</td><td>QX 株；台灣有沒有？</td></tr>
+          <tr><td><a class="pdf-link" href="pdf/病例討論一.pdf#page=26">p.26–28</a></td><td>野鳥 HPAI</td><td>天鵝胰壞死、心外膜出血；神經組織</td></tr>
+          <tr><td><a class="pdf-link" href="pdf/病例討論一.pdf#page=29">p.29–33</a></td><td>AE、CAV 種雞抗體</td><td>半劑量 AE；CAV 抗體不夠怎麼辦</td></tr>
+          <tr><td><a class="pdf-link" href="pdf/病例討論一.pdf#page=34">p.34</a></td><td>白肉雞腫頭</td><td>8 群的病原陽性數</td></tr>
+          <tr><td><a class="pdf-link" href="pdf/病例討論一.pdf#page=35">p.35–43</a></td><td>美國病例</td><td>壞死性肝炎、蛋雞死因、後院雞、出血性肝病症候群</td></tr>
+          <tr><td><a class="pdf-link" href="pdf/病例討論一.pdf#page=44">p.44–54</a></td><td>AAAP 2020 病例 1–11</td><td>包涵體肝炎、IB、Reo、CIA、IBD、肉垂腫脹、缺鈣、股骨頭壞死、礦物質中毒</td></tr>
+          <tr><td><a class="pdf-link" href="pdf/病例討論一.pdf#page=55">p.55–62</a></td><td>木質化胸肌、腸套疊、猝死症候群</td><td>新興或生產相關疾病</td></tr>
+          <tr><td><a class="pdf-link" href="pdf/病例討論一.pdf#page=63">p.63–71</a></td><td>外寄生蟲、蛋雞白冠病</td><td>雞冠蒼白、綠便、肝心白色結節、血液抹片配子體</td></tr>
+        </tbody>
+      </table></div>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈禽病病例討論〉<a class="pdf-link" href="pdf/病例討論一.pdf#page=1">p.1–71</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- GUT -->
+    <div class="section" id="section-gut">
+      <div class="section-head"><div class="section-num">2</div><h2>肉毒中毒與成雞球蟲</h2></div>
+      <p class="section-desc">兩個「年齡、環境」很關鍵的病例：肉毒看環境，成雞球蟲看種類與通風。</p>
+      <h3>病例：肉毒中毒（#2050、2055、#2776）<span class="lv lv-know">理解</span></h3>
+      <div class="grid-3">
+<div class="figure"><img src="img/week36_病例討論一/ca_p002.jpg" alt="肉毒中毒病例 #2050：雞場位在山谷、旁邊有池塘（左）；病雞伏地、頸部無力（右）。" loading="lazy"><div class="figure-caption">肉毒中毒病例 #2050：雞場位在山谷、旁邊有池塘（左）；病雞伏地、頸部無力（右）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=2">p.2</a></div></div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p003.jpg" alt="2055：一隻小白鼠的照片。講義此頁沒有文字說明；推測是肉毒毒素的小鼠試驗（把病雞血清注入小鼠，看會不會出現麻痺）。" loading="lazy"><div class="figure-caption">2055：一隻小白鼠的照片。講義此頁沒有文字說明；推測是肉毒毒素的小鼠試驗（把病雞血清注入小鼠，看會不會出現麻痺）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=3">p.3</a></div></div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p004.jpg" alt="肉毒中毒 #2776：病雞頭頸垂下、無法抬起（軟頸，limberneck）。" loading="lazy"><div class="figure-caption">肉毒中毒 #2776：病雞頭頸垂下、無法抬起（軟頸，limberneck）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=4">p.4</a></div></div>
+      </div>
+      <div class="alert alert-info"><div class="alert-label">看點（補充）</div><p>對照第 30 份講義：池塘、低水位、腐爛植被形成厭氧環境，腐屍－蛆循環讓毒素濃縮；麻痺順序腳 → 翅 → 頸 → 眼瞼；<strong>沒有肉眼與組織病變</strong>，確診要驗毒素，血清是首選。</p></div>
+      <h3>病例：成雞也會感染球蟲病死亡（#4231、#4272）<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>病史</strong>：<strong>20 週齡成雞移到新的雞舍，1 週後地上看到血便</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=5">p.5</a>）。</li>
+        <li>當時的想法：血便是壞死性腸炎的症狀，因為雞齡很大了，<strong>不會得到球蟲</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=5">p.5</a>）。</li>
+        <li>糞便鏡檢看到球蟲卵囊（<a class="pdf-link" href="pdf/病例討論一.pdf#page=6">p.6</a>）。</li>
+        <li><strong>是哪一種球蟲？</strong>由<strong>病變在小腸中段</strong>及<strong>雞齡</strong>推測是 <strong><em>E. necatrix</em></strong>，因為 <strong>necatrix 免疫性不好，常在大雞發生</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=7">p.7</a>）。</li>
+        <li><strong>發病 1 週的死亡數兩棟差很多：A 棟 10.6%、B 棟 1.8%</strong>，差異在<strong>通風</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=8">p.8</a>）。</li>
+      </ul>
+      <div class="grid-3">
+<div class="figure"><img src="img/week36_病例討論一/ca_p005.jpg" alt="20 週齡成雞移舍 1 週後，地上的血便。" loading="lazy"><div class="figure-caption">20 週齡成雞移舍 1 週後，地上的血便。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=5">p.5</a></div></div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p006.jpg" alt="#4231 糞便鏡檢：可見卵圓形的球蟲卵囊。" loading="lazy"><div class="figure-caption">#4231 糞便鏡檢：可見卵圓形的球蟲卵囊。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=6">p.6</a></div></div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p007.jpg" alt="#4272：剪開的小腸中段，腸管膨大、內含血液；講義依病變位置與雞齡判斷為 E. necatrix。" loading="lazy"><div class="figure-caption">#4272：剪開的小腸中段，腸管膨大、內含血液；講義依病變位置與雞齡判斷為 <em>E. necatrix</em>。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=7">p.7</a></div></div>
+      </div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p008.jpg" alt="發病 1 週的每日死亡率：A 棟（藍）高峰近 3.7%，合計 10.6%；B 棟（橘）高峰約 0.7%，合計 1.8%。" loading="lazy"><div class="figure-caption">發病 1 週的每日死亡率：A 棟（藍）高峰近 3.7%，合計 10.6%；B 棟（橘）高峰約 0.7%，合計 1.8%。講義歸因於通風差異。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=8">p.8</a></div></div>
+      <div class="alert alert-info"><div class="alert-label">看點（補充）</div><p>對照第 32 份講義：<em>E. necatrix</em> 寄生<strong>小腸中段</strong>、ballooning、salt and pepper；prepatent 是七種裡最長（138 小時）。「移舍」是緊迫、新墊料又可能有卵囊；墊料潮濕、通風差讓卵囊容易芽孢化。所以「大雞不會得球蟲」是錯誤的直覺。</p></div>
+      <footer class="note-footer">資料來源：講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=2">p.2–8</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- LIMB -->
+    <div class="section" id="section-limb">
+      <div class="section-head"><div class="section-num">3</div><h2>里奧病毒、腸球菌脊椎炎與 MS 蛋殼異常</h2></div>
+      <p class="section-desc">跛腳的三種新面孔，加上 MS 的蛋殼問題。</p>
+      <h3>病例：里奧病毒感染白肉雞<span class="lv lv-must">必考</span></h3>
+<div class="figure"><img src="img/week36_病例討論一/ca_p009.jpg" alt="里奧病毒感染白肉雞的症狀及病變（Sci Rep 5:14727）：a) 4 週齡白肉雞雙側腱鞘炎；b) 整隻腳腱鞘炎、出" loading="lazy"><div class="figure-caption">里奧病毒感染白肉雞的症狀及病變（Sci Rep 5:14727）：a) 4 週齡白肉雞<strong>雙側腱鞘炎</strong>；b) 整隻腳腱鞘炎、出血；c) 肌腱與腱鞘水腫、出血；d) <strong>腱鞘斷裂</strong>；e) <strong>心包炎</strong>；f) 跗骨關節切片，腱鞘有淋巴球及漿細胞浸潤。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=9">p.9</a></div></div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p010.jpg" alt="台灣 35 天齡白肉雞里奧病毒 ELISA 抗體（A–E 五場、各 10 隻）：幾何平均 A 1,299、B 659、C" loading="lazy"><div class="figure-caption">台灣 35 天齡白肉雞里奧病毒 ELISA 抗體（A–E 五場、各 10 隻）：幾何平均 A 1,299、B 659、<strong>C 7</strong>、D 1,008、<strong>E 2</strong>；C、E 兩場多數雞的值是 1。講義沒有寫判讀；推測 C、E 場幾乎沒有接觸到里奧病毒，A、B、D 場有感染（白肉雞通常不打里奧病毒疫苗，35 天齡母源抗體也應已消退，補充）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=10">p.10</a></div></div>
+      <h3>病例：腸球菌脊椎炎（enterococcal spondylitis）<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>白肉雞農民問：雞養到 <strong>3–4 週後腳弱</strong>；原因很多，其中一種是<strong>盲腸腸球菌（<em>Enterococcus cecorum</em>, EC）</strong>引起的<strong>脊椎炎</strong>，也稱脊椎骨髓炎（vertebral osteomyelitis, VO）；近年世界各地很多，主要在白肉雞及白肉種雞（<a class="pdf-link" href="pdf/病例討論一.pdf#page=14">p.14</a>）。</li>
+        <li>症狀：<strong>雙腿麻痺，用飛節坐地，腳趾往前伸</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=11">p.11</a>）。</li>
+        <li>2017 年美國北卡州 3 個白肉雞場，最後累積死亡率 <strong>4.8%、5.5%、4.5%</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=12">p.12</a>）。</li>
+        <li>解剖：<strong>胸椎有黃棕色發炎腫塊</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=13">p.13</a>）。</li>
+        <li><strong>EC 原本是雞腸道的常在菌</strong>，近年其中一群突變成病原（<a class="pdf-link" href="pdf/病例討論一.pdf#page=15">p.15</a>）。</li>
+        <li><strong>疫苗終告失敗</strong>：北卡獸醫學院想打母雞、經卵黃把母源抗體給小雞，實驗證明<strong>無效</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=15">p.15</a>）。</li>
+      </ul>
+      <div class="grid-3">
+<div class="figure"><img src="img/week36_病例討論一/ca_p011.jpg" alt="腸球菌脊椎炎：雙腿麻痺、用飛節坐地、腳趾往前伸（Jung 2018, Avian Dis 62:261）。" loading="lazy"><div class="figure-caption">腸球菌脊椎炎：雙腿麻痺、用飛節坐地、腳趾往前伸（Jung 2018, Avian Dis 62:261）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=11">p.11</a></div></div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p012.jpg" alt="2017 年美國北卡州 3 場每週死亡率：第 1 週高，第 3 週降到最低，第 4 週後又上升（脊椎炎開始出現）。" loading="lazy"><div class="figure-caption">2017 年美國北卡州 3 場每週死亡率：第 1 週高，第 3 週降到最低，第 4 週後又上升（脊椎炎開始出現）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=12">p.12</a></div></div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p013.jpg" alt="後軀麻痺的白肉雞，胸椎有黃棕色發炎腫塊（箭頭）（Borst 2017）。" loading="lazy"><div class="figure-caption">後軀麻痺的白肉雞，胸椎有黃棕色發炎腫塊（箭頭）（Borst 2017）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=13">p.13</a></div></div>
+      </div>
+      <div class="alert alert-info"><div class="alert-label">看點（補充）</div><p>為什麼是胸椎：第 35 份講義 p.93 的游離胸椎（第 6 節，唯一承重、以軟骨連接）。為什麼母源抗體疫苗沒用：症狀在 3–4 週後才出現，那時母源抗體已經消退（第 16 份講義：約 3–4 週歸零）——這是推測，講義沒有寫失敗原因。</p></div>
+      <h3>病例：MS 感染母雞產的蛋，蛋殼頂端變薄<span class="lv lv-must">必考</span></h3>
+<div class="figure"><img src="img/week36_病例討論一/ca_p016.jpg" alt="MS 感染母雞的蛋，透光可見蛋殼頂端（尖端）變薄（Eggshell apex abnormality, EAA）（Avi" loading="lazy"><div class="figure-caption">MS 感染母雞的蛋，透光可見<strong>蛋殼頂端（尖端）變薄</strong>（Eggshell apex abnormality, EAA）（Avian Pathol 38:77）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=16">p.16</a></div></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>降低介蛋傳染的方法</th><th>做法（<a class="pdf-link" href="pdf/病例討論一.pdf#page=16">p.16</a>）</th><th>效果</th></tr></thead>
+        <tbody>
+          <tr><td><strong>種蛋浸浴</strong></td><td>蛋保溫到 <strong>37.8 °C</strong>，浸入<strong>冷（1.7–4.4 °C）抗生素溶液 15–20 分鐘</strong></td><td>可降低介蛋傳染</td></tr>
+          <tr><td>雞蛋接種</td><td>把抗生素打入蛋的氣室</td><td>效果未評估</td></tr>
+          <tr><td><strong>蛋加熱</strong></td><td><strong>46.1 °C 加熱 12–14 小時</strong></td><td>孵化率降低 8–12%，但 <strong>MG 及 MS 會被殺死</strong></td></tr>
+        </tbody>
+      </table></div>
+      <p>疫苗：<strong>MS-H strain</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=16">p.16</a>）。</p>
+      <p style="font-size:.9em; color:var(--fg-muted);">補充：浸浴為什麼要「熱蛋浸冷液」？蛋從溫熱變冷時內容物收縮，蛋殼內外產生壓力差，把抗生素溶液吸進蛋殼裡。第 31 份講義寫 MS 介蛋傳播在感染後 4–6 週最高，所以種雞場要靠這些方法加上無黴漿菌種雞。</p>
+      <footer class="note-footer">資料來源：講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=9">p.9–16</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- NEURO -->
+    <div class="section" id="section-neuro">
+      <div class="section-head"><div class="section-num">4</div><h2>周圍神經病變與 IBD 免疫抑制</h2></div>
+      <p class="section-desc">腿麻痺不一定是馬立克病；免疫抑制會讓好疫苗也沒用。</p>
+      <h3>病例：蛋中雞的周圍神經病變（peripheral neuropathy, PN）<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>2015–2018 年美國、歐洲發生；<strong>很類似馬立克病</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=17">p.17</a>）。</li>
+        <li>發生在 <strong>6–9 週齡</strong>；<strong>沒有內臟腫瘤</strong>；是 <strong>B 型神經病變（發炎）</strong>；<strong>real-time PCR 查馬立克病毒基因陰性</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=17">p.17</a>）。</li>
+        <li>病雞都有接種 <strong>CVI988 或 HVT</strong>；7–8 週齡開始<strong>腳麻痺、曲趾</strong>，持續到 22 週齡；因腳麻痺無法進食，<strong>總死亡淘汰率 0.7–8%</strong>；屍解可見<strong>神經腫大</strong>，腦與內臟 MD PCR 陰性（<a class="pdf-link" href="pdf/病例討論一.pdf#page=19">p.19</a>）。</li>
+        <li>有學者認為與人的 <strong>Guillain-Barré syndrome（GBS）</strong>類似；施打馬立克、IBD、ND、IB 疫苗會增加發生；<strong>加強免疫會使疫情更惡化</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=19">p.19</a>）。</li>
+        <li>台灣蛋中雞有腳麻痺的病例，可以用 <strong>MD PCR</strong> 區別（<a class="pdf-link" href="pdf/病例討論一.pdf#page=19">p.19</a>）。</li>
+      </ul>
+      <div class="table-wrap"><table>
+        <thead><tr><th>馬立克病周圍神經病變</th><th>A 型</th><th>B 型</th></tr></thead>
+        <tbody>
+          <tr><td>組織特徵（<a class="pdf-link" href="pdf/病例討論一.pdf#page=18">p.18</a>）</td><td><strong>大量細胞浸潤、許多增生的淋巴母細胞、沒有水腫</strong>（腫瘤性）</td><td><strong>水腫</strong>，散在的小與中型淋巴球、漿細胞（發炎性）</td></tr>
+        </tbody>
+      </table></div>
+      <div class="grid-3">
+<div class="figure"><img src="img/week36_病例討論一/ca_p018.jpg" alt="馬立克病周圍神經的 A 型（左：大量淋巴母細胞浸潤、無水腫）與 B 型（右：水腫、散在淋巴球與漿細胞）病變。" loading="lazy"><div class="figure-caption">馬立克病周圍神經的 A 型（左：大量淋巴母細胞浸潤、無水腫）與 B 型（右：水腫、散在淋巴球與漿細胞）病變。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=18">p.18</a></div></div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p020.jpg" alt="8 週齡褐色蛋雞罹患周圍神經病變：腳麻痺、無法進食、消瘦惡病質（Gall &amp;amp; Gimeno 2018, Avia" loading="lazy"><div class="figure-caption">8 週齡褐色蛋雞罹患周圍神經病變：腳麻痺、無法進食、消瘦惡病質（Gall &amp; Gimeno 2018, Avian Pathol 47:427）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=20">p.20</a></div></div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p021.jpg" alt="由背部看頸椎 C13 與胸椎 Th1 之間的背根神經節（DRG）：C 正常、D 病雞腫大（Bader 2010）。" loading="lazy"><div class="figure-caption">由背部看頸椎 C13 與胸椎 Th1 之間的背根神經節（DRG）：C 正常、D 病雞腫大（Bader 2010）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=21">p.21</a></div></div>
+      </div>
+      <div class="alert alert-info"><div class="alert-label">看點（補充）</div><p>這就是第 34 份講義解剖第 21 步「懷疑馬立克病要檢查背部神經節」的理由。神經腫大＋有打 MD 疫苗＋沒有內臟腫瘤＋MD PCR 陰性 → 要想到 PN，而不是疫苗失敗。</p></div>
+      <h3>傳染性華氏囊病使禽流感疫苗無效<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>禽流感疫苗效果很好，但應用到現場就不好；現場原因很多，<strong>免疫抑制是其中之一</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=22">p.22</a>）。</li>
+        <li><strong>H7 禽流感死毒疫苗免疫：HI = 47.5×</strong>；<strong>IBD＋H7 死毒疫苗：HI = 1.7×</strong>（Avian Dis 62:36）（<a class="pdf-link" href="pdf/病例討論一.pdf#page=22">p.22</a>）。</li>
+        <li>結論：<strong>是 IBD 讓禽流感疫苗無效</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=22">p.22</a>）。</li>
+      </ul>
+      <p style="font-size:.9em; color:var(--fg-muted);">補充：IBD 破壞華氏囊 B 細胞，死毒疫苗主要靠抗體，所以最受影響。跨章節的整理見<a href="期末專題.html#section-immuno">期末專題：免疫抑制</a>。</p>
+      <footer class="note-footer">資料來源：講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=17">p.17–22</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- REPRO -->
+    <div class="section" id="section-repro">
+      <div class="section-head"><div class="section-num">5</div><h2>IB 生殖道傷害、野鳥 HPAI 與病變對照表</h2></div>
+      <p class="section-desc">IB 不只是呼吸道病；禽流感在野鳥的病變；一張整理好的雞場病變對照表。</p>
+      <h3>病例：感染 IB 後的畸形蛋<span class="lv lv-must">必考</span></h3>
+      <div class="grid-3">
+<div class="figure"><img src="img/week36_病例討論一/ca_p023.jpg" alt="感染 IB 後產下的畸形蛋（#4293）：大小、形狀不一。" loading="lazy"><div class="figure-caption">感染 IB 後產下的畸形蛋（#4293）：大小、形狀不一。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=23">p.23</a></div></div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p024.jpg" alt="1 日齡 SPF 雞接種 IBV TW-I 株，200 天齡的生殖道：攻毒組輸卵管膨大部（A）與殼腺（C）有纖維蛋白凝塊" loading="lazy"><div class="figure-caption">1 日齡 SPF 雞接種 IBV TW-I 株，200 天齡的生殖道：攻毒組輸卵管<strong>膨大部（A）</strong>與<strong>殼腺（C）</strong>有纖維蛋白凝塊；B、D 為正常對照（Zhang 2020, Vet Res 51:95）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=24">p.24</a></div></div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p025.jpg" alt="左：印尼的 QX 株 IB（Indonesia QX）病例，畸形蛋與輸卵管囊腫；右：台灣有沒有 QX？講義寫「No」。右" loading="lazy"><div class="figure-caption">左：印尼的 QX 株 IB（Indonesia QX）病例，畸形蛋與輸卵管囊腫；右：<strong>台灣有沒有 QX？講義寫「No」</strong>。右圖可見腹腔內大型水泡狀的輸卵管囊腫。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=25">p.25</a></div></div>
+      </div>
+      <div class="alert alert-info"><div class="alert-label">看點（補充）</div><p>小雞時感染 IB，到產蛋期才發現輸卵管發育不全（假蛋雞，false layer，見本頁 AAAP 病例 3）；所以 IB 的傷害是「早感染、晚發現」。對照第 3 份講義。</p></div>
+      <h3>病例：野鳥的 HPAI<span class="lv lv-know">理解</span></h3>
+      <div class="grid-2">
+<div class="figure"><img src="img/week36_病例討論一/ca_p026.jpg" alt="What&#x27;s your diagnosis?（1a）大天鵝（whooper swan）胰臟多發至融合的壞死與出血；（1b" loading="lazy"><div class="figure-caption">What's your diagnosis?（1a）大天鵝（whooper swan）胰臟多發至融合的<strong>壞死與出血</strong>；（1b）疣鼻天鵝（mute swan）心臟心外膜下點狀出血與嚴重肺水腫。答案是 HPAI。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=26">p.26</a></div></div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p028.jpg" alt="野鳥 HPAI 的組織病理：a) 疣鼻天鵝小腦，免疫組織化學染出 AIV 核蛋白在 Purkinje 細胞與顆粒層神經元" loading="lazy"><div class="figure-caption">野鳥 HPAI 的組織病理：a) 疣鼻天鵝小腦，免疫組織化學染出 AIV 核蛋白在 Purkinje 細胞與顆粒層神經元；b) 加拿大雁視丘充血與<strong>血管周圍管套（perivascular cuffing）</strong>。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=28">p.28</a></div></div>
+      </div>
+      <p>對照第 35 份講義：<strong>胰臟壞死與出血是禽流感的招牌病變</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=27">p.27</a>）。</p>
+      <h3>雞場常見的病變探討（防檢署家禽場衛生管理手冊 39）<span class="lv lv-must">必考</span></h3>
+      <p>講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=27">p.27</a> 貼了這本手冊的對照表，整理如下（空白＝表上沒有寫）：</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>部位</th><th>IB</th><th>ND</th><th>ILT</th><th>里奧病毒</th><th>HPAI</th></tr></thead>
+        <tbody>
+          <tr><td>鼻炎</td><td>−</td><td></td><td>+</td><td></td><td></td></tr>
+          <tr><td>竇炎</td><td>−</td><td></td><td>++++</td><td></td><td>+++</td></tr>
+          <tr><td>氣管炎</td><td>黏液增多</td><td>充出血</td><td>+++++ 出血嚴重、充滿分泌物</td><td></td><td>+++</td></tr>
+          <tr><td>支氣管炎</td><td>++++</td><td></td><td>++++</td><td></td><td></td></tr>
+          <tr><td>肺炎</td><td>++</td><td></td><td>++++</td><td>+</td><td>++ 濕重</td></tr>
+          <tr><td>氣囊炎</td><td>+++</td><td>+++ 乾酪物</td><td>++++ 乾酪物</td><td></td><td>+++</td></tr>
+          <tr><td>心</td><td>−</td><td>出血</td><td></td><td>+ 心包炎</td><td>+++ 出血</td></tr>
+          <tr><td>肝</td><td></td><td></td><td></td><td>肝炎</td><td>++ 白點</td></tr>
+          <tr><td>脾</td><td></td><td>++ 壞死、RE 細胞增生</td><td></td><td></td><td>+++ 壞死</td></tr>
+          <tr><td>腺胃</td><td>−</td><td>++++ 出血</td><td></td><td></td><td>++++ 出血</td></tr>
+          <tr><td>肌胃</td><td></td><td></td><td></td><td>腫大</td><td></td></tr>
+          <tr><td>腸</td><td>−</td><td>++++ 出血</td><td></td><td>腸炎</td><td>+++ 出血</td></tr>
+          <tr><td>胰</td><td></td><td></td><td></td><td>萎縮</td><td><strong>++++ 壞死</strong></td></tr>
+          <tr><td>腎</td><td></td><td></td><td></td><td></td><td>+++ 腫大</td></tr>
+        </tbody>
+      </table></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>部位</th><th>鴨源雞桿菌</th><th>MG</th><th>MS</th><th>住血原蟲白冠病</th><th>組織滴蟲病</th></tr></thead>
+        <tbody>
+          <tr><td>鼻炎</td><td></td><td>++ 卡他</td><td>+++</td><td></td><td></td></tr>
+          <tr><td>竇炎</td><td></td><td>±</td><td></td><td></td><td></td></tr>
+          <tr><td>氣管</td><td>黏液附著</td><td>++ 卡他</td><td></td><td>出血</td><td></td></tr>
+          <tr><td>支氣管</td><td>+</td><td>++ 卡他</td><td></td><td></td><td></td></tr>
+          <tr><td>肺炎</td><td>漿膜面發炎</td><td>少</td><td></td><td>出血</td><td></td></tr>
+          <tr><td>氣囊炎</td><td></td><td>+++ 乾酪物</td><td>+</td><td></td><td></td></tr>
+          <tr><td>心</td><td>心包炎</td><td>併發氣囊病時有心包炎</td><td></td><td>出血、白點</td><td></td></tr>
+          <tr><td>肝</td><td>腫大壞死</td><td>併發氣囊病時有肝包炎</td><td>腫大</td><td>出血、白點</td><td><strong>大區域壞死</strong></td></tr>
+          <tr><td>脾</td><td>漿膜面發炎</td><td></td><td>腫大</td><td>腫大、白點</td><td></td></tr>
+          <tr><td>腺胃</td><td></td><td></td><td></td><td>糜爛、出血</td><td></td></tr>
+          <tr><td>腸</td><td></td><td></td><td></td><td>出血</td><td><strong>盲腸壁變厚、乾酪樣核心</strong></td></tr>
+          <tr><td>胰</td><td></td><td></td><td></td><td>出血斑</td><td></td></tr>
+          <tr><td>腎</td><td></td><td></td><td>腫大蒼白</td><td>腫脹、出血、白點</td><td></td></tr>
+        </tbody>
+      </table></div>
+      <p style="font-size:.9em; color:var(--fg-muted);">補充：講義截圖只拍到部分欄位（例如「原蟲性白冠病」那欄只看到右半）；表內文字照截圖謄寫。鴨源雞桿菌即 <em>Gallibacterium anatis</em>。期末講義有的病，也可以在<a href="器官病變地圖.html">器官病變地圖</a>點部位比較。</p>
+      <footer class="note-footer">資料來源：講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=23">p.23–28</a>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=27">p.27</a> 引用農業部動植物防疫檢疫署、中華民國養雞協會《家禽場衛生管理手冊 39：雞場常見的病變探討》）。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- SEROLOGY -->
+    <div class="section" id="section-serology">
+      <div class="section-head"><div class="section-num">6</div><h2>AE、CAV 種雞抗體與白肉雞腫頭</h2></div>
+      <p class="section-desc">種雞的抗體夠不夠，決定下游小雞有沒有母源抗體保護。</p>
+      <h3>種雞免疫半劑量 AE 疫苗，可以嗎？<span class="lv lv-know">理解</span></h3>
+      <ul>
+        <li>台灣種雞免疫<strong>半劑量 AE 疫苗</strong>後的抗體（IDEXX AE kit），各群平均約 <strong>795–1,210</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=29">p.29</a>）。</li>
+        <li>立陶宛的種雞及蛋雞免疫 AE 疫苗後，不同週齡的平均力價約 <strong>4,000×</strong>（IDEXX ELISA，<strong>396× 以上為陽性</strong>）（<a class="pdf-link" href="pdf/病例討論一.pdf#page=30">p.30–31</a>）。</li>
+        <li>但臨床上看，台灣當時種雞的抗體<strong>應該可以保護小雞</strong>，因為 <strong>2011 年這些雞場下游的小雞沒有 AE 病例</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=31">p.31</a>）。</li>
+        <li>AE 疫苗缺貨時：<strong>用飲水免疫可以水平傳播到全雞群</strong>，依經驗半劑量可能可以；然而<strong>與禽痘一起用翼穿刺的 AE 疫苗</strong>，廠商特別強調<strong>不要使用低於一劑量</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=31">p.31</a>）。</li>
+      </ul>
+      <div class="grid-2">
+<div class="figure"><img src="img/week36_病例討論一/ca_p029.jpg" alt="台灣種雞免疫半劑量 AE 疫苗後的抗體力價（IDEXX AE kit，9 群各 10 隻），各群平均 795–1,210" loading="lazy"><div class="figure-caption">台灣種雞免疫半劑量 AE 疫苗後的抗體力價（IDEXX AE kit，9 群各 10 隻），各群平均 795–1,210。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=29">p.29</a></div></div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p030.jpg" alt="立陶宛種雞及蛋雞免疫 AE 疫苗後不同週齡的平均力價（IDEXX ELISA，396× 以上為陽性）：多在 3,000–" loading="lazy"><div class="figure-caption">立陶宛種雞及蛋雞免疫 AE 疫苗後不同週齡的平均力價（IDEXX ELISA，396× 以上為陽性）：多在 3,000–5,700 之間。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=30">p.30</a></div></div>
+      </div>
+      <h3>免疫後雞貧血病毒（CAV）抗體力價不高，怎麼辦？<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>種雞力價不夠，無法提供足夠的母源抗體保護小雞。<strong>種雞進入產蛋期不可以施打</strong>，因為<strong>疫苗毒會傳給小雞使小雞發病</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=32">p.32</a>）。</li>
+        <li><strong>補救方法</strong>：種雞 <strong>8 週齡免疫、12–16 週齡測抗體</strong>；若力價太低（例如 <strong>30% 以上樣本陰性</strong>），還來得及再免疫；若太慢免疫，知道抗體太低時已經在產蛋，就沒辦法再打（<a class="pdf-link" href="pdf/病例討論一.pdf#page=32">p.32</a>）。</li>
+        <li><strong>未打疫苗的種雞也有 CAV 抗體</strong>：塞爾維亞 2009 年沒有接種 CAV 疫苗，小雞仍有高的 CAV 抗體陽性率（<a class="pdf-link" href="pdf/病例討論一.pdf#page=32">p.32</a>）（野外感染）。</li>
+        <li>巴西報告免疫後達 <strong>5,000 倍</strong>應足以保護小雞；台灣測得的力價都較低，<strong>判定標準需要調降</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=32">p.32</a>）。</li>
+      </ul>
+      <div class="table-wrap"><table>
+        <thead><tr><th>批別</th><th>週齡</th><th>採樣數</th><th>平均力價</th><th>變異係數</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>26</td><td>20</td><td>4,813</td><td>55.4%</td></tr>
+          <tr><td>2</td><td>26</td><td>20</td><td>4,048</td><td>34.6%</td></tr>
+          <tr><td>3</td><td>26</td><td>30</td><td>4,422</td><td>36.0%</td></tr>
+          <tr><td>4</td><td>27</td><td>20</td><td>5,221</td><td>26.7%</td></tr>
+          <tr><td>5</td><td>53</td><td>20</td><td>4,653</td><td>37.0%</td></tr>
+          <tr><td>6</td><td>53</td><td>20</td><td>4,393</td><td>29.6%</td></tr>
+          <tr><td>7</td><td>54</td><td>20</td><td>4,997</td><td>27.0%</td></tr>
+        </tbody>
+      </table></div>
+      <p>台灣 CAV 免疫後產蛋期的 ELISA 力價（<a class="pdf-link" href="pdf/病例討論一.pdf#page=33">p.33</a>）。</p>
+      <p style="font-size:.9em; color:var(--fg-muted);">補充：怎麼讀這張表（對照第 18 份講義）：平均力價都在 4,000–5,200，接近巴西的 5,000；變異係數第 18 份講義的標準是 CV &lt; 35% 算整齊，第 1 批 55.4% 代表個體差異大、有些雞可能偏低。產蛋期 53–54 週力價仍維持，表示免疫後抗體持久。這段判讀是依第 18 份講義的標準推測，講義此頁沒有寫。</p>
+      <h3>病例：白肉雞腫頭的病因<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>病原</th><th><em>E. coli</em></th><th>MS</th><th>IBV</th><th>腺病毒</th><th>Reo</th><th>NDV</th><th>MG</th><th>葡萄球菌</th></tr></thead>
+        <tbody>
+          <tr><td>陽性群數（8 群）</td><td><strong>7</strong></td><td><strong>6</strong></td><td><strong>5</strong></td><td>4</td><td>3</td><td>1</td><td>1</td><td>1</td></tr>
+        </tbody>
+      </table></div>
+      <p>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=34">p.34</a>）每一群都有 2–6 種病原同時陽性；只有大腸桿菌一種的群（第 7、8 群）也有。</p>
+      <div class="alert alert-info"><div class="alert-label">看點（補充）</div><p>腫頭症候群是<strong>多病原</strong>：病毒或黴漿菌先破壞上呼吸道（第 19 份 aMPV、第 31 份 MG），大腸桿菌再進來造成蜂窩性組織炎（第 29 份）。這張表上大腸桿菌幾乎每群都有，是「最後的那隻菌」。</p></div>
+      <footer class="note-footer">資料來源：講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=29">p.29–34</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- INTL -->
+    <div class="section" id="section-intl">
+      <div class="section-head"><div class="section-num">7</div><h2>美國的病例：無抗飼養、蛋雞死因與出血性肝病</h2></div>
+      <p class="section-desc">國外的趨勢：減用抗菌劑後梭菌病增加；蛋雞的日常死因；菌苗引起的新病。</p>
+      <h3>美國喬治亞雛雞的壞死性肝炎（產氣莢膜梭菌）<span class="lv lv-know">理解</span></h3>
+      <ul>
+        <li>美國<strong>無抗菌劑飼養</strong>的白肉雞 2017 年佔 40–50%，2019 年 60%，可能已到頂（<a class="pdf-link" href="pdf/病例討論一.pdf#page=35">p.35</a>）。</li>
+        <li>無抗菌劑飼養後，<strong>小雞 1 週齡內死亡率由 1% 升高為 1.5%</strong>；減用抗菌劑後<strong>壞死性腸炎變多</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=35">p.35</a>）。</li>
+        <li>這個病例是<strong>剛孵出的白肉雞</strong>，病變為<strong>壞死性肝炎</strong>，肝大區塊壞死（<a class="pdf-link" href="pdf/病例討論一.pdf#page=35">p.35</a>）。</li>
+      </ul>
+<div class="figure"><img src="img/week36_病例討論一/ca_p035.jpg" alt="剛孵出白肉雞的壞死性肝炎（產氣莢膜梭菌）：肝臟大區塊壞死（Dr. Tyler Gamble）。" loading="lazy"><div class="figure-caption">剛孵出白肉雞的壞死性肝炎（產氣莢膜梭菌）：肝臟大區塊壞死（Dr. Tyler Gamble）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=35">p.35</a></div></div>
+      <h3>美國蛋雞一般死亡的原因<span class="lv lv-know">理解</span></h3>
+      <ul>
+        <li><strong>每日正常死亡</strong>：蛋因性腹膜炎、低血鈣、痛風、自發性掉毛、輸卵管炎、腳距踢傷、腸套疊、異嗜、氣管堵住、敗血症、脂肪肝、墜蛋至腹腔、蛋雞肝炎、緊迫及脫肛（<a class="pdf-link" href="pdf/病例討論一.pdf#page=36">p.36</a>）。</li>
+        <li>較少見：熱死、受傷、球蟲、卵巢腫瘤、蛋留滯、尿酸沉積、非蛋因性腹膜炎、腿骨折、被設備夾傷、卵巢以外的腫瘤、翅膀斷裂、不明原因出血、心臟病變（<a class="pdf-link" href="pdf/病例討論一.pdf#page=36">p.36</a>）。</li>
+      </ul>
+<div class="figure"><img src="img/week36_病例討論一/ca_p037.jpg" alt="蛋雞死亡的原因（Avian Dis 61:289）：A 蛋因性腹膜炎；B 低血鈣（可見軟殼蛋）；C、D 輸卵管炎；E 腳" loading="lazy"><div class="figure-caption">蛋雞死亡的原因（Avian Dis 61:289）：A 蛋因性腹膜炎；B 低血鈣（可見軟殼蛋）；C、D 輸卵管炎；E 腳距受傷；F 腸扭結；G 腸套疊；H 同伴啄傷。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=37">p.37</a></div></div>
+      <h3>後院養雞的呼吸道疾病<span class="lv lv-know">理解</span></h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>病原</th><th>ORT</th><th>ND</th><th>IB</th><th>MS</th><th>MG</th><th>ILT</th></tr></thead>
+        <tbody><tr><td>陽性率</td><td><strong>97%</strong></td><td>77.5%</td><td>75%</td><td>73%</td><td>69%</td><td>45%</td></tr></tbody>
+      </table></div>
+      <p>一般後院養雞<strong>都沒有生物安全措施</strong>、雞隻來源不明，除了一場外都沒有免疫，進出不換鞋（Avian Dis 62:1）（<a class="pdf-link" href="pdf/病例討論一.pdf#page=38">p.38</a>）。對照第 35 份講義 <a class="pdf-link" href="pdf/器官系統疾病診斷.pdf#page=3">p.3</a>：後院家禽可能是商業家禽的疾病來源。</p>
+      <h3>蛋雞的出血性肝病症候群（Hemorrhagic Hepatopathy Syndrome）<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>病變：<strong>肝臟腫大、多發出血、壞死及大區塊出血</strong>，<strong>腹腔積滿血清與血液</strong>；心臟嚴重出血、腸黏膜出血、腺胃黏膜出血（Carnaccini 2016, Avian Dis 60:33）（<a class="pdf-link" href="pdf/病例討論一.pdf#page=39">p.39</a>）。</li>
+        <li>18 週齡育成雞：肝硬但易碎、肝腫大、多發壞死與出血、界線清楚的梗塞；小腸出血壞死，病變段與正常段界線清楚；脾明顯腫大、蒼白斑駁（Avian Pathol 46:84）（<a class="pdf-link" href="pdf/病例討論一.pdf#page=40">p.40</a>）。</li>
+        <li>發生在<strong>蛋雞育成雞（蛋中雞）</strong>；病變包括肝、脾、腸壞死，肝脾腫大，出血，<strong>肌肉、脾、肝澱粉樣變性</strong>，體腔內未凝固的出血性液體，<strong>菌苗注射部位常見肉芽腫性肌炎</strong>（Tracy 2021, Avian Dis 65:269）（<a class="pdf-link" href="pdf/病例討論一.pdf#page=41">p.41</a>）。</li>
+        <li><strong>原因：與菌苗接種有關，特別是常見的腸炎沙門氏菌菌苗</strong>；很可能是細菌<strong>脂多醣</strong>引起的發炎反應（<a class="pdf-link" href="pdf/病例討論一.pdf#page=41">p.41</a>）。</li>
+      </ul>
+      <div class="grid-3">
+<div class="figure"><img src="img/week36_病例討論一/ca_p039.jpg" alt="蛋雞的出血性肝病症候群：肝臟腫大、多發出血與大區塊出血（上）；心臟嚴重出血、腸黏膜出血、腺胃黏膜出血（下）。" loading="lazy"><div class="figure-caption">蛋雞的出血性肝病症候群：肝臟腫大、多發出血與大區塊出血（上）；心臟嚴重出血、腸黏膜出血、腺胃黏膜出血（下）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=39">p.39</a></div></div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p040.jpg" alt="18 週齡育成雞的壞死出血性腸炎與肝炎：肝腫大、梗塞；小腸出血壞死；脾腫大斑駁（Avian Pathol 46:84）。" loading="lazy"><div class="figure-caption">18 週齡育成雞的壞死出血性腸炎與肝炎：肝腫大、梗塞；小腸出血壞死；脾腫大斑駁（Avian Pathol 46:84）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=40">p.40</a></div></div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p042.jpg" alt="講義此頁無文字說明；a、b 為胸部皮下與肌肉的病變，c、d 為胸肌切面的黃色病灶。推測是菌苗注射部位的肉芽腫性肌炎（對應" loading="lazy"><div class="figure-caption">講義此頁無文字說明；a、b 為胸部皮下與肌肉的病變，c、d 為胸肌切面的黃色病灶。推測是菌苗注射部位的肉芽腫性肌炎（對應 <a class="pdf-link" href="pdf/病例討論一.pdf#page=41">p.41</a>）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=42">p.42</a></div></div>
+      </div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p043.jpg" alt="四個肝臟：顏色暗紅、表面多發出血斑點。講義此頁無文字說明（接在出血性肝病之後）。" loading="lazy"><div class="figure-caption">四個肝臟：顏色暗紅、表面多發出血斑點。講義此頁無文字說明（接在出血性肝病之後）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=43">p.43</a></div></div>
+      <div class="alert alert-info"><div class="alert-label">看點（補充）</div><p>菌苗（死菌疫苗）含有革蘭氏陰性菌的 LPS（內毒素），見<a href="期末專題.html#section-gram">期末專題：革蘭氏陰性菌的外膜</a>。本頁 AAAP 病例 7 也是同一件事：蛋雞注射沙門氏菌死菌苗 1.5–3 週後發生。</p></div>
+      <footer class="note-footer">資料來源：講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=35">p.35–43</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- AAAP -->
+    <div class="section" id="section-aaap">
+      <div class="section-head"><div class="section-num">8</div><h2>2020 年 AAAP 研討會的 11 個病例</h2></div>
+      <p class="section-desc">老師半夜參加美國禽病學會（AAAP）線上討論的病例；每一個都對應一個前面學過的病。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>#</th><th>病例</th><th>重點（<a class="pdf-link" href="pdf/病例討論一.pdf#page=44">p.44–54</a>）</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>3–5 週齡肉種雞場的<strong>包涵體肝炎</strong></td><td>沉鬱、縮成一堆、羽毛凌亂；週死亡率 4–25%；腎腫大、肝色淡、出血、肌肉出血；<strong>肝細胞核內包涵體</strong>；家禽腺病毒血清型 <strong>8b（FAdV E 群）</strong>，不排除原種雞場垂直傳染；原本免疫 8a＋11，再加 8b 疫苗，原種雞 ELISA 由 6,000× 升到 13,000×，達到保護小雞的效果</td></tr>
+          <tr><td>2</td><td>喬治亞州後院雞</td><td>沒有禽流感，但後院雞的<strong>傳染性鼻炎、ILT、MS</strong> 增加；也常有 IB，病毒多為 <strong>Georgia 08</strong>，另有麻州株、DMV/1639（Delmarva 變異株）</td></tr>
+          <tr><td>3</td><td>商用蛋雞 IB <strong>假蛋雞症（false layer syndrome）</strong></td><td>外觀正常但<strong>無法產蛋</strong>，整體產蛋降 10–50%；卵泡發育正常，但<strong>左輸卵管發育不全並形成水泡</strong>，輸卵管與殼腺黏膜幾乎看不到腺體；建議 1、2、3 週齡及之後每月採 40 個樣本做 RT-PCR</td></tr>
+          <tr><td>4</td><td>加拿大白肉雞<strong>里奧病毒關節炎</strong></td><td>小雞劈腿、飛節腫大、無法行走，剖檢見心包炎；<strong>免疫種雞時加上新的變異株</strong>可以減少發生</td></tr>
+          <tr><td>5</td><td>日本褐色蛋種雞 CIA 抗體反應不佳</td><td>56 天齡翼穿刺 CIA 疫苗，近產蛋時只有 <strong>60% 陽轉</strong>，同場其他棟 100%；原因待查，<strong>不是免疫抑制</strong>，因為 ND 抗體形成很好</td></tr>
+          <tr><td>6</td><td>蛋中雞的 IBD</td><td>14、24、34 天齡以中間毒 IBD 疫苗免疫，8 週齡死亡率突然增加（每天 0.017% → 0.107%）；華氏囊腫大出血、胸肌腿肌出血；現場像 vvIBDV，但分子生物與人工感染證明<strong>不是 vvIBDV</strong></td></tr>
+          <tr><td>7</td><td>蛋雞注射<strong>沙門氏菌死菌苗</strong></td><td>1.5–3 週後<strong>出血性肝病症候群</strong>，沒症狀就死；肝腫大、多發出血壞死、大區塊出血，腹腔積滿血清血液</td></tr>
+          <tr><td>8</td><td>普渡大學：類似家禽霍亂的新細菌</td><td>7 萬隻 60 週齡蛋雞，第 1 天死 30 隻、第 2 天 150 隻、最高 450 隻，病程 2 週；退料、退水、脫水、死前神經症狀；<strong>顏面及肉垂腫脹</strong>、皮下水腫出血、氣管潮紅、肺炎、氣囊混濁、蛋黃性腹膜炎；分離出金黃色葡萄球菌、鴨源雞桿菌、大腸桿菌；<em>Av. paragallinarum</em> 陰性；新細菌 <strong><em>Avibacterium endocarditidis</em></strong> 被認為是病因（以前報告會造成瓣膜性心內膜炎）</td></tr>
+          <tr><td>9</td><td>Elanco：<strong>籠飼蛋雞疲勞症（cage layer fatigue）</strong></td><td>10 萬隻 45 週齡蛋雞，2 排突然死 1,000 隻；嗜睡、趴下、頭往前伸、麻痺；<strong>喙、肋骨、胸骨變軟、骨質疏鬆</strong>，<strong>低血鈣</strong>；老問題也會發生大失誤</td></tr>
+          <tr><td>10</td><td>德州白肉雞<strong>股骨頭壞死</strong></td><td>原因複雜，要同時做病理與細菌檢查；防治方法還在探求</td></tr>
+          <tr><td>11</td><td>喬治亞大學：白肉種雞<strong>礦物質中毒</strong></td><td>39 週齡種雞吃新進飼料隔天，<strong>飲水與排水量增加</strong>，突然死 140 隻母雞；<strong>腎腫大、尿酸鹽沉積、肌肉變性</strong>，血鉀偏高；飼料<strong>鉀、鎂、硫極高</strong>（鉀正常 0.68%，問題飼料 5.06%）；換飼料 4 天後恢復；問題飼料外觀較白</td></tr>
+        </tbody>
+      </table></div>
+      <div class="grid-3">
+<div class="figure"><img src="img/week36_病例討論一/ca_p047.jpg" alt="病例 4：加拿大里奧病毒關節炎的小雞，劈腿、無法站立。" loading="lazy"><div class="figure-caption">病例 4：加拿大里奧病毒關節炎的小雞，劈腿、無法站立。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=47">p.47</a></div></div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p050.jpg" alt="病例 8 之前：Campylobacter hepaticus 引起蛋雞的斑點肝病（Spotty Liver Disea" loading="lazy"><div class="figure-caption">病例 8 之前：<em>Campylobacter hepaticus</em> 引起蛋雞的斑點肝病（Spotty Liver Disease）；A 肝臟表面多發白點，B 電顯下的螺旋菌。講義問：為什麼近親的 <em>C. jejuni</em>、<em>C. coli</em> 致病力低？（Avian Pathol 48:285）</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=50">p.50</a></div></div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p052.jpg" alt="病例 8：一般認為雞肉垂腫脹是家禽霍亂，但這個病例是 Avibacterium endocarditidis（Lossi" loading="lazy"><div class="figure-caption">病例 8：一般認為雞肉垂腫脹是家禽霍亂，但這個病例是 <em>Avibacterium endocarditidis</em>（Lossie，普渡大學，AAAP 2020）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=52">p.52</a></div></div>
+      </div>
+      <div class="alert alert-info"><div class="alert-label">看點（補充）</div><p>病例 8 的教訓：<strong>肉垂腫脹 ≠ 家禽霍亂</strong>，顏面腫脹 ≠ 傳染性鼻炎；要分離鑑定。病例 9 對照第 35 份講義 p.89（籠飼蛋雞缺鈣）；病例 11 對照 <a class="pdf-link" href="pdf/病例討論一.pdf#page=56">p.56</a> 的急性腎衰竭（礦物質不平衡）與第 34 份講義「分析雞吃的飼料」。</p></div>
+      <footer class="note-footer">資料來源：講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=44">p.44–54</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- OTHER -->
+    <div class="section" id="section-other">
+      <div class="section-head"><div class="section-num">9</div><h2>木質化胸肌、腸套疊、猝死症候群與白冠病</h2></div>
+      <p class="section-desc">生長太快帶來的新病、限飼與腸套疊，最後是一個完整的白冠病病例。</p>
+      <h3>木質化胸肌（Wooden breast）<span class="lv lv-know">理解</span></h3>
+      <ul>
+        <li>一種<strong>新的疾病</strong>，影響<strong>胸大肌（pectoralis major）</strong>；<strong>生長快速的大型雞種</strong>易發生（<a class="pdf-link" href="pdf/病例討論一.pdf#page=55">p.55</a>）。</li>
+        <li>以前的胸肌病變（先天性肌肉萎縮、熱緊迫、創傷、營養與中毒性肌病），<strong>胸肌質地不會木質化變硬</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=55">p.55</a>）。</li>
+      </ul>
+      <div class="grid-3">
+<div class="figure"><img src="img/week36_病例討論一/ca_p056.jpg" alt="木質化胸肌的肉雞仰躺（dorsal recumbency）、無法自己翻身，但仍警覺有反應，沒有呼吸困難（Avian Di" loading="lazy"><div class="figure-caption">木質化胸肌的肉雞仰躺（dorsal recumbency）、無法自己翻身，但仍警覺有反應，沒有呼吸困難（Avian Dis 63:514）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=56">p.56</a></div></div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p057.jpg" alt="1 正常胸肌；2 木質化胸肌：肌肉腫大變白、表面覆一層清澈液體，後部有質地較硬的隆起塊（箭頭）（Vet Pathol 5" loading="lazy"><div class="figure-caption">1 正常胸肌；2 木質化胸肌：肌肉腫大變白、表面覆一層清澈液體，後部有質地較硬的隆起塊（箭頭）（Vet Pathol 51:619）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=57">p.57</a></div></div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p058.jpg" alt="木質化胸肌：周邊缺血（極度蒼白）、白色條紋（箭頭）與出血（Avian Pathol 47:2）。" loading="lazy"><div class="figure-caption">木質化胸肌：周邊缺血（極度蒼白）、白色條紋（箭頭）與出血（Avian Pathol 47:2）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=58">p.58</a></div></div>
+      </div>
+      <h3>腸套疊的原因<span class="lv lv-know">理解</span></h3>
+      <ul>
+        <li><strong>飢餓造成的蠕動障礙（dysperistalsis）</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=59">p.59</a>）。</li>
+        <li>異常蠕動：潰瘍、瘢痕、乳突狀增生、腫脹；<strong>球蟲</strong>；血液供應中斷（<a class="pdf-link" href="pdf/病例討論一.pdf#page=59">p.59</a>）。</li>
+      </ul>
+<div class="figure"><img src="img/week36_病例討論一/ca_p060.jpg" alt="幼齡種雞每日限飼量（飼料 2,900 kcal/kg）：1 週任食；2 週母雞 25 g、公雞 27 g；之後逐週增加到" loading="lazy"><div class="figure-caption">幼齡種雞每日限飼量（飼料 2,900 kcal/kg）：1 週任食；2 週母雞 25 g、公雞 27 g；之後逐週增加到 11 週母雞 53 g、公雞 60 g。用意（推測）：種雞要限飼控制體重，飢餓會造成蠕動障礙，所以和腸套疊放在一起。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=60">p.60</a></div></div>
+      <div class="grid-2">
+<div class="figure"><img src="img/week36_病例討論一/ca_p061.jpg" alt="老齡蛋雞因腺胃套疊造成消瘦與零星死亡：腺胃（PV）套入肌胃（V）（Avian Dis 63:107）。" loading="lazy"><div class="figure-caption">老齡蛋雞因<strong>腺胃套疊</strong>造成消瘦與零星死亡：腺胃（PV）套入肌胃（V）（Avian Dis 63:107）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=61">p.61</a></div></div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p062.jpg" alt="猝死症候群（Sudden death syndrome）：肉雞仰躺死亡。講義只有標題與照片。" loading="lazy"><div class="figure-caption">猝死症候群（Sudden death syndrome）：肉雞仰躺死亡。講義只有標題與照片。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=62">p.62</a></div></div>
+      </div>
+      <p style="font-size:.9em; color:var(--fg-muted);">補充：猝死症候群（翻肚病）常見於生長快速、外觀健康的肉公雞，死時常仰躺；與第 14 份講義的腹水症同屬快速生長的代謝問題。講義沒有文字說明。</p>
+<div class="figure"><img src="img/week36_病例討論一/ca_p063.jpg" alt="外寄生蟲：蛋雞舍的照片（講義只有標題）。" loading="lazy"><div class="figure-caption">外寄生蟲：蛋雞舍的照片（講義只有標題）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=63">p.63</a></div></div>
+      <h3>病例：漢德克蛋雞的白冠病（#Pv107-2，2018）<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>20 週齡蛋雞</strong>；<strong>發病率 700／15,000（4.7%）</strong>、<strong>致死率 50／700（7%）</strong>（講義寫 Mobility，應為 morbidity）（<a class="pdf-link" href="pdf/病例討論一.pdf#page=64">p.64</a>）。</li>
+        <li><strong>雞冠蒼白（5/5）</strong>；<strong>尾羽沾黏綠色便（3/5）</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=65">p.65</a>）。</li>
+        <li>剖檢：<strong>肝與心有白色結節</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=66">p.66</a>）。</li>
+        <li>血液抹片：<em>L. caulleryi</em> 的<strong>配子體取代宿主細胞核</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=67">p.67–68</a>）；<strong>第五期大配子細胞呈嗜鹼性、小配子細胞呈嗜酸性</strong>（Nakamura 2022）（<a class="pdf-link" href="pdf/病例討論一.pdf#page=69">p.69</a>）。</li>
+      </ul>
+      <div class="grid-3">
+<div class="figure"><img src="img/week36_病例討論一/ca_p064.jpg" alt="病例場：漢德克蛋雞場的外觀與雞舍（20 週齡蛋雞）。" loading="lazy"><div class="figure-caption">病例場：漢德克蛋雞場的外觀與雞舍（20 週齡蛋雞）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=64">p.64</a></div></div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p065.jpg" alt="雞冠蒼白（5/5）；尾羽沾黏綠色便（3/5）。" loading="lazy"><div class="figure-caption">雞冠蒼白（5/5）；尾羽沾黏綠色便（3/5）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=65">p.65</a></div></div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p066.jpg" alt="肝與心表面的白色結節。" loading="lazy"><div class="figure-caption">肝與心表面的白色結節。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=66">p.66</a></div></div>
+      </div>
+      <div class="grid-3">
+<div class="figure"><img src="img/week36_病例討論一/ca_p067.jpg" alt="血液抹片：低倍與高倍，可見紅血球間較大的配子體。講義此頁無文字說明。" loading="lazy"><div class="figure-caption">血液抹片：低倍與高倍，可見紅血球間較大的配子體。講義此頁無文字說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=67">p.67</a></div></div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p068.jpg" alt="L. caulleryi 配子體的各階段（Avian Dis 65:407）：A、B 大配子體（Ma）與小配子體（Mi）" loading="lazy"><div class="figure-caption"><em>L. caulleryi</em> 配子體的各階段（Avian Dis 65:407）：A、B 大配子體（Ma）與小配子體（Mi）取代宿主細胞核；C–E 紡錘形宿主細胞中的配子體；F–I 早期階段。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=68">p.68</a></div></div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p069.jpg" alt="蛋雞田間病例的血液抹片：左為大配子體（嗜鹼性），右為小配子體（嗜酸性）（Nakamura 2022, JARQ 56:1" loading="lazy"><div class="figure-caption">蛋雞田間病例的血液抹片：左為大配子體（嗜鹼性），右為小配子體（嗜酸性）（Nakamura 2022, JARQ 56:121）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=69">p.69</a></div></div>
+      </div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p070.jpg" alt="灰背隼的 Haemoproteus 與 Leucocytozoon californicus 混合感染（Pathogen" loading="lazy"><div class="figure-caption">灰背隼的 <em>Haemoproteus</em> 與 <em>Leucocytozoon californicus</em> 混合感染（Pathogens 2020, 9:263）：<em>Haemoproteus</em> 的配子體在紅血球內（環狀早期到成熟），<em>Leucocytozoon</em> 的配子體則取代宿主細胞核。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=70">p.70</a></div></div>
+      <div class="alert alert-info"><div class="alert-label">看點（補充）</div><p>對照第 32 份講義：白冠病是<strong>夏天貧血、喀血死亡</strong>、綠色稀糞、肝心白點；末梢血液抹片找配子體（耐過後 3–5 天最易）；病媒是糠蚊。這個病例的 20 週齡、雞冠蒼白、綠便、肝心白色結節全部吻合。</p></div>
+<div class="figure"><img src="img/week36_病例討論一/ca_p071.jpg" alt="What is your diagnosis?：草地上的一隻鴿子（老師邀請把診斷 email 給他）。講義沒有提供病史或" loading="lazy"><div class="figure-caption">What is your diagnosis?：草地上的一隻鴿子（老師邀請把診斷 email 給他）。講義沒有提供病史或答案。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=71">p.71</a></div></div>
+      <footer class="note-footer">資料來源：講義 <a class="pdf-link" href="pdf/病例討論一.pdf#page=55">p.55–71</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- FOCUS -->
+    <div class="section" id="section-focus">
+      <div class="section-head"><div class="section-num">10</div><h2>考試方向（推測）</h2></div>
+      <div class="alert alert-warn"><div class="alert-label">注意</div><p>以下是依講義強調的內容<strong>推測</strong>的出題方向，不是考古題，考試範圍以老師上課為準。病例討論多半會以情境題出現。</p></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>可能考法</th><th>答題重點</th></tr></thead>
+        <tbody>
+          <tr><td>大雞也會得哪種球蟲</td><td><em>E. necatrix</em>（免疫性不好、小腸中段）；移舍後；通風差的棟死亡率高</td></tr>
+          <tr><td>里奧病毒病變</td><td>雙側腱鞘炎、腱鞘斷裂、心包炎；種雞加新變異株疫苗</td></tr>
+          <tr><td>腸球菌脊椎炎</td><td><em>E. cecorum</em>；3–4 週後腳弱；胸椎黃棕色腫塊；母雞疫苗失敗</td></tr>
+          <tr><td>MS 與蛋</td><td>蛋殼頂端變薄（EAA）；種蛋 37.8 °C 浸冷抗生素液、46.1 °C 加熱 12–14 小時；MS-H 疫苗</td></tr>
+          <tr><td>周圍神經病變 vs 馬立克</td><td>6–9 週、無內臟腫瘤、B 型發炎、MD PCR 陰性、加強免疫更糟</td></tr>
+          <tr><td>IBD 與疫苗</td><td>H7 死毒疫苗 HI 47.5× → IBD 共感染 1.7×</td></tr>
+          <tr><td>CAV 種雞抗體不足</td><td>產蛋期不能打（疫苗毒傳小雞）；8 週打、12–16 週測、&gt; 30% 陰性要補打</td></tr>
+          <tr><td>白肉雞腫頭</td><td>多病原；大腸桿菌幾乎每群都有</td></tr>
+          <tr><td>出血性肝病症候群</td><td>蛋中雞；菌苗（沙門氏菌）LPS；肝出血壞死、腹腔積血；注射部位肉芽腫性肌炎</td></tr>
+          <tr><td>肉垂腫脹的鑑別</td><td>家禽霍亂以外，<em>Av. endocarditidis</em>；要分離鑑定</td></tr>
+          <tr><td>籠飼蛋雞疲勞症</td><td>缺鈣、低血鈣、喙肋骨胸骨變軟</td></tr>
+          <tr><td>白冠病病例</td><td>雞冠蒼白、綠便、肝心白色結節、血液抹片配子體</td></tr>
+        </tbody>
+      </table></div>
+      <footer class="note-footer">本節為個人推測，不是考古題。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="section" id="section-quiz">
+      <div class="section-head"><div class="section-num">11</div><h2>練習題 Practice Quiz</h2></div>
+      <p class="section-desc">12 題：選擇 7、是非 2、簡答 1、臨床情境 2。答案預設隱藏，點開才看。</p>
+      <div class="quiz-item">
+        <div class="quiz-q">1. 一群 20 週齡蛋雞移到新雞舍 1 週後出現血便，病變在小腸中段。依講義最可能是哪一種球蟲？</div>
+        <ul class="quiz-options"><li>(A) <em>E. tenella</em></li><li>(B) <em>E. necatrix</em></li><li>(C) <em>E. acervulina</em></li><li>(D) <em>E. brunetti</em></li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：由病變在小腸中段及雞齡推測，necatrix 免疫性不好，常在大雞發生（<a class="pdf-link" href="pdf/病例討論一.pdf#page=7">p.7</a>）。(A) 錯：<em>E. tenella</em> 在盲腸。(C) 錯：<em>E. acervulina</em> 在十二指腸。(D) 錯：<em>E. brunetti</em> 在小腸下段與直腸（第 32 份講義）。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">2. 講義的成雞球蟲病例，A、B 兩棟發病 1 週死亡率分別為 10.6% 與 1.8%，差異主要歸因於？</div>
+        <ul class="quiz-options"><li>(A) 雞種不同</li><li>(B) 通風</li><li>(C) 疫苗不同</li><li>(D) 飼料不同</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/病例討論一.pdf#page=8">p.8</a> 圖說「差異甚大（通風）」。(A) 錯：講義沒有提雞種差異。(C) 錯：講義沒有提疫苗。(D) 錯：講義沒有提飼料；同一批雞移舍，差別在雞舍環境。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">3. <em>Mycoplasma synoviae</em> 感染母雞所產的蛋，講義描述的特徵是？</div>
+        <ul class="quiz-options"><li>(A) 蛋白水樣化</li><li>(B) 蛋殼頂端變薄（eggshell apex abnormality）</li><li>(C) 蛋殼變白</li><li>(D) 雙黃蛋</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/病例討論一.pdf#page=16">p.16</a>。(A) 錯：蛋白水樣化是 IB（第 37 份講義 p.74）。(C) 錯：蛋殼變白是第 34 份講義病史要問的項目，沒有對應到 MS。(D) 錯：講義沒提。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">4. 關於蛋中雞的周圍神經病變（peripheral neuropathy），何者錯誤？</div>
+        <ul class="quiz-options"><li>(A) 臨床很類似馬立克病</li><li>(B) 病變屬於 B 型（發炎性）神經病變</li><li>(C) 馬立克病毒 real-time PCR 陽性</li><li>(D) 加強免疫會使疫情更惡化</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(C) 錯誤（本題答案）：MD PCR <strong>陰性</strong>，這正是用來和馬立克病區別的方法（<a class="pdf-link" href="pdf/病例討論一.pdf#page=17">p.17</a>、<a class="pdf-link" href="pdf/病例討論一.pdf#page=19">p.19</a>）。(A) 正確：<a class="pdf-link" href="pdf/病例討論一.pdf#page=17">p.17</a>。(B) 正確：<a class="pdf-link" href="pdf/病例討論一.pdf#page=17">p.17</a>，B 型是水腫加散在淋巴球漿細胞（<a class="pdf-link" href="pdf/病例討論一.pdf#page=18">p.18</a>）。(D) 正確：<a class="pdf-link" href="pdf/病例討論一.pdf#page=19">p.19</a>。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">5. 種雞 CAV 疫苗免疫後抗體不高，講義建議的補救做法是？</div>
+        <ul class="quiz-options"><li>(A) 進入產蛋期後再補打一次</li><li>(B) 8 週齡免疫、12–16 週齡測抗體，陰性比例高就趕快再免疫</li><li>(C) 改打小雞</li><li>(D) 不需處理，未打疫苗的種雞也有抗體</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/病例討論一.pdf#page=32">p.32</a>，例如 30% 以上樣本陰性就再免疫。(A) 錯：產蛋期不可以打，疫苗毒會傳給小雞使小雞發病（<a class="pdf-link" href="pdf/病例討論一.pdf#page=32">p.32</a>）。(C) 錯：CIA 疫苗打種雞不打小雞，小雞靠母源抗體（第 11 份講義）。(D) 錯：講義提到未打疫苗的種雞也有抗體（塞爾維亞），但那是野外感染，不能當作不處理的理由；力價不足時母源抗體保護不夠。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">6. 蛋雞的出血性肝病症候群，講義認為與什麼有關？</div>
+        <ul class="quiz-options"><li>(A) 黃麴毒素</li><li>(B) 菌苗（特別是腸炎沙門氏菌菌苗）接種</li><li>(C) 維生素 K 缺乏</li><li>(D) 腹水症</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/病例討論一.pdf#page=41">p.41</a>，可能是細菌脂多醣引起的發炎反應；AAAP 病例 7 也是注射沙門氏菌死菌苗後 1.5–3 週發生（<a class="pdf-link" href="pdf/病例討論一.pdf#page=49">p.49</a>）。(A) 錯：黃麴毒素是肝蒼白腫大、黃色（第 14 份講義），講義沒有把它連到這個症候群。(C) 錯：講義沒提。(D) 錯：腹水症是右心衰竭、淡黃色腹水，不是腹腔積血。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">7. 講義的白肉雞腫頭病例中，8 群裡陽性群數最多的病原是？</div>
+        <ul class="quiz-options"><li>(A) MS</li><li>(B) IBV</li><li>(C) <em>E. coli</em></li><li>(D) NDV</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(C) 對：<em>E. coli</em> 7/8 群（<a class="pdf-link" href="pdf/病例討論一.pdf#page=34">p.34</a>）。(A) 錯：MS 6 群，第二多。(B) 錯：IBV 5 群。(D) 錯：NDV 只有 1 群。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">8. 是非題：雞的肉垂腫脹一定是 <em>Pasteurella multocida</em> 引起的家禽霍亂。</div>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：×（錯）</div><p class="quiz-explain">AAAP 病例 8：普渡大學的蛋雞肉垂與顏面腫脹，病因是新細菌 <em>Avibacterium endocarditidis</em>，不是家禽霍亂（<a class="pdf-link" href="pdf/病例討論一.pdf#page=51">p.51–52</a>）。所以要分離鑑定。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">9. 是非題：共同感染 IBD 的雞，H7 禽流感死毒疫苗的 HI 抗體會明顯下降。</div>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：○（對）</div><p class="quiz-explain"><a class="pdf-link" href="pdf/病例討論一.pdf#page=22">p.22</a>：H7 死毒疫苗 HI 47.5×，IBD＋H7 只有 1.7×；講義結論「是 IBD 使禽流感疫苗無效」。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">10. 簡答：為什麼台灣種雞半劑量 AE 疫苗的抗體（約 1,000×）比立陶宛（約 4,000×）低很多，老師仍認為可以保護小雞？飲水與翼穿刺的 AE 疫苗在劑量上有什麼不同的建議？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">因為<strong>臨床結果</strong>：2011 年這些雞場的下游小雞<strong>沒有 AE 病例</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=31">p.31</a>），表示抗體已足夠；ELISA 判定標準（396× 以上陽性）也都超過（<a class="pdf-link" href="pdf/病例討論一.pdf#page=30">p.30</a>）。<strong>飲水免疫</strong>可以水平傳播到全雞群，所以半劑量可能可以；但<strong>與禽痘一起翼穿刺的 AE 疫苗</strong>，廠商強調不要用低於一劑量（<a class="pdf-link" href="pdf/病例討論一.pdf#page=31">p.31</a>）。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">11. 臨床情境：一群 20 週齡漢德克蛋雞，15,000 隻中有 700 隻發病、死 50 隻。病雞雞冠蒼白、尾羽沾黏綠色便，剖檢肝與心表面有白色結節。<br>(1) 最可能的診斷？(2) 發病率與致死率各是多少？(3) 怎麼確診？(4) 怎麼防？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">(1) <strong>住血原蟲白冠病</strong>（<em>Leucocytozoon caulleryi</em>）（<a class="pdf-link" href="pdf/病例討論一.pdf#page=64">p.64–69</a>）。<br>(2) 發病率 700/15,000 = <strong>4.7%</strong>；致死率 50/700 = <strong>7%</strong>（分母是發病數，第 34 份講義 <a class="pdf-link" href="pdf/現場調查.pdf#page=19">p.19</a>）。<br>(3) <strong>末梢血液抹片找配子體</strong>（取代宿主細胞核；大配子體嗜鹼性、小配子體嗜酸性）（<a class="pdf-link" href="pdf/病例討論一.pdf#page=67">p.67–69</a>）；組織中找裂殖體（第 32 份講義）。<br>(4) <strong>控制病媒糠蚊</strong>（第 32 份講義；國考 115-2）；飼料添加藥物並注意停藥期（第 32 份講義）。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">12. 臨床情境：一位白肉雞農民說他的雞 3–4 週後開始腳弱，很多隻用飛節坐著、腳趾往前伸，累積死亡率約 5%。他問能不能打疫苗。<br>(1) 你想到什麼病？(2) 解剖看哪裡？(3) 疫苗的現況？(4) 這個病原平常在哪裡？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">(1) <strong>腸球菌脊椎炎</strong>（<em>Enterococcus cecorum</em>）（<a class="pdf-link" href="pdf/病例討論一.pdf#page=11">p.11–14</a>）。<br>(2) <strong>胸椎</strong>（游離胸椎）的黃棕色發炎腫塊（<a class="pdf-link" href="pdf/病例討論一.pdf#page=13">p.13</a>；第 35 份講義 p.93）。<br>(3) 北卡獸醫學院打母雞、靠母源抗體保護小雞的疫苗<strong>實驗失敗</strong>（<a class="pdf-link" href="pdf/病例討論一.pdf#page=15">p.15</a>）；目前沒有有效疫苗。講義另寫治療是抗生素或淘汰（第 35 份講義 p.88）。<br>(4) EC 原本是<strong>雞腸道的常在菌</strong>，其中一群突變成病原（<a class="pdf-link" href="pdf/病例討論一.pdf#page=15">p.15</a>）。</p></details>
+      </div>
+      <footer class="note-footer">練習題由整理者依講義出題，不是考古題。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  abstract: '大方向與病例清單',
+  gut: '肉毒與成雞球蟲',
+  limb: '跛腳與蛋殼',
+  neuro: '神經病變與免疫抑制',
+  repro: 'IB 生殖道與野鳥 HPAI',
+  serology: '種雞抗體判讀',
+  intl: '美國病例',
+  aaap: 'AAAP 2020 病例',
+  other: '木質化胸肌、腸套疊、白冠病',
+  focus: '考試方向（推測）',
+  quiz: '練習題',
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+</script>
+<div id="pdfPanel" aria-label="講義 PDF">
+  <div id="pdfDrag" title="拖曳調整寬度"></div>
+  <div class="pdfbar">
+    <strong id="pdfTitle">講義</strong>
+    <button type="button" id="pdfPrev" title="上一頁">‹</button>
+    <button type="button" id="pdfNext" title="下一頁">›</button>
+    <a id="pdfNewTab" href="#" target="_blank" rel="noopener" title="在新分頁開啟">↗</a>
+    <button type="button" id="pdfClose" title="關閉">✕</button>
+  </div>
+  <iframe id="pdfFrame" title="講義 PDF"></iframe>
+</div>
+<script>
+(function () {
+  var panel = document.getElementById('pdfPanel'), frame = document.getElementById('pdfFrame');
+  var cur = { file: '', page: 1 };
+  function show(file, page) {
+    cur.file = file; cur.page = page;
+    var url = file + '#page=' + page;
+    // 同一份 PDF 只改 #page 時 Safari 不會跳頁，先清空再載入
+    if (frame.dataset.file === file) { frame.src = 'about:blank'; setTimeout(function () { frame.src = url; }, 30); }
+    else { frame.src = url; frame.dataset.file = file; }
+    document.getElementById('pdfTitle').textContent = '講義 p.' + page;
+    document.getElementById('pdfNewTab').href = url;
+    document.body.classList.add('pdf-open');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.pdf-link, a.pdf-open-link');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    var m = a.getAttribute('href').match(/^(.*?)(?:#page=(\d+))?$/);
+    show(m[1], parseInt(m[2] || '1', 10));
+  });
+  document.getElementById('pdfClose').onclick = function () { document.body.classList.remove('pdf-open'); };
+  document.getElementById('pdfPrev').onclick = function () { if (cur.page > 1) show(cur.file, cur.page - 1); };
+  document.getElementById('pdfNext').onclick = function () { show(cur.file, cur.page + 1); };
+  var drag = document.getElementById('pdfDrag');
+  drag.addEventListener('mousedown', function (e) {
+    e.preventDefault(); document.body.classList.add('pdf-dragging');
+    function mv(ev) { var w = Math.min(Math.max(window.innerWidth - ev.clientX, 320), window.innerWidth - 360); document.documentElement.style.setProperty('--pdfw', w + 'px'); }
+    function up() { document.body.classList.remove('pdf-dragging'); removeEventListener('mousemove', mv); removeEventListener('mouseup', up);
+      try { localStorage.setItem('pdfw', getComputedStyle(document.documentElement).getPropertyValue('--pdfw')); } catch (_) {} }
+    addEventListener('mousemove', mv); addEventListener('mouseup', up);
+  });
+  try { var w = localStorage.getItem('pdfw'); if (w) document.documentElement.style.setProperty('--pdfw', w); } catch (_) {}
+})();
+</script>
+
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+
+</body>
+</html>

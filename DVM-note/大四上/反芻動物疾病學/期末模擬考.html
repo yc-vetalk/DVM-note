@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>反芻動物疾病學：期末模擬考 - yc._vetalk</title>
+<link rel="stylesheet" href="../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/ah.css?v=5">
+<style>
+.pdf-link{color:inherit;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}
+.pdf-link:hover{color:var(--accent)}
+.exam-card .figure img{max-width:460px}
+.exam-card .quiz-type{white-space:nowrap}
+:root{--pdfw:46vw}
+#pdfPanel{position:fixed;top:0;right:0;bottom:0;width:var(--pdfw);z-index:900;display:none;flex-direction:column;background:var(--bg,#fff);border-left:1px solid var(--line,#ddd);box-shadow:-6px 0 18px rgba(0,0,0,.08)}
+body.pdf-open #pdfPanel{display:flex}
+body.pdf-open{padding-right:var(--pdfw)}
+#pdfPanel .pdfbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line,#ddd);font-size:.85rem;background:var(--bg-soft,#f7f4ef)}
+#pdfPanel .pdfbar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdfPanel .pdfbar button,#pdfPanel .pdfbar a{font:inherit;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:var(--fg,#333);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none}
+#pdfPanel iframe{flex:1;width:100%;border:0;background:#525659}
+#pdfDrag{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2}
+#pdfDrag::after{content:"";position:absolute;left:4px;top:50%;width:2px;height:48px;margin-top:-24px;border-radius:2px;background:var(--line,#bbb)}
+body.pdf-dragging iframe{pointer-events:none}
+body.pdf-dragging{user-select:none;cursor:col-resize}
+@media (max-width:900px){:root{--pdfw:100vw}body.pdf-open{padding-right:0}}
+
+.kg-ext{margin:.6rem 0;padding:.55rem .8rem;border-left:3px solid var(--accent,#8a6a4f);background:var(--bg-soft,#f7f4ef);border-radius:4px;font-size:.93em}
+.kg-ext__t{font-weight:700;font-size:.85em;letter-spacing:.04em;margin-bottom:.2rem}
+.kg-ext ul{margin:.2rem 0 0 1.1rem;padding:0}
+.kg-ref{font-size:.9em}
+.quiz-item{scroll-margin-top:80px}
+.bg-tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;align-items:start}
+.blank{display:inline-block;min-width:4.5em;border-bottom:1px solid currentColor;text-align:center;margin:0 .15em}
+</style>
+
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../../index.html">
+    <h1>yc._vetalk</h1>
+    <div class="subtitle">DVM Course Notes · 大一～大四</div>
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../../" data-current="大四"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../../index.html">網頁筆記首頁</a><span class="sep">›</span><a href="index.html">反芻動物疾病學</a><span class="sep">›</span><span class="current">期末模擬考</span>
+    </div>
+    <div class="page-head">
+      <h1 class="page-title">反芻動物疾病學期末模擬考 Mock Final</h1>
+      <p class="page-subtitle">依 2025 期末考古的出題方式自擬：余品奐式「何者錯誤」單選與血氣題組、許凱程式英文講義挖空、簡答比較；五份期末講義重點各出一遍，共 83 題，每題附答案、理由、講義頁碼</p>
+    </div>
+    <div class="meta-bar"><div class="meta-item"><div class="meta-label">科目</div><div class="meta-value">反芻動物疾病學（大四上・期末模擬考）</div></div><div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">本學期期末五份講義（許凱程四份、余品奐一份）；出題方式參考 2025 期末考古</div></div><div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-22</div></div><div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">自擬模擬題＋詳解</div></div></div>
+  </div>
+</section>
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 怎麼用這頁</a>
+    <div class="section-label" style="margin-top:8px;">第一部分・余品奐</div>
+    <a onclick="showSection('ymcq')" id="nav-ymcq"><span class="nav-icon">🧪</span> 余品奐式單選</a>
+    <a onclick="showSection('ycase')" id="nav-ycase"><span class="nav-icon">🧮</span> 血氣與輸液題組</a>
+    <div class="section-label" style="margin-top:8px;">第二部分・許凱程</div>
+    <a onclick="showSection('xgi')" id="nav-xgi"><span class="nav-icon">🌾</span> 挖空：非傳染性腸胃道</a>
+    <a onclick="showSection('xlo')" id="nav-xlo"><span class="nav-icon">🦵</span> 挖空：運動器疾病</a>
+    <a onclick="showSection('xda')" id="nav-xda"><span class="nav-icon">🐄</span> 挖空：乳牛疾病</a>
+    <a onclick="showSection('xre')" id="nav-xre"><span class="nav-icon">🧬</span> 挖空：雌性生殖道</a>
+    <div class="section-label" style="margin-top:8px;">第三部分・整合</div>
+    <a onclick="showSection('saq')" id="nav-saq"><span class="nav-icon">✍️</span> 簡答與比較</a>
+    <div class="section-label" style="margin-top:8px;">總整理</div>
+    <a onclick="showSection('map')" id="nav-map"><span class="nav-icon">🗺️</span> 題號與講義對照</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>怎麼用這頁</h2></div>
+
+<div class="overview">
+  <div class="overview__title">期末模擬考</div>
+  <dl>
+    <dt>怎麼出的</dt>
+    <dd>依 <a href="期末考古.html#section-abstract">2025 期末考古</a> 的兩種出題方式，把五份期末講義（week09–13）<strong>重要的地方都出過一遍</strong>，不限題數，共 83 題（題組算小題）：
+    <ol>
+      <li><strong>余品奐式</strong>：「何者錯誤」單選 18 題 ＋ 三個血氣與輸液題組（羔羊酸中毒、乳牛鹼中毒、產前母羊）。</li>
+      <li><strong>許凱程式</strong>：英文講義原句挖空，四份講義共 41 題。2025 已經考過的句子不重出，改出同一份講義的其他重點句。</li>
+      <li><strong>簡答與比較</strong> 6 題：NEFA 圖、兩種鼓脹、盲腸擴張、兩種囊腫、低血鈣連鎖、倒牛。</li>
+    </ol></dd>
+    <dt>怎麼用</dt>
+    <dd>先遮住答案自己寫，再點開核對。每題答案附<strong>講義頁碼</strong>（點開在右側看原文）和筆記連結；選擇題每個選項都寫了理由。填空題的英文句子全部取自講義原文；題組的病例數字是自擬的。</dd>
+    <dt>還沒做考古？</dt>
+    <dd>先做 <a href="期末考古.html#section-yumcq">期末考古</a>（2025 真題＋詳解），再做這份。國考題在 <a href="期末國考.html#section-overview">期末國考複習</a>。</dd>
+  </dl>
+</div>
+<div class="alert alert-warn"><div class="alert-label">注意</div><p>模擬考是依考古風格自擬的練習題，<strong>不是考古題，也不代表今年會考</strong>。講義沒寫、屬於補充或推測的地方，答案中都有標明。</p></div>
+
+
+      <footer class="note-footer">本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-ymcq">
+      <div class="section-head"><div class="section-num">2</div><h2>余品奐式單選</h2></div>
+<p class="section-desc">18 題，涵蓋 week11 每一節：被動免疫、敗血症、下痢、計算、瘤胃酸中毒、腸毒血症、低血鈣鎂、輸液、尿檢、途徑。</p>
+<div class="alert alert-info"><div class="alert-label">資訊</div><p>比照 2025 期末余品奐 1–9 題：多數題目問「何者錯誤」，選項都是講義句子的改寫。先自己選，再點開看每個選項的理由。</p></div>
+<div class="quiz-item" id="q-Y1"><span class="quiz-type quiz-type-mcq">單選</span>
+  <div class="quiz-q"><strong>Y1</strong>　關於羔羊被動免疫失敗（Failure of passive transfer, FPT）的診斷，何者<strong>錯誤</strong>？</div>
+  <ul class="quiz-options"><li>(A) 懷孕約 80 天胎兒已有功能性淋巴球，但抗體量少、反應慢</li><li>(B) 羔羊自己的免疫球蛋白要到出生後約 6 週才足夠</li><li>(C) 1 日齡羔羊血中免疫球蛋白目標約 800 mg/dL</li><li>(D) 血清總蛋白 5.5–6 g/dL 即表示被動免疫足夠，不需考慮水合狀態</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain"><strong>(A) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=4">p.4</a>：80 days of gestation、functional lymphocyte、low level、slow response。</p><p class="quiz-explain"><strong>(B) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=4">p.4</a>：Until 6 weeks of life；這段期間靠初乳抗體。</p><p class="quiz-explain"><strong>(C) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=5">p.5</a>：800 mg/dL immunoglobulin in 1 day old。</p><p class="quiz-explain"><strong>(D) ✓</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=6">p.6</a> 在 TP 5.5–6 旁邊寫了 <strong>well hydrated</strong>：脫水會讓 TP 濃縮偽高，下痢脫水的羔羊 TP 看起來正常，實際可能是 FPT。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week11_代謝疾病.html#section-fpt">week11 被動免疫失敗</a></p></details>
+</div>
+<div class="quiz-item" id="q-Y2"><span class="quiz-type quiz-type-mcq">單選</span>
+  <div class="quiz-q"><strong>Y2</strong>　關於羔羊被動免疫失敗的處置與預防，何者<strong>錯誤</strong>？</div>
+  <ul class="quiz-options"><li>(A) 口服初乳要在出生 24 小時內，每次體重 5%，第 4 與 12 小時給</li><li>(B) 免疫球蛋白或血漿可 IV 或 IP，給體重 10%，並補充維生素 A、D、E</li><li>(C) 母羊在分娩前 6 週與 2 週接種疫苗，可提高初乳抗體</li><li>(D) 綿羊乳房周圍剃毛會干擾羔羊找乳頭，應避免</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain"><strong>(A) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=7">p.7</a>：Within 24 hr、5% BW、4, 12 hr、Same species。</p><p class="quiz-explain"><strong>(B) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=7">p.7</a>：IV IP route、10% body weight、Plasma、Vit ADE supplement。</p><p class="quiz-explain"><strong>(C) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=8">p.8</a>：Vaccination 6, 2 weeks before parturition。</p><p class="quiz-explain"><strong>(D) ✓</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=8">p.8</a> 把 <strong>hair clipping（剃毛）列為預防措施</strong>：綿羊乳房周圍的毛太多，羔羊反而找不到乳頭、吸到的是毛。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week11_代謝疾病.html#section-fpt">week11 被動免疫失敗</a></p></details>
+</div>
+<div class="quiz-item" id="q-Y3"><span class="quiz-type quiz-type-mcq">單選</span>
+  <div class="quiz-q"><strong>Y3</strong>　關於新生羔羊敗血症（neonatal sepsis），何者<strong>正確</strong>？</div>
+  <ul class="quiz-options"><li>(A) 臍帶是最主要的感染途徑</li><li>(B) 發燒是一致出現的症狀</li><li>(C) 休克與下痢屬於末期表現</li><li>(D) 緊迫時高皮質醇會增強嗜中性球功能</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain"><strong>(A) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=9">p.9</a>：Umbilicus「over emphasized」；主要是腸胃道（non-specific pinocytosis）。</p><p class="quiz-explain"><strong>(B) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=10">p.10</a>：Fever／Hypothermia「Inconsistent」，可能發燒也可能低體溫。</p><p class="quiz-explain"><strong>(C) ✓</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=10">p.10</a>：Shock — End stage；Diarrhea — End stage。</p><p class="quiz-explain"><strong>(D) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=9">p.9</a>：Neutrophil function「<strong>Impaired</strong> by high cortisol」，是減弱。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week11_代謝疾病.html#section-sepsis">week11 新生兒敗血症</a></p></details>
+</div>
+<div class="quiz-item" id="q-Y4"><span class="quiz-type quiz-type-mcq">單選</span>
+  <div class="quiz-q"><strong>Y4</strong>　一頭 4 kg 敗血症羔羊，依講義處置，何者<strong>錯誤</strong>？</div>
+  <ul class="quiz-options"><li>(A) Ceftiofur 1–2.2 mg/kg，IM，SID–BID</li><li>(B) Flunixin meglumine 1–2 mg/kg，IM，SID，2–3 天</li><li>(C) 應先等血液培養與藥敏結果，再決定是否給抗生素</li><li>(D) 可輸注血漿並給予輸液</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain"><strong>(A) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=13">p.13</a>。4 kg × 2 mg/kg ＝ 8 mg。</p><p class="quiz-explain"><strong>(B) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=13">p.13</a>。補充：美國標示多為 IV，IM 可能造成注射部位壞死與殘留；考試照講義寫 IM。</p><p class="quiz-explain"><strong>(C) ✓</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=11">p.11</a> 紅字：多數臨床醫師<strong>依推定診斷先開始抗菌治療，不等實驗室確認</strong>，因為惡化快、早治療最有效。</p><p class="quiz-explain"><strong>(D) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=13">p.13</a>：Plasma transfusion、Fluid therapy。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week11_代謝疾病.html#section-sepsis">week11 新生兒敗血症・治療</a></p></details>
+</div>
+<div class="quiz-item" id="q-Y5"><span class="quiz-type quiz-type-mcq">單選</span>
+  <div class="quiz-q"><strong>Y5</strong>　關於新生羔羊下痢，何者<strong>錯誤</strong>？</div>
+  <ul class="quiz-options"><li>(A) 占羔羊死亡約 46%</li><li>(B) 等張液流失造成脫水與代謝性酸中毒</li><li>(C) 典型表現是大量水樣下痢合併高燒</li><li>(D) 脫水使血液出現高白蛋白與氮血症</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain"><strong>(A) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=14">p.14</a>：46% lamb mortality。</p><p class="quiz-explain"><strong>(B) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=14">p.14</a>：Isotonic fluid loss → Dehydration、Metabolic acidosis。</p><p class="quiz-explain"><strong>(C) ✓</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=15">p.15</a>：Profuse, watery diarrhea、<strong>No fever</strong>。發燒要想到敗血症。</p><p class="quiz-explain"><strong>(D) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=17">p.17</a>：Dehydration → Hyperalbuminemia、Azotemia（濃縮）；白血球正常或緊迫型。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week11_代謝疾病.html#section-diarrhea">week11 新生兒下痢</a></p></details>
+</div>
+<div class="quiz-item" id="q-Y6"><span class="quiz-type quiz-type-mcq">單選</span>
+  <div class="quiz-q"><strong>Y6</strong>　一頭下痢羔羊「沉鬱但有反應、皮膚回彈延長、吃得慢、低頭」，依講義分級，預期血液 pH 與鹼缺乏（BD）約為？</div>
+  <ul class="quiz-options"><li>(A) 7.30–7.50；0 mEq/L</li><li>(B) 7.10–7.25；5 mEq/L</li><li>(C) 6.9–7.10；10 mEq/L</li><li>(D) 6.8–7.0；15–20 mEq/L</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain"><strong>(A) ✗</strong> 輕度（mild）：Bright, Alert, Stand, Eat、脫水 < 5%（<a class="pdf-link" href="pdf/代謝疾病.pdf#page=15">p.15</a>）。這隻已經沉鬱，不是輕度。</p><p class="quiz-explain"><strong>(B) ✓</strong> 中度（moderate）：Dull but response、Prolonged skin tenting、Eat slowly、Head down（<a class="pdf-link" href="pdf/代謝疾病.pdf#page=16">p.16</a>），完全符合。</p><p class="quiz-explain"><strong>(C) ✗</strong> 重度（severe）：講義只給 pH 與 BD，臨床上通常已無法站立（<a class="pdf-link" href="pdf/代謝疾病.pdf#page=16">p.16</a>）。</p><p class="quiz-explain"><strong>(D) ✗</strong> 極重度（very severe）：pH 6.8–7.0、BD 15–20（<a class="pdf-link" href="pdf/代謝疾病.pdf#page=16">p.16</a>），通常昏迷。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week11_代謝疾病.html#section-diarrhea">week11 下痢分級</a></p></details>
+</div>
+<div class="quiz-item" id="q-Y7"><span class="quiz-type quiz-type-mcq">單選</span>
+  <div class="quiz-q"><strong>Y7</strong>　一頭 5 kg 新生羔羊，血氣鹼缺乏（BD）12 mEq/L，依講義需要多少 mEq 碳酸氫鹽？</div>
+  <ul class="quiz-options"><li>(A) 18 mEq</li><li>(B) 36 mEq</li><li>(C) 60 mEq</li><li>(D) 72 mEq</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain"><strong>(A) ✗</strong> 12 × 5 × <strong>0.3</strong> ＝ 18：用了成年係數，錯。</p><p class="quiz-explain"><strong>(B) ✓</strong> 12 × 5 × <strong>0.6</strong> ＝ 36：新生兒係數（<a class="pdf-link" href="pdf/代謝疾病.pdf#page=19">p.19</a>），對。換成 8.4% NaHCO₃（1 mEq/mL）約 36 mL。</p><p class="quiz-explain"><strong>(C) ✗</strong> 12 × 5 ＝ 60：沒有乘分布係數。</p><p class="quiz-explain"><strong>(D) ✗</strong> 72 ＝ 36 × 2：係數用成 1.2，沒有根據。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week11_代謝疾病.html#section-calc">week11 輸液與碳酸氫鹽計算</a></p></details>
+</div>
+<div class="quiz-item" id="q-Y8"><span class="quiz-type quiz-type-mcq">單選</span>
+  <div class="quiz-q"><strong>Y8</strong>　關於小反芻獸瘤胃酸中毒（rumen acidosis），何者<strong>錯誤</strong>？</div>
+  <ul class="quiz-options"><li>(A) 吃下大量碳水化合物後 12 小時內發病</li><li>(B) 尿 pH 約 5–6</li><li>(C) 血氣為代謝性酸中毒合併呼吸代償</li><li>(D) 山羊常見嚴重蹄葉炎，是診斷重點</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain"><strong>(A) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=24">p.24</a>：Within 12 hours。</p><p class="quiz-explain"><strong>(B) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=24">p.24</a>：Urine pH 5–6（反芻獸正常尿 7.5–8.5，這是酸的，而且和血液一致）。</p><p class="quiz-explain"><strong>(C) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=25">p.25</a>：Metabolic acidosis with respiratory compensation。</p><p class="quiz-explain"><strong>(D) ✓</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=24">p.24</a>：Laminitis「<strong>Infrequent in goat</strong>」。牛的瘤胃酸中毒 2–6 週後常見蹄葉炎（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=8">p.8</a>），羊不一樣。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week11_代謝疾病.html#section-acidosis">week11 瘤胃酸中毒（羊）</a></p></details>
+</div>
+<div class="quiz-item" id="q-Y9"><span class="quiz-type quiz-type-mcq">單選</span>
+  <div class="quiz-q"><strong>Y9</strong>　一頭公山羊出現疝痛（磨牙、呻吟、回頭看腹），下列何者<strong>不是</strong>講義列出的鑑別診斷？</div>
+  <ul class="quiz-options"><li>(A) 瘤胃酸中毒</li><li>(B) 腸毒血症</li><li>(C) 尿結石</li><li>(D) 乳熱</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain"><strong>(A) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=25">p.25</a> Colic sign 的第一個。</p><p class="quiz-explain"><strong>(B) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=25">p.25</a>：enterotoxemia。</p><p class="quiz-explain"><strong>(C) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=25">p.25</a>：Urolithiasis — <strong>Male</strong>。公羊腹痛一定要想到尿結石（尿道細長、有 S 狀彎曲與尿道突）。</p><p class="quiz-explain"><strong>(D) ✓</strong> 乳熱（低血鈣）是步態僵硬、肌肉顫抖、倒臥、強直（<a class="pdf-link" href="pdf/代謝疾病.pdf#page=33">p.33</a>），不是疝痛，也不在講義的疝痛鑑別裡。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week11_代謝疾病.html#section-acidosis">week11 瘤胃酸中毒・鑑別</a></p></details>
+</div>
+<div class="quiz-item" id="q-Y10"><span class="quiz-type quiz-type-mcq">單選</span>
+  <div class="quiz-q"><strong>Y10</strong>　關於腸毒血症（enterotoxemia），何者<strong>錯誤</strong>？</div>
+  <ul class="quiz-options"><li>(A) <em>Clostridium perfringens</em> 是革蘭氏陽性桿菌，平常就少量住在腸道</li><li>(B) 綿羊羔羊以神經症狀為主、下痢輕微；山羊羔羊以下痢與腹痛為主</li><li>(C) 山羊最常見的是 C 型</li><li>(D) D 型腸毒血症可出現糖尿</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain"><strong>(A) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=28">p.28</a>：G(+), Rod、Resident、Low number、Rapid proliferation。</p><p class="quiz-explain"><strong>(B) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=29">p.29</a>：Lambs — overt neurologic signs, minimal diarrhea；Kids — prominent diarrhea and abdominal discomfort（踢腹、大聲嚎叫、帶血與黏液碎片的水樣下痢）。</p><p class="quiz-explain"><strong>(C) ✓</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=28">p.28</a> 的分型表：山羊最常見的是 <strong>D 型（α＋ε）</strong>；C 型（α＋β）少見。</p><p class="quiz-explain"><strong>(D) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=46">p.46</a>：腎糖閾 81 mg/dL，<em>C. perfringens</em> type D enterotoxemia 是糖尿的原因之一。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week11_代謝疾病.html#section-entero">week11 腸毒血症</a></p></details>
+</div>
+<div class="quiz-item" id="q-Y11"><span class="quiz-type quiz-type-mcq">單選</span>
+  <div class="quiz-q"><strong>Y11</strong>　關於腸毒血症的診斷與治療，何者<strong>錯誤</strong>？</div>
+  <ul class="quiz-options"><li>(A) 病史常是搶食的羊（aggressive eater）</li><li>(B) 可從糞便或瘤胃液培養分離出 <em>C. perfringens</em></li><li>(C) 有 C 型與 D 型抗毒素可用</li><li>(D) 因為是梭菌，抗生素首選 aminoglycoside</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain"><strong>(A) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=30">p.30</a>：History — Aggressive eater；誘因是突然換料、碳水化合物多（<a class="pdf-link" href="pdf/代謝疾病.pdf#page=29">p.29</a>）。</p><p class="quiz-explain"><strong>(B) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=30">p.30</a>。注意它是常在菌，分離到不等於確診，要配合症狀與毒素檢測。</p><p class="quiz-explain"><strong>(C) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=31">p.31</a>：Type C and D antitoxin available。</p><p class="quiz-explain"><strong>(D) ✓</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=31">p.31</a> 列的是 <strong>penicillin、tetracycline、trimethoprim-sulfa</strong>。Aminoglycoside 需要氧氣才能進入細菌，對厭氧的梭菌無效（補充）。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week11_代謝疾病.html#section-entero">week11 腸毒血症</a></p></details>
+</div>
+<div class="quiz-item" id="q-Y12"><span class="quiz-type quiz-type-mcq">單選</span>
+  <div class="quiz-q"><strong>Y12</strong>　關於母羊產前後低血鈣（peri-parturient hypocalcemia），何者<strong>錯誤</strong>？</div>
+  <ul class="quiz-options"><li>(A) 發生在產前數週到產後 2 週，發生率約 5%</li><li>(B) 常與妊娠毒血症同時發生，要同時驗血鈣與 β-羥丁酸</li><li>(C) 20% calcium borogluconate 30–60 mL 要在 30 秒內 IV 推完，盡快止住強直</li><li>(D) 無法上靜脈時可以 SC 給予</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain"><strong>(A) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=33">p.33</a>：Weeks before、2 weeks after、5%。和乳牛乳熱（產前 24 h 到產後 72 h）時間點不同。</p><p class="quiz-explain"><strong>(B) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=34">p.34</a>：Often concurrent with pregnancy toxemia；Blood calcium and beta-hydroxybutyrate。</p><p class="quiz-explain"><strong>(C) ✓</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=35">p.35</a>：<strong>Over 5–7 minutes</strong>、<strong>Monitor cardiac rhythm</strong>；鈣推太快會心律不整、心跳停止。通常 5 分鐘內就有反應。</p><p class="quiz-explain"><strong>(D) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=35">p.35</a>：Subcutaneous administration。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week11_代謝疾病.html#section-tetany">week11 低血鈣與低血鎂</a></p></details>
+</div>
+<div class="quiz-item" id="q-Y13"><span class="quiz-type quiz-type-mcq">單選</span>
+  <div class="quiz-q"><strong>Y13</strong>　關於小反芻獸低血鎂（hypomagnesemia），何者<strong>錯誤</strong>？</div>
+  <ul class="quiz-options"><li>(A) 飼料鉀高（苜蓿乾草、半乾青貯）和／或鈉低是危險因子</li><li>(B) 高乳量是危險因子</li><li>(C) 成年母羊能大量動員骨骼中的鎂，所以低血鎂多半是慢性</li><li>(D) 合併低血鈣的急救：4–5% 氯化鎂＋20% calcium borogluconate 50 mL IV</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain"><strong>(A) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=36">p.36</a>：Increased potassium (alfalfa hay or haylage) and/or reduced sodium。鉀高會降低瘤胃壁吸收鎂。</p><p class="quiz-explain"><strong>(B) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=36">p.36</a>：Increased milk yield（鎂從乳汁流失）。</p><p class="quiz-explain"><strong>(C) ✓</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=36">p.36</a>：Adult ewes and does have a <strong>limited ability to mobilize</strong> magnesium body reserves；所以<strong>依賴每天攝取</strong>，一兩天吃不夠就會掉下來，是急性的。</p><p class="quiz-explain"><strong>(D) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=37">p.37</a>；之後可口服 MgO 維持。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week11_代謝疾病.html#section-tetany">week11 低血鎂</a></p></details>
+</div>
+<div class="quiz-item" id="q-Y14"><span class="quiz-type quiz-type-mcq">單選</span>
+  <div class="quiz-q"><strong>Y14</strong>　關於反芻獸的特殊輸液，何者<strong>錯誤</strong>？</div>
+  <ul class="quiz-options"><li>(A) 口服輸液適合輕到中度的水分與電解質缺失</li><li>(B) 低血鉀、低血磷時，口服補充比 IV 更安全有效</li><li>(C) 腸外營養的適應症包括厭食超過 3 天、嚴重全身性疾病、蛋白流失</li><li>(D) 腸外營養一開始就用目標速率全速輸注，才能盡快補足熱量</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain"><strong>(A) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=38">p.38</a>。</p><p class="quiz-explain"><strong>(B) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=38">p.38</a>：Safer and more effective than IV supplement — Hypokalemia、Hypophosphatemia。</p><p class="quiz-explain"><strong>(C) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=39">p.39</a>。</p><p class="quiz-explain"><strong>(D) ✓</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=41">p.41</a> Box 1：先用目標速率的 <strong>25–50%</strong> 跑幾小時，沒有高血糖再加上去；停止時 24–48 小時慢慢減。全速開始容易高血糖與再餵食症候群。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week11_代謝疾病.html#section-fluid">week11 口服輸液與腸外營養</a></p></details>
+</div>
+<div class="quiz-item" id="q-Y15"><span class="quiz-type quiz-type-mcq">單選</span>
+  <div class="quiz-q"><strong>Y15</strong>　關於綿羊、山羊尿檢，何者<strong>錯誤</strong>？</div>
+  <ul class="quiz-options"><li>(A) USG > 1.025 表示濃縮能力足夠，但結果變動大，應多次採樣</li><li>(B) 正常鹼性尿會使試紙蛋白偽陽性，可改用磺基水楊酸混濁試驗</li><li>(C) 2 日齡羔羊出現蛋白尿表示腎臟受損</li><li>(D) 腎糖閾約 81 mg/dL，xylazine 或皮質類固醇可造成糖尿</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain"><strong>(A) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=43">p.43</a>：> 1.025、Variable results、Multiple samples。</p><p class="quiz-explain"><strong>(B) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=45">p.45</a>：falsely elevated protein readings、Sulfosalicylic acid turbidity test。</p><p class="quiz-explain"><strong>(C) ✓</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=45">p.45</a>：Normal in 2 day old lamb；吸收進來的初乳蛋白從尿排出。</p><p class="quiz-explain"><strong>(D) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=46">p.46</a>：81 mg/dL；corticosteroid、xylazine、dextrose、stress、D 型腸毒血症。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week11_代謝疾病.html#section-ua">week11 尿檢</a></p></details>
+</div>
+<div class="quiz-item" id="q-Y16"><span class="quiz-type quiz-type-mcq">單選</span>
+  <div class="quiz-q"><strong>Y16</strong>　一頭妊娠末期母羊疑似妊娠毒血症，尿酮試紙陰性。下列敘述何者<strong>正確</strong>？</div>
+  <ul class="quiz-options"><li>(A) 試紙主要偵測 β-羥丁酸，陰性可以排除</li><li>(B) 試紙驗不到 β-羥丁酸，且酮體會揮發，可能偽陰性或低估</li><li>(C) 尿酮陰性表示是低血鈣而不是妊娠毒血症</li><li>(D) 應改驗尿糖來確診妊娠毒血症</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain"><strong>(A) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=47">p.47</a>：試紙驗 acetoacetate 和 acetone，<strong>不驗</strong> β-hydroxybutyrate（偏偏它是反芻獸血中最多的酮體）。</p><p class="quiz-explain"><strong>(B) ✓</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=47">p.47</a>：False negative／Underestimated、Volatility of the ketone bodies；要即時判讀，確診驗血中 BHB。</p><p class="quiz-explain"><strong>(C) ✗</strong> 兩者常同時發生（<a class="pdf-link" href="pdf/代謝疾病.pdf#page=34">p.34</a>），尿酮陰性不能拿來分辨，要同驗血鈣與 BHB。</p><p class="quiz-explain"><strong>(D) ✗</strong> 尿糖和妊娠毒血症的確診無關；確診靠血中 BHB。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week11_代謝疾病.html#section-ua">week11 尿檢・酮體</a>、<a href="week11_代謝疾病.html#section-tetany">week11 低血鈣</a></p></details>
+</div>
+<div class="quiz-item" id="q-Y17"><span class="quiz-type quiz-type-mcq">單選</span>
+  <div class="quiz-q"><strong>Y17</strong>　紅色或棕色尿的原因配對，何者<strong>錯誤</strong>？</div>
+  <ul class="quiz-options"><li>(A) 銅中毒 → 血紅素尿</li><li>(B) 長時間躺臥 → 肌紅素尿</li><li>(C) 水中毒（同種溶血）→ 血紅素尿</li><li>(D) 蕨類中毒 → 肌紅素尿</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain"><strong>(A) ✗</strong> 講義 Box 12-1（<a class="pdf-link" href="pdf/代謝疾病.pdf#page=48">p.48</a>）：銅中毒造成溶血危象 → 血紅素尿（綿羊特別敏感）。</p><p class="quiz-explain"><strong>(B) ✗</strong> Box 12-1：prolonged recumbency → 肌紅素尿（同 week10 倒牛的肌肉壞死）。</p><p class="quiz-explain"><strong>(C) ✗</strong> Box 12-1：水中毒／同種溶血 → 血紅素尿，山羊最常見。</p><p class="quiz-explain"><strong>(D) ✓</strong> Box 12-1 把<strong>蕨類中毒（bracken fern）放在血尿</strong>：膀胱出血、腫瘤（地方性血尿症），是真的紅血球。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week11_代謝疾病.html#section-ua">week11 尿檢・紅色尿</a></p></details>
+</div>
+<div class="quiz-item" id="q-Y18"><span class="quiz-type quiz-type-mcq">單選</span>
+  <div class="quiz-q"><strong>Y18</strong>　下列藥物或處置與途徑的配對，何者<strong>錯誤</strong>？</div>
+  <ul class="quiz-options"><li>(A) 羔羊被動免疫失敗：免疫球蛋白 IP</li><li>(B) 瘤胃酸中毒：瘤胃液移植 PO（胃管）</li><li>(C) 低血鎂維持：MgO PO</li><li>(D) 厭食山羊低血鉀：高濃度 KCl 快速 IV 推注</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain"><strong>(A) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=7">p.7</a>：IV IP route of immunoglobulin。</p><p class="quiz-explain"><strong>(B) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=26">p.26</a>：Transfaunation；經胃管灌入（<a class="pdf-link" href="pdf/代謝疾病.pdf#page=27">p.27</a> 圖）。</p><p class="quiz-explain"><strong>(C) ✗</strong> 講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=37">p.37</a>：MgO。注意它有緩瀉作用。</p><p class="quiz-explain"><strong>(D) ✓</strong> IV 鉀太快會心律不整甚至致死；講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=38">p.38</a>：低血鉀時<strong>口服</strong>比 IV 安全有效。IV 補鉀要稀釋、限速（補充）。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week11_代謝疾病.html#section-fluid">week11 口服輸液</a></p></details>
+</div>
+
+      <footer class="note-footer">本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-ycase">
+      <div class="section-head"><div class="section-num">3</div><h2>血氣與輸液題組</h2></div>
+<p class="section-desc">三個病例：羔羊代謝性酸中毒、乳牛代謝性鹼中毒、產前母羊倒臥。</p>
+<div class="alert alert-info"><div class="alert-label">資訊</div><p>比照 2025 期末題組 10–15：給血氣與病史，依序判讀、選輸液、算量。三個題組分別練<strong>代謝性酸中毒</strong>（羔羊）、<strong>代謝性鹼中毒</strong>（乳牛，結合許凱程 GI 講義）和<strong>產前低血鈣</strong>（母羊）。</p></div>
+<h3>題組 A：新生羔羊下痢<span class="lv lv-must">必考</span></h3>
+<p><strong>2 日齡、3 kg 山羊羔羊</strong>，水樣下痢 2 天，沉鬱、皮膚回彈延長、無法站立，體溫 38.6 °C。母羊乳房小。靜脈血氣：</p>
+<div class="bg-tables">
+<div class="table-wrap" style="font-size:.92em"><table><thead><tr><th>項目</th><th>結果</th></tr></thead><tbody>
+<tr><td>pH</td><td>7.04</td></tr>
+<tr><td>pCO₂</td><td>31 mmHg</td></tr>
+<tr><td>HCO₃⁻</td><td>8.5 mmol/L</td></tr>
+<tr><td>BE</td><td>−16 mmol/L</td></tr>
+<tr><td>Na⁺／K⁺／Cl⁻</td><td>132／6.1／106 mmol/L</td></tr>
+<tr><td>TP</td><td>4.6 g/dL</td></tr>
+</tbody></table></div>
+<div class="table-wrap" style="font-size:.92em"><table><thead><tr><th>山羊參考值（講義 p.22，29 頭）</th><th>2.5–97.5 百分位</th></tr></thead><tbody>
+<tr><td>pH</td><td>7.3–7.5</td></tr>
+<tr><td>pCO₂</td><td>34.6–48.8 mmHg</td></tr>
+<tr><td>HCO₃⁻</td><td>19.6–29.4 mmol/L</td></tr>
+<tr><td>BE</td><td>−5.0 to 3.9 mmol/L</td></tr>
+</tbody></table></div>
+</div>
+<div class="table-wrap" style="font-size:.92em"><table><thead><tr><th>輸液</th><th>pH</th><th>Na⁺</th><th>K⁺</th><th>Ca²⁺</th><th>Cl⁻</th><th>乳酸</th></tr></thead><tbody>
+<tr><td>LR</td><td>7</td><td>130</td><td>4</td><td>3</td><td>109</td><td>28</td></tr>
+<tr><td>R</td><td>6</td><td>147</td><td>4</td><td>3</td><td>155</td><td>—</td></tr>
+<tr><td>0.45% NaCl</td><td>—</td><td>77</td><td>—</td><td>—</td><td>77</td><td>—</td></tr>
+<tr><td>0.9% NaCl</td><td>5</td><td>154</td><td>—</td><td>—</td><td>154</td><td>—</td></tr>
+</tbody></table></div>
+<p style="font-size:.9em;color:var(--fg-muted)">病例數字為自擬；參考值與輸液表取自講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=21">p.21–22</a>。</p>
+<div class="quiz-item" id="q-A1"><span class="quiz-type quiz-type-saq">題組</span>
+  <div class="quiz-q"><strong>A1</strong>　酸血或鹼血？代謝性或呼吸性？有沒有代償？</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：<strong>酸血症；代謝性酸中毒；有呼吸代償（部分）</strong></div><p class="quiz-explain">pH 7.04 < 7.3 → 酸血症。HCO₃⁻ 8.5、BE −16 都很低 → 代謝性。</p><p class="quiz-explain">pCO₂ 31 低於參考下限 34.6 → 呼吸變快把 CO₂ 吹掉，是<strong>代償</strong>；pH 還沒回到正常，所以是部分代償。講義：metabolic acidosis with respiratory compensation（<a class="pdf-link" href="pdf/代謝疾病.pdf#page=25">p.25</a>，瘤胃酸中毒那頁的寫法，下痢也一樣）。</p></details>
+</div>
+<div class="quiz-item" id="q-A2"><span class="quiz-type quiz-type-saq">題組</span>
+  <div class="quiz-q"><strong>A2</strong>　依講義下痢分級，這隻是哪一級？如果現場沒有血氣機，BD 可以假設多少？</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：<strong>重度到極重度</strong>；現場可假設 <strong>BD 10</strong>（重度）到 <strong>15–20</strong>（極重度）</div><p class="quiz-explain">講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=16">p.16</a>：重度 pH 6.9–7.10、BD 10；極重度 pH 6.8–7.0、BD 15–20。這隻 pH 7.04、BD 16，數字落在兩級之間；臨床上無法站立，至少是重度。</p><p class="quiz-explain">2025 期末余 6 (C)：「嚴重的下痢，現場可假設 BD 10 mEq/L」。</p></details>
+</div>
+<div class="quiz-item" id="q-A3"><span class="quiz-type quiz-type-saq">題組</span>
+  <div class="quiz-q"><strong>A3</strong>　估計脫水 8%。請算補水量、碳酸氫鹽（mEq；若用 8.4% NaHCO₃ 要幾 mL）、一天維持量、一日總量。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：補水 <strong>240 mL</strong>；碳酸氫鹽 <strong>28.8 mEq ≈ 28.8 mL</strong>（8.4%）；維持 <strong>150 mL/天</strong>；一日總量約 <strong>390 mL</strong>（另加持續下痢的流失）</div><p class="quiz-explain">補水＝ 0.08 × 3 kg × 1 L/kg ＝ 0.24 L（<a class="pdf-link" href="pdf/代謝疾病.pdf#page=20">p.20</a>）。</p><p class="quiz-explain">碳酸氫鹽＝ BD × 體重 × 0.6 ＝ 16 × 3 × 0.6 ＝ 28.8 mEq（新生兒係數，<a class="pdf-link" href="pdf/代謝疾病.pdf#page=19">p.19</a>）；8.4% NaHCO₃ 是 1 mEq/mL（補充）。</p><p class="quiz-explain">維持＝ 50 mL/kg/day × 3 ＝ 150 mL（或 2–4 mL/kg/hr ＝ 6–12 mL/hr）（<a class="pdf-link" href="pdf/代謝疾病.pdf#page=21">p.21</a>）。</p><p class="quiz-explain">速度：依發病快慢決定（<a class="pdf-link" href="pdf/代謝疾病.pdf#page=20">p.20</a>）；常見做法先給計算量的一半，再依血氣複查調整（補充）。</p></details>
+</div>
+<div class="quiz-item" id="q-A4"><span class="quiz-type quiz-type-saq">題組</span>
+  <div class="quiz-q"><strong>A4</strong>　在題目的四種輸液中，基礎輸液選哪一種？為什麼不選 0.9% NaCl？</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：<strong>LR</strong>（再加碳酸氫鈉）</div><p class="quiz-explain">LR 含乳酸 28 mEq/L，在肝臟代謝成 HCO₃⁻，有鹼化作用，適合代謝性酸中毒（<a class="pdf-link" href="pdf/代謝疾病.pdf#page=21">p.21</a>）。</p><p class="quiz-explain">0.9% NaCl 的 Cl⁻ 154 遠高於血漿，大量給會造成高氯性酸中毒，讓酸中毒更重。</p><p class="quiz-explain">和 2025 期末題組（代謝性鹼中毒選 0.9% NaCl）剛好相反：<strong>酸中毒選 LR，鹼中毒選 NaCl</strong>。</p><div class="alert alert-warn"><div class="alert-label">注意</div><p>碳酸氫鈉不要和含鈣的 LR 混在同一條管路（會沉澱碳酸鈣），要分開給（補充）。</p></div></details>
+</div>
+<div class="quiz-item" id="q-A5"><span class="quiz-type quiz-type-saq">題組</span>
+  <div class="quiz-q"><strong>A5</strong>　K⁺ 6.1 偏高，在這個病例最可能的原因？矯正酸中毒後血鉀會怎麼變？</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：酸中毒時 H⁺ 進細胞、K⁺ 被換出來 → 血鉀偏高；矯正酸中毒後 K⁺ 回到細胞內，<strong>血鉀會下降</strong>，要追蹤</div><p class="quiz-explain">講義沒有寫鉀的機轉，屬補充。脫水、腎灌流下降也會讓鉀排不出去。</p><p class="quiz-explain">仔牛下痢也常見高血鉀造成心搏過緩（見 <a href="week03_仔牛疾病.html#section-abstract">仔牛疾病</a>）。</p></details>
+</div>
+<div class="quiz-item" id="q-A6"><span class="quiz-type quiz-type-saq">題組</span>
+  <div class="quiz-q"><strong>A6</strong>　TP 4.6 g/dL 代表什麼？還要補什麼處置？</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：即使在脫水（TP 應偽高）狀態下 TP 仍 < 5.5，強烈表示<strong>被動免疫失敗</strong>；已超過 24 小時，口服初乳吸收有限 → <strong>血漿或免疫球蛋白 IV／IP，體重 10%（約 300 mL）</strong>，補維生素 A、D、E；屬於「有敗血症風險的個體」，給 ceftiofur、flunixin</div><p class="quiz-explain">講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=6">p.6</a>：TP 5.5–6、well hydrated；<a class="pdf-link" href="pdf/代謝疾病.pdf#page=7">p.7</a>：IV IP 10% BW、Vit ADE。母羊乳房小是病史線索（No production of colostrum）。</p><p class="quiz-explain">講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=23">p.23</a>：抗生素不做預防性全群投藥，但 risk of septicemia 的個體要用；<a class="pdf-link" href="pdf/代謝疾病.pdf#page=13">p.13</a>：ceftiofur 1–2.2 mg/kg IM SID–BID、flunixin 1–2 mg/kg IM SID 2–3 天。</p><p class="quiz-explain">之後：口服輸液、逐步加回乳汁（<a class="pdf-link" href="pdf/代謝疾病.pdf#page=23">p.23</a>）；檢查母羊營養與疫苗（<a class="pdf-link" href="pdf/代謝疾病.pdf#page=8">p.8</a>）。</p></details>
+</div>
+<div class="quiz-item" id="q-A7"><span class="quiz-type quiz-type-saq">題組</span>
+  <div class="quiz-q"><strong>A7</strong>　若不治療，這隻羔羊的呼吸會變快或變慢？</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：<strong>變快變深</strong></div><p class="quiz-explain">代謝性酸中毒 → 呼吸中樞受刺激 → 過度換氣吹掉 CO₂（這隻 pCO₂ 已經 31）。和 2025 期末題 15（鹼中毒 → 變慢）相反。</p></details>
+</div>
+<h3>題組 B：乳牛的代謝性鹼中毒<span class="lv lv-must">必考</span></h3>
+<p><strong>5 歲荷蘭乳牛，600 kg，產後 3 週</strong>。食慾時好時壞、乳量下降、糞量少而稀。從正後方看，腹部<strong>左上、左下、右下</strong>都脹。心跳 56 次/分。血氣（靜脈）：pH 7.53、pCO₂ 47 mmHg、HCO₃⁻ 39 mmol/L、BE +14、Cl⁻ 81 mmol/L（低）、K⁺ 2.9 mmol/L（低）。</p>
+<p style="font-size:.9em;color:var(--fg-muted)">病例數字為自擬（題組 B 結合許凱程〈Noninfectious GI〉與余品奐的酸鹼、輸液觀念）。</p>
+<div class="quiz-item" id="q-B1"><span class="quiz-type quiz-type-saq">題組</span>
+  <div class="quiz-q"><strong>B1</strong>　依外觀與心跳，最可能是什麼？外觀叫什麼？心跳為什麼慢？</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：<strong>迷走神經性消化不良（vagus indigestion）</strong>；從後方看的 <strong>L 形瘤胃（L-shaped rumen）</strong>；<strong>心搏過緩</strong></div><p class="quiz-explain">講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=26">p.26</a>：distention in the upper left, lower left, and lower right quadrants (L-shaped rumen)；Bradycardia (heart rate 60 beats/min) … reflex retrograde irritation of the vagus nerve。</p><p class="quiz-explain">皺胃阻塞的外觀也一樣（high left, low left, low right），而且常下痢（液體繞過阻塞流出，<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=37">p.37</a>）。</p></details>
+</div>
+<div class="quiz-item" id="q-B2"><span class="quiz-type quiz-type-saq">題組</span>
+  <div class="quiz-q"><strong>B2</strong>　判讀血氣：酸或鹼、代謝或呼吸、有無代償？為什麼會低氯低鉀？</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：<strong>鹼血症；低氯低鉀的代謝性鹼中毒；pCO₂ 47 偏高（牛的參考約 35–45），有部分呼吸代償</strong></div><p class="quiz-explain">講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=23">p.23</a>：hypochloremic, hypokalemic, metabolic alkalosis that varies in severity in direct proportion to the degree of stasis；皺胃阻塞依 HCl retention or reflux into the forestomach 決定程度（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=37">p.37</a>）。</p><p class="quiz-explain">機轉：皺胃分泌的 HCl 出不去、逆流回瘤胃 → 血中 Cl⁻ 被抽走、HCO₃⁻ 留下；腎臟保鈉保水時用 K⁺、H⁺ 交換 → 低鉀。</p><div class="alert alert-warn"><div class="alert-label">注意</div><p>題目沒有給牛的參考值；牛靜脈 pCO₂ 一般約 35–45 mmHg（補充）。作答要寫出「pCO₂ 上升＝呼吸代償」的方向。</p></div></details>
+</div>
+<div class="quiz-item" id="q-B3"><span class="quiz-type quiz-type-saq">題組</span>
+  <div class="quiz-q"><strong>B3</strong>　這頭牛的尿 pH 預期？叫什麼？</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：<strong>酸性</strong>；<strong>反常性酸尿（paradoxical aciduria）</strong></div><p class="quiz-explain">講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=44">p.44</a>：Paradoxical aciduria — Metabolic alkalosis — Abomasal or intestinal obstruction。正常反芻獸尿 7.5–8.5。</p><p class="quiz-explain">低氯時腎小管沒有足夠 Cl⁻ 和 Na⁺ 一起重吸收，只好用 H⁺、K⁺ 交換 Na⁺ → 排 H⁺ → 尿變酸，鹼中毒反而更難改善（補充）。</p></details>
+</div>
+<div class="quiz-item" id="q-B4"><span class="quiz-type quiz-type-saq">題組</span>
+  <div class="quiz-q"><strong>B4</strong>　輸液選哪一種？估計脫水 6%，補水量多少？維持量多少？實務上要怎麼給？</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：<strong>0.9% NaCl（加 KCl）或 Ringer's</strong>；補水 <strong>36 L</strong>；維持 <strong>30 L/天</strong>；大量液體可經胃管<strong>口服</strong>電解質＋部分 IV</div><p class="quiz-explain">選 Cl⁻ 高、不含乳酸的輸液（見 2025 期末題 13）。</p><p class="quiz-explain">補水＝ 0.06 × 600 ＝ 36 L；維持＝ 50 mL/kg/day × 600 ＝ 30 L（<a class="pdf-link" href="pdf/代謝疾病.pdf#page=20">p.20–21</a>）。</p><p class="quiz-explain">600 kg 的牛 IV 66 L 不實際；講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=38">p.38</a>：口服輸液有效、經濟，低鉀時比 IV 安全；成年反芻獸口服配方每公升水 NaCl 7 g、KCl 1.5 g、CaCl₂ 1 g。<strong>但如果是皺胃阻塞，口服的液體可能過不去</strong>，要評估（推測）。</p></details>
+</div>
+<div class="quiz-item" id="q-B5"><span class="quiz-type quiz-type-saq">題組</span>
+  <div class="quiz-q"><strong>B5</strong>　要怎麼確診？如果確定是神經損傷造成的皺胃阻塞，預後如何？</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：<strong>左側剖腹＋瘤胃切開探查</strong>（或右側剖腹）；<strong>保留（guarded）</strong></div><p class="quiz-explain">講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=28">p.28</a>：Left-sided exploratory laparotomy and rumenotomy offer the best means of making a definitive diagnosis；超音波可評估腹水、纖維素、膿瘍（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=27">p.27</a>）。</p><p class="quiz-explain">講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=38">p.38</a>：續發於腹膜炎 → poor；<strong>神經損傷 → guarded</strong>；原因不明 → 可能 good（右側剖腹按摩＋促動劑、咖啡 1 lb 灌入瘤胃 2–5 天）。</p></details>
+</div>
+<div class="quiz-item" id="q-B6"><span class="quiz-type quiz-type-saq">題組</span>
+  <div class="quiz-q"><strong>B6</strong>　這類病最常見的源頭是什麼？怎麼預防？</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：<strong>創傷性網胃腹膜炎（Traumatic reticuloperitonitis, TRP，hardware disease）</strong>；<strong>1 歲以上的女牛、配種年齡的牛與年輕公牛投強力預防性磁鐵</strong></div><p class="quiz-explain">講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=25">p.25</a>：網胃膿瘍常在網胃前壁或右壁，直接或間接傷到腹側迷走神經分支 → vagus indigestion；<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=36">p.36</a>：TRP 與穿孔性皺胃潰瘍的腹膜炎是皺胃阻塞最常見的原因。</p><p class="quiz-explain">講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=25">p.25</a> Prevention：All breeding age heifers or heifers 1 year of age, as well as young bulls, should receive strong prophylactic magnets。</p></details>
+</div>
+<h3>題組 C：產前母羊倒臥<span class="lv lv-must">必考</span></h3>
+<p><strong>4 歲母山羊</strong>，懷三胎，預產期前 10 天。最近一週食慾下降，今天倒臥、肌肉顫抖、四肢僵直。飼料以<strong>苜蓿乾草</strong>為主，近期乳羊群泌乳量高。尿酮試紙：陰性。</p>
+<div class="quiz-item" id="q-C1"><span class="quiz-type quiz-type-saq">題組</span>
+  <div class="quiz-q"><strong>C1</strong>　要先同時驗哪兩項血液檢查？為什麼？</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：<strong>血鈣</strong>與<strong>血中 β-羥丁酸（BHB）</strong></div><p class="quiz-explain">講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=34">p.34</a>：Peri-parturient hypocalcemia often concurrent with pregnancy toxemia — Blood calcium and beta-hydroxybutyrate。多胎妊娠末期吃不夠 → 能量負平衡（酮體）＋鈣攝取不足，兩病共用危險因子，症狀又重疊。</p></details>
+</div>
+<div class="quiz-item" id="q-C2"><span class="quiz-type quiz-type-saq">題組</span>
+  <div class="quiz-q"><strong>C2</strong>　尿酮試紙陰性，可以排除妊娠毒血症嗎？</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：<strong>不行</strong></div><p class="quiz-explain">講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=47">p.47</a>：試紙驗 acetoacetate、acetone，<strong>不驗 BHB</strong>；酮體會揮發 → 偽陰性或低估。確診驗血中 BHB。</p></details>
+</div>
+<div class="quiz-item" id="q-C3"><span class="quiz-type quiz-type-saq">題組</span>
+  <div class="quiz-q"><strong>C3</strong>　若血鈣低，講義的鈣劑用法（濃度、量、速度、監測、替代途徑）？</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：<strong>20% calcium borogluconate 30–60 mL，IV 5–7 分鐘，監測心律；或 SC</strong>；5 分鐘內應有反應</div><p class="quiz-explain">講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=35">p.35</a>。Merck 寫 23% 濃度、IV 50–100 mL（文獻補充），作答照講義。</p></details>
+</div>
+<div class="quiz-item" id="q-C4"><span class="quiz-type quiz-type-saq">題組</span>
+  <div class="quiz-q"><strong>C4</strong>　若同時低血鎂，急救用什麼？這隻羊有哪些低血鎂危險因子？</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：<strong>4–5% 氯化鎂＋20% calcium borogluconate 的溶液 50 mL IV</strong>，之後口服 MgO；危險因子：<strong>苜蓿乾草（高鉀）、高乳量</strong>、成羊動員鎂的能力有限</div><p class="quiz-explain">講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=36">p.36–37</a>。乳牛青草痙攣（grass tetany）的鉀切點：飼料 K > 3.5% DM（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=16">p.16</a>）；乳牛也要 Mg、Ca 一起 IV，80% 一次治療就恢復（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=18">p.18</a>）。</p></details>
+</div>
+<div class="quiz-item" id="q-C5"><span class="quiz-type quiz-type-saq">題組</span>
+  <div class="quiz-q"><strong>C5</strong>　羊的產前後低血鈣和乳牛乳熱，時間點有什麼不同？</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：羊：<strong>產前數週到產後 2 週</strong>（發生率 5%）；乳牛：<strong>分娩前 24 小時到產後 72 小時</strong>（發生率約 8%）</div><p class="quiz-explain">講義 <a class="pdf-link" href="pdf/代謝疾病.pdf#page=33">p.33</a>；<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=14">p.14</a>。羊懷多胎時胎兒骨骼鈣化需求在妊娠末期最高，所以產前就可能發生；乳牛是泌乳一開始突然大量用鈣（補充）。</p></details>
+</div>
+
+      <footer class="note-footer">本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-xgi">
+      <div class="section-head"><div class="section-num">4</div><h2>挖空：非傳染性腸胃道</h2></div>
+<p class="section-desc">〈Noninfectious Diseases of the GI Tract〉：2025 期末沒考，今年機率高（推測）。</p>
+<div class="alert alert-info"><div class="alert-label">資訊</div><p>比照 2025 期末許凱程 1–6 題：講義原句挖空，答案寫英文。每題答案附講義頁碼，點開對照原句。</p></div>
+<div class="quiz-item" id="q-G1"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>G1</strong>　Hypocalcemia is the only biochemical abnormality anticipated with mild ruminal indigestion… These two goals are accomplished by administration of oral laxative-ruminotoric mixtures and <span class="blank">①</span> solutions parenterally. An important differential diagnosis is primary <span class="blank">②</span>.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>calcium</strong>　② <strong>ketosis</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=7">p.7</a>。單純消化不良唯一預期的生化異常是<strong>低血鈣</strong>，所以注射鈣；食慾、乳量下降的表現和原發性酮症很像，要驗尿或血酮區分。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week09_非傳染性腸胃道疾病.html#section-indigestion">week09 急性消化不良</a></p></details>
+</div>
+<div class="quiz-item" id="q-G2"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>G2</strong>　Within <span class="blank">①</span> hours of ingestion, the easily fermentable concentrate is broken down to lactic acid of both the D and L forms. The L isomer can be utilized rapidly, whereas the <span class="blank">②</span> isomer persists… <span class="blank">③</span> is the primary organism responsible for this conversion… the rumen pH may decrease to <span class="blank">④</span>, at which time microbes other than <em>S. bovis</em> have been destroyed.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>6</strong>　② <strong>D</strong>　③ <strong><em>Streptococcus bovis</em></strong>　④ <strong>4.5 to 5.0</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=10">p.10</a>。105 年期中考「瘤胃過酸的病理機轉」（20%）的答案就是這一段，學長姐版本幾乎照抄。</p><div class="kg-ext"><div class="kg-ext__t">延伸重點</div><ul><li>別名：toxic indigestion、grain overload、rumen overload、acute carbohydrate engorgement（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=10">p.10</a>）。</li></ul></div><p class="quiz-explain kg-ref">對應筆記：<a href="week09_非傳染性腸胃道疾病.html#section-lactic">week09 乳酸酸中毒</a></p></details>
+</div>
+<div class="quiz-item" id="q-G3"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>G3</strong>　Rapid accumulation of lactic acid in the rumen osmotically draws water into the rumen, causing the cow to <span class="blank">①</span>. In addition, the chemical or acid rumenitis damages the rumen mucosa, allowing plasma transudation into the rumen and endotoxin and escape of bacteria into the <span class="blank">②</span> circulation. Affected cattle … have elevated heart (<span class="blank">③</span> beats/min) and respiratory rates (50 to 80 breaths/min).</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>dehydrate</strong>　② <strong>portal</strong>　③ <strong>90 to 120</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=11">p.11</a>。滲透壓把水拉進瘤胃＝脫水；細菌經門脈到肝＝肝膿瘍。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week09_非傳染性腸胃道疾病.html#section-lactic">week09 乳酸酸中毒</a></p></details>
+</div>
+<div class="quiz-item" id="q-G4"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>G4</strong>　Cattle with lactic acidosis that survive for 24 hours or more often have rumen pH values that increase to <span class="blank">①</span> because of the buffering effects of swallowed <span class="blank">②</span> and plasma dilution of the rumen contents… Several flushes with <span class="blank">③</span> gallons of water are necessary… Affected cattle should not be allowed to engorge on <span class="blank">④</span> because their atonic rumens will only distend again.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>6.5 to 7.0</strong>　② <strong>saliva</strong>　③ <strong>10 to 20</strong>　④ <strong>water</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=13">p.13</a>。pH 回到 6.5–7.0 不代表黏膜沒壞（損傷已經決定）。灌洗後給 milk of magnesia 2–4 quarts、活性碳、促動劑，皆經胃管 PO；鈣劑與 IV 輸液支持。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week09_非傳染性腸胃道疾病.html#section-lactic">week09 乳酸酸中毒・治療</a></p></details>
+</div>
+<div class="quiz-item" id="q-G5"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>G5</strong>　Subacute ruminal acidosis (SARA) occurs more commonly in <span class="blank">①</span> cows… small areas of rumenitis … result in liver abscesses … and caudal vena caval <span class="blank">②</span> syndrome. When sampling ruminal pH, practitioners should aim for the nadir; for component-fed herds, this is about <span class="blank">③</span> hours postfeeding, whereas in TMR-fed herds … about <span class="blank">④</span> hours postfeeding.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>lactating</strong>　② <strong>thrombosis</strong>　③ <strong>2 to 4</strong>　④ <strong>6 to 8</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=14">p.14–15</a>。SARA 牛群還有皺胃病、乳脂下降、蹄葉炎。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week09_非傳染性腸胃道疾病.html#section-sara">week09 SARA</a></p></details>
+</div>
+<div class="quiz-item" id="q-G6"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>G6</strong>　Frothy bloat results from stable froth of dietary origin that usually is higher in chloroplast membrane fragments and soluble protein. This type of bloat occurs with exposure to succulent <span class="blank">①</span> and clovers. This form of bloat is not relieved by a <span class="blank">②</span>.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>legumes</strong>　② <strong>stomach tube</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=17">p.17</a>。2022 期中填空「有泡沫稱＿、否則稱＿；用＿區分」的答案：frothy、free-gas、stomach tube。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week09_非傳染性腸胃道疾病.html#section-bloat">week09 鼓脹</a></p></details>
+</div>
+<div class="quiz-item" id="q-G7"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>G7</strong>　Free-gas bloat occurs secondary to over-ingestion of <span class="blank">①</span>… Free-gas bloat results from mechanical, inflammatory, neurologic, or metabolic conditions that interfere with <span class="blank">②</span> or affect outflow (e.g., esophageal choke, vagal indigestion, <span class="blank">③</span>, listeriosis, or tetanus). Free-gas and sometimes fluid bloat occurs in calves following ruminal drinking of <span class="blank">④</span>.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>grain</strong>　② <strong>eructation</strong>　③ <strong>hypocalcemia</strong>　④ <strong>milk</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=18">p.18</a>；105 期中「free-gas bloat 的病因」的標準答案。仔牛喝奶後 30 分鐘內可發生（多為桶餵）。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week09_非傳染性腸胃道疾病.html#section-bloat">week09 鼓脹</a></p></details>
+</div>
+<div class="quiz-item" id="q-G8"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>G8</strong>　In cases of acute frothy bloat… treatment with <span class="blank">①</span> agents such as Therabloat or vegetable oil to break down the froth. Emergency <span class="blank">②</span> is the treatment of choice for progressive and severe frothy bloat. Percutaneous rumen <span class="blank">③</span> as a treatment for acute bloat of any cause is contraindicated in the dairy cow except in extreme cases.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>surfactant</strong>　② <strong>rumenotomy</strong>　③ <strong>trocharization</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=20">p.20</a>。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week09_非傳染性腸胃道疾病.html#section-bloat">week09 鼓脹・治療</a></p></details>
+</div>
+<div class="quiz-item" id="q-G9"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>G9</strong>　In most cases, the wires range in length from <span class="blank">①</span> cm… Such objects are ingested, drop into the rumen, and within <span class="blank">②</span> hours are propelled into the <span class="blank">③</span>… During the last <span class="blank">④</span>, the combined weight and size of the gravid uterus may allow the organ to act like a pendulum.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>5.0 to 15.0</strong>　② <strong>24 to 48</strong>　③ <strong>reticulum</strong>　④ <strong>trimester</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=21">p.21</a>。短於 2.5 cm 的鐵絲、螺帽、墊圈通常不會穿孔。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week09_非傳染性腸胃道疾病.html#section-hardware">week09 TRP</a></p></details>
+</div>
+<div class="quiz-item" id="q-G10"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>G10</strong>　Patients with hardware disease have a <span class="blank">①</span>, <span class="blank">②</span>, metabolic <span class="blank">③</span>… The most helpful ancillary tests are abdominal <span class="blank">④</span> and reticular <span class="blank">⑤</span>. Treatment consists of a <span class="blank">⑥</span> administered orally, systemic antibiotics … and stall rest. <span class="blank">⑦</span> pericarditis is perhaps the best-known complication.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>hypochloremic</strong>　② <strong>hypokalemic</strong>　③ <strong>alkalosis</strong>　④ <strong>ultrasonography</strong>　⑤ <strong>radiography</strong>　⑥ <strong>magnet</strong>　⑦ <strong>Septic</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=23">p.23–25</a>。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week09_非傳染性腸胃道疾病.html#section-hardware">week09 TRP</a></p></details>
+</div>
+<div class="quiz-item" id="q-G11"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>G11</strong>　The abdominal distention that develops is classical, with distention in the upper left, lower left, and lower right quadrants (<span class="blank">①</span> rumen) as the cow is viewed from the rear. <span class="blank">②</span> (heart rate 60 beats/min) appears to be caused by reflex retrograde irritation of the vagus nerve.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>L-shaped</strong>　② <strong>Bradycardia</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=26">p.26</a>。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week09_非傳染性腸胃道疾病.html#section-vagus">week09 迷走神經性消化不良</a></p></details>
+</div>
+<div class="quiz-item" id="q-G12"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>G12</strong>　Most clinically detectable abomasal ulcers in dairy cattle occur within the first <span class="blank">①</span> weeks of lactation… Cattle with bleeding abomasal ulcers causing major hemorrhage have normal temperatures but show obvious <span class="blank">②</span>… Corticosteroids and <span class="blank">③</span> are contraindicated… whole blood transfusion (<span class="blank">④</span> L) is the only treatment that will stabilize the cow if the blood loss is severe.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>4 to 6</strong>　② <strong>melena</strong>　③ <strong>NSAIDs</strong>　④ <strong>4 to 6</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=32">p.32–35</a>。穿孔性潰瘍的腹腔穿刺：WBC > 5000–6000/µL、蛋白 > 3.0 g/dL（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=34">p.34</a>）。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week09_非傳染性腸胃道疾病.html#section-abomasum">week09 皺胃潰瘍</a></p></details>
+</div>
+<div class="quiz-item" id="q-G13"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>G13</strong>　Metabolic alkalosis may be mild in <span class="blank">①</span> small intestinal obstruction or severe in <span class="blank">②</span> obstruction… It is extremely important to recognize that a cow passing substantial quantities of <span class="blank">③</span> does not have a small bowel obstruction… <span class="blank">④</span> has been the most common cause of small intestinal obstruction.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>distal</strong>　② <strong>duodenal</strong>　③ <strong>manure</strong>　④ <strong>Hemorrhagic bowel syndrome</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=40">p.40–42</a>。唯一的治療是右側剖腹探查與矯正（<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=43">p.43</a>）。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week09_非傳染性腸胃道疾病.html#section-si">week09 小腸阻塞</a></p></details>
+</div>
+<div class="quiz-item" id="q-G14"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>G14</strong>　Further distention of the organ leads to rotation of the cecum that tends to occur in a <span class="blank">①</span> direction, as viewed from the right side… Rectal examination provides the key to diagnosis because the dilated cecum is easily palpable in the right caudal abdomen… Surgical treatment consists of right flank laparotomy followed by <span class="blank">②</span> or typhlectomy. Prognosis is <span class="blank">③</span>.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>clockwise</strong>　② <strong>typhlotomy</strong>　③ <strong>good</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=44">p.44</a>、<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=46">p.46</a>、<a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=48">p.48</a>。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week09_非傳染性腸胃道疾病.html#section-cecum">week09 盲腸擴張</a></p></details>
+</div>
+
+      <footer class="note-footer">本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-xlo">
+      <div class="section-head"><div class="section-num">5</div><h2>挖空：運動器疾病</h2></div>
+<p class="section-desc">〈Locomotor disorders〉：2025 考過的（腔室、脫臼方向、三條神經）不重出，改考同頁的其他句子。</p>
+<div class="quiz-item" id="q-L1"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>L1</strong>　Metabolic disease, and specifically a non-responsive <span class="blank">①</span> or hypocalcemia, is the major cause of the downer cow syndrome. Lying on hard concrete … for as little as <span class="blank">②</span> hours can cause permanent nerve damage in the hind leg… CK values exceeding <span class="blank">③</span> IU/L or AST levels exceeding <span class="blank">④</span> IU/L carry an extremely poor prognosis.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>milk fever</strong>　② <strong>6</strong>　③ <strong>100,000</strong>　④ <strong>10,000</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/運動器疾病.pdf#page=2">p.2–3</a>。參考值 CK 77–265、AST 53–162，切點高了好幾百倍。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week10_運動器疾病.html#section-downer">week10 倒牛</a></p></details>
+</div>
+<div class="quiz-item" id="q-L2"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>L2</strong>　These cattle may have elevated serum <span class="blank">①</span> in the acute phase as a result of muscle cell breakdown and are at risk for <span class="blank">②</span> nephrosis. Metabolic <span class="blank">③</span> may be present because of profound lactic acid release from muscle cells and/or poor perfusion.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>potassium</strong>　② <strong>myoglobin</strong>　③ <strong>acidosis</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/運動器疾病.pdf#page=3">p.3</a>；Frank myoglobinuria 表示可能已腎病變，預後更差（<a class="pdf-link" href="pdf/運動器疾病.pdf#page=4">p.4</a>）。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week10_運動器疾病.html#section-downer">week10 倒牛</a></p></details>
+</div>
+<div class="quiz-item" id="q-L3"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>L3</strong>　<span class="blank">①</span> can occasionally be detected on circumrotation of the femur… Caudo-ventral dislocation … may also occur, when damage may be caused to the <span class="blank">②</span> nerve. Manipulative or surgical reduction within <span class="blank">③</span> hours has a good prognosis.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>Crepitus</strong>　② <strong>obturator</strong>　③ <strong>24</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/運動器疾病.pdf#page=6">p.6</a>。整復後裝 Ehmer sling（<a class="pdf-link" href="pdf/運動器疾病.pdf#page=8">p.8</a>）。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week10_運動器疾病.html#section-hip">week10 髖關節脫臼</a></p></details>
+</div>
+<div class="quiz-item" id="q-L4"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>L4</strong>　Obturator paralysis (<span class="blank">①</span> nerve roots)；Sciatic paralysis (L6, S1–2)；Peroneal paralysis (L6, S1, S2)；Radial paralysis (<span class="blank">②</span> nerve roots)；Femoral paralysis (<span class="blank">③</span> nerve roots)</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>L5–L6</strong>　② <strong>C7–8, T1</strong>　③ <strong>L4-5-6</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/運動器疾病.pdf#page=29">p.29</a>。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week10_運動器疾病.html#section-nerve">week10 周邊神經麻痺</a></p></details>
+</div>
+<div class="quiz-item" id="q-L5"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>L5</strong>　Obturator: Dystocia from fetal <span class="blank">①</span> may produce unilateral or bilateral nerve paralysis, with subsequent limb <span class="blank">②</span>… The limbs are restrained from "spreading" &gt; <span class="blank">③</span> ft (1 m) apart. Sciatic: Feto-pelvic disproportion produces pressure <span class="blank">④</span> on sciatic nerve, rarely secondary to injection abscess.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>oversize</strong>　② <strong>abduction</strong>　③ <strong>3</strong>　④ <strong>ischemia</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/運動器疾病.pdf#page=31">p.31–32</a>。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week10_運動器疾病.html#section-nerve">week10 周邊神經麻痺</a></p></details>
+</div>
+<div class="quiz-item" id="q-L6"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>L6</strong>　Peroneal paralysis is a common postpartum injury. Pressure ischemia over lateral <span class="blank">①</span> region (lateral femoral condyle) is the cause. The stance resulted from paralysis of the hock <span class="blank">②</span> and digital <span class="blank">③</span>. Radial nerve paralysis is seen primarily in adult cattle after prolonged lateral recumbency, due to pressure ischemia over the lateral aspect of the <span class="blank">④</span>. In femoral paralysis, paralysis of the <span class="blank">⑤</span> muscles … a lateral patellar luxation may develop.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>stifle</strong>　② <strong>flexors</strong>　③ <strong>extensors</strong>　④ <strong>humerus</strong>　⑤ <strong>quadriceps</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/運動器疾病.pdf#page=33">p.33–35</a>。腓神經麻痺：knuckling 嚴重到球節背側磨傷。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week10_運動器疾病.html#section-nerve">week10 周邊神經麻痺</a></p></details>
+</div>
+<div class="quiz-item" id="q-L7"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>L7</strong>　Bone fractures … are most common in those &lt; <span class="blank">①</span> yr old… Fractures of major long bones in adult cattle usually are <span class="blank">②</span>. The <span class="blank">③</span> may fracture when cattle are hurried through narrow doorways… If the medial digit is involved (distal phalanx fracture), the animal may seek relief from the pain by <span class="blank">④</span> its legs.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>1</strong>　② <strong>not treated</strong>　③ <strong>tuber coxae</strong>　④ <strong>crossing</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/運動器疾病.pdf#page=36">p.36</a>。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week10_運動器疾病.html#section-fracture">week10 骨折</a></p></details>
+</div>
+
+      <footer class="note-footer">本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-xda">
+      <div class="section-head"><div class="section-num">6</div><h2>挖空：乳牛疾病</h2></div>
+<p class="section-desc">〈Diseases of Dairy Cattle〉：Big 4、代謝疾病清單 2025 考過，這裡出其他段落。</p>
+<div class="quiz-item" id="q-D1"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>D1</strong>　Mastitis comes in two flavors: contagious and environmental. Contagious agents spread from cow to cow primarily during <span class="blank">①</span>… Environmental agents infect cows mostly through contaminated <span class="blank">②</span>. There are two risk periods when the teat is more likely to be invaded: just after <span class="blank">③</span> and before <span class="blank">④</span>.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>milking</strong>　② <strong>bedding</strong>　③ <strong>dryoff</strong>　④ <strong>freshening</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=4">p.4</a>。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week12_乳牛疾病.html#section-mastitis">week12 乳房炎</a></p></details>
+</div>
+<div class="quiz-item" id="q-D2"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>D2</strong>　把下列 10 種病原分成 Contagious（C）或 Environmental（E）：<em>Streptococcus agalactiae</em>、<em>Staphylococcus aureus</em>、<em>Corynebacterium bovis</em>、<em>Mycoplasma</em> spp.、<em>Escherichia coli</em>、<em>Klebsiella pneumoniae</em>、<em>Streptococcus dysgalactiae</em>、<em>Streptococcus uberis</em>、<em>Pseudomonas</em>、<em>Proteus</em></div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：C：<em>S. agalactiae</em>、<em>S. aureus</em>、<em>C. bovis</em>、<em>Mycoplasma</em>；E：<em>E. coli</em>、<em>Klebsiella</em>、<em>S. dysgalactiae</em>、<em>S. uberis</em>、<em>Pseudomonas</em>、<em>Proteus</em>（另有 <em>S. bovis</em>）</div><p class="quiz-explain">原表 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=5">p.5</a>。2022 期中考過同一題。<em>S. dysgalactiae</em> 以前的投影片放在 C，今年講義放在 <strong>E</strong>，照今年講義。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week12_乳牛疾病.html#section-mastitis">week12 乳房炎</a></p></details>
+</div>
+<div class="quiz-item" id="q-D3"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>D3</strong>　<span class="blank">①</span>% or more of lameness in dairy cattle involves the foot. For anatomical reasons, it most commonly involves the feet of the pelvic limbs, particularly the <span class="blank">②</span> claw… Most dairy cows benefit from hoof trimming <span class="blank">③</span> times per year… Laminitis is a sequel to bloat and indigestion when the <span class="blank">④</span>-to-concentrate ratio is too low.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>90</strong>　② <strong>lateral</strong>　③ <strong>1–2</strong>　④ <strong>forage</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=7">p.7–8</a>。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week12_乳牛疾病.html#section-lameness">week12 跛行</a></p></details>
+</div>
+<div class="quiz-item" id="q-D4"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>D4</strong>　Emaciated cows have breeding problems due to prolonged time interval before resuming normal heat cycles (<span class="blank">①</span> days post-calving). Lactating cows, at peak production, should not drop below BCS <span class="blank">②</span>. They should be dried off at <span class="blank">③</span>, and maintained at this throughout the dry period. Obese cows have more problems post-calving due to retained placentas, metritis, and cystic <span class="blank">④</span>.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>30–40</strong>　② <strong>2.5</strong>　③ <strong>3.5</strong>　④ <strong>ovaries</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=10">p.10</a>。太胖或太瘦繁殖效率降一半。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week12_乳牛疾病.html#section-fertility">week12 繁殖障礙</a></p></details>
+</div>
+<div class="quiz-item" id="q-D5"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>D5</strong>　Ketosis is associated with enhanced ketone bodies (i.e. <span class="blank">①</span>) in the blood; Fatty liver is associated with enhanced <span class="blank">②</span> and their accumulation in the liver; Acidosis is associated with increased production of organic acids … in the rumen and low rumen pH; Milk fever is associated with decreased blood <span class="blank">③</span>.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>beta-hydroxybutyric acid（BHBA）</strong>　② <strong>nonesterified fatty acids（NEFA）</strong>　③ <strong>calcium</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=13">p.13</a>。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week12_乳牛疾病.html#section-metabolic">week12 代謝疾病</a></p></details>
+</div>
+<div class="quiz-item" id="q-D6"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>D6</strong>　Typically signs are seen between <span class="blank">①</span> hours before and <span class="blank">②</span> hours after calving. A typical annual incidence of milk fever … is around <span class="blank">③</span>%… Keep pre-calving <span class="blank">④</span> levels low… Feeding an <span class="blank">⑤</span> salt supplement reduces the risk of hypocalcemia.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>24</strong>　② <strong>72</strong>　③ <strong>8</strong>　④ <strong>potassium</strong>　⑤ <strong>anionic</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=14">p.14–15</a>。乳熱會引發難產、子宮脫、胎衣滯留、子宮感染。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week12_乳牛疾病.html#section-milkfever">week12 乳熱</a>、<a href="week01_轉換期低血鈣與DCAD.html#section-dcad">week01 DCAD</a></p></details>
+</div>
+<div class="quiz-item" id="q-D7"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>D7</strong>　Complex form – <span class="blank">①</span> is the most important factor which interferes with magnesium absorption from the rumen… The absorption of magnesium is reduced by a high potassium intake (more than <span class="blank">②</span>% dry matter)… Magnesium needs to be given <span class="blank">③</span>. It is helpful to give <span class="blank">④</span> along with magnesium… <span class="blank">⑤</span>% of treated cattle recover with one treatment.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>potassium</strong>　② <strong>3.5</strong>　③ <strong>intravenously</strong>　④ <strong>calcium</strong>　⑤ <strong>80</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=16">p.16–18</a>。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week12_乳牛疾病.html#section-tetany">week12 青草痙攣</a></p></details>
+</div>
+<div class="quiz-item" id="q-D8"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>D8</strong>　In ruminants … the main source of glucose is gluconeogenesis of volatile fatty acids, primarily <span class="blank">①</span>… If there is not enough propionate available, the excess acetate builds up in the liver, then acetate molecules combine to make acetone, acetoacetate, and <span class="blank">②</span>… In a typical herd ketosis affects about <span class="blank">③</span>% of all early post-partum cows… An increase in <span class="blank">④</span> acid would be undesirable since this acid is a potential source of ketone bodies.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>propionate</strong>　② <strong>beta-hydroxybutyrate（BHB）</strong>　③ <strong>15</strong>　④ <strong>butyric</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=20">p.20</a>、<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=26">p.26</a>。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week12_乳牛疾病.html#section-neb">week12 NEB</a>、<a href="week12_乳牛疾病.html#section-ketosis">week12 酮症</a></p></details>
+</div>
+<div class="quiz-item" id="q-D9"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>D9</strong>　Fatty liver disease is initiated by the ratio of <span class="blank">①</span>:insulin being high at calving… In the liver, the NEFA are either used for energy production or synthesized into triacylglycerols (TAG). The TAG then are … released into blood in the form of <span class="blank">②</span>… A liver <span class="blank">③</span> is the definitive diagnosis for fatty liver.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>growth hormone</strong>　② <strong>VLDL</strong>（very low density lipoproteins）　③ <strong>biopsy</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=23">p.23</a>、<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=27">p.27–28</a>。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week12_乳牛疾病.html#section-neb">week12 NEB</a></p></details>
+</div>
+<div class="quiz-item" id="q-D10"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>D10</strong>　The optimal ruminal pH should range between <span class="blank">①</span>. Acute acidosis is characterized by a significant decrease in ruminal pH (≤ <span class="blank">②</span>)… Bulk fat test is not accurate… Therefore, <span class="blank">③</span> milk fat testing is recommended. In fact, the best diagnostic test for subclinical acidosis is measurement of <span class="blank">④</span>.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>6.0 and 6.4</strong>　② <strong>5.0</strong>　③ <strong>individual</strong>　④ <strong>ruminal pH</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=29">p.29–30</a>；2022 期中考過 ① ②。預防：增加粗料比例、減少澱粉。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week12_乳牛疾病.html#section-acidosis">week12 瘤胃酸中毒</a></p></details>
+</div>
+<div class="quiz-item" id="q-D11"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>D11</strong>　LDA generally happens in the first <span class="blank">①</span> weeks of lactation… milk production is down (typically, by <span class="blank">②</span>%). This results in the classical "off feed and down on milk" complaint… Genetic predisposition: <span class="blank">③</span> cows.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>6</strong>　② <strong>30–50</strong>　③ <strong>deep-bodied</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=32">p.32–33</a>。病因：皺胃蠕動降低（低血鈣、乳房炎／子宮炎內毒素、瘤胃不滿、高精料低粗料 → VFA 與氣體多）。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week12_乳牛疾病.html#section-da">week12 皺胃移位</a></p></details>
+</div>
+<div class="quiz-item" id="q-D12"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>D12</strong>　Placentas should be sloughed <span class="blank">①</span> hours after birth. With proper management it can be maintained at &lt; <span class="blank">②</span>%… Retained placentas may occur due to womb infections, <span class="blank">③</span> (a big one), hypocalcemia, heat stress, or dystocia, after chemical induction of parturition (esp. with <span class="blank">④</span>).</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>8–12</strong>　② <strong>10</strong>　③ <strong>twinning</strong>　④ <strong>corticosteroids</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=34">p.34–35</a>。預防：乾乳期 45–60 天均衡飼料、每天運動、乾淨的產房。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week12_乳牛疾病.html#section-rp">week12 胎衣滯留</a></p></details>
+</div>
+<div class="quiz-item" id="q-D13"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>D13</strong>　Acetate: mostly from <span class="blank">①</span>, important for milk <span class="blank">②</span> synthesis. Propionate: mostly from <span class="blank">③</span>, important to produce glucose. Butyrate: mostly derived from acetate, important in <span class="blank">④</span> usage as an energy source.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>cellulose</strong>　② <strong>fat</strong>　③ <strong>starch</strong>　④ <strong>ketones</strong></div><p class="quiz-explain">原圖 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=42">p.42</a>（Wheel Theory）。木桶理論：最短的那片木板（例如蛋白質）限制產量（<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=39">p.39–40</a>）。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week12_乳牛疾病.html#section-theory">week12 木桶與齒輪理論</a></p></details>
+</div>
+
+      <footer class="note-footer">本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-xre">
+      <div class="section-head"><div class="section-num">7</div><h2>挖空：雌性生殖道</h2></div>
+<p class="section-desc">〈Reproductive Diseases of Cattle〉：Freemartin 之外的段落。</p>
+<div class="quiz-item" id="q-R1"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>R1</strong>　The development of the infertility is a result of the fusion of the <span class="blank">①</span> portion of the placenta, which occurs around day <span class="blank">②</span> of gestation. In cattle, over <span class="blank">③</span>% of twin calves have fused placentae… Freemartin Holstein calves of up to one month-old present a vagina <span class="blank">④</span> cm long, while in normal females it is <span class="blank">⑤</span> cm long.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>chorioallantois</strong>　② <strong>28 to 30</strong>　③ <strong>90</strong>　④ <strong>5–8</strong>　⑤ <strong>13–15</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/牛雌性生殖道疾病.pdf#page=3">p.3</a>、<a class="pdf-link" href="pdf/牛雌性生殖道疾病.pdf#page=5">p.5</a>。2025 期末考的是同一段的下一張（<a class="pdf-link" href="pdf/牛雌性生殖道疾病.pdf#page=4">p.4</a>：day 45、wolffian）。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week13_牛雌性生殖道疾病.html#section-freemartin">week13 Freemartin</a></p></details>
+</div>
+<div class="quiz-item" id="q-R2"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>R2</strong>　Cystic ovary disease (COD) is commonly considered to be associated with <span class="blank">①</span> energy balance and stress factors in dairy cows that are high milk producers. Follicular cyst: … failure of <span class="blank">②</span> feedback of follicular estrogen on the hypothalamus … to release sufficient GnRH during estrus to trigger an <span class="blank">③</span> surge. Luteal cyst: The release of LH … sufficient to initiate <span class="blank">④</span> of follicles but inadequate to cause <span class="blank">⑤</span>.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>negative</strong>　② <strong>positive</strong>　③ <strong>LH</strong>　④ <strong>luteinization</strong>　⑤ <strong>ovulation</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/牛雌性生殖道疾病.pdf#page=6">p.6</a>。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week13_牛雌性生殖道疾病.html#section-cyst">week13 卵巢囊腫</a></p></details>
+</div>
+<div class="quiz-item" id="q-R3"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>R3</strong>　Follicular cysts frequently are <span class="blank">①</span> and varying in size from 25 mm to 50–60 mm… Behavioral aberrations range from frequent, intermittent estrus … to <span class="blank">②</span> behavior… Luteal COD is defined as … a fluid-filled ovarian structure &gt; <span class="blank">③</span> mm diameter persisting &gt; <span class="blank">④</span> days in the absence of a CL and with a wall diameter &gt; <span class="blank">⑤</span> mm; <span class="blank">⑥</span> behavior.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>multiple</strong>　② <strong>bull-like</strong>　③ <strong>25</strong>　④ <strong>7</strong>　⑤ <strong>3</strong>　⑥ <strong>anestrous</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/牛雌性生殖道疾病.pdf#page=7">p.7–8</a>。慢性濾泡囊腫還有尾根抬高（骨盆韌帶鬆弛）。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week13_牛雌性生殖道疾病.html#section-cyst">week13 卵巢囊腫</a></p></details>
+</div>
+<div class="quiz-item" id="q-R4"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>R4</strong>　Follicular cyst: Hormone therapy — <span class="blank">①</span>; GnRH may be effective at <span class="blank">②</span> mcg and less antigenic than hCG; ovulation synchronization protocols (combine GnRH and PGF2α); manual rupture. Luteal cyst: the treatment of choice is luteolytic doses of <span class="blank">③</span>.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>human chorionic gonadotropin（hCG）</strong>　② <strong>100</strong>　③ <strong>PGF2α</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/牛雌性生殖道疾病.pdf#page=9">p.9</a>。季昭華是非題「濾泡囊腫可以 PGF2α 治療」答案是錯（見期中考古），同一個觀念。途徑講義未寫（補充：GnRH、PGF2α 一般 IM）。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week13_牛雌性生殖道疾病.html#section-cyst">week13 卵巢囊腫・治療</a></p></details>
+</div>
+<div class="quiz-item" id="q-R5"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>R5</strong>　Most dystocia: <span class="blank">①</span> 2-yr-old heifers… The postpartum diseases of greatest interest are milk fever, ketosis, displaced abomasum, retained placenta, uterine infections, and <span class="blank">②</span>. Sensor technology to detect metabolic diseases: <span class="blank">③</span>, temperature sensors, body weight, milk analysis, real-time location.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>primiparous</strong>　② <strong>lameness</strong>　③ <strong>Accelerometers</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/牛雌性生殖道疾病.pdf#page=10">p.10</a>、<a class="pdf-link" href="pdf/牛雌性生殖道疾病.pdf#page=13">p.13</a>、<a class="pdf-link" href="pdf/牛雌性生殖道疾病.pdf#page=15">p.15</a>。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week13_牛雌性生殖道疾病.html#section-dystocia">week13 難產</a>、<a href="week13_牛雌性生殖道疾病.html#section-postpartum">week13 產後併發症</a></p></details>
+</div>
+<div class="quiz-item" id="q-R6"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>R6</strong>　Uterine prolapse: Uterine atony is frequently associated with <span class="blank">①</span> in multiparous dairy cattle. Prolapse usually occurs within hours of calving and almost always within <span class="blank">②</span> hours of calving. Vaginal prolapse: In dairy cattle, vaginal prolapse occurs primarily in <span class="blank">③</span> cows that are <span class="blank">④</span>.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>hypocalcemia</strong>　② <strong>24</strong>　③ <strong>dry</strong>　④ <strong>overconditioned</strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/牛雌性生殖道疾病.pdf#page=16">p.16–17</a>。子宮脫＝產後、經產牛；陰道脫＝產前、乾乳牛。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week13_牛雌性生殖道疾病.html#section-prolapse">week13 子宮脫與陰道脫</a></p></details>
+</div>
+<div class="quiz-item" id="q-R7"><span class="quiz-type quiz-type-saq">英文填空</span>
+  <div class="quiz-q"><strong>R7</strong>　Despite careful investigation, the cause of abortion is found in less than <span class="blank">①</span>% of all cases. Mummified fetus: <span class="blank">②</span> remains tightly closed in this condition and the fetus will be sterile. <span class="blank">③</span> and <span class="blank">④</span> are two common causes of mummification.</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>25</strong>　② <strong>Cervix</strong>　③ <strong>BVD</strong>　④ <strong><em>Neospora</em></strong></div><p class="quiz-explain">原句 <a class="pdf-link" href="pdf/牛雌性生殖道疾病.pdf#page=18">p.18</a>、<a class="pdf-link" href="pdf/牛雌性生殖道疾病.pdf#page=20">p.20</a>。流產原因的病原清單也在 <a class="pdf-link" href="pdf/牛雌性生殖道疾病.pdf#page=18">p.18</a>：<em>Brucella abortus</em>、<em>Leptospira hardjo</em>、vibriosis、<em>Chlamydia</em>、<em>Listeria</em>；IBR、BVD、藍舌；<em>Neospora</em>、<em>Toxoplasma</em>；<em>Aspergillus</em>。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week13_牛雌性生殖道疾病.html#section-abortion">week13 流產與木乃伊胎</a></p></details>
+</div>
+
+      <footer class="note-footer">本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-saq">
+      <div class="section-head"><div class="section-num">8</div><h2>簡答與比較</h2></div>
+<div class="alert alert-info"><div class="alert-label">資訊</div><p>許凱程老師以前期中出過機轉、比較題（20% 一題）。這幾題把五份講義裡最適合出成簡答的段落各出一題。</p></div>
+<div class="quiz-item" id="q-S1"><span class="quiz-type quiz-type-saq">簡答</span>
+  <div class="quiz-q"><strong>S1</strong>　（2023 期中改成圖挖空）依講義〈NEB biochemistry〉的圖，填入 ①–⑦：<br>脂肪組織 → 血液中的 <span class="blank">①</span> → 肝臟：<span class="blank">①</span> → <span class="blank">②</span> → 進入 Krebs 循環產生 <span class="blank">③</span>；<span class="blank">②</span> 過多（缺丙酸）→ <span class="blank">④</span>（以 BHB 為主）釋入血液、供肌肉等利用；<span class="blank">①</span> 也可合成 <span class="blank">⑤</span>，以 <span class="blank">⑥</span> 送出，到乳房變成 <span class="blank">⑦</span>；送不出去就堆在肝臟＝脂肪肝。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：① <strong>NEFAs</strong>　② <strong>acetyl-CoA</strong>　③ <strong>glucose</strong>　④ <strong>ketones</strong>　⑤ <strong>triglycerides</strong>　⑥ <strong>VLDL</strong>　⑦ <strong>milk fat</strong></div><p class="quiz-explain">講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=22">p.22</a> 的 Figure 1（下圖）；文字在 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=20">p.20–23</a>。NEFA 是 105、108、2021、2022、2023 年年考的題目。</p><div class="figure"><img src="img/week12_乳牛疾病/dairy_p022.jpg" alt="NEFA 進入肝臟後的去向（Figure 1）" loading="lazy"><div class="figure-caption">NEFA 進入肝臟後的去向（Figure 1）</div><div class="figure-source">來源：課程講義〈Diseases of Dairy Cattle〉p.22</div></div>
+<p class="quiz-explain kg-ref">對應筆記：<a href="week12_乳牛疾病.html#section-neb">week12 NEB → NEFA</a></p></details>
+</div>
+<div class="quiz-item" id="q-S2"><span class="quiz-type quiz-type-saq">簡答</span>
+  <div class="quiz-q"><strong>S2</strong>　比較泡沫性鼓脹（frothy bloat）與游離氣體性鼓脹（free-gas bloat）：原因、插胃管的反應、治療。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：見下表</div><div class="table-wrap"><table><thead><tr><th></th><th>Frothy</th><th>Free-gas</th></tr></thead><tbody>
+<tr><td>原因</td><td>多汁豆科青草、苜蓿、三葉草（穩定泡沫：葉綠體膜碎片、可溶性蛋白）</td><td>穀物過食；噯氣障礙：食道阻塞、迷走神經性消化不良、低血鈣、李斯特菌症、破傷風；仔牛奶進瘤胃</td></tr>
+<tr><td>插胃管</td><td><strong>不能</strong>緩解（但有助診斷、可灌藥）</td><td><strong>能立即放氣</strong>＝確診 free-gas</td></tr>
+<tr><td>治療</td><td>界面活性劑（Therabloat、植物油）經胃管；嚴重進行性 → <strong>緊急瘤胃切開</strong></td><td>胃管放氣＋注射鈣、瀉劑、制酸劑、促動劑；處理原因</td></tr>
+<tr><td>共同</td><td>套管針穿刺（trocharization）原則上禁忌，除非極端緊急</td><td>同左</td></tr>
+</tbody></table></div>
+<p class="quiz-explain">講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=16">p.16–20</a>。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week09_非傳染性腸胃道疾病.html#section-bloat">week09 鼓脹</a></p></details>
+</div>
+<div class="quiz-item" id="q-S3"><span class="quiz-type quiz-type-saq">簡答</span>
+  <div class="quiz-q"><strong>S3</strong>　乳牛盲腸擴張（cecal dilatation），哪些條件適合內科治療？哪些需要手術？</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：內科：<strong>心跳正常、還有糞便與食慾、輕微或沒有脫水、輕中度腹脹且直腸可摸到盲腸尖、可能低血鈣（好治）</strong>；手術：<strong>心跳上升、幾乎沒有糞便與食慾、可見脫水、中重度腹脹且盲腸與近端結腸很脹、疝痛</strong></div><p class="quiz-explain">講義 <a class="pdf-link" href="pdf/非傳染性腸胃道疾病.pdf#page=47">p.47–48</a>：五項對五項，剛好相反。手術＝右腰旁窩剖腹＋盲腸切開或切除，預後好。內科＝每天瀉劑促動劑、鈣、處理併發的酮症、子宮炎、乳房炎。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week09_非傳染性腸胃道疾病.html#section-cecum">week09 盲腸擴張</a></p></details>
+</div>
+<div class="quiz-item" id="q-S4"><span class="quiz-type quiz-type-saq">簡答</span>
+  <div class="quiz-q"><strong>S4</strong>　比較濾泡囊腫（follicular cyst）與黃體囊腫（luteal cyst）：機轉、數量與大小、壁厚、行為、治療。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：見下表</div><div class="table-wrap"><table><thead><tr><th></th><th>濾泡囊腫</th><th>黃體囊腫</th></tr></thead><tbody>
+<tr><td>機轉</td><td>雌激素正回饋失敗 → GnRH 不足 → <strong>沒有 LH 高峰</strong>、不排卵</td><td>LH 足以黃體化、<strong>不足以排卵</strong></td></tr>
+<tr><td>數量與大小</td><td>常<strong>多個</strong>，25 到 50–60 mm</td><td>> 25 mm、持續 > 7 天、沒有黃體</td></tr>
+<tr><td>壁</td><td>薄</td><td><strong>> 3 mm</strong></td></tr>
+<tr><td>行為</td><td>頻繁發情 → <strong>慕雄狂（bull-like）</strong>、尾根抬高</td><td><strong>不發情（anestrous）</strong></td></tr>
+<tr><td>治療</td><td>hCG、<strong>GnRH 100 mcg</strong>、同步化程式（GnRH＋PGF2α）、手捏破</td><td><strong>PGF2α</strong>（溶黃體劑量）、手捏破</td></tr>
+</tbody></table></div>
+<p class="quiz-explain">講義 <a class="pdf-link" href="pdf/牛雌性生殖道疾病.pdf#page=6">p.6–9</a>；超音波可協助區分（<a class="pdf-link" href="pdf/牛雌性生殖道疾病.pdf#page=8">p.8</a>）。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week13_牛雌性生殖道疾病.html#section-cyst">week13 卵巢囊腫</a></p></details>
+</div>
+<div class="quiz-item" id="q-S5"><span class="quiz-type quiz-type-saq">簡答</span>
+  <div class="quiz-q"><strong>S5</strong>　乳熱（低血鈣）為什麼會讓乳牛更容易發生難產、子宮脫、胎衣滯留、子宮炎與皺胃左方移位？請用一條因果鏈說明。</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：鈣是肌肉收縮必需 → 低血鈣使<strong>子宮與腹部、骨盆肌肉無力</strong>（難產、子宮無力 → 子宮脫、胎衣排不出 → 子宮炎）、<strong>皺胃與前胃蠕動降低</strong>（皺胃充氣 → LDA）；加上吃得少、免疫下降</div><p class="quiz-explain">講義 <a class="pdf-link" href="pdf/乳牛疾病.pdf#page=15">p.15</a>：Milk fever predisposes cattle to slow or difficult calving (due to muscle weakness in uterus and abdominal/pelvic muscles), uterine prolapse, retained placenta, and infections of the uterus。</p><p class="quiz-explain">講義 <a class="pdf-link" href="pdf/牛雌性生殖道疾病.pdf#page=16">p.16</a>：Uterine atony is frequently associated with hypocalcemia；<a class="pdf-link" href="pdf/乳牛疾病.pdf#page=33">p.33</a>：abomasal hypomotility — hypocalcemia。</p><p class="quiz-explain">這也是〈Reproductive Diseases〉講義產後併發症關係圖的核心（<a class="pdf-link" href="pdf/牛雌性生殖道疾病.pdf#page=14">p.14</a>，見 week13）。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week12_乳牛疾病.html#section-milkfever">week12 乳熱</a>、<a href="week13_牛雌性生殖道疾病.html#section-postpartum">week13 產後併發症</a></p></details>
+</div>
+<div class="quiz-item" id="q-S6"><span class="quiz-type quiz-type-saq">簡答</span>
+  <div class="quiz-q"><strong>S6</strong>　一頭倒牛已經補過鈣仍站不起來。請寫出：(1) 這叫什麼？(2) 判斷預後要驗哪兩個酵素、切點多少？(3) 躺太久會引發哪些續發問題？</div>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(1) <strong>Downer cow</strong>；(2) <strong>CK > 100,000 IU/L</strong> 或 <strong>AST > 10,000 IU/L</strong> 預後極差；(3) <strong>腔室症候群</strong>（下方後肢缺血）、<strong>周邊神經損傷</strong>（硬地 6 小時）、掙扎造成<strong>髖關節脫臼、肌肉斷裂、股骨骨折</strong>；高血鉀、<strong>肌紅素腎病</strong>、代謝性酸中毒</div><p class="quiz-explain">講義 <a class="pdf-link" href="pdf/運動器疾病.pdf#page=2">p.2–5</a>。</p><p class="quiz-explain kg-ref">對應筆記：<a href="week10_運動器疾病.html#section-downer">week10 倒牛</a>、<a href="week10_運動器疾病.html#section-compartment">week10 腔室症候群</a></p></details>
+</div>
+
+      <footer class="note-footer">本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-map">
+      <div class="section-head"><div class="section-num">9</div><h2>題號與講義對照</h2></div>
+<p class="section-desc">每題考哪份講義、哪個主題；沒有被出到的段落代表不是重點或已在期末考古出過。</p>
+<div class="table-wrap"><table><thead><tr><th>講義</th><th>題數（含題組小題）</th><th>筆記</th></tr></thead><tbody>
+<tr><td>week09 非傳染性腸胃道（許凱程）</td><td>17</td><td><a href="week09_非傳染性腸胃道疾病.html#section-abstract">week09</a></td></tr>
+<tr><td>week10 運動器（許凱程）</td><td>8</td><td><a href="week10_運動器疾病.html#section-abstract">week10</a></td></tr>
+<tr><td>week11 小反芻獸代謝（余品奐）</td><td>21</td><td><a href="week11_代謝疾病.html#section-abstract">week11</a></td></tr>
+<tr><td>week12 乳牛疾病（許凱程）</td><td>16</td><td><a href="week12_乳牛疾病.html#section-abstract">week12</a></td></tr>
+<tr><td>week13 雌性生殖道（許凱程）</td><td>9</td><td><a href="week13_牛雌性生殖道疾病.html#section-abstract">week13</a></td></tr>
+</tbody></table></div>
+<div class="table-wrap" style="font-size:.92em"><table><thead><tr><th>題號</th><th>講義</th><th>主題</th></tr></thead><tbody>
+<tr><td><a href="#q-Y1">Y1</a></td><td>week11</td><td>被動免疫失敗</td></tr>
+<tr><td><a href="#q-Y2">Y2</a></td><td>week11</td><td>被動免疫失敗</td></tr>
+<tr><td><a href="#q-Y3">Y3</a></td><td>week11</td><td>新生兒敗血症</td></tr>
+<tr><td><a href="#q-Y4">Y4</a></td><td>week11</td><td>新生兒敗血症</td></tr>
+<tr><td><a href="#q-Y5">Y5</a></td><td>week11</td><td>新生兒下痢</td></tr>
+<tr><td><a href="#q-Y6">Y6</a></td><td>week11</td><td>新生兒下痢</td></tr>
+<tr><td><a href="#q-Y7">Y7</a></td><td>week11</td><td>輸液計算</td></tr>
+<tr><td><a href="#q-Y8">Y8</a></td><td>week11</td><td>瘤胃酸中毒（羊）</td></tr>
+<tr><td><a href="#q-Y9">Y9</a></td><td>week11</td><td>瘤胃酸中毒（羊）</td></tr>
+<tr><td><a href="#q-Y10">Y10</a></td><td>week11</td><td>腸毒血症</td></tr>
+<tr><td><a href="#q-Y11">Y11</a></td><td>week11</td><td>腸毒血症</td></tr>
+<tr><td><a href="#q-Y12">Y12</a></td><td>week11</td><td>低血鈣</td></tr>
+<tr><td><a href="#q-Y13">Y13</a></td><td>week11</td><td>低血鎂</td></tr>
+<tr><td><a href="#q-Y14">Y14</a></td><td>week11</td><td>口服輸液與 PN</td></tr>
+<tr><td><a href="#q-Y15">Y15</a></td><td>week11</td><td>尿檢</td></tr>
+<tr><td><a href="#q-Y16">Y16</a></td><td>week11</td><td>尿檢</td></tr>
+<tr><td><a href="#q-Y17">Y17</a></td><td>week11</td><td>尿檢</td></tr>
+<tr><td><a href="#q-Y18">Y18</a></td><td>week11</td><td>投藥途徑</td></tr>
+<tr><td>A1–A7</td><td>week11</td><td>羔羊下痢酸中毒：判讀、分級、計算、選輸液、FPT</td></tr>
+<tr><td>B1–B6</td><td>week09＋week11</td><td>迷走神經性消化不良：L 形、鹼中毒、反常性酸尿、輸液、預後、磁鐵</td></tr>
+<tr><td>C1–C5</td><td>week11＋week12</td><td>產前低血鈣、妊娠毒血症、低血鎂、羊 vs 牛</td></tr>
+<tr><td><a href="#q-G1">G1</a></td><td>week09</td><td>急性消化不良</td></tr>
+<tr><td><a href="#q-G2">G2</a></td><td>week09</td><td>乳酸酸中毒</td></tr>
+<tr><td><a href="#q-G3">G3</a></td><td>week09</td><td>乳酸酸中毒</td></tr>
+<tr><td><a href="#q-G4">G4</a></td><td>week09</td><td>乳酸酸中毒</td></tr>
+<tr><td><a href="#q-G5">G5</a></td><td>week09</td><td>SARA</td></tr>
+<tr><td><a href="#q-G6">G6</a></td><td>week09</td><td>鼓脹</td></tr>
+<tr><td><a href="#q-G7">G7</a></td><td>week09</td><td>鼓脹</td></tr>
+<tr><td><a href="#q-G8">G8</a></td><td>week09</td><td>鼓脹</td></tr>
+<tr><td><a href="#q-G9">G9</a></td><td>week09</td><td>TRP</td></tr>
+<tr><td><a href="#q-G10">G10</a></td><td>week09</td><td>TRP</td></tr>
+<tr><td><a href="#q-G11">G11</a></td><td>week09</td><td>迷走神經性消化不良</td></tr>
+<tr><td><a href="#q-G12">G12</a></td><td>week09</td><td>皺胃潰瘍</td></tr>
+<tr><td><a href="#q-G13">G13</a></td><td>week09</td><td>小腸阻塞</td></tr>
+<tr><td><a href="#q-G14">G14</a></td><td>week09</td><td>盲腸擴張</td></tr>
+<tr><td><a href="#q-L1">L1</a></td><td>week10</td><td>倒牛</td></tr>
+<tr><td><a href="#q-L2">L2</a></td><td>week10</td><td>倒牛</td></tr>
+<tr><td><a href="#q-L3">L3</a></td><td>week10</td><td>髖關節脫臼</td></tr>
+<tr><td><a href="#q-L4">L4</a></td><td>week10</td><td>神經麻痺</td></tr>
+<tr><td><a href="#q-L5">L5</a></td><td>week10</td><td>神經麻痺</td></tr>
+<tr><td><a href="#q-L6">L6</a></td><td>week10</td><td>神經麻痺</td></tr>
+<tr><td><a href="#q-L7">L7</a></td><td>week10</td><td>骨折</td></tr>
+<tr><td><a href="#q-D1">D1</a></td><td>week12</td><td>乳房炎</td></tr>
+<tr><td><a href="#q-D2">D2</a></td><td>week12</td><td>乳房炎</td></tr>
+<tr><td><a href="#q-D3">D3</a></td><td>week12</td><td>跛行</td></tr>
+<tr><td><a href="#q-D4">D4</a></td><td>week12</td><td>繁殖</td></tr>
+<tr><td><a href="#q-D5">D5</a></td><td>week12</td><td>代謝疾病</td></tr>
+<tr><td><a href="#q-D6">D6</a></td><td>week12</td><td>乳熱</td></tr>
+<tr><td><a href="#q-D7">D7</a></td><td>week12</td><td>青草痙攣</td></tr>
+<tr><td><a href="#q-D8">D8</a></td><td>week12</td><td>NEB 與酮症</td></tr>
+<tr><td><a href="#q-D9">D9</a></td><td>week12</td><td>脂肪肝</td></tr>
+<tr><td><a href="#q-D10">D10</a></td><td>week12</td><td>瘤胃酸中毒</td></tr>
+<tr><td><a href="#q-D11">D11</a></td><td>week12</td><td>皺胃移位</td></tr>
+<tr><td><a href="#q-D12">D12</a></td><td>week12</td><td>胎衣滯留</td></tr>
+<tr><td><a href="#q-D13">D13</a></td><td>week12</td><td>VFA</td></tr>
+<tr><td><a href="#q-R1">R1</a></td><td>week13</td><td>Freemartin</td></tr>
+<tr><td><a href="#q-R2">R2</a></td><td>week13</td><td>卵巢囊腫</td></tr>
+<tr><td><a href="#q-R3">R3</a></td><td>week13</td><td>卵巢囊腫</td></tr>
+<tr><td><a href="#q-R4">R4</a></td><td>week13</td><td>卵巢囊腫</td></tr>
+<tr><td><a href="#q-R5">R5</a></td><td>week13</td><td>難產與產後</td></tr>
+<tr><td><a href="#q-R6">R6</a></td><td>week13</td><td>脫出</td></tr>
+<tr><td><a href="#q-R7">R7</a></td><td>week13</td><td>流產</td></tr>
+<tr><td><a href="#q-S1">S1</a></td><td>week12</td><td>NEFA 圖挖空</td></tr>
+<tr><td><a href="#q-S2">S2</a></td><td>week09</td><td>frothy vs free-gas</td></tr>
+<tr><td><a href="#q-S3">S3</a></td><td>week09</td><td>盲腸擴張內科 vs 手術</td></tr>
+<tr><td><a href="#q-S4">S4</a></td><td>week13</td><td>濾泡 vs 黃體囊腫</td></tr>
+<tr><td><a href="#q-S5">S5</a></td><td>week12＋week13</td><td>低血鈣的連鎖併發症</td></tr>
+<tr><td><a href="#q-S6">S6</a></td><td>week10</td><td>倒牛預後與續發</td></tr>
+</tbody></table></div>
+
+      <footer class="note-footer">本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  abstract: '怎麼用這頁',
+  ymcq: '余品奐式單選',
+  ycase: '血氣與輸液題組',
+  xgi: '挖空：非傳染性腸胃道',
+  xlo: '挖空：運動器疾病',
+  xda: '挖空：乳牛疾病',
+  xre: '挖空：雌性生殖道',
+  saq: '簡答與比較',
+  map: '題號與講義對照',
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+</script>
+<div id="pdfPanel" aria-label="講義 PDF">
+  <div id="pdfDrag" title="拖曳調整寬度"></div>
+  <div class="pdfbar">
+    <strong id="pdfTitle">講義</strong>
+    <button type="button" id="pdfPrev" title="上一頁">‹</button>
+    <button type="button" id="pdfNext" title="下一頁">›</button>
+    <a id="pdfNewTab" href="#" target="_blank" rel="noopener" title="在新分頁開啟">↗</a>
+    <button type="button" id="pdfClose" title="關閉">✕</button>
+  </div>
+  <iframe id="pdfFrame" title="講義 PDF"></iframe>
+</div>
+<script>
+(function () {
+  var panel = document.getElementById('pdfPanel'), frame = document.getElementById('pdfFrame');
+  var cur = { file: '', page: 1 };
+  function show(file, page) {
+    cur.file = file; cur.page = page;
+    var url = file + '#page=' + page;
+    // 同一份 PDF 只改 #page 時 Safari 不會跳頁，先清空再載入
+    if (frame.dataset.file === file) { frame.src = 'about:blank'; setTimeout(function () { frame.src = url; }, 30); }
+    else { frame.src = url; frame.dataset.file = file; }
+    document.getElementById('pdfTitle').textContent = '講義 p.' + page;
+    document.getElementById('pdfNewTab').href = url;
+    document.body.classList.add('pdf-open');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.pdf-link, a.pdf-open-link');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    var m = a.getAttribute('href').match(/^(.*?)(?:#page=(\d+))?$/);
+    show(m[1], parseInt(m[2] || '1', 10));
+  });
+  document.getElementById('pdfClose').onclick = function () { document.body.classList.remove('pdf-open'); };
+  document.getElementById('pdfPrev').onclick = function () { if (cur.page > 1) show(cur.file, cur.page - 1); };
+  document.getElementById('pdfNext').onclick = function () { show(cur.file, cur.page + 1); };
+  var drag = document.getElementById('pdfDrag');
+  drag.addEventListener('mousedown', function (e) {
+    e.preventDefault(); document.body.classList.add('pdf-dragging');
+    function mv(ev) { var w = Math.min(Math.max(window.innerWidth - ev.clientX, 320), window.innerWidth - 360); document.documentElement.style.setProperty('--pdfw', w + 'px'); }
+    function up() { document.body.classList.remove('pdf-dragging'); removeEventListener('mousemove', mv); removeEventListener('mouseup', up);
+      try { localStorage.setItem('pdfw', getComputedStyle(document.documentElement).getPropertyValue('--pdfw')); } catch (_) {} }
+    addEventListener('mousemove', mv); addEventListener('mouseup', up);
+  });
+  try { var w = localStorage.getItem('pdfw'); if (w) document.documentElement.style.setProperty('--pdfw', w); } catch (_) {}
+})();
+</script>
+
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+
+</body>
+</html>

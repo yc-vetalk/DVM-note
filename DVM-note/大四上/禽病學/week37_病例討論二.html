@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>禽病學：禽病病例討論（二） - yc._vetalk</title>
+<link rel="stylesheet" href="../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/ah.css?v=5">
+<style>
+.pdf-link{color:inherit;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}
+.pdf-link:hover{color:var(--accent)}
+.exam-card .figure img{max-width:460px}
+.exam-card .quiz-type{white-space:nowrap}
+:root{--pdfw:46vw}
+#pdfPanel{position:fixed;top:0;right:0;bottom:0;width:var(--pdfw);z-index:900;display:none;flex-direction:column;background:var(--bg,#fff);border-left:1px solid var(--line,#ddd);box-shadow:-6px 0 18px rgba(0,0,0,.08)}
+body.pdf-open #pdfPanel{display:flex}
+body.pdf-open{padding-right:var(--pdfw)}
+#pdfPanel .pdfbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line,#ddd);font-size:.85rem;background:var(--bg-soft,#f7f4ef)}
+#pdfPanel .pdfbar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdfPanel .pdfbar button,#pdfPanel .pdfbar a{font:inherit;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:var(--fg,#333);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none}
+#pdfPanel iframe{flex:1;width:100%;border:0;background:#525659}
+#pdfDrag{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2}
+#pdfDrag::after{content:"";position:absolute;left:4px;top:50%;width:2px;height:48px;margin-top:-24px;border-radius:2px;background:var(--line,#bbb)}
+body.pdf-dragging iframe{pointer-events:none}
+body.pdf-dragging{user-select:none;cursor:col-resize}
+@media (max-width:900px){:root{--pdfw:100vw}body.pdf-open{padding-right:0}}
+</style>
+
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../../index.html">
+    <h1>yc._vetalk</h1>
+    <div class="subtitle">DVM Course Notes · 大一～大四</div>
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../../" data-current="大四"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../../index.html">網頁筆記首頁</a><span class="sep">›</span><a href="index.html">禽病學</a><span class="sep">›</span><span class="current">病例討論二</span>
+    </div>
+    <div class="page-head">
+      <h1 class="page-title">禽病病例討論（二） Case Discussion II</h1>
+      <p class="page-subtitle">看圖下診斷：腫瘤（暫時性麻痺、淋巴球性白血病 vs 馬立克病、J 亞群骨髓球性白血病）、AE 與小雞歪頭、新城病病例與疫苗後仍發病、由氣管病變與多引子 RT-PCR 診斷呼吸道病、IB、禽流感 H6、ILT、家禽霍亂、潰瘍性腸炎、外寄生蟲、球蟲檢查、白冠病、維生素缺乏、腹水症、ionophore 中毒</p>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">科目</div><div class="meta-value">禽病學（大四上・課堂）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">《禽病學》課程講義〈禽病病例討論〉（王金和 名譽教授）</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-21</div></div>
+      <div class="meta-item"><div class="meta-label">講義 PDF</div><div class="meta-value"><a class="pdf-open-link" href="pdf/病例討論二.pdf#page=1">在右側開啟講義</a></div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">完整筆記（期末考導向）</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 大方向與病例清單</a>
+    <div class="section-label" style="margin-top:8px;">病例</div>
+    <a onclick="showSection('tumor')" id="nav-tumor"><span class="nav-icon">🎗️</span> 腫瘤</a>
+    <a onclick="showSection('neuro')" id="nav-neuro"><span class="nav-icon">🧠</span> AE、歪頭與維生素</a>
+    <a onclick="showSection('nd')" id="nav-nd"><span class="nav-icon">🦠</span> 新城病與禽痘</a>
+    <a onclick="showSection('resp')" id="nav-resp"><span class="nav-icon">🫁</span> 呼吸道診斷</a>
+    <a onclick="showSection('fcai')" id="nav-fcai"><span class="nav-icon">🐓</span> 家禽霍亂、禽流感、ILT</a>
+    <a onclick="showSection('bact')" id="nav-bact"><span class="nav-icon">🧫</span> 敗血症與細菌病</a>
+    <a onclick="showSection('parasite')" id="nav-parasite"><span class="nav-icon">🪲</span> 寄生蟲</a>
+    <a onclick="showSection('nutri')" id="nav-nutri"><span class="nav-icon">🍽️</span> 腹水症與中毒</a>
+    <div class="section-label" style="margin-top:8px;">複習</div>
+    <a onclick="showSection('focus')" id="nav-focus"><span class="nav-icon">🎯</span> 考試方向（推測）</a>
+    <a onclick="showSection('quiz')" id="nav-quiz"><span class="nav-icon">✏️</span> 練習題</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <!-- ABSTRACT -->
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>大方向與病例清單</h2></div>
+      <div class="overview">
+        <div class="overview__title">這份病例討論的大方向</div>
+        <dl>
+          <dt>這章在講什麼</dt>
+          <dd>王金和老師的送檢病例照片與切片，大多以「<strong>What is your diagnosis?</strong>」的形式出現：先看圖、自己下診斷，再看答案與鑑別。內容橫跨腫瘤、神經、呼吸道、敗血症、寄生蟲與營養代謝。</dd>
+          <dt>為什麼重要</dt>
+          <dd>這份把<strong>病變照片 → 診斷</strong>的能力練起來，並帶出幾個實務觀念：<strong>病變診斷有限制，要用 PCR 確診</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=63">p.63</a>）；<strong>增強免疫力不一定好</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=87">p.87</a>）；農民的經驗（聽咳嗽聲）有價值但要驗證（<a class="pdf-link" href="pdf/病例討論二.pdf#page=88">p.88</a>）。</dd>
+          <dt>這章要抓的重點</dt>
+          <dd>
+            <ol>
+              <li><a href="#section-tumor">腫瘤</a>：<strong>暫時性麻痺</strong>（馬立克相關、1–2 週恢復）；<strong>馬立克病 vs 淋巴球性白血病</strong>對照表（神經腫大、華氏囊結節）；J 亞群<strong>骨髓球性白血病</strong>（胸骨、肋骨腫瘤）。</li>
+              <li><a href="#section-neuro">AE、歪頭與維生素</a>：雛雞歪頭鑑別：<strong>細菌最重要</strong>，ND 較不可能；B1 觀星望斗、B2 捲趾。</li>
+              <li><a href="#section-nd">新城病病例</a>：腺胃乳突部與移行部出血、腸道與盲腸扁桃出血；種雞發病時孵化率看不出來；<strong>疫苗後仍發生</strong>。</li>
+              <li><a href="#section-resp">呼吸道診斷</a>：<strong>氣管病變五分法＋其他器官</strong>；<strong>多引子 RT-PCR</strong>（AI、ND、IB、ILT）再分型；<strong>典型病變也可能是禽流感</strong>；IB 合併球菌、IB 抗體、蛋白水樣化。</li>
+              <li><a href="#section-fcai">家禽霍亂、禽流感、ILT</a>：肉垂腫脹、胰壞死、H6 禽流感、ILT 產蛋下降、越南肉雞抗生素過多。</li>
+              <li><a href="#section-bact">敗血症與細菌病</a>：大腸桿菌腦膜炎、家禽霍亂（雞與鴨）、潰瘍性腸炎。</li>
+              <li><a href="#section-parasite">寄生蟲</a>：紅蟎、北方雞蟎；<strong>球蟲先看裂殖體，一週後才有卵囊</strong>；白冠病三種原蟲的配子體。</li>
+              <li><a href="#section-nutri">營養、代謝、中毒</a>：<strong>腹水症右心室比 0.2 → 0.4</strong>、控制方法；salinomycin＋tiamulin 中毒。</li>
+            </ol>
+          </dd>
+          <dt>讀法</dt>
+          <dd>標「What is your diagnosis?」的照片，先遮住圖說自己想；很多題講義<strong>沒有用文字寫答案</strong>，網頁照實標「講義未寫答案」，推論標「推測」。</dd>
+        </dl>
+        <div class="lv-legend"><span><span class="lv lv-must">必考</span>要能寫出來</span><span><span class="lv lv-know">理解</span>懂原理，不必逐字背</span><span><span class="lv lv-skim">看過</span>知道有這件事就好</span></div>
+      </div>
+      <div class="alert alert-warn">
+        <div class="alert-label">補充說明</div>
+        <p>內容以老師講義為主體；講義大多是照片與切片，文字很少，圖說照實寫，看不出的就寫「講義未說明」。「看點（補充）」是把病例連回前面講義的整理，不是講義內容；推論標「推測」。考試範圍以老師上課為準。圖片為老師講義截圖。</p>
+      </div>
+      <footer class="note-footer">資料來源：《禽病學》課程講義〈禽病病例討論〉<a class="pdf-link" href="pdf/病例討論二.pdf#page=1">p.1–137</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- TUMOR -->
+    <div class="section" id="section-tumor">
+      <div class="section-head"><div class="section-num">2</div><h2>腫瘤：馬立克病、白血病與骨髓球性白血病</h2></div>
+      <p class="section-desc">雞的三大病毒性腫瘤：怎麼從神經、華氏囊、骨頭的位置分出來。</p>
+      <h3>Case 698：What is your diagnosis?<span class="lv lv-skim">看過</span></h3>
+      <div class="grid-2">
+<div class="figure"><img src="img/week37_病例討論二/cb_p002.jpg" alt="Case 698：心臟表面布滿白色結節狀腫塊。講義只問「What is your diagnosis?」，沒有用文字寫答" loading="lazy"><div class="figure-caption">Case 698：心臟表面布滿白色結節狀腫塊。講義只問「What is your diagnosis?」，沒有用文字寫答案。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=2">p.2</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p003.jpg" alt="同一病例的抹片：大型、細胞質藍染的圓形細胞。講義未說明。" loading="lazy"><div class="figure-caption">同一病例的抹片：大型、細胞質藍染的圓形細胞。講義未說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=3">p.3</a></div></div>
+      </div>
+      <div class="grid-2">
+<div class="figure"><img src="img/week37_病例討論二/cb_p004.jpg" alt="抹片高倍：大量圓形核的細胞。講義未說明。" loading="lazy"><div class="figure-caption">抹片高倍：大量圓形核的細胞。講義未說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=4">p.4</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p005.jpg" alt="組織切片：腫瘤細胞浸潤。講義未說明。" loading="lazy"><div class="figure-caption">組織切片：腫瘤細胞浸潤。講義未說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=5">p.5</a></div></div>
+      </div>
+      <p style="font-size:.9em; color:var(--fg-muted);">補充：心臟有腫瘤結節、抹片是大量淋巴樣細胞，鑑別要想到第 8、9 份講義的馬立克病與白血病；下方的 MD vs LL 對照表寫「心臟：馬立克病常見、淋巴球性白血病少見」。講義沒有寫這例的答案。</p>
+      <h3>暫時性麻痺（Transient paralysis, TP）<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>與<strong>馬立克病毒</strong>有關，主要發生在 <strong>8–12 週齡蛋雞</strong>；步伐不穩、全身或半身麻痺，<strong>1–2 週後恢復正常</strong>；之後這群雞<strong>發生馬立克病的機率較高</strong>；<strong>感染率高、死亡率低</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=6">p.6</a>）。</li>
+        <li>田間病例多在 <strong>6–12 週齡</strong>，反映症狀出現前 8–10 天接觸 MDV；不同程度的運動失調與頸或腳的<strong>弛緩性麻痺</strong>，在感染後 8–12 天開始，症狀通常持續 1–2 天後快速完全恢復（<a class="pdf-link" href="pdf/病例討論二.pdf#page=7">p.7</a>）。</li>
+        <li>病理：<strong>小腦血管炎</strong>（內皮細胞壞死、淋巴細胞聚集、空泡化）→ <strong>血管性腦水腫</strong>；水腫與血管炎和麻痺同時出現，2–3 天消退（<a class="pdf-link" href="pdf/病例討論二.pdf#page=7">p.7</a>）。</li>
+      </ul>
+      <div class="grid-2">
+<div class="figure"><img src="img/week37_病例討論二/cb_p006.jpg" alt="暫時性麻痺的蛋雞：伏地、頸部與腳無力。" loading="lazy"><div class="figure-caption">暫時性麻痺的蛋雞：伏地、頸部與腳無力。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=6">p.6</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p007.jpg" alt="暫時性麻痺的小腦血管炎：血管周圍大量淋巴細胞聚集。" loading="lazy"><div class="figure-caption">暫時性麻痺的小腦血管炎：血管周圍大量淋巴細胞聚集。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=7">p.7</a></div></div>
+      </div>
+      <h3>馬立克病 vs 淋巴球性白血病（LL）<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>臟器</th><th>馬立克病</th><th>淋巴球性白血病</th></tr></thead>
+        <tbody>
+          <tr><td><strong>神經腫大</strong></td><td><strong>有</strong></td><td><strong>無</strong></td></tr>
+          <tr><td><strong>華氏囊</strong></td><td>很少，呈瀰漫性腫大或萎縮</td><td><strong>多發、結節狀腫瘤</strong></td></tr>
+          <tr><td>腺胃腫瘤</td><td>有</td><td>無</td></tr>
+          <tr><td>肝、脾、腎</td><td>常見</td><td>常見</td></tr>
+          <tr><td><strong>末梢神經</strong></td><td>常見</td><td><strong>無</strong></td></tr>
+          <tr><td><strong>虹彩</strong></td><td>常見</td><td>無</td></tr>
+          <tr><td><strong>皮膚</strong></td><td>常見</td><td>無</td></tr>
+          <tr><td>生殖器、肺、心</td><td>常見</td><td>少見</td></tr>
+          <tr><td>骨骼肌</td><td>常見</td><td>無</td></tr>
+        </tbody>
+      </table></div>
+      <p>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=9">p.9</a>）記法（補充）：<strong>LL 是華氏囊的腫瘤</strong>，所以華氏囊有結節、不碰神經、眼、皮膚；<strong>MD 是 T 細胞淋巴瘤</strong>，到處都長，尤其神經。</p>
+      <div class="grid-3">
+<div class="figure"><img src="img/week37_病例討論二/cb_p008.jpg" alt="淋巴球性白血病（#2008）：剖開的華氏囊內有結節狀腫瘤。" loading="lazy"><div class="figure-caption">淋巴球性白血病（#2008）：剖開的華氏囊內有結節狀腫瘤。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=8">p.8</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p010.jpg" alt="淋巴球性白血病（#1981）：華氏囊濾泡腫大（組織切片）。" loading="lazy"><div class="figure-caption">淋巴球性白血病（#1981）：華氏囊濾泡腫大（組織切片）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=10">p.10</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p011.jpg" alt="腫大的華氏囊（講義此頁無文字說明，接在 LL 之後）。" loading="lazy"><div class="figure-caption">腫大的華氏囊（講義此頁無文字說明，接在 LL 之後）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=11">p.11</a></div></div>
+      </div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p012.jpg" alt="Case 2072：剖開的腫大華氏囊。講義只標病例號。" loading="lazy"><div class="figure-caption">Case 2072：剖開的腫大華氏囊。講義只標病例號。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=12">p.12</a></div></div>
+      <h3>家禽白血病 J 亞群：骨髓球性白血病<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>家禽白血病（Avian Leukosis, AL）包括所有亞群；<strong>J 亞群（ALV-J）</strong>造成<strong>骨髓球性白血病（Myeloid Leukosis, ML）</strong>，又稱 myelocytomatosis、myelocytoma、ALV-J 感染、J 病毒感染；「造成養雞業的震撼」（<a class="pdf-link" href="pdf/病例討論二.pdf#page=13">p.13</a>）。</li>
+      </ul>
+      <div class="grid-3">
+<div class="figure"><img src="img/week37_病例討論二/cb_p014.jpg" alt="骨髓球性白血病：肝臟腫大，表面有淡色的腫瘤塊。" loading="lazy"><div class="figure-caption">骨髓球性白血病：肝臟腫大，表面有淡色的腫瘤塊。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=14">p.14</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p015.jpg" alt="胸骨內側（龍骨）的白色腫瘤塊，是 ML 的典型位置。" loading="lazy"><div class="figure-caption">胸骨內側（龍骨）的白色腫瘤塊，是 ML 的典型位置。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=15">p.15</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p016.jpg" alt="胸骨內側的腫瘤塊（另一角度）。" loading="lazy"><div class="figure-caption">胸骨內側的腫瘤塊（另一角度）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=16">p.16</a></div></div>
+      </div>
+      <div class="grid-3">
+<div class="figure"><img src="img/week37_病例討論二/cb_p017.jpg" alt="+4224：胸腔與肋骨內側大範圍的腫瘤組織。" loading="lazy"><div class="figure-caption">+4224：胸腔與肋骨內側大範圍的腫瘤組織。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=17">p.17</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p018.jpg" alt="腫瘤塊特寫（箭頭）：灰白、顆粒狀。" loading="lazy"><div class="figure-caption">腫瘤塊特寫（箭頭）：灰白、顆粒狀。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=18">p.18</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p019.jpg" alt="2914 肝臟切片：大量一致的腫瘤細胞取代肝組織。" loading="lazy"><div class="figure-caption">2914 肝臟切片：大量一致的腫瘤細胞取代肝組織。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=19">p.19</a></div></div>
+      </div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p020.jpg" alt="2914 肝臟 400×：細胞質含嗜酸性顆粒的骨髓球（myelocyte）樣腫瘤細胞。" loading="lazy"><div class="figure-caption">2914 肝臟 400×：細胞質含嗜酸性顆粒的骨髓球（myelocyte）樣腫瘤細胞。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=20">p.20</a></div></div>
+      <h3>Case 1245：宜蘭白肉雞（1992）<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>1992 年 4 月，宜蘭一萬隻 <strong>5 週齡白肉雞</strong>：食慾不振、沉鬱、<strong>腳弱、貧血</strong>、死亡；總廢棄與死亡率 <strong>30%</strong>（J Chin Soc Vet Sci 21:128）（<a class="pdf-link" href="pdf/病例討論二.pdf#page=21">p.21</a>）。</li>
+        <li>上一批（Ross）10,000 隻死 698 隻，存活率 96%；這一批（AA）已死 1,000 隻，體重 600 g（<a class="pdf-link" href="pdf/病例討論二.pdf#page=21">p.21</a>）。</li>
+        <li>白血球分類（1245）：異嗜球 12%、<strong>骨髓球（myelocytes）62%</strong>、嗜酸球 5%、淋巴球 16%、單核球 4%（<a class="pdf-link" href="pdf/病例討論二.pdf#page=23">p.23</a>）。</li>
+        <li>肉眼病變：1243 氣囊混濁增厚、<strong>華氏囊萎縮</strong>；1244 肝腫大、局部白點、膿瘍；1245 肝腫大、瀰漫白色斑塊、結節（<a class="pdf-link" href="pdf/病例討論二.pdf#page=29">p.29</a>）。</li>
+      </ul>
+      <div class="table-wrap"><table>
+        <thead><tr><th>病例</th><th>週齡</th><th>Ht（%）</th><th>WBC（%）</th><th>Myelocyte</th></tr></thead>
+        <tbody>
+          <tr><td>1242-1（種雞對照）</td><td>72</td><td>32</td><td>2</td><td>ND</td></tr>
+          <tr><td>1242-2（種雞對照）</td><td>72</td><td>26.5</td><td>1.5</td><td>ND</td></tr>
+          <tr><td>1243-1</td><td>5</td><td>37</td><td>2</td><td>++</td></tr>
+          <tr><td>1243-2</td><td>5</td><td>55</td><td>1.5</td><td>+</td></tr>
+          <tr><td>1243-3</td><td>5</td><td>44.5</td><td>4</td><td>++</td></tr>
+          <tr><td>1243-4</td><td>5</td><td>33.5</td><td>2</td><td>−</td></tr>
+          <tr><td>1243-5</td><td>5</td><td>35</td><td>2</td><td>+</td></tr>
+          <tr><td>1243-6</td><td>5</td><td>35</td><td>5</td><td>+++</td></tr>
+          <tr><td>1244</td><td>5</td><td>32</td><td>2</td><td>+</td></tr>
+          <tr><td>1245</td><td>5</td><td><strong>24</strong></td><td>2</td><td><strong>+++</strong></td></tr>
+        </tbody>
+      </table></div>
+      <p>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=27">p.27</a>，種雞作為對照）講義沒有寫最後診斷；骨髓球大量出現在血液、肝有白色斑塊與結節，加上前一節的 ALV-J，推測是<strong>骨髓球性白血病</strong>（推測）。</p>
+      <div class="grid-3">
+<div class="figure"><img src="img/week37_病例討論二/cb_p022.jpg" alt="血比容管：1243-1 到 1245 的 Ht 比較（紅血球層高低不一）。" loading="lazy"><div class="figure-caption">血比容管：1243-1 到 1245 的 Ht 比較（紅血球層高低不一）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=22">p.22</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p024.jpg" alt="1245 血液抹片：可見含顆粒的骨髓球。" loading="lazy"><div class="figure-caption">1245 血液抹片：可見含顆粒的骨髓球。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=24">p.24</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p025.jpg" alt="血液抹片：骨髓球。講義未說明。" loading="lazy"><div class="figure-caption">血液抹片：骨髓球。講義未說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=25">p.25</a></div></div>
+      </div>
+      <div class="grid-3">
+<div class="figure"><img src="img/week37_病例討論二/cb_p026.jpg" alt="血液抹片：多種白血球。講義未說明。" loading="lazy"><div class="figure-caption">血液抹片：多種白血球。講義未說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=26">p.26</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p028.jpg" alt="肝臟腫大、表面淡色瀰漫斑塊。講義未說明（對應 p.29 的 1245 肝病變）。" loading="lazy"><div class="figure-caption">肝臟腫大、表面淡色瀰漫斑塊。講義未說明（對應 <a class="pdf-link" href="pdf/病例討論二.pdf#page=29">p.29</a> 的 1245 肝病變）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=28">p.28</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p030.jpg" alt="肝臟切片：骨髓球樣細胞浸潤。講義未說明。" loading="lazy"><div class="figure-caption">肝臟切片：骨髓球樣細胞浸潤。講義未說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=30">p.30</a></div></div>
+      </div>
+      <div class="grid-2">
+<div class="figure"><img src="img/week37_病例討論二/cb_p031.jpg" alt="切片高倍：含嗜酸性顆粒的骨髓球樣細胞。講義未說明。" loading="lazy"><div class="figure-caption">切片高倍：含嗜酸性顆粒的骨髓球樣細胞。講義未說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=31">p.31</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p032.jpg" alt="腎臟（推測）切片：腎小管間的腫瘤細胞浸潤。講義未說明。" loading="lazy"><div class="figure-caption">腎臟（推測）切片：腎小管間的腫瘤細胞浸潤。講義未說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=32">p.32</a></div></div>
+      </div>
+      <footer class="note-footer">資料來源：講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=2">p.2–32</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- NEURO -->
+    <div class="section" id="section-neuro">
+      <div class="section-head"><div class="section-num">3</div><h2>AE、小雞歪頭與維生素缺乏</h2></div>
+      <p class="section-desc">雛雞的神經症狀：先排除細菌，再想 AE、維生素。</p>
+      <h3>Case 1512：麻痺、震顫 → 家禽腦脊髓炎（AE，流行性震顫）<span class="lv lv-must">必考</span></h3>
+<div class="figure"><img src="img/week37_病例討論二/cb_p033.jpg" alt="Case 1512：麻痺、震顫的雛雞群（第 35 份講義 p.72 同一病例：細菌分離陰性）。" loading="lazy"><div class="figure-caption">Case 1512：麻痺、震顫的雛雞群（第 35 份講義 <a class="pdf-link" href="pdf/器官系統疾病診斷.pdf#page=72">p.72</a> 同一病例：細菌分離陰性）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=33">p.33</a></div></div>
+      <p><strong>1 日齡雛雞歪頭的鑑別</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=34">p.34</a>）：</p>
+      <ol>
+        <li>細菌感染，包括大腸桿菌與沙門氏菌</li>
+        <li>雛白痢或其他沙門氏菌症</li>
+        <li>新城病</li>
+        <li>維生素 E 缺乏（腦軟化、滲出性素質、肌肉萎縮）</li>
+        <li>AE、馬腦炎、馬立克病（急性溶細胞期）</li>
+      </ol>
+      <div class="grid-3">
+<div class="figure"><img src="img/week37_病例討論二/cb_p035.jpg" alt="AE 的腦切片：神經元變性（中央染色質溶解）。講義未說明。" loading="lazy"><div class="figure-caption">AE 的腦切片：神經元變性（中央染色質溶解）。講義未說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=35">p.35</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p036.jpg" alt="AE 的腦切片：血管周圍淋巴球管套。講義未說明。" loading="lazy"><div class="figure-caption">AE 的腦切片：血管周圍淋巴球管套。講義未說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=36">p.36</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p037.jpg" alt="AE 的腦切片高倍：變性的神經元。講義未說明。" loading="lazy"><div class="figure-caption">AE 的腦切片高倍：變性的神經元。講義未說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=37">p.37</a></div></div>
+      </div>
+      <h3>小雞歪頭（Torticollis）的鑑別<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>細菌感染，包括大腸桿菌與沙門氏菌：最重要</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=96">p.96</a>）</li>
+        <li>雛白痢或其他沙門氏菌症</li>
+        <li>[新城病]<strong>較不可能</strong></li>
+        <li>麴菌感染</li>
+        <li>維生素 E 缺乏（腦軟化、小腦出血、滲出性素質、肌肉萎縮）、硫胺素缺乏、核黃素缺乏</li>
+        <li>AE、馬腦炎、馬立克病（急性溶細胞期）</li>
+      </ul>
+      <div class="grid-3">
+<div class="figure"><img src="img/week37_病例討論二/cb_p095.jpg" alt="歪頭但還能走的小雞。" loading="lazy"><div class="figure-caption">歪頭但還能走的小雞。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=95">p.95</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p097.jpg" alt="細菌性腦炎（E. coli）：腦有黃色化膿灶。" loading="lazy"><div class="figure-caption">細菌性腦炎（<em>E. coli</em>）：腦有黃色化膿灶。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=97">p.97</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p099.jpg" alt="細菌造成的卵黃囊感染。" loading="lazy"><div class="figure-caption">細菌造成的卵黃囊感染。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=99">p.99</a></div></div>
+      </div>
+      <div class="grid-3">
+<div class="figure"><img src="img/week37_病例討論二/cb_p098.jpg" alt="卵黃囊感染的雛雞：腹部膨大。" loading="lazy"><div class="figure-caption">卵黃囊感染的雛雞：腹部膨大。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=98">p.98</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p100.jpg" alt="卵黃囊感染：死亡雛雞的卵黃囊發黑。" loading="lazy"><div class="figure-caption">卵黃囊感染：死亡雛雞的卵黃囊發黑。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=100">p.100</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p101.jpg" alt="卵黃囊感染（另一隻）：黃色卵黃囊外露。" loading="lazy"><div class="figure-caption">卵黃囊感染（另一隻）：黃色卵黃囊外露。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=101">p.101</a></div></div>
+      </div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p102.jpg" alt="大腸桿菌引起的腦膜炎（3326）：腦膜大量炎症細胞浸潤（左低倍、右高倍）。" loading="lazy"><div class="figure-caption">大腸桿菌引起的腦膜炎（3326）：腦膜大量炎症細胞浸潤（左低倍、右高倍）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=102">p.102</a></div></div>
+      <h3>維生素缺乏<span class="lv lv-must">必考</span></h3>
+      <div class="grid-3">
+<div class="figure"><img src="img/week37_病例討論二/cb_p123.jpg" alt="1921：維生素 E 缺乏的雛雞與腦軟化的小腦。" loading="lazy"><div class="figure-caption">1921：維生素 E 缺乏的雛雞與腦軟化的小腦。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=123">p.123</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p124.jpg" alt="硫胺素缺乏：觀星望斗（stargazing）。" loading="lazy"><div class="figure-caption"><strong>硫胺素缺乏：觀星望斗（stargazing）</strong>。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=124">p.124</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p125.jpg" alt="硫胺素缺乏（Picoux 474）：頭往後仰的雛雞。" loading="lazy"><div class="figure-caption">硫胺素缺乏（Picoux 474）：頭往後仰的雛雞。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=125">p.125</a></div></div>
+      </div>
+      <div class="grid-2">
+<div class="figure"><img src="img/week37_病例討論二/cb_p126.jpg" alt="核黃素缺乏：捲趾（clubbed down）。" loading="lazy"><div class="figure-caption"><strong>核黃素缺乏：捲趾（clubbed down）</strong>。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=126">p.126</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p127.jpg" alt="一隻被提起的肉雞（講義此頁無文字說明；接在核黃素之後、腹水症之前，推測為腹水症病雞腹部膨大）。" loading="lazy"><div class="figure-caption">一隻被提起的肉雞（講義此頁無文字說明；接在核黃素之後、腹水症之前，推測為腹水症病雞腹部膨大）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=127">p.127</a></div></div>
+      </div>
+      <footer class="note-footer">資料來源：講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=33">p.33–37</a>、<a class="pdf-link" href="pdf/病例討論二.pdf#page=95">p.95–102</a>、<a class="pdf-link" href="pdf/病例討論二.pdf#page=123">p.123–127</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- ND -->
+    <div class="section" id="section-nd">
+      <div class="section-head"><div class="section-num">4</div><h2>禽痘與新城病病例</h2></div>
+      <p class="section-desc">新城病的典型病變、種雞發病時的陷阱、免疫後仍發生的肉雞場。</p>
+<div class="figure"><img src="img/week37_病例討論二/cb_p038.jpg" alt="禽痘：雞冠上的痘瘡與皮膚切片（上皮增生、質內包涵體）。對照第 20 份講義。" loading="lazy"><div class="figure-caption">禽痘：雞冠上的痘瘡與皮膚切片（上皮增生、質內包涵體）。對照第 20 份講義。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=38">p.38</a></div></div>
+      <h3>病例 A970：3 月齡、未免疫的來航蛋雞<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>10 隻來航蛋雞，3 個月齡，<strong>未做任何預防接種</strong>；某天早上突然死 5 隻（前一天無症狀）；剩下 5 隻精神不佳、<strong>綠色下痢便</strong>，但食慾尚可、無呼吸與神經症狀；第 2 天又死 3 隻，第 3 天全數死亡（<a class="pdf-link" href="pdf/病例討論二.pdf#page=39">p.39</a>）。</li>
+        <li>剖檢：眼窩下竇黏液增多、氣管黏膜較厚、<strong>腺胃移行部及乳突部出血</strong>、<strong>十二指腸、空腸前後、迴腸前後、盲腸扁桃及泄殖腔區域狀出血</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=39">p.39</a>）。</li>
+      </ul>
+      <div class="grid-3">
+<div class="figure"><img src="img/week37_病例討論二/cb_p040.jpg" alt="A970 的腸管：多段區域狀出血。" loading="lazy"><div class="figure-caption">A970 的腸管：多段區域狀出血。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=40">p.40</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p041.jpg" alt="A970 的腺胃與肌胃：腺胃乳突出血。" loading="lazy"><div class="figure-caption">A970 的腺胃與肌胃：腺胃乳突出血。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=41">p.41</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p042.jpg" alt="A970 組織切片（腸或氣管）：講義只寫「病理切片見幻燈片」。" loading="lazy"><div class="figure-caption">A970 組織切片（腸或氣管）：講義只寫「病理切片見幻燈片」。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=42">p.42</a></div></div>
+      </div>
+      <div class="grid-3">
+<div class="figure"><img src="img/week37_病例討論二/cb_p043.jpg" alt="A970 組織切片：黏膜壞死出血。講義未說明。" loading="lazy"><div class="figure-caption">A970 組織切片：黏膜壞死出血。講義未說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=43">p.43</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p044.jpg" alt="A970 組織切片：淋巴組織壞死。講義未說明。" loading="lazy"><div class="figure-caption">A970 組織切片：淋巴組織壞死。講義未說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=44">p.44</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p045.jpg" alt="A970 腦組織切片：血管周圍與神經元變化。講義未說明。" loading="lazy"><div class="figure-caption">A970 腦組織切片：血管周圍與神經元變化。講義未說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=45">p.45</a></div></div>
+      </div>
+      <div class="grid-3">
+<div class="figure"><img src="img/week37_病例討論二/cb_p046.jpg" alt="A970 免疫組織化學（推測）：組織中棕黃色陽性反應。講義未說明。" loading="lazy"><div class="figure-caption">A970 免疫組織化學（推測）：組織中棕黃色陽性反應。講義未說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=46">p.46</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p047.jpg" alt="A970 免疫組織化學（推測）：上皮陽性。講義未說明。" loading="lazy"><div class="figure-caption">A970 免疫組織化學（推測）：上皮陽性。講義未說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=47">p.47</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p048.jpg" alt="A970 免疫組織化學（推測）：棕黃色陽性細胞。講義未說明。" loading="lazy"><div class="figure-caption">A970 免疫組織化學（推測）：棕黃色陽性細胞。講義未說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=48">p.48</a></div></div>
+      </div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p049.jpg" alt="A970 電子顯微鏡：有封套的病毒顆粒，旁邊散出長條、人字骨狀的核鞘（推測為副黏液病毒）。講義未說明。" loading="lazy"><div class="figure-caption">A970 電子顯微鏡：有封套的病毒顆粒，旁邊散出長條、人字骨狀的核鞘（推測為副黏液病毒）。講義未說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=49">p.49</a></div></div>
+      <p>講義沒有用文字寫出答案。這些病變與同份講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=58">p.58</a>「新城病：氣管出血、心臟冠狀部出血，<strong>腺胃乳突部、移行部出血；十二指腸、空腸、迴腸前後、盲腸扁桃出血壞死</strong>」完全對應，推測診斷為<strong>新城病</strong>（強毒株，推測）。</p>
+      <h3>病例 #3971：36 週齡肉種雞的新城病<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>V47 這批第三層 6,000 隻得 ND、<strong>產蛋下降</strong>，但<strong>孵化率不變（85%）</strong>；因為第三層只生 2,000 個蛋，佔整批 10,000 個蛋的 1/5，<strong>即使孵化率下降也看不出來</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=50">p.50</a>）。</li>
+        <li>部份發生；病雞無神、趴下、歪頭、開翅；<strong>病變不典型</strong>：腺胃移行部出血、綠色下痢便（<a class="pdf-link" href="pdf/病例討論二.pdf#page=50">p.50–51</a>）。</li>
+      </ul>
+      <h3>下游肉雞：免疫後仍發生<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>小雞孵出後 <strong>1 日齡噴霧 B1、11 日齡 clone 30</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=52">p.52</a>）。</li>
+        <li>6/10 <strong>12 日齡</strong>，B2 舍開始發病：死 87 隻 → 150 → 200 → 400 → 800；呼吸症狀、側躺死亡（<a class="pdf-link" href="pdf/病例討論二.pdf#page=52">p.52</a>）。</li>
+        <li>病變不典型：腺胃移行部出血 4 斑（1/9 隻）；十二指腸、小腸、盲腸扁桃黏膜潰瘍出血，淋巴集結腫大、壞死（<a class="pdf-link" href="pdf/病例討論二.pdf#page=52">p.52</a>）。</li>
+        <li>總育成率 80%：<strong>來自 V45 種雞的 A1、A2、C1 沒問題</strong>（A 舍 96%）；<strong>來自 V47 種雞的 B2 育成率 40%</strong>，B1 較好（24–25 天齡各死 160、260 隻），C2 最高一天死 200–300 隻（16,000 與 17,000 隻）；但同樣來自 V47 的 D1、D2 沒問題；<strong>序列相同</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=53">p.53</a>）。</li>
+      </ul>
+      <div class="grid-3">
+<div class="figure"><img src="img/week37_病例討論二/cb_p050.jpg" alt="#3971+：36 週齡肉種雞，部份發生（左）；無神、趴下、歪頭、開翅（右）。" loading="lazy"><div class="figure-caption">#3971+：36 週齡肉種雞，部份發生（左）；無神、趴下、歪頭、開翅（右）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=50">p.50</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p051.jpg" alt="病變不典型：腺胃移行部出血（左）；綠色下痢便（右）。" loading="lazy"><div class="figure-caption">病變不典型：腺胃移行部出血（左）；綠色下痢便（右）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=51">p.51</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p052.jpg" alt="下游肉雞場的每日死亡數：12 日齡開始、17 日齡左右達高峰約 2,000 隻後下降。" loading="lazy"><div class="figure-caption">下游肉雞場的每日死亡數：12 日齡開始、17 日齡左右達高峰約 2,000 隻後下降。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=52">p.52</a></div></div>
+      </div>
+      <p style="font-size:.9em; color:var(--fg-muted);">補充：講義只列數據，沒有寫結論。可以練習的觀念：(1) 種雞群的孵化率要分層看，整體數字會掩蓋一部分雞的問題（<a class="pdf-link" href="pdf/病例討論二.pdf#page=50">p.50</a>）；(2) 小雞有免疫仍在 12 日齡發病，要回頭想母源抗體干擾活毒疫苗、疫苗時機（第 16、17 份講義）；(3) 新城病不介蛋傳染（第 35 份講義 <a class="pdf-link" href="pdf/器官系統疾病診斷.pdf#page=65">p.65</a>），種雞場與肉雞場「序列相同」代表是同一株病毒在流行（推測）。</p>
+<div class="figure"><img src="img/week37_病例討論二/cb_p054.jpg" alt="美國南加州新城病疫情不斷（2018 年 5 月）：(1) 多發至大片的纖維素壞死性口炎、咽喉炎及食道炎；(2) 雙側盲腸" loading="lazy"><div class="figure-caption">美國南加州新城病疫情不斷（2018 年 5 月）：(1) 多發至大片的纖維素壞死性口炎、咽喉炎及食道炎；(2) 雙側盲腸扁桃瀰漫性出血、壞死，剪開右側可見黏膜病變，左側未剪開由漿膜面即可見（J Vet Diagn Invest 30:493）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=54">p.54</a></div></div>
+      <h3>5 週齡肉雞 IBD 力價：樓下低、樓上高，代表什麼？<span class="lv lv-know">理解</span></h3>
+<div class="figure"><img src="img/week37_病例討論二/cb_p055.jpg" alt="5 週齡肉雞 ND 與 IBD 抗體：1 樓（1F）IBD 多數為 1、只有 2 隻 707 與 671；2 樓（2F）" loading="lazy"><div class="figure-caption">5 週齡肉雞 ND 與 IBD 抗體：1 樓（1F）IBD 多數為 1、只有 2 隻 707 與 671；2 樓（2F）IBD 多數 553–2,246。1 樓第 10 隻 ND 1,024，其他 ND 多在 1–32。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=55">p.55</a></div></div>
+      <p>講義只問「代表什麼意義？」沒有寫答案。推測：5 週齡時母源抗體應已消退，<strong>2 樓的 IBD 抗體高代表 2 樓已經感染 IBD</strong>（野外病毒或疫苗毒），1 樓還沒有；同一場不同樓層的疾病狀態不同，採樣要分樓分棟（推測）。</p>
+      <footer class="note-footer">資料來源：講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=38">p.38–55</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- RESP -->
+    <div class="section" id="section-resp">
+      <div class="section-head"><div class="section-num">5</div><h2>由氣管病變與 RT-PCR 診斷呼吸道疾病</h2></div>
+      <p class="section-desc">先看氣管，再看其他器官；最後用分子診斷確認並分型。</p>
+<div class="figure"><img src="img/week37_病例討論二/cb_p056.jpg" alt="剪開氣管：黏膜出血、管腔有血塊與分泌物。" loading="lazy"><div class="figure-caption">剪開氣管：黏膜出血、管腔有血塊與分泌物。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=56">p.56</a></div></div>
+      <h3>由氣管病變初步推測<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>氣管</th><th>病因（<a class="pdf-link" href="pdf/病例討論二.pdf#page=57">p.57</a>）</th></tr></thead>
+        <tbody>
+          <tr><td>只有黏液增加</td><td><strong>IB</strong></td></tr>
+          <tr><td>黏膜局部出血</td><td><strong>ND</strong></td></tr>
+          <tr><td>黏膜大量出血</td><td><strong>AI</strong></td></tr>
+          <tr><td>出血、大量血塊與分泌物</td><td><strong>ILT</strong></td></tr>
+          <tr><td>出血暗紅</td><td><strong><em>E. coli</em></strong></td></tr>
+        </tbody>
+      </table></div>
+      <h3>由氣管病變＋其他病變診斷<span class="lv lv-must">必考</span></h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>病</th><th>病變組合（<a class="pdf-link" href="pdf/病例討論二.pdf#page=58">p.58</a>）</th></tr></thead>
+        <tbody>
+          <tr><td><strong>IB</strong></td><td>氣管漿液、卡他性炎症；氣囊混濁；<strong>腎有嚴重且高比率的尿酸鹽沉積</strong></td></tr>
+          <tr><td><strong>ND</strong></td><td>氣管出血、<strong>心臟冠狀部出血</strong>、<strong>腺胃乳突部與移行部出血</strong>；十二指腸、空腸、迴腸前後、<strong>盲腸扁桃出血壞死</strong></td></tr>
+          <tr><td><strong>AI</strong></td><td><strong>氣管出血嚴重</strong>、腺胃乳突部與移行部出血、<strong>心臟與肝臟表面有尿酸鹽、腎臟尿酸鹽沉積</strong></td></tr>
+          <tr><td><strong>ILT</strong></td><td>喉、氣管黏液性炎症（變性、壞死、出血），延伸到肺與氣囊；<strong>上皮細胞融合及嗜酸性核內包涵體</strong>；<strong>氣管出血、分泌物特多而沒有腸管與腎臟病變</strong>是特徵</td></tr>
+          <tr><td><strong>大腸桿菌症</strong></td><td>氣管黏膜暗紅；心包炎、肝包膜炎、眼球炎、輸卵管炎、滑液囊炎、骨炎；氣囊變厚、乾酪物；甚至敗血症；<strong>特別強調：大腸桿菌在雞不引起腸炎</strong></td></tr>
+        </tbody>
+      </table></div>
+      <h3>RT-PCR 診斷流程<span class="lv lv-must">必考</span></h3>
+      <ol>
+        <li>取 <strong>3 個氣管與腎臟</strong>，冷藏或冷凍，快遞送檢（<a class="pdf-link" href="pdf/病例討論二.pdf#page=59">p.59</a>）。</li>
+        <li><strong>多引子 RT-PCR</strong> 同時驗<strong>禽流感、新城病、傳染性支氣管炎</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=59">p.59</a>）。</li>
+        <li><strong>陽性者再分型</strong>：禽流感 <strong>H5、H6</strong>；新城病 <strong>強毒株 vs 疫苗株</strong>；IB <strong>TW-I、TW-II、疫苗株</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=60">p.60</a>）。</li>
+      </ol>
+      <div class="grid-3">
+<div class="figure"><img src="img/week37_病例討論二/cb_p059.jpg" alt="RT-PCR 診斷家禽呼吸道 RNA 病毒的流程：取 3 個氣管、腎臟冷藏冷凍快遞送檢 → 多引子 RT-PCR → 禽" loading="lazy"><div class="figure-caption">RT-PCR 診斷家禽呼吸道 RNA 病毒的流程：取 3 個氣管、腎臟冷藏冷凍快遞送檢 → 多引子 RT-PCR → 禽流感、新城病、傳染性支氣管炎。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=59">p.59</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p061.jpg" alt="多引子 PCR 的電泳：ILTV 797 bp、IBV 619 bp、NDV 534 bp、AIV 330 bp，一次就" loading="lazy"><div class="figure-caption">多引子 PCR 的電泳：ILTV 797 bp、IBV 619 bp、NDV 534 bp、AIV 330 bp，一次就能從片段大小分出四種病原。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=61">p.61</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p062.jpg" alt="IBV 分型：TW-I（322 bp）、H120（256 bp，疫苗株）、TW-II（161 bp）。" loading="lazy"><div class="figure-caption">IBV 分型：TW-I（322 bp）、H120（256 bp，疫苗株）、TW-II（161 bp）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=62">p.62</a></div></div>
+      </div>
+      <div class="alert alert-danger"><div class="alert-label">注意</div><p><strong>誤診</strong>：由病變診斷有其限制。看到典型新城病的腺胃乳突部、移行部出血，也可能是禽流感；看到典型 IB 的腎臟尿酸鹽沉積，也可能是禽流感；看到氣管嚴重出血，不是 ILT 而是禽流感——<strong>要再做 PCR 確診</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=63">p.63</a>）。</p></div>
+      <h3>最新病例：5 週齡 IB＋球菌<span class="lv lv-know">理解</span></h3>
+      <ul>
+        <li>4 天前疑似 IB：上支氣管紅、刮管壁有血絲；<strong>腎臟腫大</strong>、心積水、腹水；兩批進雞（33、35 日齡）；用電解質後腹水較消（<a class="pdf-link" href="pdf/病例討論二.pdf#page=64">p.64</a>）。</li>
+        <li>之後細菌感染造成<strong>腹膜炎、氣囊炎</strong>；從氣囊採樣培養，鏡檢是<strong>球菌</strong>；用分兩半的培養基，<strong>大腸桿菌那半沒長，另一半長出球菌</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=64">p.64</a>）。</li>
+        <li><strong>肝包膜炎、心包炎通常是大腸桿菌，但這例是球菌</strong>（鏈球菌或腸球菌）（<a class="pdf-link" href="pdf/病例討論二.pdf#page=64">p.64–65</a>）。</li>
+        <li>告知<strong>不要散布病毒</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=64">p.64</a>）。</li>
+      </ul>
+      <div class="grid-2">
+<div class="figure"><img src="img/week37_病例討論二/cb_p065.jpg" alt="球菌（鏈球菌或腸球菌）造成的肝包膜炎與腹膜炎：分半培養基一半長菌（左）；剖檢照片（右）。" loading="lazy"><div class="figure-caption">球菌（鏈球菌或腸球菌）造成的肝包膜炎與腹膜炎：分半培養基一半長菌（左）；剖檢照片（右）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=65">p.65</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p066.jpg" alt="細菌在血液瓊脂上的溶血：α 溶血（S. mitis，綠色）、β 溶血（S. pyogenes，完全透明）、γ 溶血（不溶" loading="lazy"><div class="figure-caption">細菌在血液瓊脂上的溶血：α 溶血（<em>S. mitis</em>，綠色）、β 溶血（<em>S. pyogenes</em>，完全透明）、γ 溶血（不溶血，<em>S. salivarius</em>）；<strong>腸球菌在血液瓊脂上為 γ（不溶血）</strong>。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=66">p.66</a></div></div>
+      </div>
+      <h3>IB 抗體比平常高<span class="lv lv-skim">看過</span></h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>編號</th><th>畜主</th><th>檢測日</th><th>Kit</th><th>IB 力價</th><th>感染</th></tr></thead>
+        <tbody>
+          <tr><td>4302</td><td>YS</td><td>107 五批</td><td>Zoetis</td><td>2,367、561、456、139、979</td><td>+ − − − +</td></tr>
+          <tr><td>4303</td><td>CM</td><td>107/12</td><td>Zoetis</td><td>4,636</td><td>+</td></tr>
+          <tr><td>4306</td><td>YS</td><td>108/4</td><td>Idexx</td><td>497</td><td>+</td></tr>
+          <tr><td>—</td><td>CM</td><td>108/4</td><td>Idexx</td><td>145</td><td>−</td></tr>
+          <tr><td>4319（十月）</td><td>YS</td><td>108/10</td><td>Idexx</td><td>57、45</td><td>−</td></tr>
+          <tr><td>4319（十二月）</td><td>YS</td><td>108/12</td><td>Idexx</td><td>1,741</td><td>+</td></tr>
+        </tbody>
+      </table></div>
+      <p>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=67">p.67</a>）注意：不同 kit（Zoetis、Idexx）的數字不能直接比較（補充）。</p>
+      <h3>Case 3788：傳染性支氣管炎<span class="lv lv-know">理解</span></h3>
+      <div class="grid-3">
+<div class="figure"><img src="img/week37_病例討論二/cb_p068.jpg" alt="Case 3788：剪開的氣管。" loading="lazy"><div class="figure-caption">Case 3788：剪開的氣管。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=68">p.68</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p069.jpg" alt="肺臟充血、出血。" loading="lazy"><div class="figure-caption">肺臟充血、出血。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=69">p.69</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p070.jpg" alt="多引子 RT-PCR（AI 與 IB）：#1 樣本（組織均質液）、#2 IB 陽性對照 2575、#3 AI 陽性對照 " loading="lazy"><div class="figure-caption">多引子 RT-PCR（AI 與 IB）：#1 樣本（組織均質液）、#2 IB 陽性對照 2575、#3 AI 陽性對照 3233；樣本的帶與 IB 對照相同。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=70">p.70</a></div></div>
+      </div>
+      <ul>
+        <li>RT-PCR（rC2U、rC3L 引子）陽性；<strong>Blastn 比對</strong>：最相近 T07/02（98%）、3263/04（96%）、ck/CH/LJL/090608（96%）、2296/95（96%）、A1121（93%）（<a class="pdf-link" href="pdf/病例討論二.pdf#page=71">p.71–72</a>）。</li>
+        <li>「中國大江南北很多台灣 IB 株，Why？」（<a class="pdf-link" href="pdf/病例討論二.pdf#page=73">p.73</a>）講義沒有寫答案。</li>
+      </ul>
+<div class="figure"><img src="img/week37_病例討論二/cb_p074.jpg" alt="IB 造成的蛋白水樣化（#2507）：蛋黃與濃厚蛋白分離。講義問：其他病原？產蛋下降症候群（EDS）：水樣或沒有影響。" loading="lazy"><div class="figure-caption">IB 造成的蛋白水樣化（#2507）：蛋黃與濃厚蛋白分離。講義問：其他病原？產蛋下降症候群（EDS）：水樣或沒有影響。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=74">p.74</a></div></div>
+      <footer class="note-footer">資料來源：講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=56">p.56–74</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- FCAI -->
+    <div class="section" id="section-fcai">
+      <div class="section-head"><div class="section-num">6</div><h2>家禽霍亂、禽流感與 ILT 病例</h2></div>
+      <p class="section-desc">看圖下診斷，再加上流行病學判斷：一棟一棟傳，還是同時發生？</p>
+      <h3>What is your diagnosis?<span class="lv lv-know">理解</span></h3>
+      <div class="grid-3">
+<div class="figure"><img src="img/week37_病例討論二/cb_p075.jpg" alt="4040+：心臟表面散布白色與紅色斑點。講義只問 What is your diagnosis?，沒有寫答案。" loading="lazy"><div class="figure-caption">4040+：心臟表面散布白色與紅色斑點。講義只問 What is your diagnosis?，沒有寫答案。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=75">p.75</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p076.jpg" alt="4708+：剖開的病雞，心臟表面有白色物。講義沒有寫答案。" loading="lazy"><div class="figure-caption">4708+：剖開的病雞，心臟表面有白色物。講義沒有寫答案。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=76">p.76</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p077.jpg" alt="4471+：腸管與腹腔臟器。講義沒有寫答案。" loading="lazy"><div class="figure-caption">4471+：腸管與腹腔臟器。講義沒有寫答案。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=77">p.77</a></div></div>
+      </div>
+      <h3>家禽霍亂：肉垂腫脹<span class="lv lv-must">必考</span></h3>
+<div class="figure"><img src="img/week37_病例討論二/cb_p078.jpg" alt="What is your diagnosis? FC（家禽霍亂）：肉垂嚴重腫脹的雞。" loading="lazy"><div class="figure-caption">What is your diagnosis? <strong>FC（家禽霍亂）</strong>：肉垂嚴重腫脹的雞。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=78">p.78</a></div></div>
+      <ul>
+        <li>雞冠與肉垂嚴重水腫，伴隨眼眶周圍水腫與雞冠基部表皮壞死（Diseases of Poultry）（<a class="pdf-link" href="pdf/病例討論二.pdf#page=79">p.79</a>）。</li>
+        <li><strong>慢性家禽霍亂：關節、頭部、雞冠與肉垂膿瘍；斜頸</strong>（Picoux）（<a class="pdf-link" href="pdf/病例討論二.pdf#page=79">p.79</a>）。</li>
+        <li>一般認為肉垂腫脹是家禽霍亂，但也有病例是 <em>Avibacterium endocarditidis</em>（AAAP 2020）（<a class="pdf-link" href="pdf/病例討論二.pdf#page=79">p.79</a>；第 36 份講義）。</li>
+      </ul>
+      <h3>禽流感病例<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>Case 4290：柬埔寨傳來的照片，<strong>這是禽流感造成的胰臟壞死嗎？</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=80">p.80</a>）</li>
+        <li>Case +5141（2013/11/30）：AA 肉種雞場 16,100 隻 <strong>17 週齡</strong>，A1 8,100 隻、A2 8,000 隻，<strong>每坪 6 隻</strong>，密閉兩層樓；到 11/30 已有 7 隻<strong>無症狀死亡</strong>；<strong>AIV 沒有傳到 60 公尺外的 B、C 棟</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=81">p.81</a>）。</li>
+        <li>多引子 RT-PCR（4029K、4029T、4030K、4030T，對照 AI、ND、IB）與 <strong>H6</strong> 專一 PCR（<a class="pdf-link" href="pdf/病例討論二.pdf#page=85">p.85–86</a>）。</li>
+        <li>急性腎衰竭與內臟尿酸鹽的原因（同第 35 份講義 <a class="pdf-link" href="pdf/器官系統疾病診斷.pdf#page=56">p.56</a>）（<a class="pdf-link" href="pdf/病例討論二.pdf#page=84">p.84</a>）。</li>
+      </ul>
+      <div class="grid-3">
+<div class="figure"><img src="img/week37_病例討論二/cb_p080.jpg" alt="Case 4290（柬埔寨）：腸管與胰臟，講義問是否為禽流感的胰壞死。" loading="lazy"><div class="figure-caption">Case 4290（柬埔寨）：腸管與胰臟，講義問是否為禽流感的胰壞死。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=80">p.80</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p081.jpg" alt="Case +5141：A1、A2 兩舍每日死亡曲線，第 4–5 天達高峰。" loading="lazy"><div class="figure-caption">Case +5141：A1、A2 兩舍每日死亡曲線，第 4–5 天達高峰。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=81">p.81</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p082.jpg" alt="Organ, lesion, diagnosis：病雞臟器照片，講義讓學生自己說出器官、病變、診斷。" loading="lazy"><div class="figure-caption">Organ, lesion, diagnosis：病雞臟器照片，講義讓學生自己說出器官、病變、診斷。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=82">p.82</a></div></div>
+      </div>
+      <div class="grid-3">
+<div class="figure"><img src="img/week37_病例討論二/cb_p083.jpg" alt="Organ, lesion, diagnosis：另一張臟器照片（講義未寫答案）。" loading="lazy"><div class="figure-caption">Organ, lesion, diagnosis：另一張臟器照片（講義未寫答案）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=83">p.83</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p085.jpg" alt="多引子 RT-PCR 電泳：樣本 4029K、4029T、4030K、4030T 與 AI、ND、IB 陽性對照、陰性對" loading="lazy"><div class="figure-caption">多引子 RT-PCR 電泳：樣本 4029K、4029T、4030K、4030T 與 AI、ND、IB 陽性對照、陰性對照（NC）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=85">p.85</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p086.jpg" alt="H6 專一 PCR：樣本出現與 H6 對照相同的帶（推測確認為 H6 亞型）。" loading="lazy"><div class="figure-caption">H6 專一 PCR：樣本出現與 H6 對照相同的帶（推測確認為 H6 亞型）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=86">p.86</a></div></div>
+      </div>
+      <div class="alert alert-info"><div class="alert-label">補充資訊</div><p><strong>增強免疫力不一定好，有時要降低，維持平衡比較重要</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=87">p.87</a>）：飼料添加劑向農委會登記、藥品向防檢局登記；市面上標示「提升免疫力、對抗禽流感」「殺菌、抗病毒」的產品要小心。</p></div>
+      <h3>農民聽咳嗽聲就知道是什麼病？（+5254）<span class="lv lv-know">理解</span></h3>
+      <ul>
+        <li>天氣由 26–28 °C 突然變成陰雨濕冷的 17–22.4 °C（<a class="pdf-link" href="pdf/病例討論二.pdf#page=88">p.88</a>）。</li>
+        <li>7 棟 56 週齡雞共 16,588 隻，<strong>1 至 7 棟一起發生</strong>，每棟死約 5–6 隻，最嚴重的死 15 隻；在<strong>補公雞後</strong>發生（<a class="pdf-link" href="pdf/病例討論二.pdf#page=88">p.88</a>）。</li>
+        <li>與一般傳染病不同：<strong>不同棟同時分散發生，而不是一棟接一棟散播</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=88">p.88</a>）。</li>
+        <li>農民說這是典型禽流感，因為咳嗽很大聲、呼吸症狀很嚴重；他說新城病咳嗽較小聲，IB 更小聲（<a class="pdf-link" href="pdf/病例討論二.pdf#page=88">p.88</a>）。</li>
+      </ul>
+      <p style="font-size:.9em; color:var(--fg-muted);">補充：講義沒有寫結論。這個病例可以練習第 34 份講義的流行病學判斷：同時在 7 棟發生、與天氣驟變和補公雞同時，比較像共同暴露（環境、引進的公雞）而不是棟間傳播；農民的經驗要用 PCR 驗證（推測）。</p>
+      <h3>ILT（4143）<span class="lv lv-must">必考</span></h3>
+      <div class="grid-2">
+<div class="figure"><img src="img/week37_病例討論二/cb_p089.jpg" alt="ILT 4143：7 棟雞發病 6 天的產蛋率，從 50–60% 一路降到 17–35%。" loading="lazy"><div class="figure-caption">ILT 4143：7 棟雞發病 6 天的產蛋率，從 50–60% 一路降到 17–35%。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=89">p.89</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p090.jpg" alt="ILT 4143：每日死亡數曲線（第 5 天約 180 隻高峰）與病雞喉頭的血塊。" loading="lazy"><div class="figure-caption">ILT 4143：每日死亡數曲線（第 5 天約 180 隻高峰）與病雞喉頭的血塊。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=90">p.90</a></div></div>
+      </div>
+      <h3>越南的肉雞病例（4315）<span class="lv lv-know">理解</span></h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>日齡</th><th>疫苗</th><th>疾病</th><th>用藥</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>ND 活毒＋死毒</td><td></td><td>Amoxicillin、Enrofloxacin</td></tr>
+          <tr><td>2</td><td>球蟲</td><td></td><td>Tylosin、Doxycycline</td></tr>
+          <tr><td>12</td><td>IBD</td><td></td><td></td></tr>
+          <tr><td>14</td><td>ND＋IB</td><td></td><td>Tilmicosin</td></tr>
+          <tr><td>15</td><td></td><td>呼吸道</td><td></td></tr>
+          <tr><td>18</td><td>IBD</td><td></td><td>Florfenicol、Doxycycline</td></tr>
+          <tr><td>21</td><td>ND＋IB</td><td></td><td>Amoxicillin</td></tr>
+          <tr><td>31</td><td></td><td>CCRD</td><td></td></tr>
+          <tr><td>42</td><td>屠宰</td><td>死亡率 7%</td><td></td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li>典型的疫苗計畫；<strong>用太多抗生素</strong>；育成率低於 93% 很常見（<a class="pdf-link" href="pdf/病例討論二.pdf#page=91">p.91</a>）。</li>
+        <li>42 日齡 HI：<strong>ND HI 1,024× 可能是野外病毒感染</strong>，定序確認是 ND 野外株；氣管與 choana 的 qRT-PCR：<strong>AI ct = 28、ND ct = 33、MG ct = 33</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=92">p.92</a>）。</li>
+      </ul>
+      <p style="font-size:.9em; color:var(--fg-muted);">補充：ct 值越小代表樣本裡的病毒核酸越多，ct 28 比 33 多約 2<sup>5</sup> ≈ 32 倍。這個病例的呼吸道問題是多病原（AI、ND、MG），單靠抗生素解決不了。</p>
+      <h3>Case 3993：黑羽土種雞<span class="lv lv-know">理解</span></h3>
+      <div class="grid-2">
+<div class="figure"><img src="img/week37_病例討論二/cb_p093.jpg" alt="Case 3993：黑羽土種雞 7,500 隻，病程 1 個月、死亡 150 隻。肝臟腫大、表面布滿白色至淡黃色的壞死點" loading="lazy"><div class="figure-caption">Case 3993：黑羽土種雞 7,500 隻，病程 1 個月、死亡 150 隻。肝臟腫大、表面布滿白色至淡黃色的壞死點。講義要學生自己說出器官、病變、診斷。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=93">p.93</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p094.jpg" alt="同一病例的組織切片（左右各一），講義寫「左右兩張做最後診斷」，沒有用文字寫答案。" loading="lazy"><div class="figure-caption">同一病例的組織切片（左右各一），講義寫「左右兩張做最後診斷」，沒有用文字寫答案。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=94">p.94</a></div></div>
+      </div>
+      <footer class="note-footer">資料來源：講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=75">p.75–94</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- BACT -->
+    <div class="section" id="section-bact">
+      <div class="section-head"><div class="section-num">7</div><h2>敗血症、家禽霍亂與潰瘍性腸炎</h2></div>
+      <p class="section-desc">敗血症的心臟出血、家禽霍亂在雞與鴨的病變、潰瘍性腸炎。</p>
+      <h3>敗血症與內毒素血症<span class="lv lv-know">理解</span></h3>
+      <ul>
+        <li>血管受傷造成的出血常見於<strong>心外膜、心內膜、心肌</strong>；大小從<strong>點狀（1–2 mm）、斑狀（2–10 mm）到瀰漫性</strong>；死於敗血症、內毒素血症、缺氧或電擊的動物，常有明顯的心外膜與心內膜出血（<a class="pdf-link" href="pdf/病例討論二.pdf#page=105">p.105</a>）。</li>
+        <li>敗血症：身體其他地方（例如肺、皮膚）的細菌感染進入血流，細菌與毒素隨血液到全身（<a class="pdf-link" href="pdf/病例討論二.pdf#page=105">p.105</a>）。</li>
+      </ul>
+      <h3>家禽霍亂<span class="lv lv-must">必考</span></h3>
+      <div class="grid-3">
+<div class="figure"><img src="img/week37_病例討論二/cb_p103.jpg" alt="雞的家禽霍亂（#1985）：肝腫大、心臟表面出血。" loading="lazy"><div class="figure-caption">雞的家禽霍亂（#1985）：肝腫大、心臟表面出血。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=103">p.103</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p104.jpg" alt="家禽霍亂的心臟：心外膜出血點。講義此頁無文字說明。" loading="lazy"><div class="figure-caption">家禽霍亂的心臟：心外膜出血點。講義此頁無文字說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=104">p.104</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p106.jpg" alt="雞小腸出血（#1013）。" loading="lazy"><div class="figure-caption">雞小腸出血（#1013）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=106">p.106</a></div></div>
+      </div>
+      <div class="grid-3">
+<div class="figure"><img src="img/week37_病例討論二/cb_p107.jpg" alt="盲腸扁桃出血（#1013）。" loading="lazy"><div class="figure-caption">盲腸扁桃出血（#1013）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=107">p.107</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p108.jpg" alt="#194 血液抹片，Wright 染色：兩極染色（bipolar）的短桿菌。" loading="lazy"><div class="figure-caption">#194 血液抹片，Wright 染色：<strong>兩極染色（bipolar）</strong>的短桿菌。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=108">p.108</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p109.jpg" alt="鴨的家禽霍亂：小腸環狀帶出血。" loading="lazy"><div class="figure-caption">鴨的家禽霍亂：<strong>小腸環狀帶出血</strong>。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=109">p.109</a></div></div>
+      </div>
+      <div class="grid-2">
+<div class="figure"><img src="img/week37_病例討論二/cb_p110.jpg" alt="鴨的家禽霍亂：肝臟局部壞死（白色小點）。" loading="lazy"><div class="figure-caption">鴨的家禽霍亂：<strong>肝臟局部壞死</strong>（白色小點）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=110">p.110</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p111.jpg" alt="潰瘍性腸炎（2369）：腸管與剪開的腸黏膜多發潰瘍。" loading="lazy"><div class="figure-caption">潰瘍性腸炎（2369）：腸管與剪開的腸黏膜多發潰瘍。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=111">p.111</a></div></div>
+      </div>
+      <p>對照第 26 份講義：家禽霍亂血液或組織抹片<strong>兩端濃染</strong>；急性病變為廣泛出血、心冠狀溝出血點、肝多發壞死、鴨腸環狀帶出血。對照第 30 份講義：潰瘍性腸炎（<em>Clostridium colinum</em>）。</p>
+      <footer class="note-footer">資料來源：講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=103">p.103–111</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- PARASITE -->
+    <div class="section" id="section-parasite">
+      <div class="section-head"><div class="section-num">8</div><h2>外寄生蟲、球蟲檢查與白冠病</h2></div>
+      <p class="section-desc">蟎、球蟲與住血原蟲：怎麼看、怎麼檢查。</p>
+      <h3>外寄生蟲<span class="lv lv-skim">看過</span></h3>
+      <div class="grid-2">
+<div class="figure"><img src="img/week37_病例討論二/cb_p112.jpg" alt="雞的紅蟎：吸血後變成紅色（箭頭，眼睛旁）（Egg-News 2017/10）。" loading="lazy"><div class="figure-caption">雞的紅蟎：吸血後變成紅色（箭頭，眼睛旁）（Egg-News 2017/10）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=112">p.112</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p113.jpg" alt="北方雞蟎（northern fowl mite）：泄殖腔周圍羽毛根部聚集的蟎與髒汙。" loading="lazy"><div class="figure-caption">北方雞蟎（northern fowl mite）：泄殖腔周圍羽毛根部聚集的蟎與髒汙。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=113">p.113</a></div></div>
+      </div>
+      <h3>檢查球蟲<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>直接檢查法；<strong>浮游法較敏感</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=114">p.114</a>）。</li>
+        <li><strong>一開始看裂殖體（schizont），一週後才出現卵囊（oocyst）</strong>；注意看卵囊有沒有<strong>芽孢化（sporulation）</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=114">p.114</a>）。</li>
+      </ul>
+      <div class="grid-3">
+<div class="figure"><img src="img/week37_病例討論二/cb_p114.jpg" alt="浮游法步驟：1 取 40 個腸便與盲腸便加水；2 過篩；3 取 1/3 濾液加 2/3 飽和鹽水，蓋玻片；4 鏡檢 10" loading="lazy"><div class="figure-caption">浮游法步驟：1 取 40 個腸便與盲腸便加水；2 過篩；3 取 1/3 濾液加 2/3 飽和鹽水，蓋玻片；4 鏡檢 100×。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=114">p.114</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p115.jpg" alt="已芽孢化的 Eimeria 卵囊：內含 4 個芽孢囊。" loading="lazy"><div class="figure-caption">已芽孢化的 <em>Eimeria</em> 卵囊：內含 4 個芽孢囊。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=115">p.115</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p116.jpg" alt="肉雞墊料的卵囊數（103／克墊料）：2.5 週很少，4.5 週達高峰約 35，之後下降。" loading="lazy"><div class="figure-caption">肉雞墊料的卵囊數（10<sup>3</sup>／克墊料）：2.5 週很少，4.5 週達高峰約 35，之後下降。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=116">p.116</a></div></div>
+      </div>
+      <p style="font-size:.9em; color:var(--fg-muted);">補充：墊料卵囊在 4–5 週齡達高峰，對應第 32 份講義「平飼 3–6 週齡好發」；為什麼血便時先看裂殖體——第 32 份講義寫拉血是裂殖體破裂造成，卵囊要再等幾天才排出（prepatent 83–138 小時）。</p>
+      <h3>農民 LINE 傳來的照片<span class="lv lv-skim">看過</span></h3>
+      <div class="grid-2">
+<div class="figure"><img src="img/week37_病例討論二/cb_p117.jpg" alt="What&#x27;s your diagnosis for the photo from a farmer over LINE：" loading="lazy"><div class="figure-caption">What's your diagnosis for the photo from a farmer over LINE：肝臟表面布滿淡色斑點。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=117">p.117</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p118.jpg" alt="Here is the answer：組織切片（講義沒有用文字寫出診斷）。" loading="lazy"><div class="figure-caption">Here is the answer：組織切片（講義沒有用文字寫出診斷）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=118">p.118</a></div></div>
+      </div>
+      <h3>白冠（#343）<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li>業者說「白冠」：<strong>不是白血病</strong>，是<strong>住血原蟲性白冠病</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=119">p.119</a>）。</li>
+        <li>血液抹片<strong>只有 <em>L. andrewsi</em> 和 <em>L. sabrazesi</em> 會呈現長形（elongated）配子體</strong>，<strong><em>L. caulleryi</em> 不會</strong>；講義問：台灣只有 <em>L. caulleryi</em>？（<a class="pdf-link" href="pdf/病例討論二.pdf#page=121">p.121</a>）</li>
+      </ul>
+      <div class="grid-3">
+<div class="figure"><img src="img/week37_病例討論二/cb_p119.jpg" alt="白冠病雞（#343）：雞冠蒼白、伏地。" loading="lazy"><div class="figure-caption">白冠病雞（#343）：雞冠蒼白、伏地。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=119">p.119</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p120.jpg" alt="白冠病的剖檢（左上，臟器出血）、肌肉內的白色結節（右）與組織中的巨大裂殖體（左下）。講義此頁無文字說明。" loading="lazy"><div class="figure-caption">白冠病的剖檢（左上，臟器出血）、肌肉內的白色結節（右）與組織中的巨大裂殖體（左下）。講義此頁無文字說明。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=120">p.120</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p121.jpg" alt="血液抹片：左為圓形配子體；右為長形（紡錘形宿主細胞）的配子體，講義說只有 L. andrewsi、L. sabrazes" loading="lazy"><div class="figure-caption">血液抹片：左為圓形配子體；右為長形（紡錘形宿主細胞）的配子體，講義說只有 <em>L. andrewsi</em>、<em>L. sabrazesi</em> 會呈現。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=121">p.121</a></div></div>
+      </div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p122.jpg" alt="隱孢子蟲症（Cryptosporidiasis）：上皮表面的小圓形蟲體。" loading="lazy"><div class="figure-caption">隱孢子蟲症（Cryptosporidiasis）：上皮表面的小圓形蟲體。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=122">p.122</a></div></div>
+      <footer class="note-footer">資料來源：講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=112">p.112–122</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- NUTRI -->
+    <div class="section" id="section-nutri">
+      <div class="section-head"><div class="section-num">9</div><h2>腹水症、ionophore 中毒與翻毛雞</h2></div>
+      <p class="section-desc">生長快的肉雞的腹水症，以及兩種藥混用的中毒。</p>
+      <h3>腹水症的病變<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>都伴有右心室腫大</strong>：正常<strong>右心室／全心室比值 0.2</strong>，腹水症病雞<strong>升到 0.4</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=129">p.129</a>）。</li>
+        <li>肝先腫大、充血，表面凹凸不平，後再萎縮，表面覆纖維組織；切片見<strong>中心小葉壞死</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=129">p.129</a>）。</li>
+        <li>腹水變色、呈凝塊；腸血管可能充血（<a class="pdf-link" href="pdf/病例討論二.pdf#page=129">p.129</a>）。</li>
+      </ul>
+      <div class="grid-3">
+<div class="figure"><img src="img/week37_病例討論二/cb_p128.jpg" alt="腹水症病雞：腹部膨大（左），剖開可見大量腹水與纖維素凝塊（右）。" loading="lazy"><div class="figure-caption">腹水症病雞：腹部膨大（左），剖開可見大量腹水與纖維素凝塊（右）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=128">p.128</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p129.jpg" alt="腹水症的心臟與肝臟：右心室擴大、肝充血。" loading="lazy"><div class="figure-caption">腹水症的心臟與肝臟：右心室擴大、肝充血。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=129">p.129</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p130.jpg" alt="腹水症的心臟：右心擴大。" loading="lazy"><div class="figure-caption">腹水症的心臟：右心擴大。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=130">p.130</a></div></div>
+      </div>
+      <div class="grid-3">
+<div class="figure"><img src="img/week37_病例討論二/cb_p131.jpg" alt="心臟橫切面（611）：右心室腔明顯擴大、壁變薄，與左心室比較。" loading="lazy"><div class="figure-caption">心臟橫切面（611）：右心室腔明顯擴大、壁變薄，與左心室比較。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=131">p.131</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p132.jpg" alt="肝臟：表面凹凸不平、覆纖維組織。" loading="lazy"><div class="figure-caption">肝臟：表面凹凸不平、覆纖維組織。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=132">p.132</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p133.jpg" alt="肝臟組織切片：中心小葉壞死（中央靜脈周圍）。" loading="lazy"><div class="figure-caption">肝臟組織切片：中心小葉壞死（中央靜脈周圍）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=133">p.133</a></div></div>
+      </div>
+      <h3>腹水症的控制<span class="lv lv-must">必考</span></h3>
+      <ul>
+        <li><strong>發病雞不易治</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=134">p.134</a>）。</li>
+        <li><strong>加強通風很有效</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=134">p.134</a>）。</li>
+        <li><strong>冷季節飼養時，7–14 日齡稍加限飼</strong>，可有效預防，出售時總增重量沒有影響（<a class="pdf-link" href="pdf/病例討論二.pdf#page=134">p.134</a>）。</li>
+        <li>排除缺氧誘因（通風、空氣濕度）；<strong>飼料中鈉含量不可超過 2,000 ppm</strong>（食鹽在養雞飼料中的添加量為 0.2–0.4%）（<a class="pdf-link" href="pdf/病例討論二.pdf#page=134">p.134</a>）。</li>
+      </ul>
+      <p style="font-size:.9em; color:var(--fg-muted);">補充：右心室比值 0.2 → 0.4 的意思：肺高壓讓右心室要更用力把血打進肺，右心室壁肥厚、心室擴大；右心衰竭後靜脈回流受阻 → 肝充血 → 腹水（第 14 份講義）。限飼是讓雞早期長慢一點，降低需氧量；鈉會增加血量與血壓。</p>
+      <h3>Salinomycin 與 tiamulin 混用中毒（#2060）<span class="lv lv-must">必考</span></h3>
+      <div class="grid-2">
+<div class="figure"><img src="img/week37_病例討論二/cb_p135.jpg" alt="離子型抗球蟲藥（ionophores）salinomycin 與 tiamulin 混用中毒：腳麻痺、翅膀張開趴在地上。" loading="lazy"><div class="figure-caption">離子型抗球蟲藥（ionophores）salinomycin 與 tiamulin 混用中毒：腳麻痺、翅膀張開趴在地上。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=135">p.135</a></div></div>
+<div class="figure"><img src="img/week37_病例討論二/cb_p136.jpg" alt="同一病例：腳麻痺往後伸直、伏躺死亡。" loading="lazy"><div class="figure-caption">同一病例：腳麻痺往後伸直、伏躺死亡。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=136">p.136</a></div></div>
+      </div>
+      <p>對照第 35 份講義 <a class="pdf-link" href="pdf/器官系統疾病診斷.pdf#page=90">p.90</a>：<strong>ionophore 中毒的特徵是兩腳往後伸</strong>。</p>
+<div class="figure"><img src="img/week37_病例討論二/cb_p137.jpg" alt="翻毛雞（Frizzled fowls）：紐約州的正常翻毛品種（羽毛往外捲是遺傳特徵，不是病）。" loading="lazy"><div class="figure-caption">翻毛雞（Frizzled fowls）：紐約州的正常翻毛品種（羽毛往外捲是遺傳特徵，不是病）。</div><div class="figure-source">來源：課程講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=137">p.137</a></div></div>
+      <footer class="note-footer">資料來源：講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=127">p.127–137</a>。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- FOCUS -->
+    <div class="section" id="section-focus">
+      <div class="section-head"><div class="section-num">10</div><h2>考試方向（推測）</h2></div>
+      <div class="alert alert-warn"><div class="alert-label">注意</div><p>以下是依講義強調的內容<strong>推測</strong>的出題方向，不是考古題，考試範圍以老師上課為準。看圖題很可能直接用講義照片。</p></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>可能考法</th><th>答題重點</th></tr></thead>
+        <tbody>
+          <tr><td>暫時性麻痺</td><td>MDV、8–12 週齡蛋雞、1–2 週恢復、之後 MD 機率高；小腦血管炎與水腫</td></tr>
+          <tr><td>MD vs LL</td><td>神經腫大、虹彩、皮膚只有 MD；LL 華氏囊結節狀腫瘤</td></tr>
+          <tr><td>骨髓球性白血病</td><td>ALV-J；胸骨、肋骨內側腫瘤；血液骨髓球增加</td></tr>
+          <tr><td>小雞歪頭</td><td>細菌最重要；ND 較不可能；E、B1、B2、AE</td></tr>
+          <tr><td>新城病病變</td><td>腺胃乳突部與移行部出血、十二指腸到盲腸扁桃出血壞死、心冠狀部出血</td></tr>
+          <tr><td>氣管＋其他病變</td><td>IB 腎尿酸鹽；ND 腺胃腸道；AI 氣管嚴重出血＋尿酸鹽；ILT 只有氣管；大腸桿菌不引起腸炎</td></tr>
+          <tr><td>多引子 RT-PCR</td><td>AI、ND、IB（＋ILT）；陽性再分型 H5/H6、強毒/疫苗、TW-I/TW-II</td></tr>
+          <tr><td>病變診斷的限制</td><td>典型 ND、IB、ILT 病變都可能是 AI → PCR 確診</td></tr>
+          <tr><td>球菌造成的肝包膜炎</td><td>通常是大腸桿菌，這例是鏈球菌或腸球菌；腸球菌 γ 溶血</td></tr>
+          <tr><td>球蟲檢查</td><td>浮游法較敏感；先看裂殖體、一週後才有卵囊</td></tr>
+          <tr><td>白冠病配子體</td><td>長形配子體只有 <em>L. andrewsi</em>、<em>L. sabrazesi</em></td></tr>
+          <tr><td>腹水症</td><td>右心室／全心室 0.2 → 0.4；通風、7–14 日齡限飼、鈉 ≤ 2,000 ppm</td></tr>
+          <tr><td>ionophore＋tiamulin</td><td>腳麻痺往後伸、翅膀張開</td></tr>
+        </tbody>
+      </table></div>
+      <footer class="note-footer">本節為個人推測，不是考古題。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="section" id="section-quiz">
+      <div class="section-head"><div class="section-num">11</div><h2>練習題 Practice Quiz</h2></div>
+      <p class="section-desc">13 題：選擇 8、是非 2、簡答 1、臨床情境 2。答案預設隱藏，點開才看。</p>
+      <div class="quiz-item">
+        <div class="quiz-q">1. 關於暫時性麻痺（transient paralysis），何者正確？</div>
+        <ul class="quiz-options"><li>(A) 由新城病毒引起</li><li>(B) 主要發生在 8–12 週齡蛋雞，1–2 週後恢復正常</li><li>(C) 死亡率高、感染率低</li><li>(D) 病雞之後較不會發生馬立克病</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/病例討論二.pdf#page=6">p.6</a>。(A) 錯：與<strong>馬立克病毒</strong>有關（<a class="pdf-link" href="pdf/病例討論二.pdf#page=6">p.6</a>）。(C) 錯：講義寫<strong>感染率高、死亡率低</strong>。(D) 錯：之後這群雞發生馬立克病的<strong>機率較高</strong>。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">2. 下列哪一個病變是淋巴球性白血病（LL）有、馬立克病少見的？</div>
+        <ul class="quiz-options"><li>(A) 周邊神經腫大</li><li>(B) 華氏囊多發結節狀腫瘤</li><li>(C) 虹彩病變</li><li>(D) 皮膚腫瘤</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：LL 的華氏囊是多發、結節狀腫瘤；MD 華氏囊很少有，呈瀰漫性腫大或萎縮（<a class="pdf-link" href="pdf/病例討論二.pdf#page=9">p.9</a>）。(A) 錯：神經腫大只有 MD。(C) 錯：虹彩病變是 MD 常見、LL 無。(D) 錯：皮膚也是 MD 常見、LL 無。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">3. 骨髓球性白血病（myeloid leukosis）由哪一亞群的家禽白血病病毒引起？</div>
+        <ul class="quiz-options"><li>(A) A 亞群</li><li>(B) B 亞群</li><li>(C) J 亞群</li><li>(D) 馬立克病毒血清型 1</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(C) 對：<a class="pdf-link" href="pdf/病例討論二.pdf#page=13">p.13</a>。(A) 錯：A 亞群講義列在神經症狀（小腦發育不全、膠質瘤）的病因（第 35 份講義 <a class="pdf-link" href="pdf/器官系統疾病診斷.pdf#page=78">p.78</a>），不是 ML。(B) 錯：講義沒有提 B 亞群。(D) 錯：馬立克病毒是疱疹病毒，不是白血病病毒（反轉錄病毒）。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">4. 解剖病雞看到腎臟嚴重尿酸鹽沉積、氣管卡他、氣囊混濁，講義認為最可能是？但也要提防哪個病？</div>
+        <ul class="quiz-options"><li>(A) IB；也要提防禽流感</li><li>(B) ND；也要提防 IB</li><li>(C) ILT；也要提防 ND</li><li>(D) 大腸桿菌；也要提防 IB</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 對：IB 是氣管卡他、氣囊混濁、腎嚴重尿酸鹽沉積（<a class="pdf-link" href="pdf/病例討論二.pdf#page=58">p.58</a>）；但「看到典型 IB 的腎臟尿酸鹽沉積，也可能由禽流感引起」（<a class="pdf-link" href="pdf/病例討論二.pdf#page=63">p.63</a>），要做 PCR。(B) 錯：ND 的特徵是腺胃與腸道出血。(C) 錯：ILT 的特徵是<strong>沒有</strong>腸管與腎臟病變。(D) 錯：大腸桿菌是心包炎、肝包膜炎、氣囊乾酪物，不是腎尿酸鹽。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">5. 多引子 RT-PCR 診斷家禽呼吸道 RNA 病毒，講義建議送檢的樣本是？</div>
+        <ul class="quiz-options"><li>(A) 血清</li><li>(B) 3 個氣管與腎臟，冷藏或冷凍快遞</li><li>(C) 糞便</li><li>(D) 羽毛</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/病例討論二.pdf#page=59">p.59</a>。(A) 錯：血清用來驗抗體，不是驗病毒核酸。(C) 錯：講義沒有建議糞便。(D) 錯：羽毛毛囊是馬立克病毒的檢體（第 8 份講義），不是這個流程。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">6. 檢查球蟲時，講義提醒血便初期鏡檢應注意什麼？</div>
+        <ul class="quiz-options"><li>(A) 一開始就會看到大量卵囊</li><li>(B) 一開始看裂殖體，一週後才出現卵囊</li><li>(C) 直接檢查法比浮游法敏感</li><li>(D) 卵囊不會芽孢化</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/病例討論二.pdf#page=114">p.114</a>。(A) 錯：卵囊要一週後才出現。(C) 錯：浮游法較敏感（<a class="pdf-link" href="pdf/病例討論二.pdf#page=114">p.114</a>）。(D) 錯：講義要你注意看卵囊有沒有芽孢化。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">7. 腹水症病雞的右心室／全心室比值，講義寫的是？</div>
+        <ul class="quiz-options"><li>(A) 正常 0.2，腹水症 0.4</li><li>(B) 正常 0.4，腹水症 0.2</li><li>(C) 正常 0.5，腹水症 0.8</li><li>(D) 兩者都約 0.3</li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 對：<a class="pdf-link" href="pdf/病例討論二.pdf#page=129">p.129</a>。(B) 錯：方向顛倒，腹水症是右心室腫大，比值上升。(C) 錯：數字不對。(D) 錯：腹水症都伴有右心室腫大，比值會變。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">8. 血液抹片看到長形（elongated）的住血原蟲配子體，依講義可能是哪一種？</div>
+        <ul class="quiz-options"><li>(A) 只有 <em>L. caulleryi</em></li><li>(B) <em>L. andrewsi</em> 或 <em>L. sabrazesi</em></li><li>(C) <em>Eimeria tenella</em></li><li>(D) <em>Histomonas meleagridis</em></li></ul>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(B) 對：<a class="pdf-link" href="pdf/病例討論二.pdf#page=121">p.121</a>。(A) 錯：<em>L. caulleryi</em> <strong>不會</strong>呈現長形配子體。(C) 錯：<em>Eimeria</em> 是腸道球蟲，不在血液。(D) 錯：組織滴蟲在盲腸與肝，不在血液抹片。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">9. 是非題：大腸桿菌在雞會引起嚴重的腸炎。</div>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：×（錯）</div><p class="quiz-explain"><a class="pdf-link" href="pdf/病例討論二.pdf#page=58">p.58</a> 特別強調：<strong>大腸桿菌在雞不引起腸炎</strong>；它造成的是心包炎、肝包膜炎、氣囊炎、輸卵管炎、滑液囊炎等。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">10. 是非題：看到氣管嚴重出血，就可以確定是傳染性喉頭氣管炎，不需要再做 PCR。</div>
+        <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：×（錯）</div><p class="quiz-explain"><a class="pdf-link" href="pdf/病例討論二.pdf#page=63">p.63</a>：看到氣管嚴重出血，可能不是 ILT 而是禽流感，要再進行 PCR 確診。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">11. 簡答：講義的 #3971 肉種雞發生新城病、產蛋下降，為什麼整體孵化率仍是 85%、看不出異常？這告訴我們什麼？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">發病的只有第三層 6,000 隻，第三層只生 2,000 個蛋，佔整批 10,000 個蛋的 1/5；即使這 1/5 的孵化率下降，<strong>被其他 4/5 正常的蛋稀釋</strong>，整體看不出來（<a class="pdf-link" href="pdf/病例討論二.pdf#page=50">p.50</a>）。告訴我們：種雞的生產數據要<strong>分層、分棟看</strong>，整體平均會掩蓋局部問題（補充，對照第 34 份講義「定義問題」）。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">12. 臨床情境：一群 3 月齡、從未免疫的來航蛋雞，某天早上突然死了一半，剩下的精神差、綠色下痢便，3 天內全數死亡。剖檢腺胃乳突部與移行部出血，十二指腸、空腸、迴腸、盲腸扁桃與泄殖腔區域狀出血，眼窩下竇黏液增多。<br>(1) 最可能的診斷？(2) 依講義，這些病變還可能是哪個病造成？(3) 怎麼確診並分型？(4) 這是法定傳染病嗎？處置？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">(1) <strong>新城病（強毒株）</strong>：病變與 <a class="pdf-link" href="pdf/病例討論二.pdf#page=58">p.58</a> 新城病的描述一致（講義病例 A970，<a class="pdf-link" href="pdf/病例討論二.pdf#page=39">p.39</a>；講義未直接寫答案）。<br>(2) <strong>禽流感</strong>：典型新城病的腺胃乳突部、移行部出血，也可能由禽流感引起（<a class="pdf-link" href="pdf/病例討論二.pdf#page=63">p.63</a>）。<br>(3) 取氣管、腎（冷藏冷凍快遞）做<strong>多引子 RT-PCR</strong>（AI、ND、IB），新城病陽性再分<strong>強毒株 vs 疫苗株</strong>，禽流感陽性再分 H5、H6（<a class="pdf-link" href="pdf/病例討論二.pdf#page=59">p.59–60</a>）。<br>(4) 補充（講義此頁未寫）：新城病與高病原性禽流感在台灣都是應通報的動物傳染病，懷疑時應通報主管機關並依規定處置；未免疫是本例的根本問題。</p></details>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">13. 臨床情境：5 週齡肉雞疑似 IB 後，出現腹膜炎與氣囊炎，肝包膜與心包有纖維素。氣囊採樣用分半培養基：大腸桿菌那半沒長，另一半長出球菌，血液瓊脂上不溶血。<br>(1) 一般肝包膜炎、心包炎最常見的細菌是？(2) 這例最可能是？(3) 不溶血支持哪一個？(4) 對畜主的提醒？</div>
+        <details class="quiz-reveal"><summary></summary><p class="quiz-explain">(1) <strong>大腸桿菌</strong>；第 35 份講義寫 IB 合併大腸桿菌是主因（<a class="pdf-link" href="pdf/病例討論二.pdf#page=28">p.28</a>），本講義 <a class="pdf-link" href="pdf/病例討論二.pdf#page=64">p.64</a> 也這樣說。<br>(2) <strong>鏈球菌或腸球菌</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=64">p.64–65</a>）。<br>(3) 腸球菌在血液瓊脂上為 <strong>γ 溶血（不溶血）</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=66">p.66</a>）。<br>(4) 講義：告知<strong>不要散布病毒</strong>（<a class="pdf-link" href="pdf/病例討論二.pdf#page=64">p.64</a>），IB 會在場間傳播；另依藥敏用藥、改善通風（補充）。</p></details>
+      </div>
+      <footer class="note-footer">練習題由整理者依講義出題，不是考古題。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  abstract: '大方向與病例清單',
+  tumor: '腫瘤',
+  neuro: 'AE、歪頭與維生素',
+  nd: '新城病與禽痘',
+  resp: '呼吸道診斷',
+  fcai: '家禽霍亂、禽流感、ILT',
+  bact: '敗血症與細菌病',
+  parasite: '寄生蟲',
+  nutri: '腹水症與中毒',
+  focus: '考試方向（推測）',
+  quiz: '練習題',
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+</script>
+<div id="pdfPanel" aria-label="講義 PDF">
+  <div id="pdfDrag" title="拖曳調整寬度"></div>
+  <div class="pdfbar">
+    <strong id="pdfTitle">講義</strong>
+    <button type="button" id="pdfPrev" title="上一頁">‹</button>
+    <button type="button" id="pdfNext" title="下一頁">›</button>
+    <a id="pdfNewTab" href="#" target="_blank" rel="noopener" title="在新分頁開啟">↗</a>
+    <button type="button" id="pdfClose" title="關閉">✕</button>
+  </div>
+  <iframe id="pdfFrame" title="講義 PDF"></iframe>
+</div>
+<script>
+(function () {
+  var panel = document.getElementById('pdfPanel'), frame = document.getElementById('pdfFrame');
+  var cur = { file: '', page: 1 };
+  function show(file, page) {
+    cur.file = file; cur.page = page;
+    var url = file + '#page=' + page;
+    // 同一份 PDF 只改 #page 時 Safari 不會跳頁，先清空再載入
+    if (frame.dataset.file === file) { frame.src = 'about:blank'; setTimeout(function () { frame.src = url; }, 30); }
+    else { frame.src = url; frame.dataset.file = file; }
+    document.getElementById('pdfTitle').textContent = '講義 p.' + page;
+    document.getElementById('pdfNewTab').href = url;
+    document.body.classList.add('pdf-open');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.pdf-link, a.pdf-open-link');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    var m = a.getAttribute('href').match(/^(.*?)(?:#page=(\d+))?$/);
+    show(m[1], parseInt(m[2] || '1', 10));
+  });
+  document.getElementById('pdfClose').onclick = function () { document.body.classList.remove('pdf-open'); };
+  document.getElementById('pdfPrev').onclick = function () { if (cur.page > 1) show(cur.file, cur.page - 1); };
+  document.getElementById('pdfNext').onclick = function () { show(cur.file, cur.page + 1); };
+  var drag = document.getElementById('pdfDrag');
+  drag.addEventListener('mousedown', function (e) {
+    e.preventDefault(); document.body.classList.add('pdf-dragging');
+    function mv(ev) { var w = Math.min(Math.max(window.innerWidth - ev.clientX, 320), window.innerWidth - 360); document.documentElement.style.setProperty('--pdfw', w + 'px'); }
+    function up() { document.body.classList.remove('pdf-dragging'); removeEventListener('mousemove', mv); removeEventListener('mouseup', up);
+      try { localStorage.setItem('pdfw', getComputedStyle(document.documentElement).getPropertyValue('--pdfw')); } catch (_) {} }
+    addEventListener('mousemove', mv); addEventListener('mouseup', up);
+  });
+  try { var w = localStorage.getItem('pdfw'); if (w) document.documentElement.style.setProperty('--pdfw', w); } catch (_) {}
+})();
+</script>
+
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+
+</body>
+</html>

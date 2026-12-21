@@ -33,5 +33,6 @@
 GitHub Pages 網站上限約 1 GB，repo 建議 1 GB 內。2026-12-16 首次發布約 1.06 GB（PDF 約 387 MB、圖片約 648 MB），貼近或超過上限；若 Pages 部署失敗，先考慮壓縮 PDF（Ghostscript `/screen`，約省 50–60%，X 光畫質會下降）。
 
 ## 上傳紀錄
+- 2026-12-21：HEAD `c25c9da` ＋ 禽病學未 commit 檔（期末考古、期末專題、week34–37＋img／pdf、期末模擬考、index、期末讀書地圖、期末統整、week21、week30、國考易錯題統整與共用 index／nav-data／搜尋索引）；beta commit `c38c3aa`；網站內容約 1.25 GB，超過 Pages 約 1 GB 上限，待確認部署是否成功。
 - 2026-12-16：追加國考（國考/ ＋ 期末國考.html），HEAD 不變。
 - 2026-12-16：首次發布（HEAD `00ab16e` ＋ 禽病學 week17、期末統整兩份未 commit 檔）。
