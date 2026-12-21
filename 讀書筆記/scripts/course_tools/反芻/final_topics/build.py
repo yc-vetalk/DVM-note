@@ -26,6 +26,19 @@ bg = '''
 <li>這是<strong>余品奐老師每年必考</strong>的題組（109 學年共筆：「給離子和 blood gas，要知道如何矯正、用什麼輸液」；2025 期末余 10–15）。</li>
 </ol></div>
 
+<h3>0. 先看懂名詞</h3>
+""" + table(['縮寫／名詞', '中文（英文）', '白話'], [
+    ['pH', '酸鹼值', '&lt; 7.35 左右＝酸血症，&gt; 7.45 左右＝鹼血症（依參考範圍）'],
+    ['<strong>HCO₃⁻</strong>', '碳酸氫根（bicarbonate）', '血中的「鹼」，由腎臟與代謝決定；代表<strong>代謝成分</strong>'],
+    ['<strong>pCO₂</strong>', '二氧化碳分壓（partial pressure of CO₂）', '溶在血中的 CO₂，等於血中的「酸」，由呼吸決定；代表<strong>呼吸成分</strong>'],
+    ['<strong>BE／BD</strong>', '鹼過剩（base excess）／鹼缺乏（base deficit）', '血中鹼多了還是少了多少 mEq/L；BE 負值＝鹼缺乏＝要補鹼'],
+    ['<strong>AG</strong>', '陰離子間隙（anion gap）', '(Na⁺＋K⁺) − (Cl⁻＋HCO₃⁻)；升高代表血中多了沒測到的酸（乳酸、酮體、尿毒酸）'],
+    ['代償', 'compensation', '一個器官出問題，另一個器官幫忙把 pH 拉回來（代謝問題由肺代償）'],
+    ['tCO₂', '總二氧化碳（total CO₂）', '幾乎等於 HCO₃⁻，單位 mmol/L，和 pCO₂ 不同'],
+    ['mEq', '毫當量（milliequivalent）', '電荷的量；一價離子 mEq＝mmol'],
+    ['LRS', '乳酸林格氏液（Lactated Ringer’s solution）', '含乳酸鹽（代謝成 HCO₃⁻）的輸液，酸中毒時用'],
+    ['Kussmaul 呼吸', 'Kussmaul breathing', '代謝性酸中毒時又深又快的呼吸，把 CO₂ 吹掉'],
+]) + """
 <h3>1. 最簡單的方法：怎麼判斷有沒有代償<span class="lv lv-must">必考</span></h3>
 <ol>
 <li><strong>先找原發</strong>：代謝性 → 另一個值看 <strong>pCO₂</strong>；呼吸性 → 另一個值看 <strong>HCO₃⁻</strong>。</li>
@@ -188,10 +201,30 @@ TOPICS.append(('bloodgas', '血氣判讀：怎麼判讀、為什麼、怎麼考'
 # ── 2 NEB → NEFA → 酮症與脂肪肝 ─────────────────────────────────
 nefa = """
 <div class="overview"><div class="overview__title overview__title--kp">KEY POINTS</div><ol>
-<li><strong>一句話</strong>：產後吃不夠（NEB）→ 分解身體脂肪 → 大量 <strong>NEFA</strong> 進肝 → 燒不完的變成<strong>酮體</strong>（酮症）或堆成<strong>三酸甘油酯</strong>（脂肪肝）。</li>
+<li><strong>一句話</strong>：產後吃不夠（能量負平衡，negative energy balance, NEB）→ 分解身體脂肪 → 大量<strong>游離脂肪酸（non-esterified fatty acids, NEFA）</strong>進肝 → 燒不完的變成<strong>酮體</strong>（酮症）或堆成<strong>三酸甘油酯（TAG）</strong>（脂肪肝）。名詞看不懂先看下面第 0 節。</li>
 <li>反芻獸<strong>不從腸道吸收葡萄糖</strong>，靠<strong>丙酸</strong>糖質新生；丙酸不夠是整條鏈卡住的關鍵。</li>
 <li>許凱程老師 <strong>105、108、2021、2022、2023 都考</strong>：簡述機轉、解釋圖、2023 改成圖挖空。</li>
 </ol></div>
+<h3>0. 先看懂名詞（下面一直會用到）</h3>
+""" + table(['縮寫／名詞', '中文（英文全名）', '白話：它是什麼'], [
+    ['<strong>NEB</strong>', '能量負平衡（negative energy balance）', '吃進來的能量 &lt; 用掉的能量，入不敷出。產後乳量暴增、食慾卻下降時就會發生'],
+    ['<strong>DMI</strong>', '乾物質採食量（dry matter intake）', '扣掉水分後牛一天吃進多少飼料；產前後會下降'],
+    ['<strong>TAG</strong>', '三酸甘油酯（triacylglycerol／triglyceride）', '身體儲存脂肪的形式：一個甘油接三條脂肪酸。脂肪組織、肝臟裡的油都是它'],
+    ['<strong>NEFA</strong>', '非酯化脂肪酸，又叫游離脂肪酸（non-esterified fatty acids）', 'TAG 被拆開後掉下來的「單條脂肪酸」，在血液裡游來游去、送去給各器官當燃料。NEFA 高＝身體正在大量燒自己的脂肪'],
+    ['lipolysis／lipogenesis', '脂肪分解／脂肪合成', '分解＝把 TAG 拆成 NEFA＋甘油；合成＝反過來存成脂肪'],
+    ['荷爾蒙敏感脂解酶', 'hormone-sensitive lipase', '負責拆脂肪的酵素；升糖素、皮質類固醇、ACTH（促腎上腺皮質素）、兒茶酚胺讓它變快，胰島素讓它變慢'],
+    ['丙酸', 'propionate', '瘤胃細菌發酵產生的揮發性脂肪酸之一；肝臟拿它做葡萄糖'],
+    ['糖質新生', 'gluconeogenesis', '肝臟用非糖的原料（反芻獸主要是丙酸）自己做葡萄糖'],
+    ['β-氧化', 'β-oxidation', '把脂肪酸一段一段切成 acetyl CoA 的過程'],
+    ['<strong>acetyl CoA</strong>', '乙醯輔酶 A（acetyl coenzyme A）', '脂肪、醣類燒到一半的共同中間產物；要進克氏循環才能完全燒成能量'],
+    ['克氏循環', 'Krebs cycle（檸檬酸循環、TCA cycle）', '細胞裡把 acetyl CoA 燒成能量的循環'],
+    ['草醯乙酸', 'oxaloacetate', '克氏循環的「接手分子」：acetyl CoA 要和它結合才進得去；也是做葡萄糖的原料，反芻獸主要來自丙酸'],
+    ['<strong>酮體</strong>', 'ketone bodies', 'acetyl CoA 進不了克氏循環時，肝臟把它改做成的替代燃料：乙醯乙酸、<strong>BHB</strong>、丙酮'],
+    ['<strong>BHB</strong>', 'β-羥丁酸（β-hydroxybutyrate）', '血中最多、最穩定的酮體，用來驗酮症（尿試紙驗不到它）'],
+    ['<strong>VLDL</strong>', '極低密度脂蛋白（very low density lipoprotein）', '肝臟把 TAG 打包送出去的「貨車」；送到乳房變成乳脂'],
+    ['酯化', 'esterification', '把脂肪酸重新接回甘油、做成 TAG'],
+    ['酮症／脂肪肝', 'ketosis／fatty liver', '酮體太多堆在血中＝酮症；TAG 堆在肝細胞裡＝脂肪肝'],
+]) + """
 """ + fig('img/week12_乳牛疾病/dairy_p022.jpg', '講義 Figure 1：NEFA 進入肝臟後的去向（考試的圖）', '來源：課程講義〈Diseases of Dairy Cattle〉p.22') + """
 <h3>1. 為什麼會能量負平衡（NEB）<span class="lv lv-must">必考</span></h3>
 <ul>
@@ -246,8 +279,8 @@ nefa = """
          ans='D', ex=['講義列出：heart、skeletal muscle、kidney、lactating mammary glands、intestinal tissues。對（在名單上）。', '在名單上。', '在名單上。',
                       '肝臟是<strong>製造</strong>酮體的地方，講義列的利用組織沒有肝臟（補充：肝臟缺少把酮體轉回乙醯乙醯 CoA 的酶）。選這個。']),
 ])
-TOPICS.append(('nefa', 'NEB → NEFA → 酮症與脂肪肝：整張圖怎麼讀', '🧈',
-               '產後吃不夠 → 脂肪分解 → NEFA 進肝 → 燒不完變酮體（酮症）或堆成 TAG（脂肪肝）；丙酸不足是關鍵。', 'week11、week12、week13；許凱程 105／108／2021／2022／2023', '2026-12-22', nefa))
+TOPICS.append(('nefa', '能量負平衡（NEB）→ 游離脂肪酸（NEFA）→ 酮症與脂肪肝', '🧈',
+               '產後吃不夠（能量負平衡 NEB）→ 脂肪分解 → 游離脂肪酸（NEFA）進肝 → 燒不完變酮體（酮症）或堆成三酸甘油酯（TAG，脂肪肝）；丙酸不足是關鍵。', 'week11、week12、week13；許凱程 105／108／2021／2022／2023', '2026-12-22', nefa))
 
 # ── 3 乳房炎病原 C 或 E ─────────────────────────────────────────
 mb = """
