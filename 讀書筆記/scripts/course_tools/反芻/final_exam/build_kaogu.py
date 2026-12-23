@@ -277,7 +277,7 @@ X = [
        '原因：閉孔＝<strong>胎兒過大難產</strong>（{loco:31}）；坐骨＝<strong>剛分娩後</strong>，胎兒與骨盆不相稱壓迫缺血，少數是注射膿瘍（{loco:32}）；腓＝常見產後傷害，<strong>膝外側（股骨外髁）受壓缺血</strong>（{loco:33}）；橈＝成牛長時間側臥、<strong>肱骨外側</strong>受壓（{loco:34}）；股＝股四頭肌麻痺、膝蓋骨外側脫位（{loco:35}）。',
        '閉孔神經麻痺處置：軟尼龍帶綁在兩後肢<strong>飛節下方</strong>，限制張開不超過 <strong>3 ft（1 m）</strong>，避免內收肌受傷而永久躺臥（{loco:31}）。',
        '期中考古 105、108 問「三條神經」時有學長姐寫 Tibial／Peroneal／Sciatic；今年用圖考，答案就是講義這三頁的三條。',
-       '<strong>英文要拼對</strong>：<strong>Obturator</strong>（ob‧tu‧ra‧tor，ob- 擋住＋tur 塞＝塞住的閉孔；結尾 -tor，常錯成 obturater）；<strong>Sciatic</strong>（sci‧at‧ic，希臘文 ischion 坐骨；sci 開頭像 science，常漏 c）；<strong>Peroneal</strong>（per‧o‧ne‧al，希臘文 perone 腓骨；常錯成 peronial；同義字 fibular）。五條神經都用旁邊的骨頭命名（閉孔、坐骨、腓骨、橈骨、股骨）。',
+       '<strong>英文要拼對</strong>：<strong>Obturator</strong>（ob‧tu‧ra‧tor，ob- 擋住＋tur 塞＝塞住的閉孔；結尾 -tor，常錯成 obturater；記法：生小牛時胎兒把產道<strong>堵住</strong>（obturate）→ 壓到骨盆內側的閉孔神經 → 內收肌沒力、後腿往外劈。「<strong>生產堵住，壓到閉孔，腿往外劈</strong>」。）；<strong>Sciatic</strong>（sci‧at‧ic，希臘文 ischion 坐骨；sci 開頭像 science，常漏 c）；<strong>Peroneal</strong>（per‧o‧ne‧al，希臘文 perone 腓骨；常錯成 peronial；同義字 fibular）。五條神經都用旁邊的骨頭命名（閉孔、坐骨、腓骨、橈骨、股骨）。',
        '記法：表現各取一字「<strong>開、拖、折、垂、萎</strong>」（閉孔開腳、坐骨拖腳、腓球節往前折、橈前肢下垂、股四頭肌萎縮）；神經根「股、閉、坐，從前到後」（L4–6 → L5–6 → L6、S1–2）。完整說明見 [[w10:nerve|week10 讀書補充Note]] 與 [[w10:vocab|week10 英文單字表]]。'],
   links=['[[w10:nerve|week10 周邊神經麻痺]]']),
  dict(id='許 5', q='Metabolic disorders of cattle are a group of diseases that affect dairy cows immediately after parturition. Please list 5 metabolic disorders: <span class="blank">　</span>、<span class="blank">　</span>、<span class="blank">　</span>、<span class="blank">　</span>、<span class="blank">　</span>。',

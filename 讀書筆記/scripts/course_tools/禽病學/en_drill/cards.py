@@ -190,9 +190,9 @@ add(30, 'term', 'Clostridium: common properties', '三個共同特性', ['<stron
 
 # ── 31 黴漿菌 ──
 add(31, 'dis', 'CRD', '全名、病原、症狀',
-    ['<strong>慢性呼吸器病</strong>（chronic respiratory disease）：<em>M. gallisepticum</em>（MG）；囉音、咳嗽、鼻涕、結膜炎；<strong>冬天較嚴重</strong>。', '合併 <em>E. coli</em> → CCRD；火雞則是<strong>傳染性鼻竇炎</strong>（眼窩下竇腫）。'], 'mg')
+    ['<strong>慢性呼吸器病</strong>（chronic respiratory disease）：<em>M. gallisepticum</em>（MG）；囉音、咳嗽、鼻涕、結膜炎；<strong>冬天較嚴重</strong>。', '合併 <em>E. coli</em> → CCRD；火雞則是<strong>傳染性鼻竇炎</strong>（眼窩下竇腫）。', '記法：MG 的 G＝Gas（氣）→ 呼吸道；MS 的 S＝Synovial → 關節。'], 'mg')
 add(31, 'path', '<em>Mycoplasma synoviae</em>', '病名、好發部位、對產蛋的影響、疫苗',
-    ['<strong>傳染性滑膜炎</strong>：跗關節與足墊、灰黃色黏稠滲出；也造成氣囊炎。', '<strong>輕微產蛋下降</strong>、冬季；蛋殼尖端異常（EAA）；<strong>台灣沒有核准的 MS 疫苗</strong>。'], 'ms')
+    ['<strong>傳染性滑膜炎</strong>：跗關節與足墊、灰黃色黏稠滲出；也造成氣囊炎。', '<strong>輕微產蛋下降</strong>、冬季；蛋殼尖端異常（EAA）；<strong>台灣沒有核准的 MS 疫苗</strong>。', '記法：<strong>synov</strong>iae＝滑液 → 關節；<em>M. <strong>galli</strong>septicum</em> 的 G＝Gas → 呼吸道。「G 走氣，S 走關節」。'], 'ms')
 add(31, 'term', 'Fried-egg colony', '哪類菌、為什麼', ['<strong>黴漿菌</strong>：沒有細胞壁，在培養基上長成中央長入瓊脂、周圍扁平的煎蛋樣菌落；革蘭氏染色無法分類、對 penicillin 天生不敏感。'], 'general')
 add(31, 'term', 'MG / MS: transmission', '傳播方式與 MS 最高的時間',
     ['<strong>水平</strong>（氣膠飛沫）＋<strong>垂直（介卵）</strong>；MS 介蛋傳播在感染後 <strong>4–6 週</strong>最高；帶原雞是控制關鍵。', '抗生素只能壓、無法清除 → 要無黴漿菌種禽。'], 'mgtrans')

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>豬病學：110 學年筆記補充 - yc._vetalk</title>
+<link rel="stylesheet" href="../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/ah.css?v=4">
+<style>
+.pdf-link{color:inherit;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}
+.pdf-link:hover{color:var(--accent)}
+.exam-card .figure img{max-width:460px}
+.exam-card .quiz-type{white-space:nowrap}
+:root{--pdfw:46vw}
+#pdfPanel{position:fixed;top:0;right:0;bottom:0;width:var(--pdfw);z-index:900;display:none;flex-direction:column;background:var(--bg,#fff);border-left:1px solid var(--line,#ddd);box-shadow:-6px 0 18px rgba(0,0,0,.08)}
+body.pdf-open #pdfPanel{display:flex}
+body.pdf-open{padding-right:var(--pdfw)}
+#pdfPanel .pdfbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line,#ddd);font-size:.85rem;background:var(--bg-soft,#f7f4ef)}
+#pdfPanel .pdfbar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdfPanel .pdfbar button,#pdfPanel .pdfbar a{font:inherit;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:var(--fg,#333);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none}
+#pdfPanel iframe{flex:1;width:100%;border:0;background:#525659}
+#pdfDrag{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2}
+#pdfDrag::after{content:"";position:absolute;left:4px;top:50%;width:2px;height:48px;margin-top:-24px;border-radius:2px;background:var(--line,#bbb)}
+body.pdf-dragging iframe{pointer-events:none}
+body.pdf-dragging{user-select:none;cursor:col-resize}
+@media (max-width:900px){:root{--pdfw:100vw}body.pdf-open{padding-right:0}}
+</style>
+
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../../index.html">
+    <h1>yc._vetalk</h1>
+    <div class="subtitle">DVM Course Notes · 大一～大四</div>
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../../" data-current="大四"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../../index.html">網頁筆記首頁</a><span class="sep">›</span><a href="index.html">豬病學</a><span class="sep">›</span><span class="current">110 學年筆記補充</span>
+    </div>
+    <div class="page-head">
+      <h1 class="page-title">110 學年筆記補充 Senior Notes (2021)</h1>
+      <p class="page-subtitle">110 學年學長姐期末筆記與本學期講義、B06 共筆逐條對照：新的或說法不同的 10 條、生殖與屠宰衛生的細節、豬病學動動腦教案、差異表</p>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">科目</div><div class="meta-value">豬病學（大四上・期末補充）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">110 學年豬病學學長姐期末筆記 11 份、期末整理表、期末考筆記和考古整理、豬病學動動腦教案；對照本學期講義、本站筆記與 B06 共筆</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-23</div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">學生筆記對照（不是本學期講義）</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 這頁是什麼</a>
+    <div class="section-label" style="margin-top:8px;">各週補充</div>
+    <a onclick="showSection('w9')" id="nav-w9"><span class="nav-icon">📄</span> 細菌性疾病III</a>
+    <a onclick="showSection('w10')" id="nav-w10"><span class="nav-icon">📄</span> 細菌性疾病IV</a>
+    <a onclick="showSection('w11')" id="nav-w11"><span class="nav-icon">📄</span> 豬隻生產醫學</a>
+    <a onclick="showSection('w14')" id="nav-w14"><span class="nav-icon">📄</span> 營養與其他原因疾病</a>
+    <a onclick="showSection('w15')" id="nav-w15"><span class="nav-icon">📄</span> 寄生蟲黴菌與黴菌毒素</a>
+    <div class="section-label" style="margin-top:8px;">本學期沒有講義</div>
+    <a onclick="showSection('repro')" id="nav-repro"><span class="nav-icon">🤰</span> 生殖：B06 沒寫的部分</a>
+    <a onclick="showSection('slaughter')" id="nav-slaughter"><span class="nav-icon">🏭</span> 屠宰衛生：B06 沒寫的部分</a>
+    <div class="section-label" style="margin-top:8px;">練習與對照</div>
+    <a onclick="showSection('ddn')" id="nav-ddn"><span class="nav-icon">🧩</span> 豬病學動動腦（110 學年教案）</a>
+    <a onclick="showSection('diff')" id="nav-diff"><span class="nav-icon">⚖️</span> 筆記與講義不同的地方</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>這頁是什麼</h2></div>
+      
+<div class="overview"><div class="overview__title overview__title--kp">KEY POINTS</div><ul>
+<li>來源是 110 學年（2021 秋）學長姐的豬病學期末筆記：11 份主題筆記（黴漿菌、鉤端、赤痢、增生性腸病、行為、胃潰瘍、營養、生產醫學、寄生蟲、黴菌、生殖）、一張期末整理表、一份「期末考筆記和考古整理」，以及當年的豬病學動動腦教案。</li>
+<li>這些筆記和本學期講義幾乎一樣，本站週次筆記與 B06 共筆藍框<strong>九成以上都已寫到</strong>；逐條對照後只剩 <strong>10 條</strong>是新的或說法不同，以 9 個綠框「110 學年學長姐筆記補充」插回各週筆記（預設展開）。</li>
+<li>生殖與屠宰衛生本學期沒有講義，B06 共筆補充頁已有完整整理（<a href="B06共筆補充.html#section-repro">生殖</a>、<a href="B06共筆補充.html#section-slaughter">屠宰</a>）；這裡只列 B06 沒寫的細節（第 7、8 節）。</li>
+<li>本學期也有豬病學動動腦（11/26、12/03），第 9 節是 110 學年的教案與學習目標，可當鑑別診斷練習。</li>
+<li>同資料夾的 B06 共筆和 12/17 已整合的是同一批檔案（逐檔比對相同），不重收。</li>
+</ul></div>
+<h3>對照範圍</h3>
+<div class="table-wrap"><table><thead><tr><th>110 學年筆記</th><th>本站筆記</th><th>新增</th></tr></thead><tbody><tr><td>黴漿菌、鉤端螺旋體症、豬赤痢</td><td><a href="week09_細菌性疾病III.html">細菌性疾病III</a></td><td>2 條</td></tr><tr><td>增生性腸病</td><td><a href="week10_細菌性疾病IV.html">細菌性疾病IV</a></td><td>1 條</td></tr><tr><td>台灣豬隻的生產醫學</td><td><a href="week11_豬隻生產醫學.html">豬隻生產醫學</a></td><td>1 條</td></tr><tr><td>行為問題、胃潰瘍、營養缺乏或過剩</td><td><a href="week14_營養與其他原因疾病.html">營養與其他原因疾病</a></td><td>3 條</td></tr><tr><td>寄生蟲、黴菌性、期末整理表</td><td><a href="week15_寄生蟲黴菌與黴菌毒素.html">寄生蟲黴菌與黴菌毒素</a></td><td>3 條</td></tr><tr><td>生殖系統疾病、配種豬隻的壽命</td><td>本學期無講義</td><td>第 7 節</td></tr><tr><td>期末考筆記：豬病與公共衛生</td><td>本學期無講義</td><td>第 8 節</td></tr></tbody></table></div>
+<div class="alert alert-info"><div class="alert-label">補充</div><p>「期末考筆記和考古整理」裡的選擇題都是歷屆國考題，本站已收在<a href="期末國考.html">期末國考複習</a>；問答題（胃潰瘍危險因子三類、寫一種豬隻行為與後果、HACCP 七原則、生物安全）見<a href="期末考古.html">期末考古</a>。筆記用「母性行為」回答行為題（初產母豬咬仔、壓死佔仔豬死亡約 1/3，處理方法見<a href="week14_營養與其他原因疾病.html#section-maternal">第 14 週母性行為</a>），可當咬尾以外的第二種寫法。</p></div>
+      <footer class="note-footer">資料來源：110 學年（2021 秋）豬病學學長姐期末筆記與豬病學動動腦教案；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-w9">
+      <div class="section-head"><div class="section-num">2</div><h2>細菌性疾病III</h2></div>
+      <p class="section-desc">對應本站<a href="week09_細菌性疾病III.html">第 9 週筆記</a>；只列講義筆記與 B06 藍框都沒寫的部分。</p>
+<h3>下痢豬的年齡判斷</h3><ol><li>臨床判斷：<strong>小豬下痢先想梭菌</strong>（例如 <em>C. perfringens</em> type C、type A），<strong>生長肥育期的大豬出現黏液血便先想豬赤痢</strong>；可看會陰部被糞便沾染的情形判斷下痢程度。（110 筆記：豬赤痢）</li></ol>
+<p class="quiz-explain">已插入筆記：<a href="week09_細菌性疾病III.html#section-sd">細菌性疾病III</a>（綠框「110 學年學長姐筆記補充 - 下痢豬的年齡判斷」）</p>
+<h3>豬用疫苗的不同說法</h3><ol><li>筆記寫「小動物才有疫苗，<strong>豬還沒有疫苗</strong>，只能用抗生素控制」；本學期講義則寫爆發時 streptomycin 25 mg/kg（講義未寫途徑，臨床一般注射）<strong>配合疫苗</strong>（見本節上方）。兩種說法並列，考試照講義寫。（110 筆記：鉤端螺旋體症）</li></ol>
+<p class="quiz-explain">已插入筆記：<a href="week09_細菌性疾病III.html#section-lepto">細菌性疾病III</a>（綠框「110 學年學長姐筆記補充 - 豬用疫苗的不同說法」）</p>
+
+      <footer class="note-footer">資料來源：110 學年（2021 秋）豬病學學長姐期末筆記與豬病學動動腦教案；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-w10">
+      <div class="section-head"><div class="section-num">3</div><h2>細菌性疾病IV</h2></div>
+      <p class="section-desc">對應本站<a href="week10_細菌性疾病IV.html">第 10 週筆記</a>；只列講義筆記與 B06 藍框都沒寫的部分。</p>
+<h3>疫苗在台灣的使用</h3><ol><li>筆記補充（2021 年）：口服減毒活毒疫苗<strong>國外有，台灣比較少用</strong>，當時現場仍以 tiamulin、tylosin 等抗生素控制為主。（110 筆記：增生性腸病）</li></ol>
+<p class="quiz-explain">已插入筆記：<a href="week10_細菌性疾病IV.html#section-petx">細菌性疾病IV</a>（綠框「110 學年學長姐筆記補充 - 疫苗在台灣的使用」）</p>
+
+      <footer class="note-footer">資料來源：110 學年（2021 秋）豬病學學長姐期末筆記與豬病學動動腦教案；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-w11">
+      <div class="section-head"><div class="section-num">4</div><h2>豬隻生產醫學</h2></div>
+      <p class="section-desc">對應本站<a href="week11_豬隻生產醫學.html">第 11 週筆記</a>；只列講義筆記與 B06 藍框都沒寫的部分。</p>
+<h3>寄養時遮蓋氣味</h3><ol><li>寄養（cross-fostering）時在<strong>養母與寄養仔豬身上噴優碘</strong>，蓋過原本的氣味，降低母豬排斥。（110 筆記：台灣豬隻的生產醫學）</li></ol>
+<p class="quiz-explain">已插入筆記：<a href="week11_豬隻生產醫學.html#section-suckling">豬隻生產醫學</a>（綠框「110 學年學長姐筆記補充 - 寄養時遮蓋氣味」）</p>
+
+      <footer class="note-footer">資料來源：110 學年（2021 秋）豬病學學長姐期末筆記與豬病學動動腦教案；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-w14">
+      <div class="section-head"><div class="section-num">5</div><h2>營養與其他原因疾病</h2></div>
+      <p class="section-desc">對應本站<a href="week14_營養與其他原因疾病.html">第 14 週筆記</a>；只列講義筆記與 B06 藍框都沒寫的部分。</p>
+<h3>磨欄杆是很癢的訊號</h3><ol><li>豬平常會自己理毛，但如果看到豬<strong>一直在欄杆、柱子上磨蹭</strong>，代表已經癢到受不了，要想到<strong>疥癬</strong>（見<a href="week15_寄生蟲黴菌與黴菌毒素.html#section-mange">第 15 週疥癬</a>）；長期磨蹭也會磨壞硬體設備。（110 筆記：行為問題）</li></ol>
+<p class="quiz-explain">已插入筆記：<a href="week14_營養與其他原因疾病.html#section-behavior">營養與其他原因疾病</a>（綠框「110 學年學長姐筆記補充 - 磨欄杆是很癢的訊號」）</p>
+<h3>好發族群與潰瘍後遺症</h3><ol><li>除了 3–6 月齡的生長豬，<strong>分娩後的母豬</strong>也是胃潰瘍好發族群。（110 筆記：胃潰瘍）</li><li>潰瘍癒合形成瘢痕 → 胃食道部的入口變窄 → 食物下不去 → <strong>嘔吐</strong>（慢性病豬嘔吐的原因之一）。（110 筆記：胃潰瘍）</li></ol>
+<p class="quiz-explain">已插入筆記：<a href="week14_營養與其他原因疾病.html#section-ulcer">營養與其他原因疾病</a>（綠框「110 學年學長姐筆記補充 - 好發族群與潰瘍後遺症」）</p>
+
+      <footer class="note-footer">資料來源：110 學年（2021 秋）豬病學學長姐期末筆記與豬病學動動腦教案；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-w15">
+      <div class="section-head"><div class="section-num">6</div><h2>寄生蟲黴菌與黴菌毒素</h2></div>
+      <p class="section-desc">對應本站<a href="week15_寄生蟲黴菌與黴菌毒素.html">第 15 週筆記</a>；只列講義筆記與 B06 藍框都沒寫的部分。</p>
+<h3>其他 Isospora 種名</h3><ol><li>筆記列的豬球蟲除了 <em>I. suis</em>（現名 <em>Cystoisospora suis</em>）與少見的 <em>Eimeria</em>，還有 <em>Isospora almaataensis</em>（筆記拼作 almataensis）與 <em>I. neyrai</em>；講義只寫 <em>C. suis</em>，臨床上主要致病的也是它。（110 筆記：寄生蟲）</li></ol>
+<p class="quiz-explain">已插入筆記：<a href="week15_寄生蟲黴菌與黴菌毒素.html#section-cocci">寄生蟲黴菌與黴菌毒素</a>（綠框「110 學年學長姐筆記補充 - 其他 Isospora 種名」）</p>
+<h3>殺蟎劑的舊說法</h3><ol><li>筆記列的殺蟎劑是 lindane、malathion、ivermectin。lindane（有機氯）與 malathion（有機磷）是較舊的藥，lindane 已列入斯德哥爾摩公約、多國禁用；考試照講義寫 ivermectin 與講義 p.82 表列藥物。（110 筆記：寄生蟲）</li></ol>
+<p class="quiz-explain">已插入筆記：<a href="week15_寄生蟲黴菌與黴菌毒素.html#section-mange">寄生蟲黴菌與黴菌毒素</a>（綠框「110 學年學長姐筆記補充 - 殺蟎劑的舊說法」）</p>
+<h3>「3 個月」和「9–12 個月」不要搞混</h3><ol><li>筆記的期末整理表寫「幼蟲在體內成熟需要 3 個月」，同一份筆記的寄生蟲篇與考古整理又寫 9–12 個月。對照講義：<strong>3 個月以上</strong>是年輕成蟲在<strong>肝臟遊走</strong>的時間；<strong>9–12 個月</strong>才是從感染到隨尿排卵的潛伏期。國考問「成熟需 9 個月」「幼蟲成熟期很長」都是指後者。（110 筆記：期末整理表、寄生蟲）</li></ol>
+<p class="quiz-explain">已插入筆記：<a href="week15_寄生蟲黴菌與黴菌毒素.html#section-kidney">寄生蟲黴菌與黴菌毒素</a>（綠框「110 學年學長姐筆記補充 - 「3 個月」和「9–12 個月」不要搞混」）</p>
+
+      <footer class="note-footer">資料來源：110 學年（2021 秋）豬病學學長姐期末筆記與豬病學動動腦教案；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-repro">
+      <div class="section-head"><div class="section-num">7</div><h2>生殖：B06 沒寫的部分</h2></div>
+      <p class="section-desc">完整的生殖整理見 <a href="B06共筆補充.html#section-repro">B06 共筆補充</a>；這裡只補 B06 沒寫的。</p>
+<div class="alert alert-warn"><div class="alert-label">注意</div><p>本學期沒有這個主題的講義；以下只有 110 學年學生筆記，沒有用講義核對，考試範圍以老師上課為準。</p></div><h3>難產</h3><ul><li>難產原因比例（筆記表格）：子宮無力 37.0%、胎位不正 33.5%、產道阻塞 13.0%、子宮偏折 9.5%、胎兒與骨盆不相稱 4.0%、母豬過度興奮 3.0%。</li><li>胎衣滯留：陰道檢查後移除，給 <strong>oxytocin 20 IU</strong>（筆記沒寫途徑）。</li><li>子宮脫出少見但死亡率高：脫出時<strong>卵巢動脈破裂</strong>造成突然大出血死亡。急性敗血性子宮炎多因死胎留在子宮，預後差，治療常不符經濟效益而淘汰。</li><li>誘導分娩：預產期前 1–2 天 IM 注射 PGF2α 或類似物（cloprostenol、luprostiol），<strong>6–8 小時後打第二次</strong>效果較好；筆記另寫可用半量注射在陰戶黏膜下。</li></ul><h3>女豬與公豬的配種管理</h3><ul><li>女豬多在約 <strong>170 日齡</strong>選入，和其他女豬同欄，再每天短時間放入公豬刺激並觀察發情。</li><li>女豬淘汰原因依好發順序：<strong>不發情、屢配不孕、腳弱</strong>、其他、疾病、假懷孕、流產（B06 共筆寫「不發情，其次腳弱」）。</li><li>新引進的公豬至少<strong>隔離 2 週</strong>，之後和未懷孕母豬同欄約一個月才開始使用。</li></ul>
+      <footer class="note-footer">資料來源：110 學年（2021 秋）豬病學學長姐期末筆記與豬病學動動腦教案；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-slaughter">
+      <div class="section-head"><div class="section-num">8</div><h2>屠宰衛生：B06 沒寫的部分</h2></div>
+      <p class="section-desc">完整的屠宰衛生整理見 <a href="B06共筆補充.html#section-slaughter">B06 共筆補充</a>；這裡只補 B06 沒寫的。</p>
+<div class="alert alert-warn"><div class="alert-label">注意</div><p>本學期沒有這個主題的講義；以下只有 110 學年學生筆記，沒有用講義核對，考試範圍以老師上課為準。</p></div><h3>沙門氏菌與抗藥性</h3><ul><li>台灣屠體分離到的沙門氏菌血清型：<strong><em>S.</em> Derby &gt; <em>S.</em> Anatum &gt; <em>S.</em> Typhimurium</strong>；<em>S.</em> Choleraesuis 少見於屠體或豬肉汙染。</li><li>對 fluoroquinolone 有抗藥性的 <em>S.</em> Choleraesuis 可由豬傳給人，筆記據此寫「經濟動物應禁用 fluoroquinolone」（實際用藥以現行法規為準）。</li><li>6 種食因性病原中<strong>彎曲桿菌總量最多</strong>；<strong>沙門氏菌最受關注</strong>，因為是嚴重的人畜共通病。</li></ul><h3>LA-MRSA 與法規背景</h3><ul><li>伴侶動物分離到的 MRSA 仍以<strong>人類型</strong>為主；隱憂是 LA-MRSA 最後可能適應人類、造成長期感染。</li><li>民國 87 年 6 月 24 日施行畜牧法後，屠宰衛生檢查改由當時的農委會動植物防疫檢疫局執行；至民國 107 年 12 月有家禽屠宰場 114 家、家畜屠宰場 58 家，由駐場屠宰衛生檢查獸醫師採樣。</li></ul>
+      <footer class="note-footer">資料來源：110 學年（2021 秋）豬病學學長姐期末筆記與豬病學動動腦教案；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-ddn">
+      <div class="section-head"><div class="section-num">9</div><h2>豬病學動動腦（110 學年教案）</h2></div>
+      
+<div class="alert alert-info"><div class="alert-label">資訊</div><p>動動腦是分組案例討論（佔學期成績 10%）：老師發教案，第一次著重描述事實、訂學習目標，第二次加入剖檢與檢驗結果縮小診斷範圍，最後交書面報告。以下是 110 學年的教案；本學期的教案可能不同。</p></div><h3>教案</h3><div class="table-wrap"><table><thead><tr><th></th><th>內容</th></tr></thead><tbody><tr><td>教案 1-1</td><td>一貫豬場 11–15 週齡的豬有些生病、有些死亡：活力差、沉鬱、發燒（41.5°C）；部分豬耳朵與鼻吻部紅色到紫色發紺；有些咳嗽、體重減輕；全身皮膚可見大小不一的出血點與出血斑。</td></tr><tr><td>教案 1-2</td><td>剖檢：胃內無食物，肝、脾腫大，淋巴結出血；肺臟藍灰色變色（blue-grey discoloration）、摸起來像橡膠般堅實；氣道有黏液性滲出物。從臟器分離到<strong>革蘭氏陰性</strong>細菌，商品化生化套組：<strong>citrate 陽性、ONPG 陰性</strong>。</td></tr></tbody></table></div><h3>學習目標一：豬隻發紺（cyanosis）的鑑別</h3><p>發紺部位分肢端、腹側、全身；敗血症與毒血症常造成肢端紅到紫色變色。學長姐那組列的原因：</p><div class="table-wrap"><table><thead><tr><th>類別</th><th>可能原因</th></tr></thead><tbody><tr><td>營養</td><td>桑葚心（Vit E／硒缺乏，少見）</td></tr><tr><td>細菌</td><td><em>Actinobacillus suis</em>、APP（甚急性型全身發紺、末期嚴重呼吸困難）、<em>E. coli</em>、豬丹毒、敗血性沙門氏菌症、<em>S. suis</em>、嚴重腎盂腎炎、<em>M. suis</em>（耳朵發紺、貧血、黃疸）、巴氏桿菌（耳尖發紺）、<em>Klebsiella pneumoniae</em>（離乳後 1–4 週猝死、發紺）</td></tr><tr><td>病毒</td><td>豬瘟（CSF）、非洲豬瘟（ASF，肢端、耳、胸腹不規則紫色）、PRRS、血球凝集性腦脊髓炎病毒（新生仔豬呼吸困難與發紺）、豬惡性卡他熱（Ovine herpesvirus 2）</td></tr><tr><td>黴菌毒素</td><td>Fumonisin（<em>Fusarium moniliforme</em>、<em>F. proliferatum</em>，豬肺水腫）</td></tr><tr><td>其他</td><td>血紅素異常（一氧化碳血紅素、變性血紅素）、內臟扭轉</td></tr></tbody></table></div><h3>學習目標二：肺炎型態（看分布與觸感）</h3><div class="table-wrap"><table><thead><tr><th>型態</th><th>分布</th><th>觸感</th><th>肉眼滲出物</th><th>可能病原</th></tr></thead><tbody><tr><td>化膿性支氣管肺炎</td><td>前腹側實質化</td><td>病變部位堅實</td><td>支氣管內有滲出物</td><td>細菌（<em>P. multocida</em>、<em>S. suis</em>、<em>G. parasuis</em>、<em>B. bronchiseptica</em>、<em>T. pyogenes</em>）、<em>M. hyopneumoniae</em></td></tr><tr><td>間質性肺炎</td><td>瀰漫</td><td><strong>整片像橡膠</strong></td><td>看不到</td><td>病毒（PRRSV、PCV2）、革蘭氏陰性敗血症（沙門氏菌、<em>G. parasuis</em>）、蛔蟲幼蟲移行</td></tr><tr><td>支氣管間質性肺炎</td><td>前腹側實質化，其餘肺不塌陷</td><td>前腹側堅實、後側像橡膠</td><td>前腹側支氣管內有滲出物</td><td>支氣管肺炎與間質性肺炎病原合併感染</td></tr><tr><td>出血性支氣管肺炎</td><td>肺門區或前腹側</td><td>壞死或出血區非常堅實</td><td>胸膜表面有纖維素、支氣管內有滲出物</td><td>APP、<em>Bordetella</em></td></tr></tbody></table></div><details class="quiz-reveal"><summary>自己想想：這個教案最可能是什麼？</summary>
+<p><strong>我的推測（非官方答案）：敗血性沙門氏菌症（<em>Salmonella</em> Choleraesuis）。</strong></p>
+<ul>
+<li>11–15 週齡、高燒、耳朵與鼻吻發紺、全身皮膚出血點 → 敗血症；肝脾腫大、淋巴結出血也符合。</li>
+<li>肺臟「像橡膠般堅實」→ 間質性肺炎，上表列的病原包含革蘭氏陰性敗血症（沙門氏菌）。</li>
+<li>革蘭氏陰性、<strong>ONPG 陰性</strong>（不發酵乳糖）符合沙門氏菌；citrate 反應依血清型與菌株不同，以實驗室手冊為準。</li>
+<li>要排除：豬瘟、非洲豬瘟（臨床很像，但這裡分離到細菌，仍要送檢排除法定傳染病）；APP（出血性壞死性肺炎、病變非常硬且有纖維素胸膜炎，不是橡膠感）；<em>G. parasuis</em>（多發性漿膜炎）。</li>
+</ul></details>
+      <footer class="note-footer">資料來源：110 學年（2021 秋）豬病學學長姐期末筆記與豬病學動動腦教案；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-diff">
+      <div class="section-head"><div class="section-num">10</div><h2>筆記與講義不同的地方</h2></div>
+      <p class="section-desc">筆記和本學期講義（或 B06 共筆）說法不同、或筆記前後不一的地方；考試照講義寫。</p>
+<div class="table-wrap"><table><thead><tr><th>主題</th><th>110 學年筆記</th><th>本學期講義／其他來源</th><th>判斷</th></tr></thead><tbody><tr><td>鉤端螺旋體疫苗</td><td>豬還沒有疫苗，只能用抗生素（鉤端螺旋體症筆記）</td><td>爆發時 streptomycin 25 mg/kg 配合疫苗</td><td>兩種說法都列在第 9 週筆記；考試照講義</td></tr><tr><td>腎蟲成熟時間</td><td>期末整理表寫「3 個月」，寄生蟲篇寫 9–12 個月</td><td>肝臟遊走 3 個月以上；潛伏期 9–12 個月</td><td>筆記表格把肝內遊走時間寫成成熟時間；寫考卷用 9–12 個月</td></tr><tr><td>疥癬用藥</td><td>lindane、malathion、ivermectin</td><td>ivermectin；p.82 表列 amitraz、phosmet、doramectin 等</td><td>考試照講義；lindane 多國已禁用</td></tr><tr><td>女豬淘汰原因順序</td><td>不發情 → 屢配不孕 → 腳弱</td><td>B06 共筆：不發情，其次腳弱（本學期沒有生殖講義）</td><td>兩份學生筆記都把不發情放第一</td></tr></tbody></table></div>
+      <footer class="note-footer">資料來源：110 學年（2021 秋）豬病學學長姐期末筆記與豬病學動動腦教案；不是本學期講義，和講義不同時以講義為準。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  'abstract': '這頁是什麼',
+  'w9': '細菌性疾病III',
+  'w10': '細菌性疾病IV',
+  'w11': '豬隻生產醫學',
+  'w14': '營養與其他原因疾病',
+  'w15': '寄生蟲黴菌與黴菌毒素',
+  'repro': '生殖：B06 沒寫的部分',
+  'slaughter': '屠宰衛生：B06 沒寫的部分',
+  'ddn': '豬病學動動腦（110 學年教案）',
+  'diff': '筆記與講義不同的地方',
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+
+</script>
+<div id="pdfPanel" aria-label="講義 PDF">
+  <div id="pdfDrag" title="拖曳調整寬度"></div>
+  <div class="pdfbar">
+    <strong id="pdfTitle">講義</strong>
+    <button type="button" id="pdfPrev" title="上一頁">‹</button>
+    <button type="button" id="pdfNext" title="下一頁">›</button>
+    <a id="pdfNewTab" href="#" target="_blank" rel="noopener" title="在新分頁開啟">↗</a>
+    <button type="button" id="pdfClose" title="關閉">✕</button>
+  </div>
+  <iframe id="pdfFrame" title="講義 PDF"></iframe>
+</div>
+<script>
+(function () {
+  var panel = document.getElementById('pdfPanel'), frame = document.getElementById('pdfFrame');
+  var cur = { file: '', page: 1 };
+  function show(file, page) {
+    cur.file = file; cur.page = page;
+    var url = file + '#page=' + page;
+    // 同一份 PDF 只改 #page 時 Safari 不會跳頁，先清空再載入
+    if (frame.dataset.file === file) { frame.src = 'about:blank'; setTimeout(function () { frame.src = url; }, 30); }
+    else { frame.src = url; frame.dataset.file = file; }
+    document.getElementById('pdfTitle').textContent = '講義 p.' + page;
+    document.getElementById('pdfNewTab').href = url;
+    document.body.classList.add('pdf-open');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.pdf-link, a.pdf-open-link');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    var m = a.getAttribute('href').match(/^(.*?)(?:#page=(\d+))?$/);
+    show(m[1], parseInt(m[2] || '1', 10));
+  });
+  document.getElementById('pdfClose').onclick = function () { document.body.classList.remove('pdf-open'); };
+  document.getElementById('pdfPrev').onclick = function () { if (cur.page > 1) show(cur.file, cur.page - 1); };
+  document.getElementById('pdfNext').onclick = function () { show(cur.file, cur.page + 1); };
+  var drag = document.getElementById('pdfDrag');
+  drag.addEventListener('mousedown', function (e) {
+    e.preventDefault(); document.body.classList.add('pdf-dragging');
+    function mv(ev) { var w = Math.min(Math.max(window.innerWidth - ev.clientX, 320), window.innerWidth - 360); document.documentElement.style.setProperty('--pdfw', w + 'px'); }
+    function up() { document.body.classList.remove('pdf-dragging'); removeEventListener('mousemove', mv); removeEventListener('mouseup', up);
+      try { localStorage.setItem('pdfw', getComputedStyle(document.documentElement).getPropertyValue('--pdfw')); } catch (_) {} }
+    addEventListener('mousemove', mv); addEventListener('mouseup', up);
+  });
+  try { var w = localStorage.getItem('pdfw'); if (w) document.documentElement.style.setProperty('--pdfw', w); } catch (_) {}
+})();
+</script>
+
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+
+</body>
+</html>

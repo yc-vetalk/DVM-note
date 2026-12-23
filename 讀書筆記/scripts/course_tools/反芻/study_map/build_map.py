@@ -143,7 +143,7 @@ CARDS = [
    '旋轉股骨有摩擦音；後腹側可經直腸摸到', '<strong>24 小時內</strong>整復預後好；xylazine 鎮靜 → 牽引 → tolazoline IV 催醒；Ehmer 吊帶', '2025 許 3 填方向')),
  ('nerve', '周邊神經麻痺', '閉孔、坐骨、腓、橈、股', 'loco', 10, 'nerve', six(
    '閉孔＝難產；坐骨、腓＝產後；橈＝長時間側臥', '神經受壓或拉傷', '閉孔：<strong>開腳</strong>；坐骨：拖腳；腓：<strong>球節 knuckling、飛節不下沉</strong>；股：四頭肌萎縮',
-   '看姿勢', '防滑、限制外展', '2025 許 4 看圖：Obturator／Sciatic／Peroneal')),
+   '看姿勢', '防滑、限制外展', '2025 許 4 看圖：Obturator／Sciatic／Peroneal；記法「生產堵住（obturate），壓到閉孔，腿往外劈」')),
  ('fracture', '骨折', '&lt; 1 歲最常見', 'loco', 10, 'fracture', six(
    '&lt; 1 歲最常見', '外傷；窄門趕牛 → 腰角骨折', '遠端趾骨骨折劇痛，內側趾受傷 → <strong>交叉站立</strong>',
    '觸診、X 光', '成牛主要長骨骨折通常不治療', '好發年齡、哪些不治療')),

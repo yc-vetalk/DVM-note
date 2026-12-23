@@ -330,6 +330,101 @@ mb = """
 TOPICS.append(('mastitisbug', '乳房炎病原：接觸性或環境性怎麼背', '🥛',
                '接觸性只有「金、無、棒、黴」四隻（住乳房、靠擠乳傳），其他全部環境性（住糞、水、墊料）。', 'week08、week12、week09（S. bovis）；許凱程 108／2021／2022', '2026-12-22', mb))
 
+# ── 4 幼羊呼吸道＋母羊乳房炎 ─────────────────────────────────────
+km = """
+<div class="overview"><div class="overview__title overview__title--kp">KEY POINTS</div><ol>
+<li><strong>關鍵</strong>：同一個病原可以從母羊乳汁傳給幼羊 → 先想<strong>黴漿菌（<em>Mycoplasma</em> spp.）</strong>與<strong>山羊關節炎腦炎（caprine arthritis encephalitis, CAE）</strong>。</li>
+<li><strong>鑑別五步</strong>（余品奐老師的思路）：病史與族群 → 理學檢查找呼吸道以外的線索 → 採對檢體（經氣管灌洗、乳汁、關節液）→ 血液與血清學 → <strong>糞便檢查</strong>（排除寄生蟲性肺炎）。</li>
+<li>這是 <strong>2025 期末余 7–9</strong> 的範圍（今年沒有呼吸道講義，內容在 [[w05:cae|week05 CAE]] 與 <a href="B06共筆補充.html#section-resp">B06 共筆 1201</a>）。</li>
+</ol></div>
+<h3>0. 先看懂名詞</h3>
+""" + table(['名詞', '中文（英文）', '白話'], [
+    ['<strong>黴漿菌</strong>', '<em>Mycoplasma</em> spp.', '沒有細胞壁的細菌，住在黏膜（呼吸道、乳腺、結膜、關節）；β-lactam 類抗生素無效'],
+    ['<strong>CAE</strong>', '山羊關節炎腦炎（caprine arthritis encephalitis）', '小反芻獸慢病毒（small ruminant lentivirus, SRLV）引起的終生感染；經初乳與乳汁傳播，沒有治療也沒有疫苗'],
+    ['硬乳房', 'indurative mastitis（hard udder）', 'CAE 的乳房表現：分娩後乳房硬、乳量少，通常不紅不熱'],
+    ['間質性肺炎', 'interstitial pneumonia', '發炎在肺泡壁之間的組織，CAE 小羊的肺炎型態'],
+    ['經氣管灌洗', 'transtracheal wash', '從頸部穿刺氣管、注水再抽回，採下呼吸道檢體，不會沾到口腔雜菌'],
+    ['guarded swab', '有護套的拭子', '伸到病灶處才推出棉棒採樣，避免沾到正常菌叢'],
+    ['PCR', '聚合酶連鎖反應（polymerase chain reaction）', '直接驗病原的 DNA，黴漿菌最快的確診方法'],
+    ['Baermann 法', 'Baermann technique', '讓糞便裡的幼蟲游出來沉到底部，用來找<strong>肺蟲幼蟲</strong>'],
+    ['漂浮法', 'fecal flotation', '用高比重溶液讓蟲卵、卵囊浮上來，看腸胃道寄生蟲'],
+    ['FAMACHA', '眼結膜顏色評分', '用下眼瞼結膜的顏色估貧血程度（捻轉胃蟲）'],
+]) + """
+<h3>1. 可能的病原<span class="lv lv-must">必考</span></h3>
+""" + table(['病原', '為什麼兩邊都有', '幼羊', '母羊乳房', '出處'], [
+    ['<strong>黴漿菌</strong>（首要懷疑）', '母羊經<strong>沒清洗的乳杯</strong>互傳；耐過後菌躲在乳房，<strong>幼羊吸奶時被感染</strong>', '肺炎，常合併<strong>關節炎</strong>、結膜炎', '乳房炎、乳量驟降（補充：傳染性無乳症 contagious agalactia）', 'B06 共筆 1201；2025 余 8 (A)'],
+    ['<strong>CAE</strong>', '經<strong>初乳與乳汁</strong>傳給幼羊，也可能子宮內', '不顯性<strong>間質性肺炎</strong>（咳嗽、打噴嚏）；2–4 月齡可能白質腦脊髓炎', '<strong>硬乳房</strong>', 'week05；B06 共筆 1201；2025 余 8 (D)'],
+    ['巴氏桿菌科（補充）<br><em>Mannheimia haemolytica</em>、<em>Pasteurella multocida</em>', '肺炎幼羊鼻咽帶菌，吸奶時傳到乳頭', '細菌性支氣管肺炎', '急性、可能壞疽性乳房炎（乳房發紫發冷）', '講義列為呼吸道病原；乳房炎部分為教科書補充'],
+    ['<strong>寄生蟲</strong>（要排除）', '不是母傳子；溫暖潮濕的台灣常見', '<strong>寄生蟲性肺炎</strong>（肺蟲）；腸胃道寄生蟲讓幼羊虛弱、易繼發感染', '不會造成乳房炎', 'B06 共筆 1201'],
+]) + """
+<p style="font-size:.9em">補充：綿羊另想梅迪–維斯納病（Maedi-visna，和 CAE 同屬小反芻獸慢病毒），也有間質性肺炎與硬乳房。</p>
+<h3>2. 鑑別診斷五步<span class="lv lv-must">必考</span></h3>
+<h4>① 病史與族群資料</h4>
+<ul>
+<li>幼羊幾日齡、幾月齡？喝誰的初乳？母乳、代乳還是混合乳？出生後有沒有立刻和母羊分開？</li>
+<li>母羊用機器還是人工擠乳？乳杯有沒有清洗消毒？有沒有新引進的羊？做過 CAE 檢測嗎？</li>
+<li>多少隻發病？飼養密度、通風、墊料（緊迫因子）、驅蟲紀錄。</li>
+</ul>
+<h4>② 理學檢查：定位＋找呼吸道以外的線索</h4>
+""" + table(['看到', '偏向'], [
+    ['幼羊<strong>關節腫</strong>、結膜炎', '黴漿菌'],
+    ['成羊<strong>腕關節</strong>腫大；幼羊神經症狀', 'CAE'],
+    ['母羊乳房<strong>硬、乳量少、不紅不熱</strong>，精神還好', 'CAE（硬乳房）'],
+    ['母羊乳房<strong>急性紅腫熱痛</strong>、乳汁異常、發燒', '細菌性或黴漿菌'],
+    ['幼羊消瘦、貧血（眼結膜白）、下痢', '寄生蟲負擔 → 做糞檢'],
+    ['<strong>吸氣困難</strong>（伸頸、張口、鼻孔撐大）vs <strong>呼氣困難</strong>（吐氣延長、腹式呼吸）', '上呼吸道 vs 下呼吸道'],
+]) + """
+<h4>③ 採對檢體</h4>
+<ul>
+<li><strong>幼羊下呼吸道：經氣管灌洗</strong> → <strong>一定要做細胞學</strong>，同時送培養＋藥敏＋<strong>PCR</strong>；黴漿菌在灌洗液中存活較久，比肺組織更容易驗出。</li>
+<li><strong>鼻腔拭子</strong>：方便，但黴漿菌<strong>敏感度只有 21%</strong>，陰性不能排除；上呼吸道用 guarded swab。</li>
+<li><strong>關節液</strong>：有關節炎時陽性率高。</li>
+<li><strong>母羊乳汁</strong>：細菌培養＋藥敏；黴漿菌要特殊培養基、<strong>14–16 天</strong>（培養一週沒長就丟會漏掉），最快是<strong>乳汁 PCR</strong>（牛場送總乳）。</li>
+<li>死亡個體<strong>剖檢</strong>：CAE 為間質性肺炎；黴漿菌、巴氏桿菌多為支氣管肺炎或胸膜肺炎（補充）。</li>
+</ul>
+<h4>④ 血液與血清學</h4>
+<ul>
+<li><strong>CAE 血清學</strong>（例如 ELISA）：終生持續感染，抗體陽性＝帶病毒。</li>
+<li>血液學（嗜中性球、band 上升 → 感染或敗血）；重症幼羊驗血氣看酸鹼。</li>
+</ul>
+<h4>⑤ 糞便檢查：排除寄生蟲性肺炎</h4>
+<ul>
+<li>余老師：寄生蟲性肺炎症狀（咳嗽、呼吸快、雙側鼻分泌物、消瘦）<strong>沒有特異性</strong>，「看起來不相關的系統也要查」，糞檢可以看到蟲體或卵囊。</li>
+<li>方法（補充）：<strong>肺蟲</strong>（<em>Dictyocaulus filaria</em>、<em>Muellerius capillaris</em>）糞便排第一期幼蟲 → <strong>Baermann 法</strong>（漂浮法容易漏）；腸胃道線蟲卵、球蟲卵囊 → <strong>漂浮法</strong>；捻轉胃蟲貧血配合 FAMACHA；灌洗液嗜酸性球多也提示寄生蟲。</li>
+<li>糞檢<strong>不能解釋母羊乳房炎</strong>；陽性代表可能兩個問題同時存在。</li>
+</ul>
+<h3>3. 結果怎麼判讀</h3>
+""" + table(['結果', '診斷方向'], [
+    ['灌洗液、乳汁、關節液黴漿菌 PCR 陽性', '黴漿菌症'],
+    ['母羊 CAE 血清陽性＋硬乳房＋幼羊間質性肺炎', 'CAE'],
+    ['灌洗液與乳汁培養出同一種巴氏桿菌', '細菌性肺炎＋乳房炎'],
+    ['Baermann 找到肺蟲幼蟲', '寄生蟲性肺炎（乳房炎另找原因）'],
+    ['兩種以上陽性', '混合感染（族群常見）'],
+]) + """
+<h3>4. 處置與控制</h3>
+<ul>
+<li><strong>黴漿菌</strong>：沒有細胞壁 → <strong>β-lactam 無效</strong>；四環黴素類（tetracycline、oxytetracycline、doxycycline）；幼年反芻獸不能用 fluoroquinolone；考慮停藥期；常要長期治療、效果不一定好。</li>
+<li><strong>CAE</strong>：無治療無疫苗；陽性母羊與幼羊隔離、幼羊出生立刻分開改餵健康母羊乳或加熱初乳（補充）；定期檢測淘汰、必要時清場。</li>
+<li><strong>寄生蟲</strong>：環境清潔、驅蟲計畫、定期糞檢、不餵過期草料、驅蟲藥輪替。</li>
+<li><strong>共同</strong>：乳杯與擠乳設備清潔消毒、新進隔離、降低密度。</li>
+</ul>
+<h3>5. 考試怎麼問</h3>
+<ol>
+<li>2025 余 8：(A) 黴漿菌感染黏膜、呼吸道乳腺都是感染源＝對；(C) 黴漿菌、CAE 都是關節腫的鑑別＝對；(D)「CAE 不會造成母羊乳腺炎」＝<strong>錯</strong>。</li>
+<li>申論題照五步寫：病史 → 理學定位 → 採檢（灌洗＋細胞學、乳汁 PCR）→ 血清學 → 糞檢；余老師：「病原不用背，要會檢查、採樣、列鑑別」。</li>
+</ol>
+<h3>6. 小測驗</h3>
+""" + ''.join(mcq(q) for q in [
+    dict(id='KM1', q='幼羊肺炎合併關節腫，母羊乳房炎、乳量驟降。治療時下列何者<strong>錯誤</strong>？', opts=['懷疑黴漿菌時可用 oxytetracycline', '黴漿菌可用 penicillin 治療', '幼年反芻獸避免使用 fluoroquinolone', '產乳動物用藥要考慮停藥期'],
+         ans='B', ex=['四環黴素類是常用藥。對。', '黴漿菌<strong>沒有細胞壁</strong>，penicillin（β-lactam）完全無效。錯，選這個。', '余老師：fluoroquinolone 影響幼年動物骨骼發育。對。', '對。']),
+    dict(id='KM2', q='幼羊慢性咳嗽、消瘦，懷疑肺蟲。下列哪個檢查最適合？', opts=['糞便漂浮法看蟲卵', '糞便 Baermann 法找幼蟲', '乳汁 PCR', '鼻腔拭子培養'],
+         ans='B', ex=['肺蟲在糞便中排的是幼蟲，漂浮法容易漏掉。', '<strong>Baermann 法</strong>讓幼蟲游出沉底，用來找肺蟲幼蟲（補充）。對。', '乳汁 PCR 是驗黴漿菌。', '鼻拭子驗不到肺蟲，驗黴漿菌敏感度也只有 21%。']),
+    dict(id='KM3', q='關於 CAE，下列何者<strong>錯誤</strong>？', opts=['主要經初乳與乳汁傳播', '成羊可能出現硬乳房', '有效疫苗可預防', '小羊可出現間質性肺炎'],
+         ans='C', ex=['對。', '對（indurative mastitis）。', 'CAE <strong>沒有疫苗、沒有治療</strong>，靠檢測、隔離、淘汰。錯，選這個。', '余老師：小羊才有呼吸道症狀，主要傳染源是成羊。對。']),
+])
+TOPICS.append(('kidmastitis', '幼羊呼吸道＋母羊乳房炎：可能病原與鑑別診斷', '🐐',
+               '同一病原可母傳子 → 先想黴漿菌與 CAE；鑑別五步：病史 → 理學定位 → 採對檢體 → 血清學 → 糞便檢查（排除寄生蟲性肺炎）。', 'week05、B06 共筆 1201、2025 余 7–9、week12 乳房炎', '2026-12-22', km))
+
 def notes_index():
     rows = []
     for k in WEEKS:

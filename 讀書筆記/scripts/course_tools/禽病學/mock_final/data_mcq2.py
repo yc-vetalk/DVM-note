@@ -185,7 +185,7 @@ dict(id='B21', w=[31], q='<em>M. synoviae</em>（MS）感染的種雞，介蛋�
  opts=['感染後 1 週', '感染後 4–6 週', '感染後 12–16 週', '終生都一樣高'],
  ans='B',
  ex=['錯。', '對：{31:51}。', '錯：「12–16」是 MG 感染後對 <em>E. coli</em> 易感性上升的<strong>天數</strong>，別混在一起。', '錯：講義特別寫 4–6 週最高。'],
- note='MS 比 MG 傳得更快（常 100%）；台灣沒有核准的 MS 疫苗，所以種雞來源與篩檢更重要。'),
+ note='MS 比 MG 傳得更快（常 100%）；台灣沒有核准的 MS 疫苗，所以種雞來源與篩檢更重要。<br>MG／MS 記法：看學名，<em>M. <strong>galli</strong>septicum</em>（G＝Gas，走呼吸道）、<em>M. <strong>synov</strong>iae</em>（S＝Synovial 滑液，走關節）；「<strong>G 走氣，S 走關節</strong>」。MS 三個 S：Synovitis 滑膜炎、Shell 蛋殼尖端異常、Sternum 胸部病變。'),
 
 # ── 以下依 2025 期末考古（期末考古.html）的出題方式新增（2026-12-21）──
 dict(id='B22', w=[24, 26, 29], q='（看病變認病原）成雞冠與肉垂蒼白、貧血，剖檢肝臟腫大易碎，表面呈青銅色（bronze）的膽汁染色。最可能的病原是：',

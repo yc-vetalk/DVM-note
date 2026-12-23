@@ -70,7 +70,7 @@ WEEKS = {
  ]),
  ('神經', [
    ('paralysis ／ paresis', 'para-（旁）＋ lyein（鬆開）；paresis＝鬆弛', '麻痺／輕癱', 'peripheral paralysis 周邊神經麻痺'),
-   ('obturator nerve', 'ob-（擋住）＋ tur（塞）＋ -ator＝塞住的東西（閉孔被膜塞住）', '閉孔神經', '難產；麻痺 → 開腳。拼字：ob‧tu‧ra‧tor，結尾 -tor（常錯成 obturater、obtruator）'),
+   ('obturator nerve', 'ob-（擋住）＋ tur（塞）＋ -ator＝塞住的東西（閉孔被膜塞住）', '閉孔神經', '難產；麻痺 → 開腳。拼字：ob‧tu‧ra‧tor，結尾 -tor（常錯成 obturater、obtruator）。畫面記法：生小牛時胎兒把產道<strong>堵住</strong>（obturate）→ 壓到骨盆內側的閉孔神經 → 內收肌沒力、後腿往外劈。「<strong>生產堵住，壓到閉孔，腿往外劈</strong>」。'),
    ('sciatic nerve', '希臘文 ischion（坐骨）', '坐骨神經', '整肢無力、拖腳。拼字：sci‧at‧ic（讀 sai-AT-ik），sci 開頭像 science，常漏 c；sciatica＝坐骨神經痛'),
    ('peroneal (fibular) nerve', 'perone（腓骨，希臘文）／fibula（拉丁）', '腓神經', '球節屈曲 knuckling、飛節不下沉。拼字：per‧o‧ne‧al（常錯成 peronial、paroneal）'),
    ('radial ／ femoral nerve', 'radius（橈骨）；femur（股骨）', '橈神經／股神經', '橈＝長時間側臥；股＝四頭肌萎縮'),

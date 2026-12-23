@@ -945,6 +945,17 @@ TOPICS.append(('mgms', 'MG vs MS：黴漿菌兩兄弟怎麼分（含數字整理
           <li>台灣：<strong>MG 有疫苗、MS 無</strong>（{P('黴漿菌症', 70)}）；兩個都靠<strong>無黴漿菌種禽＋生物安全</strong>。</li>
         </ol>
       </div>
+      <h3>怎麼記不反：看學名<span class="lv lv-must">必考</span></h3>
+{table(['', '學名拆字', '打哪裡', '記法'], [
+    ['<strong>MG</strong>', '<em>Mycoplasma <strong>galli</strong>septicum</em>：galli（雞）＋ septicum（敗血）', '<strong>呼吸道</strong>', '<strong>G＝Gas（氣）</strong> → 走呼吸道'],
+    ['<strong>MS</strong>', '<em>Mycoplasma <strong>synov</strong>iae</em>：synovia（滑液，synovial fluid）', '<strong>關節滑膜</strong>', '<strong>S＝Synovial（滑膜）</strong> → 病名就叫傳染性滑膜炎'],
+])}
+      <ul>
+        <li><strong>先記 S</strong>：synoviae 直接就是滑液，最不會錯；剩下的呼吸道給 G。一句話：<strong>G 走氣，S 走關節</strong>。</li>
+        <li><strong>MS 的三個 S</strong>：<strong>S</strong>ynovitis（滑膜炎，{P('黴漿菌症', 50)}）、<strong>S</strong>hell（蛋殼尖端異常，{P('黴漿菌症', 70)}）、<strong>S</strong>ternum（胸部水腫或創傷，{P('黴漿菌症', 55)}；文獻稱胸部水泡 breast blister，補充）。</li>
+        <li>陷阱：MS 也會造成<strong>亞臨床上呼吸道感染與氣囊炎</strong>（{P('黴漿菌症', 47)}），「MS 只侵犯關節」是錯的；MG 比較嚴重、經濟損失最大（{P('黴漿菌症', 8)}）。</li>
+        <li>培養（補充）：MS 生長<strong>需要 NAD</strong>、MG 不需要；講義 Frey’s medium 配方加 NAD 就是為了讓 MS 也長得起來。</li>
+      </ul>
       <h3>共同點：黴漿菌的基本性質<span class="lv lv-know">理解</span></h3>
       <ul>
         <li><strong>沒有細胞壁</strong>，只有細胞膜 → penicillin 等作用在細胞壁的抗生素<strong>無效</strong>；培養基反而加 penicillin 抑制雜菌（{W(W31, 'general', '第 31 份')}）。</li>

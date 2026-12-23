@@ -841,6 +841,48 @@ const SEARCH_INDEX = [
     snippet: "羅筱茜獸醫師實習課前講解錄音（約 48 分鐘）：依章節分段、中文提要、可點時間播放。"
   },
   {
+    subject: "獸醫臨床及影像診斷學", semester: "大四上", week: null, weekTitle: "期末考古",
+    url: "大四上/獸醫臨床及影像診斷學/期末考古.html",
+    section: "abstract", sectionName: "總覽與使用方式",
+    keywords: "期末考古 考卷對照 出題特色 劉以立每年同一份",
+    snippet: "期末四位老師 108-1 到 114-1 考題對照、各老師考法與讀書優先順序。"
+  },
+  {
+    subject: "獸醫臨床及影像診斷學", semester: "大四上", week: null, weekTitle: "期末考古",
+    url: "大四上/獸醫臨床及影像診斷學/期末考古.html",
+    section: "liu", sectionName: "劉以立：骨科",
+    keywords: "期末考古 劉以立 骨科 檢查順序 LCP MPL 阿基里斯腱 肩 OCD 十字韌帶 tibial compression cranial drawer 髖關節 三角試驗 thumb test 豹貓 關節疾病影像特徵",
+    snippet: "骨科題幾乎每年重複：檢查順序排序、幼犬跛行鑑別、阿基里斯腱、肩 OCD、十字韌帶 X 光、髖關節、跗關節溶骨、drawer 操作。"
+  },
+  {
+    subject: "獸醫臨床及影像診斷學", semester: "大四上", week: null, weekTitle: "期末考古",
+    url: "大四上/獸醫臨床及影像診斷學/期末考古.html",
+    section: "lin", sectionName: "林中天：眼科",
+    keywords: "期末考古 林中天 眼科 螢光染色 瞳孔收縮 副交感 明朗毯 tapetal hyperreflectivity 混濁 gPRA",
+    snippet: "眼科每年一題：螢光染色三用途、縮瞳肌與神經、明朗毯反光、混濁位置與診斷、gPRA 眼底。"
+  },
+  {
+    subject: "獸醫臨床及影像診斷學", semester: "大四上", week: null, weekTitle: "期末考古",
+    url: "大四上/獸醫臨床及影像診斷學/期末考古.html",
+    section: "yu", sectionName: "余品奐：異寵",
+    keywords: "期末考古 余品奐 鳥 hyperostosis 氣囊 葫蘆形 兔 縱膈團塊 牙齒參考線 爬蟲 造影 CT 黃金標準 胃擴張 L2",
+    snippet: "異寵題：2025 單選 10 題與 2019–2022 問答看圖，鳥長骨過度骨化、兔縱膈與消化道、牙齒參考線、爬蟲 X 光與造影。"
+  },
+  {
+    subject: "獸醫臨床及影像診斷學", semester: "大四上", week: null, weekTitle: "期末考古",
+    url: "大四上/獸醫臨床及影像診斷學/期末考古.html",
+    section: "lee", sectionName: "李雅珍：胸腔與泌尿",
+    keywords: "期末考古 李雅珍 VHS VLAS lung pattern stripe sign lobar sign air bronchogram 腎臟大小 L2 medullary rim sign acoustic shadow 前列腺 FIP PKD 吸入性肺炎",
+    snippet: "胸腔泌尿題：VHS 計算、lung pattern、腎臟倍數 L2、rim sign、聲影；含 110-1 老師答案版與 2025 病例題組。"
+  },
+  {
+    subject: "獸醫臨床及影像診斷學", semester: "大四上", week: null, weekTitle: "期末考古",
+    url: "大四上/獸醫臨床及影像診斷學/期末考古.html",
+    section: "trust", sectionName: "可信度與待確認",
+    keywords: "期末考古 待確認 年份推測 學長姐作答錯誤",
+    snippet: "年份推測與學長姐作答有疑問的題目。"
+  },
+  {
     subject: "大動物外科手術及實習", semester: "大四上", week: null, weekTitle: "期中考古",
     url: "大四上/大動物外科手術及實習/期中考古.html",
     section: "overview", sectionName: "總覽：年份 × 老師",
@@ -3674,237 +3716,6 @@ const SEARCH_INDEX = [
     section: "repeat", sectionName: "重複考點表",
     keywords: "重複考點表 108 與 111 學年重複考點 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
     snippet: "考點 111 學年 108 學年 疥癬刮取部位：內耳表面 Q1 Q1 陰戶腫大 → zearalenone Q2 Q2 球蟲發病日齡 7–14 日 Q3 Q3 …"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末統整（跨講義對照表）",
-    url: "大四上/豬病學/期末統整.html",
-    section: "abstract", sectionName: "怎麼用這頁",
-    keywords: "怎麼用這頁 期末統整 總表 對照表 黴漿菌 梭菌 下痢鑑別 日齡 腸段 人畜共通 黴菌毒素 寄生蟲 生活史 數字速背 字義 學名 hyopneumoniae hyorhinis hyosynoviae Clostridium Lawsonia Brachyspira Streptococcus suis Cystoisospora Stephanurus Ascaris zearalenone",
-    snippet: "KEY POINTS 期末範圍 5 份講義： 細菌 III （黴漿菌、梭菌、鉤端、豬赤痢）、 細菌 IV （增生性腸病、鏈球菌、其他細菌）、 生產醫學 、 營養…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末統整（跨講義對照表）",
-    url: "大四上/豬病學/期末統整.html",
-    section: "master", sectionName: "一頁總表",
-    keywords: "一頁總表 期末範圍一頁總表 期末統整 總表 對照表 黴漿菌 梭菌 下痢鑑別 日齡 腸段 人畜共通 黴菌毒素 寄生蟲 生活史 數字速背 字義 學名 hyopneumoniae hyorhinis hyosynoviae Clostridium Lawsonia Brachyspira Streptococcus suis Cystoisospora Stephanurus Ascaris zearalenone",
-    snippet: "@media(min-width:1040px){.pagewrap{max-width:none}.pagebody{max-width:none}} 疾病 …"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末統整（跨講義對照表）",
-    url: "大四上/豬病學/期末統整.html",
-    section: "myco", sectionName: "四種黴漿菌",
-    keywords: "四種黴漿菌 四種豬黴漿菌：一菌一系統 期末統整 總表 對照表 黴漿菌 梭菌 下痢鑑別 日齡 腸段 人畜共通 黴菌毒素 寄生蟲 生活史 數字速背 字義 學名 hyopneumoniae hyorhinis hyosynoviae Clostridium Lawsonia Brachyspira Streptococcus suis Cystoisospora Stephanurus Ascaris zearalenone",
-    snippet: "菌種 標的 病 好發 國考常見說法 M. hyopneumoniae 呼吸道纖毛 黴漿菌性肺炎；合併他菌＝地方性肺炎 所有年齡 梅干色前腹側病變、penicil…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末統整（跨講義對照表）",
-    url: "大四上/豬病學/期末統整.html",
-    section: "clos", sectionName: "梭菌對照",
-    keywords: "梭菌對照 豬的梭菌對照 期末統整 總表 對照表 黴漿菌 梭菌 下痢鑑別 日齡 腸段 人畜共通 黴菌毒素 寄生蟲 生活史 數字速背 字義 學名 hyopneumoniae hyorhinis hyosynoviae Clostridium Lawsonia Brachyspira Streptococcus suis Cystoisospora Stephanurus Ascaris zearalenone",
-    snippet: "菌 群 病 日齡／對象 腸段或部位 毒素 關鍵字 C. perfringens type C 腸道 出血性壞死性腸炎 約 3 日齡 空腸（可到盲腸近端結腸） β…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末統整（跨講義對照表）",
-    url: "大四上/豬病學/期末統整.html",
-    section: "diarrhea", sectionName: "下痢鑑別",
-    keywords: "下痢鑑別 下痢鑑別：用日齡與腸段分（期中＋期末） 期末統整 總表 對照表 黴漿菌 梭菌 下痢鑑別 日齡 腸段 人畜共通 黴菌毒素 寄生蟲 生活史 數字速背 字義 學名 hyopneumoniae hyorhinis hyosynoviae Clostridium Lawsonia Brachyspira Streptococcus suis Cystoisospora Stephanurus Ascaris zearalenone",
-    snippet: "日齡 病 腸段 糞便 關鍵病變 範圍 0–3 日 C. perfringens type C 空腸 血便 出血壞死、腸壁氣泡 期末 W9 0–7 日 C. pe…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末統整（跨講義對照表）",
-    url: "大四上/豬病學/期末統整.html",
-    section: "zoonosis", sectionName: "人畜共通",
-    keywords: "人畜共通 期末範圍的人畜共通（講義有寫） 期末統整 總表 對照表 黴漿菌 梭菌 下痢鑑別 日齡 腸段 人畜共通 黴菌毒素 寄生蟲 生活史 數字速背 字義 學名 hyopneumoniae hyorhinis hyosynoviae Clostridium Lawsonia Brachyspira Streptococcus suis Cystoisospora Stephanurus Ascaris zearalenone",
-    snippet: "病原 人的感染途徑 人的表現 來源頁 Leptospira 黏膜或皮膚傷口接觸感染豬尿（養豬、屠宰） 發燒、結膜充血、肌痛；5–10% 黃疸腎衰竭（Weil's…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末統整（跨講義對照表）",
-    url: "大四上/豬病學/期末統整.html",
-    section: "mycotox", sectionName: "黴菌毒素與寄生蟲",
-    keywords: "黴菌毒素與寄生蟲 黴菌毒素與寄生蟲比較 黴菌毒素 寄生蟲生活史比較 期末統整 總表 對照表 黴漿菌 梭菌 下痢鑑別 日齡 腸段 人畜共通 黴菌毒素 寄生蟲 生活史 數字速背 字義 學名 hyopneumoniae hyorhinis hyosynoviae Clostridium Lawsonia Brachyspira Streptococcus suis Cystoisospora Stephanurus Ascaris zearalenone",
-    snippet: "黴菌毒素 毒素 產生菌 標的 豬的表現 國考關鍵字 黃麴毒素 B1 A. flavus 、 A. parasiticus 肝 肝壞死、膽管增生、纖維化；免疫抑制…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末統整（跨講義對照表）",
-    url: "大四上/豬病學/期末統整.html",
-    section: "numbers", sectionName: "數字速背",
-    keywords: "數字速背 數字速背（一律照講義） 期末統整 總表 對照表 黴漿菌 梭菌 下痢鑑別 日齡 腸段 人畜共通 黴菌毒素 寄生蟲 生活史 數字速背 字義 學名 hyopneumoniae hyorhinis hyosynoviae Clostridium Lawsonia Brachyspira Streptococcus suis Cystoisospora Stephanurus Ascaris zearalenone",
-    snippet: "主題 數字 週 MPS 感染率 30–90%；台灣豬群 25–93%、屠宰場 20–80% W9 type C 好發 約 3 日齡；母豬類毒素在配種或懷孕中期，…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末統整（跨講義對照表）",
-    url: "大四上/豬病學/期末統整.html",
-    section: "names", sectionName: "病原名稱字義",
-    keywords: "病原名稱字義 病原名稱字義：用拆字記學名（補充） 期末統整 總表 對照表 黴漿菌 梭菌 下痢鑑別 日齡 腸段 人畜共通 黴菌毒素 寄生蟲 生活史 數字速背 字義 學名 hyopneumoniae hyorhinis hyosynoviae Clostridium Lawsonia Brachyspira Streptococcus suis Cystoisospora Stephanurus Ascaris zearalenone",
-    snippet: "學名 字根 → 字義 對應特徵 Mycoplasma myco-（菌）＋ plasma（成形之物） 沒有細胞壁、形狀不固定 hyopneumoniae ／ hy…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 9, weekTitle: "細菌性疾病 III（黴漿菌、梭菌、鉤端螺旋體、豬赤痢）",
-    url: "大四上/豬病學/week09_細菌性疾病III.html",
-    section: "abstract", sectionName: "大方向與重點摘要",
-    keywords: "大方向與重點摘要 黴漿菌 Mycoplasma hyopneumoniae 豬黴漿菌肺炎 MPS 地方性肺炎 enzootic pneumonia 氣喘病 P97 纖毛 M. hyorhinis 多發性漿膜炎 M. hyosynoviae 關節炎 M. suis 附紅血球體 Eperythrozoon 貧血 oxytetracycline 梭菌 Clostridium perfringens type A type C beta toxin 出血性壞死性腸炎 C. difficile 結腸繫膜水腫 C. septicum 惡性水腫 C. novyi aerochocolate liver 猝死 C. chauvoei 黑腿病 氣腫疽 破傷風 C. tetani 鼓槌狀 肉毒 鉤端螺旋體 Leptospira pomona 流產 腎臟 MAT 顯微凝集試驗 Weil's disease streptomycin 豬赤痢 Swine dysentery Brachyspira hyodysenteriae 黏液出血性大腸炎 β溶血 tiamulin",
-    snippet: "KEY POINTS 這份講義在講什麼 葉光勝老師細菌性疾病第三份，四個主題（p.2）： 黴漿菌疾病（Mycoplasmal diseases） 、 梭菌感染（…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 9, weekTitle: "細菌性疾病 III（黴漿菌、梭菌、鉤端螺旋體、豬赤痢）",
-    url: "大四上/豬病學/week09_細菌性疾病III.html",
-    section: "myco", sectionName: "黴漿菌是什麼",
-    keywords: "黴漿菌是什麼 黴漿菌是什麼：沒有細胞壁的細菌 黴漿菌的特性 黴漿菌 Mycoplasma hyopneumoniae 豬黴漿菌肺炎 MPS 地方性肺炎 enzootic pneumonia 氣喘病 P97 纖毛 M. hyorhinis 多發性漿膜炎 M. hyosynoviae 關節炎 M. suis 附紅血球體 Eperythrozoon 貧血 oxytetracycline 梭菌 Clostridium perfringens type A type C beta toxin 出血性壞死性腸炎 C. difficile 結腸繫膜水腫 C. septicum 惡性水腫 C. novyi aerochocolate liver 猝死 C. chauvoei 黑腿病 氣腫疽 破傷風 C. tetani 鼓槌狀 肉毒 鉤端螺旋體 Leptospira pomona 流產 腎臟 MAT 顯微凝集試驗 Weil's disease streptomycin 豬赤痢 Swine dysentery Brachyspira hyodysenteriae 黏液出血性大腸炎 β溶血 tiamulin",
-    snippet: "先搞懂「沒有細胞壁」，後面的藥物選擇和病變都從這裡推得出來。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 9, weekTitle: "細菌性疾病 III（黴漿菌、梭菌、鉤端螺旋體、豬赤痢）",
-    url: "大四上/豬病學/week09_細菌性疾病III.html",
-    section: "mps", sectionName: "豬黴漿菌肺炎 MPS",
-    keywords: "豬黴漿菌肺炎 MPS 豬黴漿菌肺炎（Mycoplasmal Pneumonia of Swine, MPS） 病原與名稱 疾病特性 致病機制：黏在纖毛上 臨床症狀 病變 預防 黴漿菌 Mycoplasma hyopneumoniae 豬黴漿菌肺炎 MPS 地方性肺炎 enzootic pneumonia 氣喘病 P97 纖毛 M. hyorhinis 多發性漿膜炎 M. hyosynoviae 關節炎 M. suis 附紅血球體 Eperythrozoon 貧血 oxytetracycline 梭菌 Clostridium perfringens type A type C beta toxin 出血性壞死性腸炎 C. difficile 結腸繫膜水腫 C. septicum 惡性水腫 C. novyi aerochocolate liver 猝死 C. chauvoei 黑腿病 氣腫疽 破傷風 C. tetani 鼓槌狀 肉毒 鉤端螺旋體 Leptospira pomona 流產 腎臟 MAT 顯微凝集試驗 Weil's disease streptomycin 豬赤痢 Swine dysentery Brachyspira hyodysenteriae 黏液出血性大腸炎 β溶血 tiamulin",
-    snippet: "傳統上俗稱「豬氣喘病」：不太會死，但整群慢慢咳、慢慢長，是經濟損失型的病。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 9, weekTitle: "細菌性疾病 III（黴漿菌、梭菌、鉤端螺旋體、豬赤痢）",
-    url: "大四上/豬病學/week09_細菌性疾病III.html",
-    section: "mycoother", sectionName: "其他三種黴漿菌",
-    keywords: "其他三種黴漿菌 其他三種黴漿菌： M. hyorhinis 、 M. hyosynoviae 、 M. suis M. hyorhinis （豬鼻黴漿菌） M. hyosynoviae （豬滑液黴漿菌） M. suis （豬黴漿菌，舊名附紅血球體） 四種黴漿菌一張表 黴漿菌 Mycoplasma hyopneumoniae 豬黴漿菌肺炎 MPS 地方性肺炎 enzootic pneumonia 氣喘病 P97 纖毛 M. hyorhinis 多發性漿膜炎 M. hyosynoviae 關節炎 M. suis 附紅血球體 Eperythrozoon 貧血 oxytetracycline 梭菌 Clostridium perfringens type A type C beta toxin 出血性壞死性腸炎 C. difficile 結腸繫膜水腫 C. septicum 惡性水腫 C. novyi aerochocolate liver 猝死 C. chauvoei 黑腿病 氣腫疽 破傷風 C. tetani 鼓槌狀 肉毒 鉤端螺旋體 Leptospira pomona 流產 腎臟 MAT 顯微凝集試驗 Weil's disease streptomycin 豬赤痢 Swine dysentery Brachyspira hyodysenteriae 黏液出血性大腸炎 β溶血 tiamulin",
-    snippet: "名字就是病變位置：rhinis（鼻）→ 漿膜，synoviae（滑液）→ 關節，suis 則黏在紅血球上。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 9, weekTitle: "細菌性疾病 III（黴漿菌、梭菌、鉤端螺旋體、豬赤痢）",
-    url: "大四上/豬病學/week09_細菌性疾病III.html",
-    section: "clos", sectionName: "梭菌總論與毒素",
-    keywords: "梭菌總論與毒素 梭菌總論：分類與 C. perfringens 四種毒素 病原 依致病方式分三群 C. perfringens （產氣莢膜芽孢梭菌）的四種毒素 黴漿菌 Mycoplasma hyopneumoniae 豬黴漿菌肺炎 MPS 地方性肺炎 enzootic pneumonia 氣喘病 P97 纖毛 M. hyorhinis 多發性漿膜炎 M. hyosynoviae 關節炎 M. suis 附紅血球體 Eperythrozoon 貧血 oxytetracycline 梭菌 Clostridium perfringens type A type C beta toxin 出血性壞死性腸炎 C. difficile 結腸繫膜水腫 C. septicum 惡性水腫 C. novyi aerochocolate liver 猝死 C. chauvoei 黑腿病 氣腫疽 破傷風 C. tetani 鼓槌狀 肉毒 鉤端螺旋體 Leptospira pomona 流產 腎臟 MAT 顯微凝集試驗 Weil's disease streptomycin 豬赤痢 Swine dysentery Brachyspira hyodysenteriae 黏液出血性大腸炎 β溶血 tiamulin",
-    snippet: "梭菌依「怎麼傷人」分三群：腸道毒素型、神經毒素型、組織毒素型。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 9, weekTitle: "細菌性疾病 III（黴漿菌、梭菌、鉤端螺旋體、豬赤痢）",
-    url: "大四上/豬病學/week09_細菌性疾病III.html",
-    section: "cpc", sectionName: "C. perfringens type C",
-    keywords: "C. perfringens type C C. perfringens type C：新生仔豬出血性壞死性腸炎 病原與流行病學 致病機制 臨床症狀與病變 預防 黴漿菌 Mycoplasma hyopneumoniae 豬黴漿菌肺炎 MPS 地方性肺炎 enzootic pneumonia 氣喘病 P97 纖毛 M. hyorhinis 多發性漿膜炎 M. hyosynoviae 關節炎 M. suis 附紅血球體 Eperythrozoon 貧血 oxytetracycline 梭菌 Clostridium perfringens type A type C beta toxin 出血性壞死性腸炎 C. difficile 結腸繫膜水腫 C. septicum 惡性水腫 C. novyi aerochocolate liver 猝死 C. chauvoei 黑腿病 氣腫疽 破傷風 C. tetani 鼓槌狀 肉毒 鉤端螺旋體 Leptospira pomona 流產 腎臟 MAT 顯微凝集試驗 Weil's disease streptomycin 豬赤痢 Swine dysentery Brachyspira hyodysenteriae 黏液出血性大腸炎 β溶血 tiamulin",
-    snippet: "3 日齡仔豬、血便、整窩死亡：這是梭菌在豬最經典的考點。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 9, weekTitle: "細菌性疾病 III（黴漿菌、梭菌、鉤端螺旋體、豬赤痢）",
-    url: "大四上/豬病學/week09_細菌性疾病III.html",
-    section: "cpa", sectionName: "type A 與 C. difficile",
-    keywords: "type A 與 C. difficile C. perfringens type A 腸炎與 C. difficile C. perfringens type A C. difficile （困難梭菌） 三種梭菌腸炎對照 黴漿菌 Mycoplasma hyopneumoniae 豬黴漿菌肺炎 MPS 地方性肺炎 enzootic pneumonia 氣喘病 P97 纖毛 M. hyorhinis 多發性漿膜炎 M. hyosynoviae 關節炎 M. suis 附紅血球體 Eperythrozoon 貧血 oxytetracycline 梭菌 Clostridium perfringens type A type C beta toxin 出血性壞死性腸炎 C. difficile 結腸繫膜水腫 C. septicum 惡性水腫 C. novyi aerochocolate liver 猝死 C. chauvoei 黑腿病 氣腫疽 破傷風 C. tetani 鼓槌狀 肉毒 鉤端螺旋體 Leptospira pomona 流產 腎臟 MAT 顯微凝集試驗 Weil's disease streptomycin 豬赤痢 Swine dysentery Brachyspira hyodysenteriae 黏液出血性大腸炎 β溶血 tiamulin",
-    snippet: "同樣是第一週的仔豬下痢，但沒有血、很少死； C. difficile 則是大腸與結腸繫膜水腫。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 9, weekTitle: "細菌性疾病 III（黴漿菌、梭菌、鉤端螺旋體、豬赤痢）",
-    url: "大四上/豬病學/week09_細菌性疾病III.html",
-    section: "histo", sectionName: "組織毒性梭菌",
-    keywords: "組織毒性梭菌 組織毒性梭菌：惡性水腫、肌壞死、猝死 蜂窩組織炎與氣性壞疽 C. septicum ：惡性水腫 C. perfringens type A：肌壞死 C. novyi ：猝死與巧克力樣氣泡肝 黴漿菌 Mycoplasma hyopneumoniae 豬黴漿菌肺炎 MPS 地方性肺炎 enzootic pneumonia 氣喘病 P97 纖毛 M. hyorhinis 多發性漿膜炎 M. hyosynoviae 關節炎 M. suis 附紅血球體 Eperythrozoon 貧血 oxytetracycline 梭菌 Clostridium perfringens type A type C beta toxin 出血性壞死性腸炎 C. difficile 結腸繫膜水腫 C. septicum 惡性水腫 C. novyi aerochocolate liver 猝死 C. chauvoei 黑腿病 氣腫疽 破傷風 C. tetani 鼓槌狀 肉毒 鉤端螺旋體 Leptospira pomona 流產 腎臟 MAT 顯微凝集試驗 Weil's disease streptomycin 豬赤痢 Swine dysentery Brachyspira hyodysenteriae 黏液出血性大腸炎 β溶血 tiamulin",
-    snippet: "傷口進去、在肌肉裡產氣產毒； C. novyi 則是大豬、母豬一夜猝死。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 9, weekTitle: "細菌性疾病 III（黴漿菌、梭菌、鉤端螺旋體、豬赤痢）",
-    url: "大四上/豬病學/week09_細菌性疾病III.html",
-    section: "neuro", sectionName: "破傷風與肉毒",
-    keywords: "破傷風與肉毒 神經毒素型梭菌：破傷風與肉毒中毒 破傷風（Tetanus） 肉毒中毒（Botulism） 豬的梭菌一張表 黴漿菌 Mycoplasma hyopneumoniae 豬黴漿菌肺炎 MPS 地方性肺炎 enzootic pneumonia 氣喘病 P97 纖毛 M. hyorhinis 多發性漿膜炎 M. hyosynoviae 關節炎 M. suis 附紅血球體 Eperythrozoon 貧血 oxytetracycline 梭菌 Clostridium perfringens type A type C beta toxin 出血性壞死性腸炎 C. difficile 結腸繫膜水腫 C. septicum 惡性水腫 C. novyi aerochocolate liver 猝死 C. chauvoei 黑腿病 氣腫疽 破傷風 C. tetani 鼓槌狀 肉毒 鉤端螺旋體 Leptospira pomona 流產 腎臟 MAT 顯微凝集試驗 Weil's disease streptomycin 豬赤痢 Swine dysentery Brachyspira hyodysenteriae 黏液出血性大腸炎 β溶血 tiamulin",
-    snippet: "破傷風是「關不掉的收縮」，肉毒是「打不開的收縮」；豬幾乎不得肉毒。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 9, weekTitle: "細菌性疾病 III（黴漿菌、梭菌、鉤端螺旋體、豬赤痢）",
-    url: "大四上/豬病學/week09_細菌性疾病III.html",
-    section: "lepto", sectionName: "鉤端螺旋體病",
-    keywords: "鉤端螺旋體病 鉤端螺旋體病（Leptospirosis） 疾病概要 病原 公共衛生 流行病學：豬是 Pomona 的維持宿主 致病機制 臨床症狀 診斷 預防、控制與治療 黴漿菌 Mycoplasma hyopneumoniae 豬黴漿菌肺炎 MPS 地方性肺炎 enzootic pneumonia 氣喘病 P97 纖毛 M. hyorhinis 多發性漿膜炎 M. hyosynoviae 關節炎 M. suis 附紅血球體 Eperythrozoon 貧血 oxytetracycline 梭菌 Clostridium perfringens type A type C beta toxin 出血性壞死性腸炎 C. difficile 結腸繫膜水腫 C. septicum 惡性水腫 C. novyi aerochocolate liver 猝死 C. chauvoei 黑腿病 氣腫疽 破傷風 C. tetani 鼓槌狀 肉毒 鉤端螺旋體 Leptospira pomona 流產 腎臟 MAT 顯微凝集試驗 Weil's disease streptomycin 豬赤痢 Swine dysentery Brachyspira hyodysenteriae 黏液出血性大腸炎 β溶血 tiamulin",
-    snippet: "在豬主要是繁殖問題；菌住在腎臟、從尿液出來，所以也是養豬人和屠宰人員的職業病。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 9, weekTitle: "細菌性疾病 III（黴漿菌、梭菌、鉤端螺旋體、豬赤痢）",
-    url: "大四上/豬病學/week09_細菌性疾病III.html",
-    section: "sd", sectionName: "豬赤痢",
-    keywords: "豬赤痢 豬赤痢（Swine Dysentery, SD） 概要 病原： Brachyspira hyodysenteriae 公共衛生 流行病學與致病機制 臨床症狀 病變 治療與預防 黴漿菌 Mycoplasma hyopneumoniae 豬黴漿菌肺炎 MPS 地方性肺炎 enzootic pneumonia 氣喘病 P97 纖毛 M. hyorhinis 多發性漿膜炎 M. hyosynoviae 關節炎 M. suis 附紅血球體 Eperythrozoon 貧血 oxytetracycline 梭菌 Clostridium perfringens type A type C beta toxin 出血性壞死性腸炎 C. difficile 結腸繫膜水腫 C. septicum 惡性水腫 C. novyi aerochocolate liver 猝死 C. chauvoei 黑腿病 氣腫疽 破傷風 C. tetani 鼓槌狀 肉毒 鉤端螺旋體 Leptospira pomona 流產 腎臟 MAT 顯微凝集試驗 Weil's disease streptomycin 豬赤痢 Swine dysentery Brachyspira hyodysenteriae 黏液出血性大腸炎 β溶血 tiamulin",
-    snippet: "生長肥育豬的黏液血便，病變只在大腸；病原是會溶血的螺旋體，不感染人。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 9, weekTitle: "細菌性疾病 III（黴漿菌、梭菌、鉤端螺旋體、豬赤痢）",
-    url: "大四上/豬病學/week09_細菌性疾病III.html",
-    section: "exam", sectionName: "國考考點整理",
-    keywords: "國考考點整理 講義附的國考題考點 依講義推測的問答題方向 推測 黴漿菌 Mycoplasma hyopneumoniae 豬黴漿菌肺炎 MPS 地方性肺炎 enzootic pneumonia 氣喘病 P97 纖毛 M. hyorhinis 多發性漿膜炎 M. hyosynoviae 關節炎 M. suis 附紅血球體 Eperythrozoon 貧血 oxytetracycline 梭菌 Clostridium perfringens type A type C beta toxin 出血性壞死性腸炎 C. difficile 結腸繫膜水腫 C. septicum 惡性水腫 C. novyi aerochocolate liver 猝死 C. chauvoei 黑腿病 氣腫疽 破傷風 C. tetani 鼓槌狀 肉毒 鉤端螺旋體 Leptospira pomona 流產 腎臟 MAT 顯微凝集試驗 Weil's disease streptomycin 豬赤痢 Swine dysentery Brachyspira hyodysenteriae 黏液出血性大腸炎 β溶血 tiamulin",
-    snippet: "講義每個主題最後附的國考題（共 37 題有題庫可查），這裡只列「考什麼、答案是什麼」；完整題目、逐選項詳解與練習在期末國考頁。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 10, weekTitle: "細菌性疾病 IV（增生性腸病、鏈球菌、其他細菌）",
-    url: "大四上/豬病學/week10_細菌性疾病IV.html",
-    section: "abstract", sectionName: "大方向與重點摘要",
-    keywords: "大方向與重點摘要 增生性腸病 增殖性腸病 Proliferative enteropathy PE 迴腸炎 ileitis PHE 增生性出血性腸病 PIA 豬腸道腺瘤病 壞死性腸炎 局部性迴腸炎 regional ileitis hose pipe gut Lawsonia intracellularis 絕對細胞內寄生 Warthin-Starry tiamulin tylosin 活毒疫苗 鏈球菌 Streptococcus suis 豬鏈球菌 血清型2 莢膜多醣 化膿性腦膜炎 多發性漿膜炎 心內膜炎 suilysin MRP EF 人畜共通 耳聾 penicillin Lancefield S. zooepidemicus Actinobaculum suis Eubacterium suis 膀胱炎 腎盂腎炎 包皮憩室 類鼻疽 melioidosis Burkholderia pseudomallei Whitmore 彎曲桿菌 Campylobacter coli 腸球菌 Enterococcus 克雷伯菌 Klebsiella pneumoniae 耶氏菌 Yersinia enterocolitica 嗜冷 未熟豬肉",
-    snippet: "KEY POINTS 這份講義在講什麼 葉光勝老師細菌性疾病第四份，三個主題（p.3）： 增生性腸病（Proliferative enteropathies, …"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 10, weekTitle: "細菌性疾病 IV（增生性腸病、鏈球菌、其他細菌）",
-    url: "大四上/豬病學/week10_細菌性疾病IV.html",
-    section: "pe", sectionName: "增生性腸病：病原與流行病學",
-    keywords: "增生性腸病：病原與流行病學 增生性腸病（Proliferative Enteropathies, PE）：病原與流行病學 定義與五個名稱 病原： Lawsonia intracellularis 公共衛生與流行病學 增生性腸病 增殖性腸病 Proliferative enteropathy PE 迴腸炎 ileitis PHE 增生性出血性腸病 PIA 豬腸道腺瘤病 壞死性腸炎 局部性迴腸炎 regional ileitis hose pipe gut Lawsonia intracellularis 絕對細胞內寄生 Warthin-Starry tiamulin tylosin 活毒疫苗 鏈球菌 Streptococcus suis 豬鏈球菌 血清型2 莢膜多醣 化膿性腦膜炎 多發性漿膜炎 心內膜炎 suilysin MRP EF 人畜共通 耳聾 penicillin Lancefield S. zooepidemicus Actinobaculum suis Eubacterium suis 膀胱炎 腎盂腎炎 包皮憩室 類鼻疽 melioidosis Burkholderia pseudomallei Whitmore 彎曲桿菌 Campylobacter coli 腸球菌 Enterococcus 克雷伯菌 Klebsiella pneumoniae 耶氏菌 Yersinia enterocolitica 嗜冷 未熟豬肉",
-    snippet: "一個病原、五種名稱、共同的病變：腸黏膜變厚。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 10, weekTitle: "細菌性疾病 IV（增生性腸病、鏈球菌、其他細菌）",
-    url: "大四上/豬病學/week10_細菌性疾病IV.html",
-    section: "pelesion", sectionName: "致病機制與病變",
-    keywords: "致病機制與病變 增生性腸病：致病機制與病變 致病機制 慢性增生性腸病（PIA） 局部性迴腸炎（Regional ileitis） 壞死性腸炎與急性出血型（PHE） 增生性腸病 增殖性腸病 Proliferative enteropathy PE 迴腸炎 ileitis PHE 增生性出血性腸病 PIA 豬腸道腺瘤病 壞死性腸炎 局部性迴腸炎 regional ileitis hose pipe gut Lawsonia intracellularis 絕對細胞內寄生 Warthin-Starry tiamulin tylosin 活毒疫苗 鏈球菌 Streptococcus suis 豬鏈球菌 血清型2 莢膜多醣 化膿性腦膜炎 多發性漿膜炎 心內膜炎 suilysin MRP EF 人畜共通 耳聾 penicillin Lancefield S. zooepidemicus Actinobaculum suis Eubacterium suis 膀胱炎 腎盂腎炎 包皮憩室 類鼻疽 melioidosis Burkholderia pseudomallei Whitmore 彎曲桿菌 Campylobacter coli 腸球菌 Enterococcus 克雷伯菌 Klebsiella pneumoniae 耶氏菌 Yersinia enterocolitica 嗜冷 未熟豬肉",
-    snippet: "被感染的腺窩細胞停在「不成熟、一直分裂」的狀態，黏膜就越長越厚。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 10, weekTitle: "細菌性疾病 IV（增生性腸病、鏈球菌、其他細菌）",
-    url: "大四上/豬病學/week10_細菌性疾病IV.html",
-    section: "petx", sectionName: "治療與預防",
-    keywords: "治療與預防 增生性腸病：治療與預防 治療 疫苗 增生性腸病 增殖性腸病 Proliferative enteropathy PE 迴腸炎 ileitis PHE 增生性出血性腸病 PIA 豬腸道腺瘤病 壞死性腸炎 局部性迴腸炎 regional ileitis hose pipe gut Lawsonia intracellularis 絕對細胞內寄生 Warthin-Starry tiamulin tylosin 活毒疫苗 鏈球菌 Streptococcus suis 豬鏈球菌 血清型2 莢膜多醣 化膿性腦膜炎 多發性漿膜炎 心內膜炎 suilysin MRP EF 人畜共通 耳聾 penicillin Lancefield S. zooepidemicus Actinobaculum suis Eubacterium suis 膀胱炎 腎盂腎炎 包皮憩室 類鼻疽 melioidosis Burkholderia pseudomallei Whitmore 彎曲桿菌 Campylobacter coli 腸球菌 Enterococcus 克雷伯菌 Klebsiella pneumoniae 耶氏菌 Yersinia enterocolitica 嗜冷 未熟豬肉",
-    snippet: "治療 必考 首選 tiamulin（120 ppm）或 tylosin（100 ppm），連續 14 天 （p.27）。 給藥途徑： 水溶性製劑飲水（PO）、飼…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 10, weekTitle: "細菌性疾病 IV（增生性腸病、鏈球菌、其他細菌）",
-    url: "大四上/豬病學/week10_細菌性疾病IV.html",
-    section: "strep", sectionName: "豬鏈球菌：病原與人畜共通",
-    keywords: "豬鏈球菌：病原與人畜共通 豬鏈球菌（ Streptococcus suis ）：病原、公共衛生與流行病學 重要性 鏈球菌屬與 S. suis 的特性 公共衛生 流行病學 增生性腸病 增殖性腸病 Proliferative enteropathy PE 迴腸炎 ileitis PHE 增生性出血性腸病 PIA 豬腸道腺瘤病 壞死性腸炎 局部性迴腸炎 regional ileitis hose pipe gut Lawsonia intracellularis 絕對細胞內寄生 Warthin-Starry tiamulin tylosin 活毒疫苗 鏈球菌 Streptococcus suis 豬鏈球菌 血清型2 莢膜多醣 化膿性腦膜炎 多發性漿膜炎 心內膜炎 suilysin MRP EF 人畜共通 耳聾 penicillin Lancefield S. zooepidemicus Actinobaculum suis Eubacterium suis 膀胱炎 腎盂腎炎 包皮憩室 類鼻疽 melioidosis Burkholderia pseudomallei Whitmore 彎曲桿菌 Campylobacter coli 腸球菌 Enterococcus 克雷伯菌 Klebsiella pneumoniae 耶氏菌 Yersinia enterocolitica 嗜冷 未熟豬肉",
-    snippet: "豬最重要的鏈球菌，也是會讓人腦膜炎、耳聾的職業病。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 10, weekTitle: "細菌性疾病 IV（增生性腸病、鏈球菌、其他細菌）",
-    url: "大四上/豬病學/week10_細菌性疾病IV.html",
-    section: "strepcl", sectionName: "豬鏈球菌：臨床、病變、治療",
-    keywords: "豬鏈球菌：臨床、病變、治療 豬鏈球菌：臨床、病變、致病機制與治療 臨床症狀 病變 致病機制與毒力因子 治療與預防 Streptococcus zooepidemicus 增生性腸病 增殖性腸病 Proliferative enteropathy PE 迴腸炎 ileitis PHE 增生性出血性腸病 PIA 豬腸道腺瘤病 壞死性腸炎 局部性迴腸炎 regional ileitis hose pipe gut Lawsonia intracellularis 絕對細胞內寄生 Warthin-Starry tiamulin tylosin 活毒疫苗 鏈球菌 Streptococcus suis 豬鏈球菌 血清型2 莢膜多醣 化膿性腦膜炎 多發性漿膜炎 心內膜炎 suilysin MRP EF 人畜共通 耳聾 penicillin Lancefield S. zooepidemicus Actinobaculum suis Eubacterium suis 膀胱炎 腎盂腎炎 包皮憩室 類鼻疽 melioidosis Burkholderia pseudomallei Whitmore 彎曲桿菌 Campylobacter coli 腸球菌 Enterococcus 克雷伯菌 Klebsiella pneumoniae 耶氏菌 Yersinia enterocolitica 嗜冷 未熟豬肉",
-    snippet: "保育豬突然高燒、划水、角弓反張，剖開腦底一層黃白色膿：先想 S. suis 。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 10, weekTitle: "細菌性疾病 IV（增生性腸病、鏈球菌、其他細菌）",
-    url: "大四上/豬病學/week10_細菌性疾病IV.html",
-    section: "asuis", sectionName: "Actinobaculum suis",
-    keywords: "Actinobaculum suis Actinobaculum suis （豬放線桿菌）：母豬膀胱炎與腎盂腎炎 病原 流行病學與致病 臨床、病變、診斷 預防與控制 增生性腸病 增殖性腸病 Proliferative enteropathy PE 迴腸炎 ileitis PHE 增生性出血性腸病 PIA 豬腸道腺瘤病 壞死性腸炎 局部性迴腸炎 regional ileitis hose pipe gut Lawsonia intracellularis 絕對細胞內寄生 Warthin-Starry tiamulin tylosin 活毒疫苗 鏈球菌 Streptococcus suis 豬鏈球菌 血清型2 莢膜多醣 化膿性腦膜炎 多發性漿膜炎 心內膜炎 suilysin MRP EF 人畜共通 耳聾 penicillin Lancefield S. zooepidemicus Actinobaculum suis Eubacterium suis 膀胱炎 腎盂腎炎 包皮憩室 類鼻疽 melioidosis Burkholderia pseudomallei Whitmore 彎曲桿菌 Campylobacter coli 腸球菌 Enterococcus 克雷伯菌 Klebsiella pneumoniae 耶氏菌 Yersinia enterocolitica 嗜冷 未熟豬肉",
-    snippet: "公豬包皮憩室帶菌，配種後 1–3 週母豬出現血尿、膿尿。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 10, weekTitle: "細菌性疾病 IV（增生性腸病、鏈球菌、其他細菌）",
-    url: "大四上/豬病學/week10_細菌性疾病IV.html",
-    section: "melio", sectionName: "類鼻疽",
-    keywords: "類鼻疽 類鼻疽（Melioidosis）： Burkholderia pseudomallei 病原與分布 流行病學與致病 臨床、病變、診斷 預防與控制 增生性腸病 增殖性腸病 Proliferative enteropathy PE 迴腸炎 ileitis PHE 增生性出血性腸病 PIA 豬腸道腺瘤病 壞死性腸炎 局部性迴腸炎 regional ileitis hose pipe gut Lawsonia intracellularis 絕對細胞內寄生 Warthin-Starry tiamulin tylosin 活毒疫苗 鏈球菌 Streptococcus suis 豬鏈球菌 血清型2 莢膜多醣 化膿性腦膜炎 多發性漿膜炎 心內膜炎 suilysin MRP EF 人畜共通 耳聾 penicillin Lancefield S. zooepidemicus Actinobaculum suis Eubacterium suis 膀胱炎 腎盂腎炎 包皮憩室 類鼻疽 melioidosis Burkholderia pseudomallei Whitmore 彎曲桿菌 Campylobacter coli 腸球菌 Enterococcus 克雷伯菌 Klebsiella pneumoniae 耶氏菌 Yersinia enterocolitica 嗜冷 未熟豬肉",
-    snippet: "熱帶土壤與水裡的菌；豬多半沒症狀，屠宰時才發現一顆顆膿瘍，處理的人反而危險。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 10, weekTitle: "細菌性疾病 IV（增生性腸病、鏈球菌、其他細菌）",
-    url: "大四上/豬病學/week10_細菌性疾病IV.html",
-    section: "campy", sectionName: "彎曲桿菌",
-    keywords: "彎曲桿菌 彎曲桿菌（ Campylobacter spp.） 病原 在豬與公共衛生的角色 增生性腸病 增殖性腸病 Proliferative enteropathy PE 迴腸炎 ileitis PHE 增生性出血性腸病 PIA 豬腸道腺瘤病 壞死性腸炎 局部性迴腸炎 regional ileitis hose pipe gut Lawsonia intracellularis 絕對細胞內寄生 Warthin-Starry tiamulin tylosin 活毒疫苗 鏈球菌 Streptococcus suis 豬鏈球菌 血清型2 莢膜多醣 化膿性腦膜炎 多發性漿膜炎 心內膜炎 suilysin MRP EF 人畜共通 耳聾 penicillin Lancefield S. zooepidemicus Actinobaculum suis Eubacterium suis 膀胱炎 腎盂腎炎 包皮憩室 類鼻疽 melioidosis Burkholderia pseudomallei Whitmore 彎曲桿菌 Campylobacter coli 腸球菌 Enterococcus 克雷伯菌 Klebsiella pneumoniae 耶氏菌 Yersinia enterocolitica 嗜冷 未熟豬肉",
-    snippet: "在豬是常在菌；重要性在於它是人類細菌性食媒腸胃炎的主因之一。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 10, weekTitle: "細菌性疾病 IV（增生性腸病、鏈球菌、其他細菌）",
-    url: "大四上/豬病學/week10_細菌性疾病IV.html",
-    section: "enterokleb", sectionName: "腸球菌與克雷伯菌",
-    keywords: "腸球菌與克雷伯菌 腸球菌（ Enterococcus ）與肺炎克雷伯菌（ Klebsiella pneumoniae ） 腸球菌：仔豬黏附型下痢 肺炎克雷伯菌：哺乳仔豬敗血症 增生性腸病 增殖性腸病 Proliferative enteropathy PE 迴腸炎 ileitis PHE 增生性出血性腸病 PIA 豬腸道腺瘤病 壞死性腸炎 局部性迴腸炎 regional ileitis hose pipe gut Lawsonia intracellularis 絕對細胞內寄生 Warthin-Starry tiamulin tylosin 活毒疫苗 鏈球菌 Streptococcus suis 豬鏈球菌 血清型2 莢膜多醣 化膿性腦膜炎 多發性漿膜炎 心內膜炎 suilysin MRP EF 人畜共通 耳聾 penicillin Lancefield S. zooepidemicus Actinobaculum suis Eubacterium suis 膀胱炎 腎盂腎炎 包皮憩室 類鼻疽 melioidosis Burkholderia pseudomallei Whitmore 彎曲桿菌 Campylobacter coli 腸球菌 Enterococcus 克雷伯菌 Klebsiella pneumoniae 耶氏菌 Yersinia enterocolitica 嗜冷 未熟豬肉",
-    snippet: "腸球菌：仔豬黏附型下痢 理解 革蘭氏陽性球菌 ，正常腸道共生菌，也會是伺機性病原（p.93）。 常見 E. durans 、 E. villorum 、 E. …"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 10, weekTitle: "細菌性疾病 IV（增生性腸病、鏈球菌、其他細菌）",
-    url: "大四上/豬病學/week10_細菌性疾病IV.html",
-    section: "yersinia", sectionName: "耶氏菌",
-    keywords: "耶氏菌 耶氏菌（ Yersinia spp.） 病原與宿主 公共衛生 增生性腸病 增殖性腸病 Proliferative enteropathy PE 迴腸炎 ileitis PHE 增生性出血性腸病 PIA 豬腸道腺瘤病 壞死性腸炎 局部性迴腸炎 regional ileitis hose pipe gut Lawsonia intracellularis 絕對細胞內寄生 Warthin-Starry tiamulin tylosin 活毒疫苗 鏈球菌 Streptococcus suis 豬鏈球菌 血清型2 莢膜多醣 化膿性腦膜炎 多發性漿膜炎 心內膜炎 suilysin MRP EF 人畜共通 耳聾 penicillin Lancefield S. zooepidemicus Actinobaculum suis Eubacterium suis 膀胱炎 腎盂腎炎 包皮憩室 類鼻疽 melioidosis Burkholderia pseudomallei Whitmore 彎曲桿菌 Campylobacter coli 腸球菌 Enterococcus 克雷伯菌 Klebsiella pneumoniae 耶氏菌 Yersinia enterocolitica 嗜冷 未熟豬肉",
-    snippet: "豬多半沒症狀，卻是人類耶氏菌症的主要來源；能在冰箱溫度生長。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 10, weekTitle: "細菌性疾病 IV（增生性腸病、鏈球菌、其他細菌）",
-    url: "大四上/豬病學/week10_細菌性疾病IV.html",
-    section: "exam", sectionName: "國考考點整理",
-    keywords: "國考考點整理 講義附的國考題考點 依講義推測的問答題方向 推測 增生性腸病 增殖性腸病 Proliferative enteropathy PE 迴腸炎 ileitis PHE 增生性出血性腸病 PIA 豬腸道腺瘤病 壞死性腸炎 局部性迴腸炎 regional ileitis hose pipe gut Lawsonia intracellularis 絕對細胞內寄生 Warthin-Starry tiamulin tylosin 活毒疫苗 鏈球菌 Streptococcus suis 豬鏈球菌 血清型2 莢膜多醣 化膿性腦膜炎 多發性漿膜炎 心內膜炎 suilysin MRP EF 人畜共通 耳聾 penicillin Lancefield S. zooepidemicus Actinobaculum suis Eubacterium suis 膀胱炎 腎盂腎炎 包皮憩室 類鼻疽 melioidosis Burkholderia pseudomallei Whitmore 彎曲桿菌 Campylobacter coli 腸球菌 Enterococcus 克雷伯菌 Klebsiella pneumoniae 耶氏菌 Yersinia enterocolitica 嗜冷 未熟豬肉",
-    snippet: "講義在增生性腸病與鏈球菌最後各附 10 題國考題，這裡只列考點與答案；完整題目、逐選項詳解與練習在期末國考頁。"
   },
   {
     subject: "獸醫病理學", semester: "國考", week: null, weekTitle: "歷屆試題練習（依章節讀／整份試卷／練習與錯題本）",
@@ -6851,69 +6662,6 @@ const SEARCH_INDEX = [
     url: "大四上/禽病學/week30_梭菌感染症.html",
     section: "quiz", sectionName: "練習題",
     keywords: "練習題 練習題 Practice Quiz 梭菌 梭狀桿菌 Clostridium 潰瘍性腸炎 Ulcerative enteritis 鵪鶉病 Quail disease C. colinum 壞死性腸炎 Necrotic enteritis C. perfringens type A C G NetB Turkish towel 球蟲 肉毒中毒 Botulism limberneck 軟頸病 C. botulinum BoNT type C 腐屍蛆循環 carcass-maggot 弛緩性麻痺 壞疽性皮膚炎 Gangrenous dermatitis C. septicum 葡萄球菌 免疫抑制 streptomycin bacitracin penicillin",
-    snippet: "14 題：選擇 9、是非 2、簡答 1、臨床情境 2。答案預設隱藏，點開才看。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 31, weekTitle: "黴漿菌症（MG、MS）",
-    url: "大四上/禽病學/week31_黴漿菌症.html",
-    section: "abstract", sectionName: "大方向與重點摘要",
-    keywords: "大方向與重點摘要 黴漿菌 Mycoplasma Avian mycoplasmosis Mycoplasma gallisepticum MG 敗血性雞黴漿菌 慢性呼吸器病 CRD CCRD 傳染性鼻竇炎 infectious sinusitis Mycoplasma synoviae MS 滑膜炎 傳染性滑膜炎 跗關節 足墊 M. meleagridis M. gallinarum 無細胞壁 煎蛋樣菌落 fried egg Frey's medium 血清平板凝集 SPA HI ELISA 介卵傳播 F strain 6/85 TS-11 MS-H tylosin tiamulin tilmicosin",
-    snippet: "家禽黴漿菌症的大方向 這章在講什麼 家禽的四種黴漿菌（p.2）： Mycoplasma gallisepticum （MG，敗血性雞黴漿菌） 與 M. syno…"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 31, weekTitle: "黴漿菌症（MG、MS）",
-    url: "大四上/禽病學/week31_黴漿菌症.html",
-    section: "general", sectionName: "黴漿菌特性",
-    keywords: "黴漿菌特性 家禽黴漿菌的種類與特性 四種家禽黴漿菌 黴漿菌的構造 黴漿菌 Mycoplasma Avian mycoplasmosis Mycoplasma gallisepticum MG 敗血性雞黴漿菌 慢性呼吸器病 CRD CCRD 傳染性鼻竇炎 infectious sinusitis Mycoplasma synoviae MS 滑膜炎 傳染性滑膜炎 跗關節 足墊 M. meleagridis M. gallinarum 無細胞壁 煎蛋樣菌落 fried egg Frey's medium 血清平板凝集 SPA HI ELISA 介卵傳播 F strain 6/85 TS-11 MS-H tylosin tiamulin tilmicosin",
-    snippet: "黴漿菌沒有細胞壁：這一點決定了它的菌落長相、對抗生素的反應，以及它為什麼這麼小。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 31, weekTitle: "黴漿菌症（MG、MS）",
-    url: "大四上/禽病學/week31_黴漿菌症.html",
-    section: "mg", sectionName: "MG：疾病與病原",
-    keywords: "MG：疾病與病原 MG 感染症：疾病、病原與宿主 疾病 病原 宿主 黴漿菌 Mycoplasma Avian mycoplasmosis Mycoplasma gallisepticum MG 敗血性雞黴漿菌 慢性呼吸器病 CRD CCRD 傳染性鼻竇炎 infectious sinusitis Mycoplasma synoviae MS 滑膜炎 傳染性滑膜炎 跗關節 足墊 M. meleagridis M. gallinarum 無細胞壁 煎蛋樣菌落 fried egg Frey's medium 血清平板凝集 SPA HI ELISA 介卵傳播 F strain 6/85 TS-11 MS-H tylosin tiamulin tilmicosin",
-    snippet: "MG 在雞是慢性呼吸器病，加上大腸桿菌就變複雜型；在火雞是鼻竇炎，而且比雞嚴重。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 31, weekTitle: "黴漿菌症（MG、MS）",
-    url: "大四上/禽病學/week31_黴漿菌症.html",
-    section: "mgtrans", sectionName: "MG：傳播與症狀",
-    keywords: "MG：傳播與症狀 MG 的傳播、潛伏期與臨床症狀 傳播 潛伏期 臨床症狀 黴漿菌 Mycoplasma Avian mycoplasmosis Mycoplasma gallisepticum MG 敗血性雞黴漿菌 慢性呼吸器病 CRD CCRD 傳染性鼻竇炎 infectious sinusitis Mycoplasma synoviae MS 滑膜炎 傳染性滑膜炎 跗關節 足墊 M. meleagridis M. gallinarum 無細胞壁 煎蛋樣菌落 fried egg Frey's medium 血清平板凝集 SPA HI ELISA 介卵傳播 F strain 6/85 TS-11 MS-H tylosin tiamulin tilmicosin",
-    snippet: "MG 在宿主外活不久，所以帶原雞（和帶原的蛋）就是一切。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 31, weekTitle: "黴漿菌症（MG、MS）",
-    url: "大四上/禽病學/week31_黴漿菌症.html",
-    section: "mglesion", sectionName: "MG：病變與診斷",
-    keywords: "MG：病變與診斷 MG 的病變與診斷 肉眼病變 組織病變 病原診斷 血清學 黴漿菌 Mycoplasma Avian mycoplasmosis Mycoplasma gallisepticum MG 敗血性雞黴漿菌 慢性呼吸器病 CRD CCRD 傳染性鼻竇炎 infectious sinusitis Mycoplasma synoviae MS 滑膜炎 傳染性滑膜炎 跗關節 足墊 M. meleagridis M. gallinarum 無細胞壁 煎蛋樣菌落 fried egg Frey's medium 血清平板凝集 SPA HI ELISA 介卵傳播 F strain 6/85 TS-11 MS-H tylosin tiamulin tilmicosin",
-    snippet: "氣囊的乾酪樣物是 MG＋大腸桿菌的招牌；種雞監測主要靠血清平板凝集與 ELISA。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 31, weekTitle: "黴漿菌症（MG、MS）",
-    url: "大四上/禽病學/week31_黴漿菌症.html",
-    section: "mgcontrol", sectionName: "MG：預防、治療與疫苗",
-    keywords: "MG：預防、治療與疫苗 MG 的預防、治療與疫苗 預防與控制 治療 疫苗 黴漿菌 Mycoplasma Avian mycoplasmosis Mycoplasma gallisepticum MG 敗血性雞黴漿菌 慢性呼吸器病 CRD CCRD 傳染性鼻竇炎 infectious sinusitis Mycoplasma synoviae MS 滑膜炎 傳染性滑膜炎 跗關節 足墊 M. meleagridis M. gallinarum 無細胞壁 煎蛋樣菌落 fried egg Frey's medium 血清平板凝集 SPA HI ELISA 介卵傳播 F strain 6/85 TS-11 MS-H tylosin tiamulin tilmicosin",
-    snippet: "藥物只能壓，不能清；真正的解方是無黴漿菌的種禽與生物安全。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 31, weekTitle: "黴漿菌症（MG、MS）",
-    url: "大四上/禽病學/week31_黴漿菌症.html",
-    section: "ms", sectionName: "MS 滑膜炎黴漿菌",
-    keywords: "MS 滑膜炎黴漿菌 MS 感染症（滑膜炎黴漿菌感染症） 疾病 宿主與傳播 臨床症狀 病變 診斷 預防與控制 黴漿菌 Mycoplasma Avian mycoplasmosis Mycoplasma gallisepticum MG 敗血性雞黴漿菌 慢性呼吸器病 CRD CCRD 傳染性鼻竇炎 infectious sinusitis Mycoplasma synoviae MS 滑膜炎 傳染性滑膜炎 跗關節 足墊 M. meleagridis M. gallinarum 無細胞壁 煎蛋樣菌落 fried egg Frey's medium 血清平板凝集 SPA HI ELISA 介卵傳播 F strain 6/85 TS-11 MS-H tylosin tiamulin tilmicosin",
-    snippet: "MS 讓雞蹲著、跛腳，跗關節和腳墊腫，裡面是灰黃色黏稠物；呼吸道感染常沒症狀但全群都中。"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 31, weekTitle: "黴漿菌症（MG、MS）",
-    url: "大四上/禽病學/week31_黴漿菌症.html",
-    section: "focus", sectionName: "考試方向（推測）",
-    keywords: "考試方向（推測） 黴漿菌 Mycoplasma Avian mycoplasmosis Mycoplasma gallisepticum MG 敗血性雞黴漿菌 慢性呼吸器病 CRD CCRD 傳染性鼻竇炎 infectious sinusitis Mycoplasma synoviae MS 滑膜炎 傳染性滑膜炎 跗關節 足墊 M. meleagridis M. gallinarum 無細胞壁 煎蛋樣菌落 fried egg Frey's medium 血清平板凝集 SPA HI ELISA 介卵傳播 F strain 6/85 TS-11 MS-H tylosin tiamulin tilmicosin",
-    snippet: "注意 以下是依講義強調的內容 推測 的出題方向，不是吳乃慧老師的考古題，考試範圍以老師上課為準。 可能考法 答題重點 四種家禽黴漿菌 MG、MS（可侵入細胞）、…"
-  },
-  {
-    subject: "禽病學", semester: "大四上", week: 31, weekTitle: "黴漿菌症（MG、MS）",
-    url: "大四上/禽病學/week31_黴漿菌症.html",
-    section: "quiz", sectionName: "練習題",
-    keywords: "練習題 練習題 Practice Quiz 黴漿菌 Mycoplasma Avian mycoplasmosis Mycoplasma gallisepticum MG 敗血性雞黴漿菌 慢性呼吸器病 CRD CCRD 傳染性鼻竇炎 infectious sinusitis Mycoplasma synoviae MS 滑膜炎 傳染性滑膜炎 跗關節 足墊 M. meleagridis M. gallinarum 無細胞壁 煎蛋樣菌落 fried egg Frey's medium 血清平板凝集 SPA HI ELISA 介卵傳播 F strain 6/85 TS-11 MS-H tylosin tiamulin tilmicosin",
     snippet: "14 題：選擇 9、是非 2、簡答 1、臨床情境 2。答案預設隱藏，點開才看。"
   },
   {
@@ -12776,6 +12524,7 @@ const SEARCH_INDEX = [
   {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末專題", "url": "大四上/反芻動物疾病學/期末專題.html", "section": "bloodgas", "sectionName": "血氣判讀：怎麼判讀、為什麼、怎麼考", "keywords": ["血氣判讀", "blood gas", "酸血症", "鹼血症", "代謝性酸中毒", "代謝性鹼中毒", "代償", "BE", "鹼缺乏", "陰離子間隙", "反常性酸尿", "NaCl", "LRS", "NaHCO3", "Kussmaul"], "snippet": "先 pH、再找原發、最後看代償；BE 負值才補鹼；2025 題組與 p.22 病例並排；尿 pH 對照；4 題小測驗。"},
   {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末專題", "url": "大四上/反芻動物疾病學/期末專題.html", "section": "nefa", "sectionName": "能量負平衡（NEB）→ 游離脂肪酸（NEFA）→ 酮症與脂肪肝", "keywords": ["NEB", "NEFA", "能量負平衡", "negative energy balance", "游離脂肪酸", "非酯化脂肪酸", "non-esterified fatty acids", "名詞解釋", "lipolysis", "荷爾蒙敏感脂解酶", "acetyl CoA", "Krebs", "草醯乙酸", "丙酸", "酮體", "BHB", "三酸甘油酯", "VLDL", "脂肪肝", "酮症", "NEFA 圖挖空"], "snippet": "產後 NEB → 脂肪分解 → NEFA 進肝三條路：Krebs、酮體（酮症）、TAG／VLDL（脂肪肝）；考試寫法與挖空練習。"},
   {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末專題", "url": "大四上/反芻動物疾病學/期末專題.html", "section": "mastitisbug", "sectionName": "乳房炎病原：接觸性或環境性", "keywords": ["乳房炎 病原", "contagious", "environmental", "接觸性", "環境性", "金無棒黴", "Staphylococcus aureus", "Streptococcus agalactiae", "Corynebacterium bovis", "Mycoplasma", "Streptococcus uberis", "Streptococcus dysgalactiae", "Streptococcus bovis", "coliforms", "Pseudomonas", "Proteus", "Klebsiella"], "snippet": "接觸性只有金、無、棒、黴四隻，其他全部環境性；三個陷阱：S. uberis、S. bovis vs C. bovis、S. dysgalactiae。"},
+  {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末專題", "url": "大四上/反芻動物疾病學/期末專題.html", "section": "kidmastitis", "sectionName": "幼羊呼吸道＋母羊乳房炎：可能病原與鑑別診斷", "keywords": ["幼羊 呼吸道", "母羊 乳房炎", "鑑別診斷", "黴漿菌", "Mycoplasma", "CAE", "山羊關節炎腦炎", "硬乳房", "經氣管灌洗", "PCR", "糞便檢查", "Baermann", "肺蟲", "寄生蟲性肺炎", "余品奐"], "snippet": "同一病原母傳子：黴漿菌、CAE；鑑別五步含糞便檢查（Baermann 找肺蟲幼蟲）。"},
   {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "期末專題", "url": "大四上/反芻動物疾病學/期末專題.html", "section": "notes", "sectionName": "各週讀書補充Note 索引", "keywords": ["讀書補充Note", "索引"], "snippet": "week09–13 所有黃框讀書補充Note 列表。"},
   {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "病變部位地圖", "url": "大四上/反芻動物疾病學/病變部位地圖.html", "section": "map", "sectionName": "病變部位地圖", "keywords": ["病變部位地圖", "lesion map", "牛 解剖圖", "瘤胃", "網胃", "瓣胃", "皺胃", "L 形瘤胃", "從後方看", "ping", "蹄", "髖關節", "神經麻痺", "卵巢", "子宮"], "snippet": "互動牛隻圖：點外觀或內臟部位，列出期末疾病在那裡的變化與講義照片；點疾病亮出受影響部位。"},
   {"subject": "反芻動物疾病學", "semester": "大四上", "week": null, "weekTitle": "病變部位地圖", "url": "大四上/反芻動物疾病學/病變部位地圖.html", "section": "text", "sectionName": "文字版對照表", "keywords": ["部位 疾病 對照"], "snippet": "依部位列出全部變化的文字版。"},
@@ -15784,6 +15533,69 @@ const SEARCH_INDEX = [
     snippet: "12 題：選擇 7、是非 2、簡答 1、臨床情境 2。答案預設隱藏，點開才看。"
   },
   {
+    subject: "禽病學", semester: "大四上", week: 31, weekTitle: "黴漿菌症（MG、MS）",
+    url: "大四上/禽病學/week31_黴漿菌症.html",
+    section: "abstract", sectionName: "大方向與重點摘要",
+    keywords: "大方向與重點摘要 黴漿菌 Mycoplasma Avian mycoplasmosis Mycoplasma gallisepticum MG 敗血性雞黴漿菌 慢性呼吸器病 CRD CCRD 傳染性鼻竇炎 infectious sinusitis Mycoplasma synoviae MS 滑膜炎 傳染性滑膜炎 跗關節 足墊 M. meleagridis M. gallinarum 無細胞壁 煎蛋樣菌落 fried egg Frey's medium 血清平板凝集 SPA HI ELISA 介卵傳播 F strain 6/85 TS-11 MS-H tylosin tiamulin tilmicosin",
+    snippet: "家禽黴漿菌症的大方向 這章在講什麼 家禽的四種黴漿菌（p.2）： Mycoplasma gallisepticum （MG，敗血性雞黴漿菌） 與 M. syno…"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 31, weekTitle: "黴漿菌症（MG、MS）",
+    url: "大四上/禽病學/week31_黴漿菌症.html",
+    section: "general", sectionName: "黴漿菌特性",
+    keywords: "黴漿菌特性 家禽黴漿菌的種類與特性 四種家禽黴漿菌 黴漿菌的構造 黴漿菌 Mycoplasma Avian mycoplasmosis Mycoplasma gallisepticum MG 敗血性雞黴漿菌 慢性呼吸器病 CRD CCRD 傳染性鼻竇炎 infectious sinusitis Mycoplasma synoviae MS 滑膜炎 傳染性滑膜炎 跗關節 足墊 M. meleagridis M. gallinarum 無細胞壁 煎蛋樣菌落 fried egg Frey's medium 血清平板凝集 SPA HI ELISA 介卵傳播 F strain 6/85 TS-11 MS-H tylosin tiamulin tilmicosin",
+    snippet: "黴漿菌沒有細胞壁：這一點決定了它的菌落長相、對抗生素的反應，以及它為什麼這麼小。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 31, weekTitle: "黴漿菌症（MG、MS）",
+    url: "大四上/禽病學/week31_黴漿菌症.html",
+    section: "mg", sectionName: "MG：疾病與病原",
+    keywords: "MG：疾病與病原 MG 感染症：疾病、病原與宿主 疾病 病原 宿主 黴漿菌 Mycoplasma Avian mycoplasmosis Mycoplasma gallisepticum MG 敗血性雞黴漿菌 慢性呼吸器病 CRD CCRD 傳染性鼻竇炎 infectious sinusitis Mycoplasma synoviae MS 滑膜炎 傳染性滑膜炎 跗關節 足墊 M. meleagridis M. gallinarum 無細胞壁 煎蛋樣菌落 fried egg Frey's medium 血清平板凝集 SPA HI ELISA 介卵傳播 F strain 6/85 TS-11 MS-H tylosin tiamulin tilmicosin",
+    snippet: "MG 在雞是慢性呼吸器病，加上大腸桿菌就變複雜型；在火雞是鼻竇炎，而且比雞嚴重。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 31, weekTitle: "黴漿菌症（MG、MS）",
+    url: "大四上/禽病學/week31_黴漿菌症.html",
+    section: "mgtrans", sectionName: "MG：傳播與症狀",
+    keywords: "MG：傳播與症狀 MG 的傳播、潛伏期與臨床症狀 傳播 潛伏期 臨床症狀 黴漿菌 Mycoplasma Avian mycoplasmosis Mycoplasma gallisepticum MG 敗血性雞黴漿菌 慢性呼吸器病 CRD CCRD 傳染性鼻竇炎 infectious sinusitis Mycoplasma synoviae MS 滑膜炎 傳染性滑膜炎 跗關節 足墊 M. meleagridis M. gallinarum 無細胞壁 煎蛋樣菌落 fried egg Frey's medium 血清平板凝集 SPA HI ELISA 介卵傳播 F strain 6/85 TS-11 MS-H tylosin tiamulin tilmicosin",
+    snippet: "MG 在宿主外活不久，所以帶原雞（和帶原的蛋）就是一切。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 31, weekTitle: "黴漿菌症（MG、MS）",
+    url: "大四上/禽病學/week31_黴漿菌症.html",
+    section: "mglesion", sectionName: "MG：病變與診斷",
+    keywords: "MG：病變與診斷 MG 的病變與診斷 肉眼病變 組織病變 病原診斷 血清學 黴漿菌 Mycoplasma Avian mycoplasmosis Mycoplasma gallisepticum MG 敗血性雞黴漿菌 慢性呼吸器病 CRD CCRD 傳染性鼻竇炎 infectious sinusitis Mycoplasma synoviae MS 滑膜炎 傳染性滑膜炎 跗關節 足墊 M. meleagridis M. gallinarum 無細胞壁 煎蛋樣菌落 fried egg Frey's medium 血清平板凝集 SPA HI ELISA 介卵傳播 F strain 6/85 TS-11 MS-H tylosin tiamulin tilmicosin",
+    snippet: "氣囊的乾酪樣物是 MG＋大腸桿菌的招牌；種雞監測主要靠血清平板凝集與 ELISA。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 31, weekTitle: "黴漿菌症（MG、MS）",
+    url: "大四上/禽病學/week31_黴漿菌症.html",
+    section: "mgcontrol", sectionName: "MG：預防、治療與疫苗",
+    keywords: "MG：預防、治療與疫苗 MG 的預防、治療與疫苗 預防與控制 治療 疫苗 黴漿菌 Mycoplasma Avian mycoplasmosis Mycoplasma gallisepticum MG 敗血性雞黴漿菌 慢性呼吸器病 CRD CCRD 傳染性鼻竇炎 infectious sinusitis Mycoplasma synoviae MS 滑膜炎 傳染性滑膜炎 跗關節 足墊 M. meleagridis M. gallinarum 無細胞壁 煎蛋樣菌落 fried egg Frey's medium 血清平板凝集 SPA HI ELISA 介卵傳播 F strain 6/85 TS-11 MS-H tylosin tiamulin tilmicosin",
+    snippet: "藥物只能壓，不能清；真正的解方是無黴漿菌的種禽與生物安全。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 31, weekTitle: "黴漿菌症（MG、MS）",
+    url: "大四上/禽病學/week31_黴漿菌症.html",
+    section: "ms", sectionName: "MS 滑膜炎黴漿菌",
+    keywords: "MS 滑膜炎黴漿菌 MS 感染症（滑膜炎黴漿菌感染症） 疾病 宿主與傳播 臨床症狀 病變 診斷 預防與控制 黴漿菌 Mycoplasma Avian mycoplasmosis Mycoplasma gallisepticum MG 敗血性雞黴漿菌 慢性呼吸器病 CRD CCRD 傳染性鼻竇炎 infectious sinusitis Mycoplasma synoviae MS 滑膜炎 傳染性滑膜炎 跗關節 足墊 M. meleagridis M. gallinarum 無細胞壁 煎蛋樣菌落 fried egg Frey's medium 血清平板凝集 SPA HI ELISA 介卵傳播 F strain 6/85 TS-11 MS-H tylosin tiamulin tilmicosin",
+    snippet: "MS 讓雞蹲著、跛腳，跗關節和腳墊腫，裡面是灰黃色黏稠物；呼吸道感染常沒症狀但全群都中。"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 31, weekTitle: "黴漿菌症（MG、MS）",
+    url: "大四上/禽病學/week31_黴漿菌症.html",
+    section: "focus", sectionName: "考試方向（推測）",
+    keywords: "考試方向（推測） 黴漿菌 Mycoplasma Avian mycoplasmosis Mycoplasma gallisepticum MG 敗血性雞黴漿菌 慢性呼吸器病 CRD CCRD 傳染性鼻竇炎 infectious sinusitis Mycoplasma synoviae MS 滑膜炎 傳染性滑膜炎 跗關節 足墊 M. meleagridis M. gallinarum 無細胞壁 煎蛋樣菌落 fried egg Frey's medium 血清平板凝集 SPA HI ELISA 介卵傳播 F strain 6/85 TS-11 MS-H tylosin tiamulin tilmicosin",
+    snippet: "注意 以下是依講義強調的內容 推測 的出題方向，不是吳乃慧老師的考古題，考試範圍以老師上課為準。 可能考法 答題重點 四種家禽黴漿菌 MG、MS（可侵入細胞）、…"
+  },
+  {
+    subject: "禽病學", semester: "大四上", week: 31, weekTitle: "黴漿菌症（MG、MS）",
+    url: "大四上/禽病學/week31_黴漿菌症.html",
+    section: "quiz", sectionName: "練習題",
+    keywords: "練習題 練習題 Practice Quiz 黴漿菌 Mycoplasma Avian mycoplasmosis Mycoplasma gallisepticum MG 敗血性雞黴漿菌 慢性呼吸器病 CRD CCRD 傳染性鼻竇炎 infectious sinusitis Mycoplasma synoviae MS 滑膜炎 傳染性滑膜炎 跗關節 足墊 M. meleagridis M. gallinarum 無細胞壁 煎蛋樣菌落 fried egg Frey's medium 血清平板凝集 SPA HI ELISA 介卵傳播 F strain 6/85 TS-11 MS-H tylosin tiamulin tilmicosin",
+    snippet: "14 題：選擇 9、是非 2、簡答 1、臨床情境 2。答案預設隱藏，點開才看。"
+  },
+  {
     subject: "跨科專題", semester: "國考", week: null, weekTitle: "瘤胃蛋白質與氮代謝",
     url: "國考/專題/瘤胃蛋白質與氮代謝.html",
     section: "types", sectionName: "三種蛋白質分類",
@@ -18221,6 +18033,76 @@ const SEARCH_INDEX = [
     snippet: "共筆與講義說法不同之處，考試照講義。"
   },
   {
+    subject: "豬病學", semester: "大四上", week: null, weekTitle: "110 學年筆記補充",
+    url: "大四上/豬病學/110學年筆記補充.html",
+    section: "abstract", sectionName: "這頁是什麼",
+    keywords: "110 學年 學長姐筆記 期末 對照 豬病",
+    snippet: "110 學年豬病學學長姐期末筆記與本學期講義、B06 共筆的對照與補充。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: null, weekTitle: "110 學年筆記補充",
+    url: "大四上/豬病學/110學年筆記補充.html",
+    section: "w9", sectionName: "細菌性疾病III",
+    keywords: "豬赤痢 梭菌 下痢 年齡 鉤端螺旋體 疫苗",
+    snippet: "小豬下痢想梭菌、大豬黏液血便想赤痢；鉤端疫苗的不同說法。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: null, weekTitle: "110 學年筆記補充",
+    url: "大四上/豬病學/110學年筆記補充.html",
+    section: "w10", sectionName: "細菌性疾病IV",
+    keywords: "增生性腸病 Lawsonia 減毒活毒疫苗 台灣",
+    snippet: "增生性腸病口服減毒疫苗在台灣較少用（2021 年筆記）。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: null, weekTitle: "110 學年筆記補充",
+    url: "大四上/豬病學/110學年筆記補充.html",
+    section: "w11", sectionName: "豬隻生產醫學",
+    keywords: "寄養 cross-fostering 優碘 氣味",
+    snippet: "寄養時在養母與仔豬身上噴優碘遮蓋氣味。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: null, weekTitle: "110 學年筆記補充",
+    url: "大四上/豬病學/110學年筆記補充.html",
+    section: "w14", sectionName: "營養與其他原因疾病",
+    keywords: "磨蹭 欄杆 疥癬 胃潰瘍 分娩後母豬 瘢痕 嘔吐",
+    snippet: "磨欄杆表示很癢要想疥癬；分娩後母豬好發胃潰瘍，瘢痕狹窄造成嘔吐。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: null, weekTitle: "110 學年筆記補充",
+    url: "大四上/豬病學/110學年筆記補充.html",
+    section: "w15", sectionName: "寄生蟲黴菌與黴菌毒素",
+    keywords: "Isospora almaataensis neyrai 殺蟎劑 lindane malathion 腎蟲 3 個月 9–12 個月",
+    snippet: "其他 Isospora 種名、殺蟎劑舊說法、腎蟲 3 個月與 9–12 個月的區別。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: null, weekTitle: "110 學年筆記補充",
+    url: "大四上/豬病學/110學年筆記補充.html",
+    section: "repro", sectionName: "生殖：B06 沒寫的部分",
+    keywords: "難產 原因比例 子宮無力 胎衣滯留 oxytocin 子宮脫出 卵巢動脈 誘導分娩 女豬 淘汰 公豬 隔離",
+    snippet: "難產原因比例、胎衣滯留 oxytocin 20 IU、誘導分娩、女豬淘汰順序。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: null, weekTitle: "110 學年筆記補充",
+    url: "大四上/豬病學/110學年筆記補充.html",
+    section: "slaughter", sectionName: "屠宰衛生：B06 沒寫的部分",
+    keywords: "沙門氏菌 Derby Anatum Typhimurium Choleraesuis fluoroquinolone 彎曲桿菌 LA-MRSA 畜牧法",
+    snippet: "台灣屠體沙門氏菌血清型、FQ 抗藥、LA-MRSA 與法規背景。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: null, weekTitle: "110 學年筆記補充",
+    url: "大四上/豬病學/110學年筆記補充.html",
+    section: "ddn", sectionName: "豬病學動動腦（110 學年教案）",
+    keywords: "動動腦 教案 發紺 cyanosis 鑑別 肺炎型態 間質性肺炎 橡膠 ONPG citrate 敗血性沙門氏菌",
+    snippet: "110 學年動動腦教案：發紺鑑別、肺炎型態表與案例推測。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: null, weekTitle: "110 學年筆記補充",
+    url: "大四上/豬病學/110學年筆記補充.html",
+    section: "diff", sectionName: "筆記與講義不同的地方",
+    keywords: "差異 鉤端疫苗 腎蟲成熟 疥癬用藥 淘汰原因",
+    snippet: "110 學年筆記和講義、B06 共筆說法不同的地方。"
+  },
+  {
     subject: "豬病學", semester: "大四上", week: null, weekTitle: "期末模擬考",
     url: "大四上/豬病學/期末模擬考.html",
     section: "abstract", sectionName: "怎麼用這頁",
@@ -18263,6 +18145,27 @@ const SEARCH_INDEX = [
     snippet: "每題對應的筆記章節。"
   },
   {
+    subject: "豬病學", semester: "大四上", week: null, weekTitle: "期末模擬考",
+    url: "大四上/豬病學/期末模擬考.html",
+    section: "gaps", sectionName: "考古沒考過的重點",
+    keywords: "考古沒考過 重點 漏洞 梭菌 鉤端 豬赤痢 增生性腸病 鏈球菌 人畜共通 離乳 佝僂病 骨軟化症 缺鐵 弓蟲 赭麴毒素",
+    snippet: "逐節比對期末講義與 108、111 學年考古，列出考古沒出過的 21 個重點。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: null, weekTitle: "期末模擬考",
+    url: "大四上/豬病學/期末模擬考.html",
+    section: "cmcq", sectionName: "模擬卷 C：單選 30 題",
+    keywords: "模擬卷 C 單選 type A no blood α 毒素 Pomona MAT 耐氧厭氧 tiamulin NE 莢膜多醣 耳聾 飲水量 3 倍能量 光照 換欄 咬外陰 咬仔 缺鐵 iron dextran 佝僂病 核黃素 弓蟲抗體 pyrimethamine 腎蟲 蛔蟲 10–15 天 ochratoxin",
+    snippet: "針對考古沒考過的重點出的 30 題單選。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: null, weekTitle: "期末模擬考",
+    url: "大四上/豬病學/期末模擬考.html",
+    section: "cessay", sectionName: "模擬卷 C：問答 4 題",
+    keywords: "問答 梭菌腸炎比較 類毒素 豬鏈球菌 人畜共通 弓蟲 防治 缺鐵性貧血",
+    snippet: "梭菌三型腸炎、豬鏈球菌公衛、弓蟲防治、仔豬缺鐵性貧血。"
+  },
+  {
     subject: "豬病學", semester: "大四上", week: null, weekTitle: "期末讀書地圖",
     url: "大四上/豬病學/期末讀書地圖.html",
     section: "abstract", sectionName: "大方向：這 5 份在講什麼",
@@ -18289,6 +18192,244 @@ const SEARCH_INDEX = [
     section: "method", sectionName: "每一份怎麼讀",
     keywords: "讀書方法 主動回想 問答骨架 病例句子",
     snippet: "五個步驟與每天的節奏。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: null, weekTitle: "期末讀書地圖",
+    url: "大四上/豬病學/期末讀書地圖.html",
+    section: "final", sectionName: "考前怎麼收尾",
+    keywords: "考前 收尾 期末考古 模擬考 統整 B06",
+    snippet: "考前用考古、模擬考、統整收尾。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末統整（跨講義對照表）",
+    url: "大四上/豬病學/期末統整.html",
+    section: "abstract", sectionName: "怎麼用這頁",
+    keywords: "怎麼用這頁 期末統整 總表 對照表 黴漿菌 梭菌 下痢鑑別 日齡 腸段 人畜共通 黴菌毒素 寄生蟲 生活史 數字速背 字義 學名 hyopneumoniae hyorhinis hyosynoviae Clostridium Lawsonia Brachyspira Streptococcus suis Cystoisospora Stephanurus Ascaris zearalenone",
+    snippet: "KEY POINTS 期末範圍 5 份講義： 細菌 III （黴漿菌、梭菌、鉤端、豬赤痢）、 細菌 IV （增生性腸病、鏈球菌、其他細菌）、 生產醫學 、 營養…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末統整（跨講義對照表）",
+    url: "大四上/豬病學/期末統整.html",
+    section: "master", sectionName: "一頁總表",
+    keywords: "一頁總表 期末範圍一頁總表 期末統整 總表 對照表 黴漿菌 梭菌 下痢鑑別 日齡 腸段 人畜共通 黴菌毒素 寄生蟲 生活史 數字速背 字義 學名 hyopneumoniae hyorhinis hyosynoviae Clostridium Lawsonia Brachyspira Streptococcus suis Cystoisospora Stephanurus Ascaris zearalenone",
+    snippet: "@media(min-width:1040px){.pagewrap{max-width:none}.pagebody{max-width:none}} 疾病 …"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末統整（跨講義對照表）",
+    url: "大四上/豬病學/期末統整.html",
+    section: "myco", sectionName: "四種黴漿菌",
+    keywords: "四種黴漿菌 四種豬黴漿菌：一菌一系統 期末統整 總表 對照表 黴漿菌 梭菌 下痢鑑別 日齡 腸段 人畜共通 黴菌毒素 寄生蟲 生活史 數字速背 字義 學名 hyopneumoniae hyorhinis hyosynoviae Clostridium Lawsonia Brachyspira Streptococcus suis Cystoisospora Stephanurus Ascaris zearalenone",
+    snippet: "菌種 標的 病 好發 國考常見說法 M. hyopneumoniae 呼吸道纖毛 黴漿菌性肺炎；合併他菌＝地方性肺炎 所有年齡 梅干色前腹側病變、penicil…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末統整（跨講義對照表）",
+    url: "大四上/豬病學/期末統整.html",
+    section: "clos", sectionName: "梭菌對照",
+    keywords: "梭菌對照 豬的梭菌對照 期末統整 總表 對照表 黴漿菌 梭菌 下痢鑑別 日齡 腸段 人畜共通 黴菌毒素 寄生蟲 生活史 數字速背 字義 學名 hyopneumoniae hyorhinis hyosynoviae Clostridium Lawsonia Brachyspira Streptococcus suis Cystoisospora Stephanurus Ascaris zearalenone",
+    snippet: "菌 群 病 日齡／對象 腸段或部位 毒素 關鍵字 C. perfringens type C 腸道 出血性壞死性腸炎 約 3 日齡 空腸（可到盲腸近端結腸） β…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末統整（跨講義對照表）",
+    url: "大四上/豬病學/期末統整.html",
+    section: "diarrhea", sectionName: "下痢鑑別",
+    keywords: "下痢鑑別 下痢鑑別：用日齡與腸段分（期中＋期末） 期末統整 總表 對照表 黴漿菌 梭菌 下痢鑑別 日齡 腸段 人畜共通 黴菌毒素 寄生蟲 生活史 數字速背 字義 學名 hyopneumoniae hyorhinis hyosynoviae Clostridium Lawsonia Brachyspira Streptococcus suis Cystoisospora Stephanurus Ascaris zearalenone",
+    snippet: "日齡 病 腸段 糞便 關鍵病變 範圍 0–3 日 C. perfringens type C 空腸 血便 出血壞死、腸壁氣泡 期末 W9 0–7 日 C. pe…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末統整（跨講義對照表）",
+    url: "大四上/豬病學/期末統整.html",
+    section: "zoonosis", sectionName: "人畜共通",
+    keywords: "人畜共通 期末範圍的人畜共通（講義有寫） 期末統整 總表 對照表 黴漿菌 梭菌 下痢鑑別 日齡 腸段 人畜共通 黴菌毒素 寄生蟲 生活史 數字速背 字義 學名 hyopneumoniae hyorhinis hyosynoviae Clostridium Lawsonia Brachyspira Streptococcus suis Cystoisospora Stephanurus Ascaris zearalenone",
+    snippet: "病原 人的感染途徑 人的表現 來源頁 Leptospira 黏膜或皮膚傷口接觸感染豬尿（養豬、屠宰） 發燒、結膜充血、肌痛；5–10% 黃疸腎衰竭（Weil's…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末統整（跨講義對照表）",
+    url: "大四上/豬病學/期末統整.html",
+    section: "mycotox", sectionName: "黴菌毒素與寄生蟲",
+    keywords: "黴菌毒素與寄生蟲 黴菌毒素與寄生蟲比較 黴菌毒素 寄生蟲生活史比較 期末統整 總表 對照表 黴漿菌 梭菌 下痢鑑別 日齡 腸段 人畜共通 黴菌毒素 寄生蟲 生活史 數字速背 字義 學名 hyopneumoniae hyorhinis hyosynoviae Clostridium Lawsonia Brachyspira Streptococcus suis Cystoisospora Stephanurus Ascaris zearalenone",
+    snippet: "黴菌毒素 毒素 產生菌 標的 豬的表現 國考關鍵字 黃麴毒素 B1 A. flavus 、 A. parasiticus 肝 肝壞死、膽管增生、纖維化；免疫抑制…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末統整（跨講義對照表）",
+    url: "大四上/豬病學/期末統整.html",
+    section: "numbers", sectionName: "數字速背",
+    keywords: "數字速背 數字速背（一律照講義） 期末統整 總表 對照表 黴漿菌 梭菌 下痢鑑別 日齡 腸段 人畜共通 黴菌毒素 寄生蟲 生活史 數字速背 字義 學名 hyopneumoniae hyorhinis hyosynoviae Clostridium Lawsonia Brachyspira Streptococcus suis Cystoisospora Stephanurus Ascaris zearalenone",
+    snippet: "主題 數字 週 MPS 感染率 30–90%；台灣豬群 25–93%、屠宰場 20–80% W9 type C 好發 約 3 日齡；母豬類毒素在配種或懷孕中期，…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末統整（跨講義對照表）",
+    url: "大四上/豬病學/期末統整.html",
+    section: "names", sectionName: "病原名稱字義",
+    keywords: "病原名稱字義 病原名稱字義：用拆字記學名（補充） 期末統整 總表 對照表 黴漿菌 梭菌 下痢鑑別 日齡 腸段 人畜共通 黴菌毒素 寄生蟲 生活史 數字速背 字義 學名 hyopneumoniae hyorhinis hyosynoviae Clostridium Lawsonia Brachyspira Streptococcus suis Cystoisospora Stephanurus Ascaris zearalenone",
+    snippet: "學名 字根 → 字義 對應特徵 Mycoplasma myco-（菌）＋ plasma（成形之物） 沒有細胞壁、形狀不固定 hyopneumoniae ／ hy…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 9, weekTitle: "細菌性疾病 III（黴漿菌、梭菌、鉤端螺旋體、豬赤痢）",
+    url: "大四上/豬病學/week09_細菌性疾病III.html",
+    section: "abstract", sectionName: "大方向與重點摘要",
+    keywords: "大方向與重點摘要 黴漿菌 Mycoplasma hyopneumoniae 豬黴漿菌肺炎 MPS 地方性肺炎 enzootic pneumonia 氣喘病 P97 纖毛 M. hyorhinis 多發性漿膜炎 M. hyosynoviae 關節炎 M. suis 附紅血球體 Eperythrozoon 貧血 oxytetracycline 梭菌 Clostridium perfringens type A type C beta toxin 出血性壞死性腸炎 C. difficile 結腸繫膜水腫 C. septicum 惡性水腫 C. novyi aerochocolate liver 猝死 C. chauvoei 黑腿病 氣腫疽 破傷風 C. tetani 鼓槌狀 肉毒 鉤端螺旋體 Leptospira pomona 流產 腎臟 MAT 顯微凝集試驗 Weil's disease streptomycin 豬赤痢 Swine dysentery Brachyspira hyodysenteriae 黏液出血性大腸炎 β溶血 tiamulin",
+    snippet: "KEY POINTS 這份講義在講什麼 葉光勝老師細菌性疾病第三份，四個主題（p.2）： 黴漿菌疾病（Mycoplasmal diseases） 、 梭菌感染（…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 9, weekTitle: "細菌性疾病 III（黴漿菌、梭菌、鉤端螺旋體、豬赤痢）",
+    url: "大四上/豬病學/week09_細菌性疾病III.html",
+    section: "myco", sectionName: "黴漿菌是什麼",
+    keywords: "黴漿菌是什麼 黴漿菌是什麼：沒有細胞壁的細菌 黴漿菌的特性 黴漿菌 Mycoplasma hyopneumoniae 豬黴漿菌肺炎 MPS 地方性肺炎 enzootic pneumonia 氣喘病 P97 纖毛 M. hyorhinis 多發性漿膜炎 M. hyosynoviae 關節炎 M. suis 附紅血球體 Eperythrozoon 貧血 oxytetracycline 梭菌 Clostridium perfringens type A type C beta toxin 出血性壞死性腸炎 C. difficile 結腸繫膜水腫 C. septicum 惡性水腫 C. novyi aerochocolate liver 猝死 C. chauvoei 黑腿病 氣腫疽 破傷風 C. tetani 鼓槌狀 肉毒 鉤端螺旋體 Leptospira pomona 流產 腎臟 MAT 顯微凝集試驗 Weil's disease streptomycin 豬赤痢 Swine dysentery Brachyspira hyodysenteriae 黏液出血性大腸炎 β溶血 tiamulin",
+    snippet: "先搞懂「沒有細胞壁」，後面的藥物選擇和病變都從這裡推得出來。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 9, weekTitle: "細菌性疾病 III（黴漿菌、梭菌、鉤端螺旋體、豬赤痢）",
+    url: "大四上/豬病學/week09_細菌性疾病III.html",
+    section: "mps", sectionName: "豬黴漿菌肺炎 MPS",
+    keywords: "豬黴漿菌肺炎 MPS 豬黴漿菌肺炎（Mycoplasmal Pneumonia of Swine, MPS） 病原與名稱 疾病特性 致病機制：黏在纖毛上 臨床症狀 病變 預防 黴漿菌 Mycoplasma hyopneumoniae 豬黴漿菌肺炎 MPS 地方性肺炎 enzootic pneumonia 氣喘病 P97 纖毛 M. hyorhinis 多發性漿膜炎 M. hyosynoviae 關節炎 M. suis 附紅血球體 Eperythrozoon 貧血 oxytetracycline 梭菌 Clostridium perfringens type A type C beta toxin 出血性壞死性腸炎 C. difficile 結腸繫膜水腫 C. septicum 惡性水腫 C. novyi aerochocolate liver 猝死 C. chauvoei 黑腿病 氣腫疽 破傷風 C. tetani 鼓槌狀 肉毒 鉤端螺旋體 Leptospira pomona 流產 腎臟 MAT 顯微凝集試驗 Weil's disease streptomycin 豬赤痢 Swine dysentery Brachyspira hyodysenteriae 黏液出血性大腸炎 β溶血 tiamulin",
+    snippet: "傳統上俗稱「豬氣喘病」：不太會死，但整群慢慢咳、慢慢長，是經濟損失型的病。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 9, weekTitle: "細菌性疾病 III（黴漿菌、梭菌、鉤端螺旋體、豬赤痢）",
+    url: "大四上/豬病學/week09_細菌性疾病III.html",
+    section: "mycoother", sectionName: "其他三種黴漿菌",
+    keywords: "其他三種黴漿菌 其他三種黴漿菌： M. hyorhinis 、 M. hyosynoviae 、 M. suis M. hyorhinis （豬鼻黴漿菌） M. hyosynoviae （豬滑液黴漿菌） M. suis （豬黴漿菌，舊名附紅血球體） 四種黴漿菌一張表 黴漿菌 Mycoplasma hyopneumoniae 豬黴漿菌肺炎 MPS 地方性肺炎 enzootic pneumonia 氣喘病 P97 纖毛 M. hyorhinis 多發性漿膜炎 M. hyosynoviae 關節炎 M. suis 附紅血球體 Eperythrozoon 貧血 oxytetracycline 梭菌 Clostridium perfringens type A type C beta toxin 出血性壞死性腸炎 C. difficile 結腸繫膜水腫 C. septicum 惡性水腫 C. novyi aerochocolate liver 猝死 C. chauvoei 黑腿病 氣腫疽 破傷風 C. tetani 鼓槌狀 肉毒 鉤端螺旋體 Leptospira pomona 流產 腎臟 MAT 顯微凝集試驗 Weil's disease streptomycin 豬赤痢 Swine dysentery Brachyspira hyodysenteriae 黏液出血性大腸炎 β溶血 tiamulin",
+    snippet: "名字就是病變位置：rhinis（鼻）→ 漿膜，synoviae（滑液）→ 關節，suis 則黏在紅血球上。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 9, weekTitle: "細菌性疾病 III（黴漿菌、梭菌、鉤端螺旋體、豬赤痢）",
+    url: "大四上/豬病學/week09_細菌性疾病III.html",
+    section: "clos", sectionName: "梭菌總論與毒素",
+    keywords: "梭菌總論與毒素 梭菌總論：分類與 C. perfringens 四種毒素 病原 依致病方式分三群 C. perfringens （產氣莢膜芽孢梭菌）的四種毒素 黴漿菌 Mycoplasma hyopneumoniae 豬黴漿菌肺炎 MPS 地方性肺炎 enzootic pneumonia 氣喘病 P97 纖毛 M. hyorhinis 多發性漿膜炎 M. hyosynoviae 關節炎 M. suis 附紅血球體 Eperythrozoon 貧血 oxytetracycline 梭菌 Clostridium perfringens type A type C beta toxin 出血性壞死性腸炎 C. difficile 結腸繫膜水腫 C. septicum 惡性水腫 C. novyi aerochocolate liver 猝死 C. chauvoei 黑腿病 氣腫疽 破傷風 C. tetani 鼓槌狀 肉毒 鉤端螺旋體 Leptospira pomona 流產 腎臟 MAT 顯微凝集試驗 Weil's disease streptomycin 豬赤痢 Swine dysentery Brachyspira hyodysenteriae 黏液出血性大腸炎 β溶血 tiamulin",
+    snippet: "梭菌依「怎麼傷人」分三群：腸道毒素型、神經毒素型、組織毒素型。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 9, weekTitle: "細菌性疾病 III（黴漿菌、梭菌、鉤端螺旋體、豬赤痢）",
+    url: "大四上/豬病學/week09_細菌性疾病III.html",
+    section: "cpc", sectionName: "C. perfringens type C",
+    keywords: "C. perfringens type C C. perfringens type C：新生仔豬出血性壞死性腸炎 病原與流行病學 致病機制 臨床症狀與病變 預防 黴漿菌 Mycoplasma hyopneumoniae 豬黴漿菌肺炎 MPS 地方性肺炎 enzootic pneumonia 氣喘病 P97 纖毛 M. hyorhinis 多發性漿膜炎 M. hyosynoviae 關節炎 M. suis 附紅血球體 Eperythrozoon 貧血 oxytetracycline 梭菌 Clostridium perfringens type A type C beta toxin 出血性壞死性腸炎 C. difficile 結腸繫膜水腫 C. septicum 惡性水腫 C. novyi aerochocolate liver 猝死 C. chauvoei 黑腿病 氣腫疽 破傷風 C. tetani 鼓槌狀 肉毒 鉤端螺旋體 Leptospira pomona 流產 腎臟 MAT 顯微凝集試驗 Weil's disease streptomycin 豬赤痢 Swine dysentery Brachyspira hyodysenteriae 黏液出血性大腸炎 β溶血 tiamulin",
+    snippet: "3 日齡仔豬、血便、整窩死亡：這是梭菌在豬最經典的考點。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 9, weekTitle: "細菌性疾病 III（黴漿菌、梭菌、鉤端螺旋體、豬赤痢）",
+    url: "大四上/豬病學/week09_細菌性疾病III.html",
+    section: "cpa", sectionName: "type A 與 C. difficile",
+    keywords: "type A 與 C. difficile C. perfringens type A 腸炎與 C. difficile C. perfringens type A C. difficile （困難梭菌） 三種梭菌腸炎對照 黴漿菌 Mycoplasma hyopneumoniae 豬黴漿菌肺炎 MPS 地方性肺炎 enzootic pneumonia 氣喘病 P97 纖毛 M. hyorhinis 多發性漿膜炎 M. hyosynoviae 關節炎 M. suis 附紅血球體 Eperythrozoon 貧血 oxytetracycline 梭菌 Clostridium perfringens type A type C beta toxin 出血性壞死性腸炎 C. difficile 結腸繫膜水腫 C. septicum 惡性水腫 C. novyi aerochocolate liver 猝死 C. chauvoei 黑腿病 氣腫疽 破傷風 C. tetani 鼓槌狀 肉毒 鉤端螺旋體 Leptospira pomona 流產 腎臟 MAT 顯微凝集試驗 Weil's disease streptomycin 豬赤痢 Swine dysentery Brachyspira hyodysenteriae 黏液出血性大腸炎 β溶血 tiamulin",
+    snippet: "同樣是第一週的仔豬下痢，但沒有血、很少死； C. difficile 則是大腸與結腸繫膜水腫。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 9, weekTitle: "細菌性疾病 III（黴漿菌、梭菌、鉤端螺旋體、豬赤痢）",
+    url: "大四上/豬病學/week09_細菌性疾病III.html",
+    section: "histo", sectionName: "組織毒性梭菌",
+    keywords: "組織毒性梭菌 組織毒性梭菌：惡性水腫、肌壞死、猝死 蜂窩組織炎與氣性壞疽 C. septicum ：惡性水腫 C. perfringens type A：肌壞死 C. novyi ：猝死與巧克力樣氣泡肝 黴漿菌 Mycoplasma hyopneumoniae 豬黴漿菌肺炎 MPS 地方性肺炎 enzootic pneumonia 氣喘病 P97 纖毛 M. hyorhinis 多發性漿膜炎 M. hyosynoviae 關節炎 M. suis 附紅血球體 Eperythrozoon 貧血 oxytetracycline 梭菌 Clostridium perfringens type A type C beta toxin 出血性壞死性腸炎 C. difficile 結腸繫膜水腫 C. septicum 惡性水腫 C. novyi aerochocolate liver 猝死 C. chauvoei 黑腿病 氣腫疽 破傷風 C. tetani 鼓槌狀 肉毒 鉤端螺旋體 Leptospira pomona 流產 腎臟 MAT 顯微凝集試驗 Weil's disease streptomycin 豬赤痢 Swine dysentery Brachyspira hyodysenteriae 黏液出血性大腸炎 β溶血 tiamulin",
+    snippet: "傷口進去、在肌肉裡產氣產毒； C. novyi 則是大豬、母豬一夜猝死。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 9, weekTitle: "細菌性疾病 III（黴漿菌、梭菌、鉤端螺旋體、豬赤痢）",
+    url: "大四上/豬病學/week09_細菌性疾病III.html",
+    section: "neuro", sectionName: "破傷風與肉毒",
+    keywords: "破傷風與肉毒 神經毒素型梭菌：破傷風與肉毒中毒 破傷風（Tetanus） 肉毒中毒（Botulism） 豬的梭菌一張表 黴漿菌 Mycoplasma hyopneumoniae 豬黴漿菌肺炎 MPS 地方性肺炎 enzootic pneumonia 氣喘病 P97 纖毛 M. hyorhinis 多發性漿膜炎 M. hyosynoviae 關節炎 M. suis 附紅血球體 Eperythrozoon 貧血 oxytetracycline 梭菌 Clostridium perfringens type A type C beta toxin 出血性壞死性腸炎 C. difficile 結腸繫膜水腫 C. septicum 惡性水腫 C. novyi aerochocolate liver 猝死 C. chauvoei 黑腿病 氣腫疽 破傷風 C. tetani 鼓槌狀 肉毒 鉤端螺旋體 Leptospira pomona 流產 腎臟 MAT 顯微凝集試驗 Weil's disease streptomycin 豬赤痢 Swine dysentery Brachyspira hyodysenteriae 黏液出血性大腸炎 β溶血 tiamulin",
+    snippet: "破傷風是「關不掉的收縮」，肉毒是「打不開的收縮」；豬幾乎不得肉毒。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 9, weekTitle: "細菌性疾病 III（黴漿菌、梭菌、鉤端螺旋體、豬赤痢）",
+    url: "大四上/豬病學/week09_細菌性疾病III.html",
+    section: "lepto", sectionName: "鉤端螺旋體病",
+    keywords: "鉤端螺旋體病 鉤端螺旋體病（Leptospirosis） 疾病概要 病原 公共衛生 流行病學：豬是 Pomona 的維持宿主 致病機制 臨床症狀 診斷 預防、控制與治療 黴漿菌 Mycoplasma hyopneumoniae 豬黴漿菌肺炎 MPS 地方性肺炎 enzootic pneumonia 氣喘病 P97 纖毛 M. hyorhinis 多發性漿膜炎 M. hyosynoviae 關節炎 M. suis 附紅血球體 Eperythrozoon 貧血 oxytetracycline 梭菌 Clostridium perfringens type A type C beta toxin 出血性壞死性腸炎 C. difficile 結腸繫膜水腫 C. septicum 惡性水腫 C. novyi aerochocolate liver 猝死 C. chauvoei 黑腿病 氣腫疽 破傷風 C. tetani 鼓槌狀 肉毒 鉤端螺旋體 Leptospira pomona 流產 腎臟 MAT 顯微凝集試驗 Weil's disease streptomycin 豬赤痢 Swine dysentery Brachyspira hyodysenteriae 黏液出血性大腸炎 β溶血 tiamulin",
+    snippet: "在豬主要是繁殖問題；菌住在腎臟、從尿液出來，所以也是養豬人和屠宰人員的職業病。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 9, weekTitle: "細菌性疾病 III（黴漿菌、梭菌、鉤端螺旋體、豬赤痢）",
+    url: "大四上/豬病學/week09_細菌性疾病III.html",
+    section: "sd", sectionName: "豬赤痢",
+    keywords: "豬赤痢 豬赤痢（Swine Dysentery, SD） 概要 病原： Brachyspira hyodysenteriae 公共衛生 流行病學與致病機制 臨床症狀 病變 治療與預防 黴漿菌 Mycoplasma hyopneumoniae 豬黴漿菌肺炎 MPS 地方性肺炎 enzootic pneumonia 氣喘病 P97 纖毛 M. hyorhinis 多發性漿膜炎 M. hyosynoviae 關節炎 M. suis 附紅血球體 Eperythrozoon 貧血 oxytetracycline 梭菌 Clostridium perfringens type A type C beta toxin 出血性壞死性腸炎 C. difficile 結腸繫膜水腫 C. septicum 惡性水腫 C. novyi aerochocolate liver 猝死 C. chauvoei 黑腿病 氣腫疽 破傷風 C. tetani 鼓槌狀 肉毒 鉤端螺旋體 Leptospira pomona 流產 腎臟 MAT 顯微凝集試驗 Weil's disease streptomycin 豬赤痢 Swine dysentery Brachyspira hyodysenteriae 黏液出血性大腸炎 β溶血 tiamulin",
+    snippet: "生長肥育豬的黏液血便，病變只在大腸；病原是會溶血的螺旋體，不感染人。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 9, weekTitle: "細菌性疾病 III（黴漿菌、梭菌、鉤端螺旋體、豬赤痢）",
+    url: "大四上/豬病學/week09_細菌性疾病III.html",
+    section: "exam", sectionName: "國考考點整理",
+    keywords: "國考考點整理 講義附的國考題考點 依講義推測的問答題方向 推測 黴漿菌 Mycoplasma hyopneumoniae 豬黴漿菌肺炎 MPS 地方性肺炎 enzootic pneumonia 氣喘病 P97 纖毛 M. hyorhinis 多發性漿膜炎 M. hyosynoviae 關節炎 M. suis 附紅血球體 Eperythrozoon 貧血 oxytetracycline 梭菌 Clostridium perfringens type A type C beta toxin 出血性壞死性腸炎 C. difficile 結腸繫膜水腫 C. septicum 惡性水腫 C. novyi aerochocolate liver 猝死 C. chauvoei 黑腿病 氣腫疽 破傷風 C. tetani 鼓槌狀 肉毒 鉤端螺旋體 Leptospira pomona 流產 腎臟 MAT 顯微凝集試驗 Weil's disease streptomycin 豬赤痢 Swine dysentery Brachyspira hyodysenteriae 黏液出血性大腸炎 β溶血 tiamulin",
+    snippet: "講義每個主題最後附的國考題（共 37 題有題庫可查），這裡只列「考什麼、答案是什麼」；完整題目、逐選項詳解與練習在期末國考頁。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 10, weekTitle: "細菌性疾病 IV（增生性腸病、鏈球菌、其他細菌）",
+    url: "大四上/豬病學/week10_細菌性疾病IV.html",
+    section: "abstract", sectionName: "大方向與重點摘要",
+    keywords: "大方向與重點摘要 增生性腸病 增殖性腸病 Proliferative enteropathy PE 迴腸炎 ileitis PHE 增生性出血性腸病 PIA 豬腸道腺瘤病 壞死性腸炎 局部性迴腸炎 regional ileitis hose pipe gut Lawsonia intracellularis 絕對細胞內寄生 Warthin-Starry tiamulin tylosin 活毒疫苗 鏈球菌 Streptococcus suis 豬鏈球菌 血清型2 莢膜多醣 化膿性腦膜炎 多發性漿膜炎 心內膜炎 suilysin MRP EF 人畜共通 耳聾 penicillin Lancefield S. zooepidemicus Actinobaculum suis Eubacterium suis 膀胱炎 腎盂腎炎 包皮憩室 類鼻疽 melioidosis Burkholderia pseudomallei Whitmore 彎曲桿菌 Campylobacter coli 腸球菌 Enterococcus 克雷伯菌 Klebsiella pneumoniae 耶氏菌 Yersinia enterocolitica 嗜冷 未熟豬肉",
+    snippet: "KEY POINTS 這份講義在講什麼 葉光勝老師細菌性疾病第四份，三個主題（p.3）： 增生性腸病（Proliferative enteropathies, …"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 10, weekTitle: "細菌性疾病 IV（增生性腸病、鏈球菌、其他細菌）",
+    url: "大四上/豬病學/week10_細菌性疾病IV.html",
+    section: "pe", sectionName: "增生性腸病：病原與流行病學",
+    keywords: "增生性腸病：病原與流行病學 增生性腸病（Proliferative Enteropathies, PE）：病原與流行病學 定義與五個名稱 病原： Lawsonia intracellularis 公共衛生與流行病學 增生性腸病 增殖性腸病 Proliferative enteropathy PE 迴腸炎 ileitis PHE 增生性出血性腸病 PIA 豬腸道腺瘤病 壞死性腸炎 局部性迴腸炎 regional ileitis hose pipe gut Lawsonia intracellularis 絕對細胞內寄生 Warthin-Starry tiamulin tylosin 活毒疫苗 鏈球菌 Streptococcus suis 豬鏈球菌 血清型2 莢膜多醣 化膿性腦膜炎 多發性漿膜炎 心內膜炎 suilysin MRP EF 人畜共通 耳聾 penicillin Lancefield S. zooepidemicus Actinobaculum suis Eubacterium suis 膀胱炎 腎盂腎炎 包皮憩室 類鼻疽 melioidosis Burkholderia pseudomallei Whitmore 彎曲桿菌 Campylobacter coli 腸球菌 Enterococcus 克雷伯菌 Klebsiella pneumoniae 耶氏菌 Yersinia enterocolitica 嗜冷 未熟豬肉",
+    snippet: "一個病原、五種名稱、共同的病變：腸黏膜變厚。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 10, weekTitle: "細菌性疾病 IV（增生性腸病、鏈球菌、其他細菌）",
+    url: "大四上/豬病學/week10_細菌性疾病IV.html",
+    section: "pelesion", sectionName: "致病機制與病變",
+    keywords: "致病機制與病變 增生性腸病：致病機制與病變 致病機制 慢性增生性腸病（PIA） 局部性迴腸炎（Regional ileitis） 壞死性腸炎與急性出血型（PHE） 增生性腸病 增殖性腸病 Proliferative enteropathy PE 迴腸炎 ileitis PHE 增生性出血性腸病 PIA 豬腸道腺瘤病 壞死性腸炎 局部性迴腸炎 regional ileitis hose pipe gut Lawsonia intracellularis 絕對細胞內寄生 Warthin-Starry tiamulin tylosin 活毒疫苗 鏈球菌 Streptococcus suis 豬鏈球菌 血清型2 莢膜多醣 化膿性腦膜炎 多發性漿膜炎 心內膜炎 suilysin MRP EF 人畜共通 耳聾 penicillin Lancefield S. zooepidemicus Actinobaculum suis Eubacterium suis 膀胱炎 腎盂腎炎 包皮憩室 類鼻疽 melioidosis Burkholderia pseudomallei Whitmore 彎曲桿菌 Campylobacter coli 腸球菌 Enterococcus 克雷伯菌 Klebsiella pneumoniae 耶氏菌 Yersinia enterocolitica 嗜冷 未熟豬肉",
+    snippet: "被感染的腺窩細胞停在「不成熟、一直分裂」的狀態，黏膜就越長越厚。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 10, weekTitle: "細菌性疾病 IV（增生性腸病、鏈球菌、其他細菌）",
+    url: "大四上/豬病學/week10_細菌性疾病IV.html",
+    section: "petx", sectionName: "治療與預防",
+    keywords: "治療與預防 增生性腸病：治療與預防 治療 疫苗 增生性腸病 增殖性腸病 Proliferative enteropathy PE 迴腸炎 ileitis PHE 增生性出血性腸病 PIA 豬腸道腺瘤病 壞死性腸炎 局部性迴腸炎 regional ileitis hose pipe gut Lawsonia intracellularis 絕對細胞內寄生 Warthin-Starry tiamulin tylosin 活毒疫苗 鏈球菌 Streptococcus suis 豬鏈球菌 血清型2 莢膜多醣 化膿性腦膜炎 多發性漿膜炎 心內膜炎 suilysin MRP EF 人畜共通 耳聾 penicillin Lancefield S. zooepidemicus Actinobaculum suis Eubacterium suis 膀胱炎 腎盂腎炎 包皮憩室 類鼻疽 melioidosis Burkholderia pseudomallei Whitmore 彎曲桿菌 Campylobacter coli 腸球菌 Enterococcus 克雷伯菌 Klebsiella pneumoniae 耶氏菌 Yersinia enterocolitica 嗜冷 未熟豬肉",
+    snippet: "治療 必考 首選 tiamulin（120 ppm）或 tylosin（100 ppm），連續 14 天 （p.27）。 給藥途徑： 水溶性製劑飲水（PO）、飼…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 10, weekTitle: "細菌性疾病 IV（增生性腸病、鏈球菌、其他細菌）",
+    url: "大四上/豬病學/week10_細菌性疾病IV.html",
+    section: "strep", sectionName: "豬鏈球菌：病原與人畜共通",
+    keywords: "豬鏈球菌：病原與人畜共通 豬鏈球菌（ Streptococcus suis ）：病原、公共衛生與流行病學 重要性 鏈球菌屬與 S. suis 的特性 公共衛生 流行病學 增生性腸病 增殖性腸病 Proliferative enteropathy PE 迴腸炎 ileitis PHE 增生性出血性腸病 PIA 豬腸道腺瘤病 壞死性腸炎 局部性迴腸炎 regional ileitis hose pipe gut Lawsonia intracellularis 絕對細胞內寄生 Warthin-Starry tiamulin tylosin 活毒疫苗 鏈球菌 Streptococcus suis 豬鏈球菌 血清型2 莢膜多醣 化膿性腦膜炎 多發性漿膜炎 心內膜炎 suilysin MRP EF 人畜共通 耳聾 penicillin Lancefield S. zooepidemicus Actinobaculum suis Eubacterium suis 膀胱炎 腎盂腎炎 包皮憩室 類鼻疽 melioidosis Burkholderia pseudomallei Whitmore 彎曲桿菌 Campylobacter coli 腸球菌 Enterococcus 克雷伯菌 Klebsiella pneumoniae 耶氏菌 Yersinia enterocolitica 嗜冷 未熟豬肉",
+    snippet: "豬最重要的鏈球菌，也是會讓人腦膜炎、耳聾的職業病。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 10, weekTitle: "細菌性疾病 IV（增生性腸病、鏈球菌、其他細菌）",
+    url: "大四上/豬病學/week10_細菌性疾病IV.html",
+    section: "strepcl", sectionName: "豬鏈球菌：臨床、病變、治療",
+    keywords: "豬鏈球菌：臨床、病變、治療 豬鏈球菌：臨床、病變、致病機制與治療 臨床症狀 病變 致病機制與毒力因子 治療與預防 Streptococcus zooepidemicus 增生性腸病 增殖性腸病 Proliferative enteropathy PE 迴腸炎 ileitis PHE 增生性出血性腸病 PIA 豬腸道腺瘤病 壞死性腸炎 局部性迴腸炎 regional ileitis hose pipe gut Lawsonia intracellularis 絕對細胞內寄生 Warthin-Starry tiamulin tylosin 活毒疫苗 鏈球菌 Streptococcus suis 豬鏈球菌 血清型2 莢膜多醣 化膿性腦膜炎 多發性漿膜炎 心內膜炎 suilysin MRP EF 人畜共通 耳聾 penicillin Lancefield S. zooepidemicus Actinobaculum suis Eubacterium suis 膀胱炎 腎盂腎炎 包皮憩室 類鼻疽 melioidosis Burkholderia pseudomallei Whitmore 彎曲桿菌 Campylobacter coli 腸球菌 Enterococcus 克雷伯菌 Klebsiella pneumoniae 耶氏菌 Yersinia enterocolitica 嗜冷 未熟豬肉",
+    snippet: "保育豬突然高燒、划水、角弓反張，剖開腦底一層黃白色膿：先想 S. suis 。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 10, weekTitle: "細菌性疾病 IV（增生性腸病、鏈球菌、其他細菌）",
+    url: "大四上/豬病學/week10_細菌性疾病IV.html",
+    section: "asuis", sectionName: "Actinobaculum suis",
+    keywords: "Actinobaculum suis Actinobaculum suis （豬放線桿菌）：母豬膀胱炎與腎盂腎炎 病原 流行病學與致病 臨床、病變、診斷 預防與控制 增生性腸病 增殖性腸病 Proliferative enteropathy PE 迴腸炎 ileitis PHE 增生性出血性腸病 PIA 豬腸道腺瘤病 壞死性腸炎 局部性迴腸炎 regional ileitis hose pipe gut Lawsonia intracellularis 絕對細胞內寄生 Warthin-Starry tiamulin tylosin 活毒疫苗 鏈球菌 Streptococcus suis 豬鏈球菌 血清型2 莢膜多醣 化膿性腦膜炎 多發性漿膜炎 心內膜炎 suilysin MRP EF 人畜共通 耳聾 penicillin Lancefield S. zooepidemicus Actinobaculum suis Eubacterium suis 膀胱炎 腎盂腎炎 包皮憩室 類鼻疽 melioidosis Burkholderia pseudomallei Whitmore 彎曲桿菌 Campylobacter coli 腸球菌 Enterococcus 克雷伯菌 Klebsiella pneumoniae 耶氏菌 Yersinia enterocolitica 嗜冷 未熟豬肉",
+    snippet: "公豬包皮憩室帶菌，配種後 1–3 週母豬出現血尿、膿尿。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 10, weekTitle: "細菌性疾病 IV（增生性腸病、鏈球菌、其他細菌）",
+    url: "大四上/豬病學/week10_細菌性疾病IV.html",
+    section: "melio", sectionName: "類鼻疽",
+    keywords: "類鼻疽 類鼻疽（Melioidosis）： Burkholderia pseudomallei 病原與分布 流行病學與致病 臨床、病變、診斷 預防與控制 增生性腸病 增殖性腸病 Proliferative enteropathy PE 迴腸炎 ileitis PHE 增生性出血性腸病 PIA 豬腸道腺瘤病 壞死性腸炎 局部性迴腸炎 regional ileitis hose pipe gut Lawsonia intracellularis 絕對細胞內寄生 Warthin-Starry tiamulin tylosin 活毒疫苗 鏈球菌 Streptococcus suis 豬鏈球菌 血清型2 莢膜多醣 化膿性腦膜炎 多發性漿膜炎 心內膜炎 suilysin MRP EF 人畜共通 耳聾 penicillin Lancefield S. zooepidemicus Actinobaculum suis Eubacterium suis 膀胱炎 腎盂腎炎 包皮憩室 類鼻疽 melioidosis Burkholderia pseudomallei Whitmore 彎曲桿菌 Campylobacter coli 腸球菌 Enterococcus 克雷伯菌 Klebsiella pneumoniae 耶氏菌 Yersinia enterocolitica 嗜冷 未熟豬肉",
+    snippet: "熱帶土壤與水裡的菌；豬多半沒症狀，屠宰時才發現一顆顆膿瘍，處理的人反而危險。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 10, weekTitle: "細菌性疾病 IV（增生性腸病、鏈球菌、其他細菌）",
+    url: "大四上/豬病學/week10_細菌性疾病IV.html",
+    section: "campy", sectionName: "彎曲桿菌",
+    keywords: "彎曲桿菌 彎曲桿菌（ Campylobacter spp.） 病原 在豬與公共衛生的角色 增生性腸病 增殖性腸病 Proliferative enteropathy PE 迴腸炎 ileitis PHE 增生性出血性腸病 PIA 豬腸道腺瘤病 壞死性腸炎 局部性迴腸炎 regional ileitis hose pipe gut Lawsonia intracellularis 絕對細胞內寄生 Warthin-Starry tiamulin tylosin 活毒疫苗 鏈球菌 Streptococcus suis 豬鏈球菌 血清型2 莢膜多醣 化膿性腦膜炎 多發性漿膜炎 心內膜炎 suilysin MRP EF 人畜共通 耳聾 penicillin Lancefield S. zooepidemicus Actinobaculum suis Eubacterium suis 膀胱炎 腎盂腎炎 包皮憩室 類鼻疽 melioidosis Burkholderia pseudomallei Whitmore 彎曲桿菌 Campylobacter coli 腸球菌 Enterococcus 克雷伯菌 Klebsiella pneumoniae 耶氏菌 Yersinia enterocolitica 嗜冷 未熟豬肉",
+    snippet: "在豬是常在菌；重要性在於它是人類細菌性食媒腸胃炎的主因之一。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 10, weekTitle: "細菌性疾病 IV（增生性腸病、鏈球菌、其他細菌）",
+    url: "大四上/豬病學/week10_細菌性疾病IV.html",
+    section: "enterokleb", sectionName: "腸球菌與克雷伯菌",
+    keywords: "腸球菌與克雷伯菌 腸球菌（ Enterococcus ）與肺炎克雷伯菌（ Klebsiella pneumoniae ） 腸球菌：仔豬黏附型下痢 肺炎克雷伯菌：哺乳仔豬敗血症 增生性腸病 增殖性腸病 Proliferative enteropathy PE 迴腸炎 ileitis PHE 增生性出血性腸病 PIA 豬腸道腺瘤病 壞死性腸炎 局部性迴腸炎 regional ileitis hose pipe gut Lawsonia intracellularis 絕對細胞內寄生 Warthin-Starry tiamulin tylosin 活毒疫苗 鏈球菌 Streptococcus suis 豬鏈球菌 血清型2 莢膜多醣 化膿性腦膜炎 多發性漿膜炎 心內膜炎 suilysin MRP EF 人畜共通 耳聾 penicillin Lancefield S. zooepidemicus Actinobaculum suis Eubacterium suis 膀胱炎 腎盂腎炎 包皮憩室 類鼻疽 melioidosis Burkholderia pseudomallei Whitmore 彎曲桿菌 Campylobacter coli 腸球菌 Enterococcus 克雷伯菌 Klebsiella pneumoniae 耶氏菌 Yersinia enterocolitica 嗜冷 未熟豬肉",
+    snippet: "腸球菌：仔豬黏附型下痢 理解 革蘭氏陽性球菌 ，正常腸道共生菌，也會是伺機性病原（p.93）。 常見 E. durans 、 E. villorum 、 E. …"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 10, weekTitle: "細菌性疾病 IV（增生性腸病、鏈球菌、其他細菌）",
+    url: "大四上/豬病學/week10_細菌性疾病IV.html",
+    section: "yersinia", sectionName: "耶氏菌",
+    keywords: "耶氏菌 耶氏菌（ Yersinia spp.） 病原與宿主 公共衛生 增生性腸病 增殖性腸病 Proliferative enteropathy PE 迴腸炎 ileitis PHE 增生性出血性腸病 PIA 豬腸道腺瘤病 壞死性腸炎 局部性迴腸炎 regional ileitis hose pipe gut Lawsonia intracellularis 絕對細胞內寄生 Warthin-Starry tiamulin tylosin 活毒疫苗 鏈球菌 Streptococcus suis 豬鏈球菌 血清型2 莢膜多醣 化膿性腦膜炎 多發性漿膜炎 心內膜炎 suilysin MRP EF 人畜共通 耳聾 penicillin Lancefield S. zooepidemicus Actinobaculum suis Eubacterium suis 膀胱炎 腎盂腎炎 包皮憩室 類鼻疽 melioidosis Burkholderia pseudomallei Whitmore 彎曲桿菌 Campylobacter coli 腸球菌 Enterococcus 克雷伯菌 Klebsiella pneumoniae 耶氏菌 Yersinia enterocolitica 嗜冷 未熟豬肉",
+    snippet: "豬多半沒症狀，卻是人類耶氏菌症的主要來源；能在冰箱溫度生長。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 10, weekTitle: "細菌性疾病 IV（增生性腸病、鏈球菌、其他細菌）",
+    url: "大四上/豬病學/week10_細菌性疾病IV.html",
+    section: "exam", sectionName: "國考考點整理",
+    keywords: "國考考點整理 講義附的國考題考點 依講義推測的問答題方向 推測 增生性腸病 增殖性腸病 Proliferative enteropathy PE 迴腸炎 ileitis PHE 增生性出血性腸病 PIA 豬腸道腺瘤病 壞死性腸炎 局部性迴腸炎 regional ileitis hose pipe gut Lawsonia intracellularis 絕對細胞內寄生 Warthin-Starry tiamulin tylosin 活毒疫苗 鏈球菌 Streptococcus suis 豬鏈球菌 血清型2 莢膜多醣 化膿性腦膜炎 多發性漿膜炎 心內膜炎 suilysin MRP EF 人畜共通 耳聾 penicillin Lancefield S. zooepidemicus Actinobaculum suis Eubacterium suis 膀胱炎 腎盂腎炎 包皮憩室 類鼻疽 melioidosis Burkholderia pseudomallei Whitmore 彎曲桿菌 Campylobacter coli 腸球菌 Enterococcus 克雷伯菌 Klebsiella pneumoniae 耶氏菌 Yersinia enterocolitica 嗜冷 未熟豬肉",
+    snippet: "講義在增生性腸病與鏈球菌最後各附 10 題國考題，這裡只列考點與答案；完整題目、逐選項詳解與練習在期末國考頁。"
   },
   {
     subject: "豬病學", semester: "大四上", week: 11, weekTitle: "豬隻生產醫學（哺乳保育、離乳、肥育、生物安全、生長環境）",
@@ -18359,6 +18500,83 @@ const SEARCH_INDEX = [
     section: "exam", sectionName: "相關國考題與問答方向",
     keywords: "相關國考題與問答方向 依講義與考古推測的問答題方向 推測 豬隻生產醫學 swine production medicine 哺乳豬 保育豬 肉豬 生長豬 肥育豬 女豬 gilt 乾母豬 初乳 colostrum 寄養 cross fostering 教槽料 creep feeding 液態飼料 發酵液態飼料 離乳 weaning 21天 28天 postweaning growth check 代謝能 ME 分批離乳 split weaning 離乳料 starter diet spray-dried plasma 少量多次 飲水器 nipple drinker 瘦肉生長 飼料換肉率 有效環境溫度 群飼 飼養密度 生物安全 biosecurity 消毒 隔離 剪齒 剪尾 去勢 友善飼養 水簾式豬舍 負壓 適溫範圍 飼養面積 光照 緊迫 cortisol 混欄 換欄",
     snippet: "相關國考題 本講義沒有附國考題。六科題庫中直接相關的只有普通疾病學的 初乳吸收時限、母豬乳汁免疫球蛋白、仔豬去勢 等題，整理在 期末國考複習 的「豬隻生產醫學」…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
+    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
+    section: "abstract", sectionName: "大方向與重點摘要",
+    keywords: "大方向與重點摘要 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
+    snippet: "KEY POINTS 這份講義在講什麼 兩大部分（p.2–3）： 寄生蟲性疾病 ——球蟲症、弓蟲症、疥癬蟲症、豬腎蟲、豬蛔蟲； 黴菌性疾病與黴菌毒素 ——錢癬與…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
+    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
+    section: "cocci", sectionName: "球蟲症",
+    keywords: "球蟲症 球蟲症（Coccidiosis）： Cystoisospora suis 定義與病原 流行病學 生活史 臨床症狀 病變 診斷 治療與控制 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
+    snippet: "分娩欄的溫度剛好讓卵囊最快變成感染型：越現代的分娩舍，球蟲越重要。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
+    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
+    section: "toxo", sectionName: "弓蟲症",
+    keywords: "弓蟲症 弓蟲症（Toxoplasmosis） 病原與傳播 生活史階段 流行病學 臨床症狀與病變 診斷 治療與控制 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
+    snippet: "貓是唯一的源頭，豬是中間宿主；控制豬的弓蟲，是為了人的食品安全。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
+    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
+    section: "mange", sectionName: "疥癬",
+    keywords: "疥癬 疥癬（Sarcoptic mange） 病原與重要性 生活史 經濟損失與流行病學 致病機制 臨床與病變 診斷 控制 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
+    snippet: "豬最重要的外寄生蟲；母豬耳朵裡的痂皮就是整場的蟎倉庫。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
+    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
+    section: "kidney", sectionName: "豬腎蟲",
+    keywords: "豬腎蟲 豬腎蟲（Kidney worm）： Stephanurus dentatus 定義與病原 流行病學與移行 病理與診斷 控制 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
+    snippet: "在肝臟繞一大圈才到腎周，卵從尿排出，要 9–12 個月才成熟。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
+    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
+    section: "ascaris", sectionName: "豬蛔蟲",
+    keywords: "豬蛔蟲 豬蛔蟲（Ascariasis）： Ascaris suum 定義與病原 生活史與流行病學 致病機制與病變 臨床與診斷 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
+    snippet: "最普遍、最重要的內寄生蟲；肝上的白斑是牠走過的腳印。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
+    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
+    section: "fungal", sectionName: "黴菌性疾病",
+    keywords: "黴菌性疾病 黴菌性疾病：錢癬與念珠菌 錢癬（Ringworm） 念珠菌症（Candidiasis） 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
+    snippet: "錢癬（Ringworm） 必考 豬的黴菌病多為 淺層黴菌病 ，只侵犯角化上皮與毛（p.126）。 小芽孢菌病（Microsporosis） ： Microspo…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
+    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
+    section: "myco", sectionName: "黴菌毒素總論、黃麴、赭麴",
+    keywords: "黴菌毒素總論、黃麴、赭麴 黴菌毒素總論、黃麴毒素、赭麴毒素與 citrinin 黴菌毒素中毒總論 黃麴毒素（Aflatoxin） 赭麴毒素（Ochratoxin）與 citrinin 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
+    snippet: "黴菌毒素中毒總論 必考 吃進含某些黴菌有毒代謝物的穀物或草料造成的中毒（p.133）。 黴菌常只在特定的 溫度、濕度 下產毒； 有黴不代表有毒素，沒看到黴也不代…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
+    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
+    section: "ergot", sectionName: "麥角與新月毒素",
+    keywords: "麥角與新月毒素 麥角（Ergot）與新月毒素（Trichothecenes） 麥角 新月毒素（Trichothecenes） 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
+    snippet: "麥角 必考 Claviceps purpurea （麥角菌）寄生在穀物，尤其 黑麥、燕麥、小麥 （p.141）。 侵入禾草子房，形成深色長條的 菌核（scler…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
+    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
+    section: "zea", sectionName: "玉米黴菌毒素",
+    keywords: "玉米黴菌毒素 玉米黴菌毒素（Zearalenone, F-2 toxin） 黴菌毒素一張表 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
+    snippet: "吃的是發霉玉米，表現的卻是「動情」：女豬外陰紅腫、乳腺提早發育。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
+    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
+    section: "exam", sectionName: "國考考點與問答方向",
+    keywords: "國考考點與問答方向 講義附的國考題考點與問答方向 依講義與考古推測的問答題方向 推測 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
+    snippet: "相關國考題 本講的歷屆國考題（傳染病學最多，另有病理、公衛、藥理）整理在 期末國考複習 的「寄生蟲、黴菌與黴菌毒素」章；旋毛蟲、囊蟲、鞭蟲等講義沒教的豬寄生蟲在…"
   },
   {
     subject: "豬病學", semester: "大四上", week: 14, weekTitle: "營養與其他原因疾病（行為問題、胃潰瘍、營養缺乏與過量）",
@@ -18450,90 +18668,6 @@ const SEARCH_INDEX = [
     section: "exam", sectionName: "國考考點與問答方向",
     keywords: "國考考點與問答方向 講義附的國考題考點與問答方向 依講義與考古推測的問答題方向 推測 行為問題 攻擊 aggression 優勢階層 怕人 fear of humans ProHand 咬尾 tail biting 斷尾 環境豐富化 膿血症 脊椎膿瘍 咬耳 咬側腹 咬外陰 belly nosing 弄髒豬舍 pen fouling 刻板行為 stereotypy bar biting sham chewing 母性行為 咬仔 savaging 壓死 overlying back-pressure test 胃潰瘍 胃食道部 pars oesophagea 飼料顆粒 hammer mill roller mill 黑便 omeprazole 營養缺乏 碘缺乏 無毛 甲狀腺腫 鐵缺乏 仔豬貧血 iron dextran 小球性低染色性 鋅缺乏 角化不全 parakeratosis 植酸 鈣過高 佝僂病 rickets 骨軟化症 osteomalacia 維生素E 硒 桑葚心 mulberry heart disease 食因性肝病 hepatosis dietetica 白肌病 鐵劑中毒 biotin 蹄裂 維生素A 小眼症 泛酸 鵝步 核黃素 維生素K 食鹽中毒 water deprivation 嗜酸性球腦膜腦炎",
     snippet: "相關國考題 本講的歷屆國考題（病理學最多，另有普通疾病、藥理、實驗診斷）整理在 期末國考複習 的「營養與其他原因疾病」章。 主題 考點 答案 國考 行為 較不易…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
-    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
-    section: "abstract", sectionName: "大方向與重點摘要",
-    keywords: "大方向與重點摘要 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
-    snippet: "KEY POINTS 這份講義在講什麼 兩大部分（p.2–3）： 寄生蟲性疾病 ——球蟲症、弓蟲症、疥癬蟲症、豬腎蟲、豬蛔蟲； 黴菌性疾病與黴菌毒素 ——錢癬與…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
-    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
-    section: "cocci", sectionName: "球蟲症",
-    keywords: "球蟲症 球蟲症（Coccidiosis）： Cystoisospora suis 定義與病原 流行病學 生活史 臨床症狀 病變 診斷 治療與控制 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
-    snippet: "分娩欄的溫度剛好讓卵囊最快變成感染型：越現代的分娩舍，球蟲越重要。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
-    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
-    section: "toxo", sectionName: "弓蟲症",
-    keywords: "弓蟲症 弓蟲症（Toxoplasmosis） 病原與傳播 生活史階段 流行病學 臨床症狀與病變 診斷 治療與控制 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
-    snippet: "貓是唯一的源頭，豬是中間宿主；控制豬的弓蟲，是為了人的食品安全。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
-    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
-    section: "mange", sectionName: "疥癬",
-    keywords: "疥癬 疥癬（Sarcoptic mange） 病原與重要性 生活史 經濟損失與流行病學 致病機制 臨床與病變 診斷 控制 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
-    snippet: "豬最重要的外寄生蟲；母豬耳朵裡的痂皮就是整場的蟎倉庫。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
-    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
-    section: "kidney", sectionName: "豬腎蟲",
-    keywords: "豬腎蟲 豬腎蟲（Kidney worm）： Stephanurus dentatus 定義與病原 流行病學與移行 病理與診斷 控制 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
-    snippet: "在肝臟繞一大圈才到腎周，卵從尿排出，要 9–12 個月才成熟。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
-    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
-    section: "ascaris", sectionName: "豬蛔蟲",
-    keywords: "豬蛔蟲 豬蛔蟲（Ascariasis）： Ascaris suum 定義與病原 生活史與流行病學 致病機制與病變 臨床與診斷 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
-    snippet: "最普遍、最重要的內寄生蟲；肝上的白斑是牠走過的腳印。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
-    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
-    section: "fungal", sectionName: "黴菌性疾病",
-    keywords: "黴菌性疾病 黴菌性疾病：錢癬與念珠菌 錢癬（Ringworm） 念珠菌症（Candidiasis） 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
-    snippet: "錢癬（Ringworm） 必考 豬的黴菌病多為 淺層黴菌病 ，只侵犯角化上皮與毛（p.126）。 小芽孢菌病（Microsporosis） ： Microspo…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
-    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
-    section: "myco", sectionName: "黴菌毒素總論、黃麴、赭麴",
-    keywords: "黴菌毒素總論、黃麴、赭麴 黴菌毒素總論、黃麴毒素、赭麴毒素與 citrinin 黴菌毒素中毒總論 黃麴毒素（Aflatoxin） 赭麴毒素（Ochratoxin）與 citrinin 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
-    snippet: "黴菌毒素中毒總論 必考 吃進含某些黴菌有毒代謝物的穀物或草料造成的中毒（p.133）。 黴菌常只在特定的 溫度、濕度 下產毒； 有黴不代表有毒素，沒看到黴也不代…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
-    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
-    section: "ergot", sectionName: "麥角與新月毒素",
-    keywords: "麥角與新月毒素 麥角（Ergot）與新月毒素（Trichothecenes） 麥角 新月毒素（Trichothecenes） 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
-    snippet: "麥角 必考 Claviceps purpurea （麥角菌）寄生在穀物，尤其 黑麥、燕麥、小麥 （p.141）。 侵入禾草子房，形成深色長條的 菌核（scler…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
-    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
-    section: "zea", sectionName: "玉米黴菌毒素",
-    keywords: "玉米黴菌毒素 玉米黴菌毒素（Zearalenone, F-2 toxin） 黴菌毒素一張表 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
-    snippet: "吃的是發霉玉米，表現的卻是「動情」：女豬外陰紅腫、乳腺提早發育。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
-    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
-    section: "exam", sectionName: "國考考點與問答方向",
-    keywords: "國考考點與問答方向 講義附的國考題考點與問答方向 依講義與考古推測的問答題方向 推測 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
-    snippet: "相關國考題 本講的歷屆國考題（傳染病學最多，另有病理、公衛、藥理）整理在 期末國考複習 的「寄生蟲、黴菌與黴菌毒素」章；旋毛蟲、囊蟲、鞭蟲等講義沒教的豬寄生蟲在…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: null, weekTitle: "期末讀書地圖",
-    url: "大四上/豬病學/期末讀書地圖.html",
-    section: "final", sectionName: "考前怎麼收尾",
-    keywords: "考前 收尾 期末考古 模擬考 統整 B06",
-    snippet: "考前用考古、模擬考、統整收尾。"
   },
   {
     subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：低血糖與胰島素過量急救",
