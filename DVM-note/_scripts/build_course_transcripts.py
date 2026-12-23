@@ -10,6 +10,8 @@
   note       筆記頁（相對 out_dir）       pdfs  {key: [相對 out_dir 的 PDF 路徑, "講義：說明"]}
   title / en / speaker / when / chapters / fixes / lang 與 FASAVA 設定檔相同
     chapters：[起始時間, 章名, 筆記節 id, [[pdf key, 起頁, 迄頁]], 中文提要]
+    redact：選填，要遮掉的字串（例如同學姓名），直接換成「（同學）」，不列在校正表
+    range：選填 ["0:00:00", "0:52:48"]，同一份錄音拆成多頁時只取這段時間
     fixes：[正規式, 改成, ("guess")]
 錄音：放在 out_dir/錄音/（隨 repo 上傳，網站上可播放；2026-12-17 使用者同意）。
   audio_public: false → 錄音只放本機：out_dir/錄音/ 會放一個 .gitignore（忽略整個資料夾），網站上只有文字，頁面顯示「錄音只放在本機」（2026-12-23 大外起）。
@@ -32,6 +34,11 @@ def build(spec_path):
     spec = json.load(open(spec_path, encoding='utf-8'))
     src = os.path.join(DESK, spec['src_dir'])
     segs = F.load_segments(os.path.join(src, spec['transcript']))
+    if 'range' in spec:   # 同一份錄音拆成多頁：只取 [起, 迄) 秒的句子
+        lo, hi = [F.secs(x) for x in spec['range']]
+        segs = [x for x in segs if lo <= x[0] < hi]
+    for name in spec.get('redact', []):   # 同學姓名等個資：轉寫前直接遮掉，不進校正表、不留原文提示
+        segs = [[t, x.replace(name, '（同學）')] for t, x in segs]
     fixer = F.Fixer(spec['fixes'])
     out_dir = os.path.join(REPO, spec['out_dir'])
     os.makedirs(out_dir, exist_ok=True)

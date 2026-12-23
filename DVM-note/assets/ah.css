@@ -444,3 +444,36 @@ ul.said, ol.said { padding-left: 1.9rem; }
 .st-c { color: var(--green-700); background: var(--green-100); }
 .st-b { color: var(--amber-700); background: var(--amber-100); }
 .st-g { color: var(--rust-700); background: var(--rust-100); }
+/* 共筆逐條對照講義：講義沒有（虛線灰）／與講義不同（紅框） */
+.st-n { color: var(--fg-faint); background: transparent; border: 1px dashed var(--gray-300); }
+.st-x { color: var(--rust-700); background: transparent; border: 1px solid var(--rust-700); }
+
+/* 表格內代表圖（例：肺紋理總表）：點圖由 nav.js 燈箱放大 */
+.pt-table td { vertical-align: top; }
+.pt-table td.pt-fig img { display: block; width: 100%; max-width: 15rem; margin: 0 0 .2rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg-faint); cursor: zoom-in; }
+.pt-table td.pt-fig small { display: block; margin-bottom: .5rem; font-size: .78em; line-height: 1.4; color: var(--fg-faint); }
+.pt-table td.pt-fig small:last-child { margin-bottom: 0; }
+
+/* 判讀樹狀圖：<ul class="dtree"><li><div class="dt-node dt-q">問題</div><ul><li><span class="dt-ans">是</span><div class="dt-node">…</div></li></ul></li></ul> */
+.dtree, .dtree ul { list-style: none; margin: 0; padding: 0; }
+.dtree ul { padding-left: 1.1rem; }
+.dtree li { position: relative; padding: .45rem 0 0 1.5rem; }
+.dtree > li { padding-left: 0; }
+.dtree ul > li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--line); }
+.dtree ul > li:last-child::before { bottom: auto; height: 1.55rem; }
+.dtree ul > li::after { content: ""; position: absolute; left: 0; top: 1.55rem; width: 1.2rem; border-top: 2px solid var(--line); }
+.dt-node { display: inline-block; max-width: 44rem; padding: .45rem .75rem; font-size: var(--text-sm); line-height: 1.6; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); vertical-align: top; }
+.dt-node b { font-weight: 700; }
+.dt-node small { display: block; margin-top: .15rem; color: var(--fg-muted); font-size: .9em; }
+.dt-q { font-weight: 700; color: var(--accent-deep); background: var(--accent-tint); border-color: transparent; }
+.dt-ans { display: inline-block; margin: 0 .4rem .25rem 0; padding: 0 .55em; font-size: .78em; font-weight: 700; line-height: 1.7; color: var(--fg-muted); background: var(--bg-soft); border: 1px solid var(--line); border-radius: 999px; vertical-align: .2em; }
+.dt-r { border-left-width: 4px; }
+.dt-bron { border-left-color: var(--green-700); } .dt-bron > b:first-child { color: var(--green-700); }
+.dt-int { border-left-color: var(--amber-700); } .dt-int > b:first-child { color: var(--amber-700); }
+.dt-alv { border-left-color: var(--rust-700); } .dt-alv > b:first-child { color: var(--rust-700); }
+.dt-vas { border-left-color: var(--slate-700); } .dt-vas > b:first-child { color: var(--slate-700); }
+.dt-tech { border-style: dashed; color: var(--fg-muted); }
+.dt-node { box-sizing: border-box; overflow-wrap: anywhere; }
+.pagebody ul.dtree { padding-left: 0; margin: var(--sp-3) 0 var(--sp-5); } .pagebody .dtree ul { padding-left: 1.1rem; margin: 0; } .pagebody .dtree li { margin: 0; }
+@media (max-width: 640px) { .pagebody .dtree ul { padding-left: .3rem; } }
+@media (max-width: 640px) { .dtree ul { padding-left: .3rem; } .dtree li { padding-left: .9rem; } .dtree ul > li::after { width: .7rem; } .dtree .dt-ans { display: table; margin-bottom: .2rem; } .dt-node { display: block; max-width: 100%; } }

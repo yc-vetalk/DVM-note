@@ -841,6 +841,160 @@ const SEARCH_INDEX = [
     snippet: "羅筱茜獸醫師實習課前講解錄音（約 48 分鐘）：依章節分段、中文提要、可點時間播放。"
   },
   {
+    subject: "獸醫臨床及影像診斷學",
+    semester: "大四上",
+    week: null,
+    weekTitle: "期末專題：胸腔 X 光與眼科檢查統整",
+    url: "大四上/獸醫臨床及影像診斷學/期末專題.html",
+    section: "abstract",
+    sectionName: "大方向與判讀順序",
+    keywords: "期末專題 胸腔 X 光 判讀順序 總覽 KEY POINTS",
+    snippet: "胸腔兩堂課與複習問答統整：先確認片子能判讀，再依胸廓、胸膜腔、縱膈、心臟、肺血管、肺實質的順序判讀。"
+  },
+  {
+    subject: "獸醫臨床及影像診斷學",
+    semester: "大四上",
+    week: null,
+    weekTitle: "期末專題：胸腔 X 光與眼科檢查統整",
+    url: "大四上/獸醫臨床及影像診斷學/期末專題.html",
+    section: "tech",
+    sectionName: "第 0 步：片子能判讀嗎？",
+    keywords: "技術 擺位 吸氣末 吐氣 肥胖 VD DV RLR LLR 正常變異",
+    snippet: "肺實質拍 VD、心臟拍 DV、心臟病 RLR＋DV；吐氣與肥胖會讓肺像間質型。"
+  },
+  {
+    subject: "獸醫臨床及影像診斷學",
+    semester: "大四上",
+    week: null,
+    weekTitle: "期末專題：胸腔 X 光與眼科檢查統整",
+    url: "大四上/獸醫臨床及影像診斷學/期末專題.html",
+    section: "lung",
+    sectionName: "肺紋理：判讀樹狀圖、總表與代表疾病",
+    keywords: "肺紋理 lung pattern 樹狀圖 decision tree 總表 支氣管型 間質型 肺泡型 血管型 air bronchogram 肺塌陷 貓氣喘",
+    snippet: "血管看得到嗎？看不到＝肺泡型；樹狀圖＋總表＋代表疾病修正版。"
+  },
+  {
+    subject: "獸醫臨床及影像診斷學",
+    semester: "大四上",
+    week: null,
+    weekTitle: "期末專題：胸腔 X 光與眼科檢查統整",
+    url: "大四上/獸醫臨床及影像診斷學/期末專題.html",
+    section: "pleural",
+    sectionName: "胸膜腔、縱膈與心包：三個空間",
+    keywords: "胸膜腔 縱膈 心包 三個空間 開窗 葉間裂",
+    snippet: "胸膜腔是包著肺的兩層胸膜之間的潛在空間，正常什麼都沒有；狗左右相通、貓不通。"
+  },
+  {
+    subject: "獸醫臨床及影像診斷學",
+    semester: "大四上",
+    week: null,
+    weekTitle: "期末專題：胸腔 X 光與眼科檢查統整",
+    url: "大四上/獸醫臨床及影像診斷學/期末專題.html",
+    section: "effusion",
+    sectionName: "胸水 vs 肺水腫",
+    keywords: "胸水 肺水腫 pleural effusion pulmonary edema 葉間裂線 POCUS B-line",
+    snippet: "肺水腫在肺裡、胸水在肺外：葉間裂線、肺離開胸壁、邊界全部消失、隨姿勢流動。"
+  },
+  {
+    subject: "獸醫臨床及影像診斷學",
+    semester: "大四上",
+    week: null,
+    weekTitle: "期末專題：胸腔 X 光與眼科檢查統整",
+    url: "大四上/獸醫臨床及影像診斷學/期末專題.html",
+    section: "ptx",
+    sectionName: "氣胸：每個徵象為什麼會出現",
+    keywords: "氣胸 pneumothorax 心臟離開胸骨 浮起來 沉下去 肋膈角 過度充氣 皮膚皺褶",
+    snippet: "負壓消失、肺回縮；心臟看起來浮起來其實是沉下去；和胸水、右心擴大、肺泡型的對照。"
+  },
+  {
+    subject: "獸醫臨床及影像診斷學",
+    semester: "大四上",
+    week: null,
+    weekTitle: "期末專題：胸腔 X 光與眼科檢查統整",
+    url: "大四上/獸醫臨床及影像診斷學/期末專題.html",
+    section: "heartsize",
+    sectionName: "心臟大小：VHS 怎麼量、偏大偏小怎麼想",
+    keywords: "VHS 黃線 T4 前緣 刻度 椎間隙 貓 6.7–8.1 microcardia 小心臟 心臟變大",
+    snippet: "VHS 量法與軟體黃線拉法、驗算；偏小想低血容與假象，偏大看腔室並做超音波。"
+  },
+  {
+    subject: "獸醫臨床及影像診斷學",
+    semester: "大四上",
+    week: null,
+    weekTitle: "期末專題：胸腔 X 光與眼科檢查統整",
+    url: "大四上/獸醫臨床及影像診斷學/期末專題.html",
+    section: "chambers",
+    sectionName: "哪個腔室變大：時鐘位置與左右心擴大",
+    keywords: "時鐘位置 右前左後 左心擴大 tall heart 右心擴大 倒D 愛心形 valentine 心包積液",
+    snippet: "側位與 VD／DV 時鐘位置對照、左心／右心／貓左心房／心包積液的徵象表。"
+  },
+  {
+    subject: "獸醫臨床及影像診斷學",
+    semester: "大四上",
+    week: null,
+    weekTitle: "期末專題：胸腔 X 光與眼科檢查統整",
+    url: "大四上/獸醫臨床及影像診斷學/期末專題.html",
+    section: "tamponade",
+    sectionName: "心包填塞：為什麼右心房先塌、原因是什麼",
+    keywords: "心包填塞 cardiac tamponade 右心房塌陷 血管肉瘤 左心房破裂 心包穿刺 利尿劑",
+    snippet: "右心房壓力最低、壁最薄最先被壓扁；累積速度比量重要；犬血管肉瘤、特發性、左心房破裂。"
+  },
+  {
+    subject: "獸醫臨床及影像診斷學",
+    semester: "大四上",
+    week: null,
+    weekTitle: "期末專題：胸腔 X 光與眼科檢查統整",
+    url: "大四上/獸醫臨床及影像診斷學/期末專題.html",
+    section: "sternum",
+    sectionName: "心臟背側位移與漏斗胸",
+    keywords: "心臟背側位移 胸骨異常 漏斗胸 pectus excavatum FSI VI",
+    snippet: "心臟離開胸骨：脂肪、胸骨異常、氣胸；漏斗胸造成假性心臟變大。"
+  },
+  {
+    subject: "獸醫臨床及影像診斷學",
+    semester: "大四上",
+    week: null,
+    weekTitle: "期末專題：胸腔 X 光與眼科檢查統整",
+    url: "大四上/獸醫臨床及影像診斷學/期末專題.html",
+    section: "tear",
+    sectionName: "眼科：淚液檢查 STT、TBUT、OSA 與乾眼分型",
+    keywords: "STT Schirmer TBUT 淚膜破裂時間 OSA 眼表分析儀 TMH 淚河高度 NIBUT 瞼板腺 MGD 乾眼 蒸發型 水液不足 螢光素 黑點",
+    snippet: "STT 看量、TBUT 看穩定度、OSA 找原因；STT 正常仍可能乾眼；TBUT 看黑點、潰瘍看綠色。"
+  },
+  {
+    subject: "獸醫臨床及影像診斷學",
+    semester: "大四上",
+    week: null,
+    weekTitle: "期末專題：胸腔 X 光與眼科檢查統整",
+    url: "大四上/獸醫臨床及影像診斷學/期末專題.html",
+    section: "fundus",
+    sectionName: "眼科：眼底四部分與毯部反光增強 vs 減弱",
+    keywords: "眼底 毯部 tapetal hyperreflectivity hyporeflectivity gPRA SARDS 視網膜退化 脈絡膜視網膜炎 視神經盤 血管變細 舊疤",
+    snippet: "毯部亮度＝中間視網膜擋掉多少光：變薄（退化、舊疤）→ 亮；變厚變混濁（發炎、水腫、剝離）→ 暗。"
+  },
+  {
+    subject: "獸醫臨床及影像診斷學",
+    semester: "大四上",
+    week: null,
+    weekTitle: "期末專題：胸腔 X 光與眼科檢查統整",
+    url: "大四上/獸醫臨床及影像診斷學/期末專題.html",
+    section: "lookup",
+    sectionName: "看到什麼想到什麼（速查表）",
+    keywords: "速查表 徵象 看圖題",
+    snippet: "22 個常見徵象對應的意義與講義頁碼。"
+  },
+  {
+    subject: "獸醫臨床及影像診斷學",
+    semester: "大四上",
+    week: null,
+    weekTitle: "期末專題：胸腔 X 光與眼科檢查統整",
+    url: "大四上/獸醫臨床及影像診斷學/期末專題.html",
+    section: "quiz",
+    sectionName: "練習題 Practice Quiz",
+    keywords: "練習題 期末專題",
+    snippet: "14 題，每個選項都附原因。"
+  },
+  {
     subject: "獸醫臨床及影像診斷學", semester: "大四上", week: null, weekTitle: "期末考古",
     url: "大四上/獸醫臨床及影像診斷學/期末考古.html",
     section: "abstract", sectionName: "總覽與使用方式",
@@ -3667,55 +3821,6 @@ const SEARCH_INDEX = [
     section: "w99", sectionName: "延伸：今年講義沒教的相關題",
     keywords: "豬緊迫症候群 PSS halothane 旋毛蟲 豬肉囊蟲 鞭蟲 國考",
     snippet: "講義沒教但常考的豬題 24 題。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
-    url: "大四上/豬病學/期末考古.html",
-    section: "abstract", sectionName: "總覽與出題特色",
-    keywords: "總覽與出題特色 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
-    snippet: "KEY POINTS 兩場都是葉光勝老師出題： 單選 30 題 × 2 分＝60 分＋問答 40 分 ；題目多為中英對照，選擇題常附照片（陰戶腫大、腸黏膜腺瘤樣…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
-    url: "大四上/豬病學/期末考古.html",
-    section: "y111", sectionName: "111 學年選擇題",
-    keywords: "111 學年選擇題 111 學年期末考：選擇題（60 分） 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
-    snippet: "展開原卷照片（6 頁） 第 1 頁 第 2 頁 第 3 頁 第 4 頁 第 5 頁 第 6 頁 111 學年 Q1（單選，2 分） 豬隻的疥癬（sarcopti…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
-    url: "大四上/豬病學/期末考古.html",
-    section: "y111e", sectionName: "111 學年問答題",
-    keywords: "111 學年問答題 111 學年期末考：問答題（40 分） 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
-    snippet: "111 學年 問答 1（手寫） 豬隻胃潰瘍（胃食道區潰瘍）的危險因子可區分為 nutrition、housing/management 以及 other 三大成…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
-    url: "大四上/豬病學/期末考古.html",
-    section: "y108", sectionName: "108 學年選擇題",
-    keywords: "108 學年選擇題 108 學年期末考：選擇題（60 分） 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
-    snippet: "展開原卷照片（5 頁） 第 1 頁 第 2 頁 第 3 頁 第 4 頁 第 5 頁 資訊 108 學年卷上的手寫答案是學長姐寫的，不是官方答案；本頁逐題依講義核…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
-    url: "大四上/豬病學/期末考古.html",
-    section: "y108e", sectionName: "108 學年問答題",
-    keywords: "108 學年問答題 108 學年期末考：問答題（40 分） 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
-    snippet: "108 學年 問答 1（手寫） 請說明造成豬隻胃潰瘍（胃食道區潰瘍）的危險因子（risk factors）有哪些？（10 分） 答題骨架（非官方） 同 111 …"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
-    url: "大四上/豬病學/期末考古.html",
-    section: "other", sectionName: "其他年份片段",
-    keywords: "其他年份片段 其他年份片段（年份不明） 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
-    snippet: "108 學年檔案最後三頁是學長姐整理的「光勝考古」參考答案與其他年份考卷截圖拼貼，年份不明，題目多和上面兩場相同： 選擇：食因性肝病缺 Vit E／硒 ；過多植…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
-    url: "大四上/豬病學/期末考古.html",
-    section: "repeat", sectionName: "重複考點表",
-    keywords: "重複考點表 108 與 111 學年重複考點 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
-    snippet: "考點 111 學年 108 學年 疥癬刮取部位：內耳表面 Q1 Q1 陰戶腫大 → zearalenone Q2 Q2 球蟲發病日齡 7–14 日 Q3 Q3 …"
   },
   {
     subject: "獸醫病理學", semester: "國考", week: null, weekTitle: "歷屆試題練習（依章節讀／整份試卷／練習與錯題本）",
@@ -16732,6 +16837,17 @@ const SEARCH_INDEX = [
     week: 13,
     weekTitle: "胸腔 X 光（一）氣管與肺臟",
     url: "大四上/獸醫臨床及影像診斷學/week13_胸腔X光-氣管與肺臟.html",
+    section: "summary",
+    sectionName: "肺紋理分類總表 Lung Pattern Summary（含代表圖）",
+    keywords: "肺紋理 判讀樹狀圖 decision tree 判讀流程 總表 lung pattern 分類 支氣管型 間質型 肺泡型 血管型 混合型 tramline donut nodule mass miliary reticular reticulonodular unstructured air bronchogram border effacement silhouette sign lobar sign atelectasis 肺塌陷 hypervascular hypovascular 代表圖",
+    snippet: "判讀樹狀圖（技術→血管看得到嗎→多出來的是什麼→主要紋理）＋四種肺紋理加子型一張表：病在哪、怎麼認、血管看不看得到、講義列的原因，附講義代表圖。第一步先問血管看得到嗎？看不到＝肺泡型。"
+  },
+  {
+    subject: "獸醫臨床及影像診斷學",
+    semester: "大四上",
+    week: 13,
+    weekTitle: "胸腔 X 光（一）氣管與肺臟",
+    url: "大四上/獸醫臨床及影像診斷學/week13_胸腔X光-氣管與肺臟.html",
     section: "exam",
     sectionName: "考試方向（推測，期末考古尚未取得）",
     keywords: "考試方向（推測，期末考古尚未取得）",
@@ -16789,7 +16905,7 @@ const SEARCH_INDEX = [
     url: "大四上/獸醫臨床及影像診斷學/week13_胸腔X光-心臟胸膜與縱膈.html",
     section: "position",
     sectionName: "心臟位置：非心臟原因的背側位移",
-    keywords: "心臟位置：非心臟原因的背側位移",
+    keywords: "漏斗胸 pectus excavatum 胸骨異常 FSI VI 心臟位置：非心臟原因的背側位移",
     snippet: ""
   },
   {
@@ -16800,7 +16916,7 @@ const SEARCH_INDEX = [
     url: "大四上/獸醫臨床及影像診斷學/week13_胸腔X光-心臟胸膜與縱膈.html",
     section: "size",
     sectionName: "心臟大小：VHS 與 VLAS",
-    keywords: "心臟大小：VHS 與 VLAS VHS（vertebral heart size／score）（ p.79–82 ） VLAS（vertebral left atrial size）（ p.83–85 ）",
+    keywords: "VHS 黃線 尺 軟體 怎麼拉 T4 前緣 刻度 椎間隙 驗算 心臟大小：VHS 與 VLAS VHS（vertebral heart size／score）（ p.79–82 ） VLAS（vertebral left atrial size）（ p.83–85 ）",
     snippet: "【是什麼】實際量 VHS（Clinician's Brief 2016）。【看什麼】黃色標出 T4；L、S 兩線互相垂直（90°），沿脊椎標出椎體數。【所以呢】此例 4.5（S）＋5.3（L）＝9.8。 來源：課程講義 p.81 【是什麼】"
   },
   {
@@ -16844,7 +16960,7 @@ const SEARCH_INDEX = [
     url: "大四上/獸醫臨床及影像診斷學/week13_胸腔X光-心臟胸膜與縱膈.html",
     section: "pleural",
     sectionName: "胸膜腔 Pleural Cavity：胸水與氣胸",
-    keywords: "胸膜腔 Pleural Cavity：胸水與氣胸 解剖與正常 X 光（ p.100–104 ） 胸膜腔裡有東西時（ p.105 ） 氣胸（ p.110–112 ）",
+    keywords: "胸水 肺水腫 區分 pleural effusion pulmonary edema 葉間裂線 fissure line 肺外 肺裡 POCUS B-line 胸膜腔 Pleural Cavity：胸水與氣胸 解剖與正常 X 光（ p.100–104 ） 胸膜腔裡有東西時（ p.105 ） 氣胸（ p.110–112 ）",
     snippet: "【是什麼】正常 VD 上的肺葉輪廓（藍線描繪）。【看什麼】各肺葉之間的葉間裂正常看不到。【所以呢】看到葉間裂線＝胸膜腔裡有東西（通常是液體）。 來源：課程講義 p.102 【是什麼】縱膈反折與胸膜裂線的位置（側位 A、VD B）。【看什麼】"
   },
   {
@@ -16998,7 +17114,7 @@ const SEARCH_INDEX = [
     url: "大四上/獸醫臨床及影像診斷學/week13_基本眼科診斷.html",
     section: "tear",
     sectionName: "淚膜功能與淚液檢查：Schirmer、TBUT、OSA（ p.26–33 ）",
-    keywords: "淚膜功能與淚液檢查：Schirmer、TBUT、OSA（ p.26–33 ） 角膜前淚膜的功能（ p.26 ） Schirmer 淚液試驗（Schirmer tear test, STT）（ p.27–28 ） 淚膜品質：TBUT 與 OSA（ p.28–33 ）",
+    keywords: "乾眼分型 STT正常仍可能乾眼 TBUT看黑點 NIBUT TMH 瞼板腺攝影 干涉成像 淚膜功能與淚液檢查：Schirmer、TBUT、OSA（ p.26–33 ） 角膜前淚膜的功能（ p.26 ） Schirmer 淚液試驗（Schirmer tear test, STT）（ p.27–28 ） 淚膜品質：TBUT 與 OSA（ p.28–33 ）",
     snippet: "【是什麼】角膜病變（講義未附說明）。【看什麼】兩眼角膜混濁、無光澤、表面有黏稠分泌物，周邊有色素與血管。【所以呢】推測為乾眼症（KCS）的典型外觀：黏液膿性分泌物、角膜失去光澤、血管新生與色素沉著。 來源：課程講義 p.27 （投影片 53"
   },
   {
@@ -17031,7 +17147,7 @@ const SEARCH_INDEX = [
     url: "大四上/獸醫臨床及影像診斷學/week13_基本眼科診斷.html",
     section: "fundus",
     sectionName: "間接眼底鏡與眼底檢查（ p.45–48 ）",
-    keywords: "間接眼底鏡與眼底檢查（ p.45–48 ） 間接眼底鏡（ p.45 ） 眼底要看的四個部分（ p.46 ） 毯部反光增強 vs 減弱（ p.47–49 ）",
+    keywords: "毯部反光 變亮 變暗 視網膜變薄 SARDS早期眼底正常 舊疤 視神經盤蒼白 間接眼底鏡與眼底檢查（ p.45–48 ） 間接眼底鏡（ p.45 ） 眼底要看的四個部分（ p.46 ） 毯部反光增強 vs 減弱（ p.47–49 ）",
     snippet: "【是什麼】各物種的眼底（The fundus）。【看什麼】兔（標示 area centralis）、貓（標示毯部眼底）、狗（一般型：毯部眼底、非毯部眼底、視神經盤、小動脈與靜脈，下方為顳側與鼻側）、馬（視神經盤）、牛（Stars of Wi"
   },
   {
@@ -17141,7 +17257,7 @@ const SEARCH_INDEX = [
     url: "大四上/獸醫臨床及影像診斷學/week14_泌尿道影像-腎臟與輸尿管.html",
     section: "normal",
     sectionName: "腎臟 X 光：適應症、正常位置與大小（ p.2–9 ）",
-    keywords: "腎臟 X 光：適應症、正常位置與大小（ p.2–9 ） 幼年動物的腎臟（腹部）為什麼也比較看不清楚？",
+    keywords: "老師上課 先找左腎 貓好找 serosal detail 腎臟 X 光：適應症、正常位置與大小（ p.2–9 ） 幼年動物的腎臟（腹部）為什麼也比較看不清楚？",
     snippet: "【是什麼】右側位腹部的解剖示意。【看什麼】右圖為腹腔臟器與腎臟在側位的相對位置（編號標示各器官）。【所以呢】側位上兩腎重疊在腰椎腹側，右腎較前。 來源：課程講義 p.4 【是什麼】右側位腹部 X 光與對照線圖。【看什麼】兩腎在腰椎腹側、靠近"
   },
   {
@@ -17152,7 +17268,7 @@ const SEARCH_INDEX = [
     url: "大四上/獸醫臨床及影像診斷學/week14_泌尿道影像-腎臟與輸尿管.html",
     section: "xray",
     sectionName: "腎臟 X 光異常：看不到、大小、外形、不透射度與位置（ p.10–22 ）",
-    keywords: "腎臟 X 光異常：看不到、大小、外形、不透射度與位置（ p.10–22 ） 看不到腎臟（ p.10 ） 大小正常（ p.12 ） 變小（ p.13–16 ） 變大（ p.17–20 ） 不透射度與位置（ p.21–22 ） 為什麼用 L2 椎體當尺？用在哪些地方？ CKD 為什麼腎臟變小？AKI 為什麼腎臟變大？",
+    keywords: "老師上課 棕色脂肪 幼年動物 big kidney little kidney BKLK 結石定位 腎臟 X 光異常：看不到、大小、外形、不透射度與位置（ p.10–22 ） 看不到腎臟（ p.10 ） 大小正常（ p.12 ） 變小（ p.13–16 ） 變大（ p.17–20 ） 不透射度與位置（ p.21–22 ） 為什麼用 L2 椎體當尺？用在哪些地方？ CKD 為什麼腎臟變小？AKI 為什麼腎臟變大？",
     snippet: "【是什麼】老師團隊的 JVIM 論文摘要：貓的大腎小腎症候群。【所以呢】見上方補充框。 來源：課程講義 p.14 【是什麼】腎臟變小（A 側位、B VD）。【看什麼】B 黑箭頭圍出一顆很小、不規則的腎臟陰影，內有不透射的點。【所以呢】推測為"
   },
   {
@@ -17163,7 +17279,7 @@ const SEARCH_INDEX = [
     url: "大四上/獸醫臨床及影像診斷學/week14_泌尿道影像-腎臟與輸尿管.html",
     section: "eu",
     sectionName: "腎臟與輸尿管造影：排泄性尿路造影（ p.23–34 ）",
-    keywords: "腎臟與輸尿管造影：排泄性尿路造影（ p.23–34 ） 腎功能：腎影時序異常（ p.29–31 ） 腎盂期的變化（ p.33 ） 造影副作用（ p.34 ） 為什麼做排泄性尿路造影前要禁食、灌腸、補水？哪些動物要小心？",
+    keywords: "老師上課 不可以補打 顯影劑腎毒性 濃縮 白照 腎臟與輸尿管造影：排泄性尿路造影（ p.23–34 ） 腎功能：腎影時序異常（ p.29–31 ） 腎盂期的變化（ p.33 ） 造影副作用（ p.34 ） 為什麼做排泄性尿路造影前要禁食、灌腸、補水？哪些動物要小心？",
     snippet: "【是什麼】左：腎實質期（nephrogram phase）；右：腎盂期（pyelogram phase）。【看什麼】左圖腎實質整體均勻變白；右圖對比劑集中在腎盂、憩室與輸尿管。 來源：課程講義 p.27 【是什麼】腎盂期 VD。【看什麼】對"
   },
   {
@@ -17174,7 +17290,7 @@ const SEARCH_INDEX = [
     url: "大四上/獸醫臨床及影像診斷學/week14_泌尿道影像-腎臟與輸尿管.html",
     section: "usg",
     sectionName: "腎臟超音波：探頭、切面、正常大小與回音（ p.35–42 ）",
-    keywords: "腎臟超音波：探頭、切面、正常大小與回音（ p.35–42 ） 正常大小（ p.38 ） 正常回音（ p.39–42 ） 為什麼右腎比左腎難掃？要怎麼辦？",
+    keywords: "老師上課 側面掃 腎絲球 皮質較亮 3.7–4.4 cm 主動脈 5.5–9.1 同一深度 腎臟超音波：探頭、切面、正常大小與回音（ p.35–42 ） 正常大小（ p.38 ） 正常回音（ p.39–42 ） 為什麼右腎比左腎難掃？要怎麼辦？",
     snippet: "【是什麼】腎臟背側（冠狀）切面（dorsal／frontal）。【看什麼】超音波影像與示意圖：皮質、腎錐體（髓質）、腎盂、腎盂隱窩、腎動靜脈、葉間與弓狀血管、腎被膜。【所以呢】背側切面可同時看到皮質、髓質與腎盂。 來源：課程講義 p.36 "
   },
   {
@@ -17185,7 +17301,7 @@ const SEARCH_INDEX = [
     url: "大四上/獸醫臨床及影像診斷學/week14_泌尿道影像-腎臟與輸尿管.html",
     section: "parenchyma",
     sectionName: "腎臟實質病變：瀰漫性與局部（ p.41–51 ）",
-    keywords: "腎臟實質病變：瀰漫性與局部（ p.41–51 ） 瀰漫性皮質回音增加（ p.41–43 ） 局部病變（ p.44–48 ） Medullary rim sign 與 medullary band sign（ p.49–51 ） 腎臟超音波報告要描述哪些項目？",
+    keywords: "老師上課 扇形 梗塞 血栓 末期腎 乙二醇 腎臟實質病變：瀰漫性與局部（ p.41–51 ） 瀰漫性皮質回音增加（ p.41–43 ） 局部病變（ p.44–48 ） Medullary rim sign 與 medullary band sign（ p.49–51 ） 腎臟超音波報告要描述哪些項目？",
     snippet: "【是什麼】皮髓分界消失：末期腎（end stage kidney）。【看什麼】腎臟小、整體回音增加、看不出皮質與髓質；示意圖標示 diffusely increased echogenicity and loss of corticomed"
   },
   {
@@ -17196,7 +17312,7 @@ const SEARCH_INDEX = [
     url: "大四上/獸醫臨床及影像診斷學/week14_泌尿道影像-腎臟與輸尿管.html",
     section: "stone",
     sectionName: "腎結石、聲影與腎周圍異常（ p.52–60 ）",
-    keywords: "腎結石、聲影與腎周圍異常（ p.52–60 ） 結石為什麼會有聲影？彩色都卜勒上的 twinkling artifact 是什麼？",
+    keywords: "老師上課 FIP 淋巴瘤 低回音 腎結石、聲影與腎周圍異常（ p.52–60 ） 結石為什麼會有聲影？彩色都卜勒上的 twinkling artifact 是什麼？",
     snippet: "【是什麼】結石／礦化與聲影（A、B）。【看什麼】腎盂與髓質區的高回音亮點，後方有黑色聲影。 來源：課程講義 p.53 【是什麼】聲影與後方增強示意。【看什麼】左：強反射物（結石）後方的黑色聲影；右：膽囊（GB）液體後方的後方增強（B）。下方"
   },
   {
@@ -17207,7 +17323,7 @@ const SEARCH_INDEX = [
     url: "大四上/獸醫臨床及影像診斷學/week14_泌尿道影像-腎臟與輸尿管.html",
     section: "pelvis",
     sectionName: "腎盂擴張與水腎（ p.61–68 ）",
-    keywords: "腎盂擴張與水腎（ p.61–68 ） 腎盂擴張、腎囊腫、腎周假性囊腫怎麼分？",
+    keywords: "老師上課 單側 兩側 水腎 輸液 腎盂擴張 0.3 cm 腎盂擴張與水腎（ p.61–68 ） 腎盂擴張、腎囊腫、腎周假性囊腫怎麼分？",
     snippet: "【是什麼】腎盂擴張的原因與輸尿管囊腫示意。【看什麼】右圖：輸尿管在膀胱壁入口處局部膨大成囊（ureterocele）。 來源：課程講義 p.62 【是什麼】憩室擴張（腎盂腎炎）。【看什麼】彩色都卜勒影像：擴張的憩室（diverticuli）"
   },
   {
@@ -17218,7 +17334,7 @@ const SEARCH_INDEX = [
     url: "大四上/獸醫臨床及影像診斷學/week14_泌尿道影像-腎臟與輸尿管.html",
     section: "ureter",
     sectionName: "輸尿管疾病：結石、阻塞、擴張與破裂（ p.69–74 ）",
-    keywords: "輸尿管疾病：結石、阻塞、擴張與破裂（ p.69–74 ） 貓的輸尿管結石有什麼特別？為什麼一側阻塞也會氮血症？",
+    keywords: "老師上課 cystine 看不到 腹水 肌酸酐 尿腹 輸尿管疾病：結石、阻塞、擴張與破裂（ p.69–74 ） 貓的輸尿管結石有什麼特別？為什麼一側阻塞也會氮血症？",
     snippet: "【是什麼】輸尿管阻塞（左側位、右超音波）。【看什麼】左：腹部側位；右：超音波上雙箭頭量擴張的輸尿管，管腔內有一顆高回音結石（+ 標記）。【所以呢】超音波上追著擴張的輸尿管找到阻塞的結石。 來源：課程講義 p.71 【是什麼】輸尿管阻塞。【看"
   },
   {
@@ -17273,7 +17389,7 @@ const SEARCH_INDEX = [
     url: "大四上/獸醫臨床及影像診斷學/week14_泌尿道影像-膀胱尿道與生殖.html",
     section: "ubxray",
     sectionName: "膀胱與尿道的 X 光（ p.75–78 ）",
-    keywords: "膀胱與尿道的 X 光（ p.75–78 ） 外傷後膀胱還看得到、也能排尿，可以排除膀胱破裂嗎？",
+    keywords: "老師上課 乳糜腹 輸液後膀胱還是小 破裂 膀胱與尿道的 X 光（ p.75–78 ） 外傷後膀胱還看得到、也能排尿，可以排除膀胱破裂嗎？",
     snippet: "【是什麼】膀胱疾病清單，右上為膀胱超音波（壁不規則增厚）。 來源：課程講義 p.77 讀書補充Note - 外傷後膀胱還看得到、也能排尿，可以排除膀胱破裂嗎？ 不行。 膀胱破裂後仍可能看到膀胱 ：小的破口、破在背側或頸部時，膀胱仍部分充盈，"
   },
   {
@@ -17295,7 +17411,7 @@ const SEARCH_INDEX = [
     url: "大四上/獸醫臨床及影像診斷學/week14_泌尿道影像-膀胱尿道與生殖.html",
     section: "urethra",
     sectionName: "尿道疾病、尿道造影與破裂（ p.82–92 ）",
-    keywords: "尿道疾病、尿道造影與破裂（ p.82–92 ） 尿道造影的適應症（ p.87 ）",
+    keywords: "老師上課 後肢往前拉 異位輸尿管 漏尿 尿道疾病、尿道造影與破裂（ p.82–92 ） 尿道造影的適應症（ p.87 ）",
     snippet: "【是什麼】尿道阻塞（三張）。【看什麼】左、中：箭頭頭指出尿道內的不透射結石；右：逆行尿道造影，對比劑在阻塞處中斷。【所以呢】平片要把 整條尿道（含會陰區）拍進去 ，後肢往前拉，避免結石被股骨重疊。 來源：課程講義 p.84 【是什麼】膀胱造"
   },
   {
@@ -17306,7 +17422,7 @@ const SEARCH_INDEX = [
     url: "大四上/獸醫臨床及影像診斷學/week14_泌尿道影像-膀胱尿道與生殖.html",
     section: "ubusg",
     sectionName: "膀胱超音波（ p.93–107 ）",
-    keywords: "膀胱超音波（ p.93–107 ） 膀胱壁增厚（ p.96 ） 膀胱內容物（ p.100 ） 膀胱腫塊是腫瘤、息肉還是血塊？怎麼分？ 公貓尿道阻塞時，影像要看什麼？",
+    keywords: "老師上課 假沉積 站起來 靠近探頭 膀胱炎誤判腫瘤 息肉 貓尿油滴 打空氣 膀胱超音波（ p.93–107 ） 膀胱壁增厚（ p.96 ） 膀胱內容物（ p.100 ） 膀胱腫塊是腫瘤、息肉還是血塊？怎麼分？ 公貓尿道阻塞時，影像要看什麼？",
     snippet: "【是什麼】正常膀胱壁厚度。【看什麼】A 4 mm（膀胱較空）、B 3 mm、C 2 mm（膀胱充滿）。【所以呢】膀胱越滿壁越薄；壁厚一定要在膨脹時評估。 來源：課程講義 p.94 【是什麼】假性沉積物與旁瓣偽像。【看什麼】A 白箭頭：膀胱下"
   },
   {
@@ -17317,7 +17433,7 @@ const SEARCH_INDEX = [
     url: "大四上/獸醫臨床及影像診斷學/week14_泌尿道影像-膀胱尿道與生殖.html",
     section: "female",
     sectionName: "母犬貓：卵巢、子宮、懷孕與子宮蓄膿（ p.108–127 ）",
-    keywords: "母犬貓：卵巢、子宮、懷孕與子宮蓄膿（ p.108–127 ） 卵巢（ p.108–112 ） 子宮（ p.113–114 ） 胎兒（ p.115–119 ） 子宮蓄膿與子宮內容物（ p.120–127 ） 懷孕診斷：什麼時候用超音波、什麼時候用 X 光？ 子宮蓄膿和早期懷孕怎麼分？開放型、閉鎖型有什麼不同？",
+    keywords: "老師上課 子宮 腸道 氣體 蠕動 40–45 天 胎頭 骨盆 難產 殘株蓄膿 母犬貓：卵巢、子宮、懷孕與子宮蓄膿（ p.108–127 ） 卵巢（ p.108–112 ） 子宮（ p.113–114 ） 胎兒（ p.115–119 ） 子宮蓄膿與子宮內容物（ p.120–127 ） 懷孕診斷：什麼時候用超音波、什麼時候用 X 光？ 子宮蓄膿和早期懷孕怎麼分？開放型、閉鎖型有什麼不同？",
     snippet: "【是什麼】正常卵巢：左為休情期、右為發情前期末到發情期初。【看什麼】左腎（LK）尾側的小卵巢；右圖卵巢內有多個無回音濾泡。 來源：課程講義 p.109 【是什麼】卵巢超音波：左為懷孕期（箭頭頭：黃體）、右為卵巢囊腫（無回音、壁薄）。 來源："
   },
   {
@@ -17328,7 +17444,7 @@ const SEARCH_INDEX = [
     url: "大四上/獸醫臨床及影像診斷學/week14_泌尿道影像-膀胱尿道與生殖.html",
     section: "male",
     sectionName: "公犬貓：前列腺與睪丸（ p.128–145 ）",
-    keywords: "公犬貓：前列腺與睪丸（ p.128–145 ） 前列腺（ p.128–138 ） 睪丸（ p.139–145 ） 前列腺疾病怎麼從影像與病史分？ 隱睪犬為什麼要建議摘除？三種睪丸腫瘤有什麼不同？",
+    keywords: "老師上課 包皮 50% 結紮公狗 前列腺腫瘤 睪丸扭轉 隱睪 公犬貓：前列腺與睪丸（ p.128–145 ） 前列腺（ p.128–138 ） 睪丸（ p.139–145 ） 前列腺疾病怎麼從影像與病史分？ 隱睪犬為什麼要建議摘除？三種睪丸腫瘤有什麼不同？",
     snippet: "【是什麼】What is it?（講義考題，VD）。【看什麼】黑箭頭圍出骨盆入口前方、脊椎左側的一團軟組織陰影。【所以呢】講義未附答案；此頁是公性生殖的開頭，推測為變大的前列腺，但也要和腰下淋巴結、膀胱區分。 來源：課程講義 p.129 【"
   },
   {
@@ -18166,6 +18282,27 @@ const SEARCH_INDEX = [
     snippet: "梭菌三型腸炎、豬鏈球菌公衛、弓蟲防治、仔豬缺鐵性貧血。"
   },
   {
+    subject: "豬病學", semester: "大四上", week: null, weekTitle: "期末專題",
+    url: "大四上/豬病學/期末專題.html",
+    section: "abstract", sectionName: "這頁怎麼用",
+    keywords: "期末專題 跨章節 讀書補充Note 索引",
+    snippet: "豬病學期末跨章節概念整理與各週讀書補充Note 索引。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: null, weekTitle: "期末專題",
+    url: "大四上/豬病學/期末專題.html",
+    section: "mycotoxin", sectionName: "黴菌毒素與產毒黴菌",
+    keywords: "黴菌毒素 mycotoxin 黃麴毒素 aflatoxin Aspergillus flavus 赭麴毒素 ochratoxin citrinin Penicillium 麥角 ergot Claviceps purpurea 菌核 sclerotium DON 嘔吐毒素 T-2 DAS trichothecenes zearalenone F-2 Fusarium fumonisin 肝 腎 壞疽 無乳 動情素 黴菌病 錢癬",
+    snippet: "四個屬、八種毒素：黴菌、毒素、標的器官、豬的表現總表，症狀反查與考古國考。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: null, weekTitle: "期末專題",
+    url: "大四上/豬病學/期末專題.html",
+    section: "notes", sectionName: "各週讀書補充Note 索引",
+    keywords: "讀書補充Note 索引 黃框",
+    snippet: "第 9–15 週筆記裡的讀書補充Note 列表。"
+  },
+  {
     subject: "豬病學", semester: "大四上", week: null, weekTitle: "期末讀書地圖",
     url: "大四上/豬病學/期末讀書地圖.html",
     section: "abstract", sectionName: "大方向：這 5 份在講什麼",
@@ -18577,6 +18714,55 @@ const SEARCH_INDEX = [
     section: "exam", sectionName: "國考考點與問答方向",
     keywords: "國考考點與問答方向 講義附的國考題考點與問答方向 依講義與考古推測的問答題方向 推測 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
     snippet: "相關國考題 本講的歷屆國考題（傳染病學最多，另有病理、公衛、藥理）整理在 期末國考複習 的「寄生蟲、黴菌與黴菌毒素」章；旋毛蟲、囊蟲、鞭蟲等講義沒教的豬寄生蟲在…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
+    url: "大四上/豬病學/期末考古.html",
+    section: "abstract", sectionName: "總覽與出題特色",
+    keywords: "總覽與出題特色 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
+    snippet: "KEY POINTS 兩場都是葉光勝老師出題： 單選 30 題 × 2 分＝60 分＋問答 40 分 ；題目多為中英對照，選擇題常附照片（陰戶腫大、腸黏膜腺瘤樣…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
+    url: "大四上/豬病學/期末考古.html",
+    section: "y111", sectionName: "111 學年選擇題",
+    keywords: "111 學年選擇題 111 學年期末考：選擇題（60 分） 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
+    snippet: "展開原卷照片（6 頁） 第 1 頁 第 2 頁 第 3 頁 第 4 頁 第 5 頁 第 6 頁 111 學年 Q1（單選，2 分） 豬隻的疥癬（sarcopti…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
+    url: "大四上/豬病學/期末考古.html",
+    section: "y111e", sectionName: "111 學年問答題",
+    keywords: "111 學年問答題 111 學年期末考：問答題（40 分） 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
+    snippet: "111 學年 問答 1（手寫） 豬隻胃潰瘍（胃食道區潰瘍）的危險因子可區分為 nutrition、housing/management 以及 other 三大成…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
+    url: "大四上/豬病學/期末考古.html",
+    section: "y108", sectionName: "108 學年選擇題",
+    keywords: "108 學年選擇題 108 學年期末考：選擇題（60 分） 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
+    snippet: "展開原卷照片（5 頁） 第 1 頁 第 2 頁 第 3 頁 第 4 頁 第 5 頁 資訊 108 學年卷上的手寫答案是學長姐寫的，不是官方答案；本頁逐題依講義核…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
+    url: "大四上/豬病學/期末考古.html",
+    section: "y108e", sectionName: "108 學年問答題",
+    keywords: "108 學年問答題 108 學年期末考：問答題（40 分） 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
+    snippet: "108 學年 問答 1（手寫） 請說明造成豬隻胃潰瘍（胃食道區潰瘍）的危險因子（risk factors）有哪些？（10 分） 答題骨架（非官方） 108 學年…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
+    url: "大四上/豬病學/期末考古.html",
+    section: "other", sectionName: "其他年份片段",
+    keywords: "其他年份片段 其他年份片段（年份不明） 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
+    snippet: "108 學年檔案最後三頁是學長姐整理的「光勝考古」參考答案與其他年份考卷截圖拼貼，年份不明，題目多和上面兩場相同： 選擇：食因性肝病缺 Vit E／硒 ；過多植…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
+    url: "大四上/豬病學/期末考古.html",
+    section: "repeat", sectionName: "重複考點表",
+    keywords: "重複考點表 108 與 111 學年重複考點 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
+    snippet: "考點 111 學年 108 學年 疥癬刮取部位：內耳表面 Q1 Q1 陰戶腫大 → zearalenone Q2 Q2 球蟲發病日齡 7–14 日 Q3 Q3 …"
   },
   {
     subject: "豬病學", semester: "大四上", week: 14, weekTitle: "營養與其他原因疾病（行為問題、胃潰瘍、營養缺乏與過量）",

@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>豬病學：期末專題 - yc._vetalk</title>
+<link rel="stylesheet" href="../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/ah.css?v=4">
+<style>
+.pdf-link{color:inherit;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}
+.pdf-link:hover{color:var(--accent)}
+.exam-card .figure img{max-width:460px}
+.exam-card .quiz-type{white-space:nowrap}
+:root{--pdfw:46vw}
+#pdfPanel{position:fixed;top:0;right:0;bottom:0;width:var(--pdfw);z-index:900;display:none;flex-direction:column;background:var(--bg,#fff);border-left:1px solid var(--line,#ddd);box-shadow:-6px 0 18px rgba(0,0,0,.08)}
+body.pdf-open #pdfPanel{display:flex}
+body.pdf-open{padding-right:var(--pdfw)}
+#pdfPanel .pdfbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line,#ddd);font-size:.85rem;background:var(--bg-soft,#f7f4ef)}
+#pdfPanel .pdfbar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdfPanel .pdfbar button,#pdfPanel .pdfbar a{font:inherit;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:var(--fg,#333);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none}
+#pdfPanel iframe{flex:1;width:100%;border:0;background:#525659}
+#pdfDrag{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2}
+#pdfDrag::after{content:"";position:absolute;left:4px;top:50%;width:2px;height:48px;margin-top:-24px;border-radius:2px;background:var(--line,#bbb)}
+body.pdf-dragging iframe{pointer-events:none}
+body.pdf-dragging{user-select:none;cursor:col-resize}
+@media (max-width:900px){:root{--pdfw:100vw}body.pdf-open{padding-right:0}}
+</style>
+
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../../index.html">
+    <h1>yc._vetalk</h1>
+    <div class="subtitle">DVM Course Notes · 大一～大四</div>
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../../" data-current="大四"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../../index.html">網頁筆記首頁</a><span class="sep">›</span><a href="index.html">豬病學</a><span class="sep">›</span><span class="current">期末專題</span>
+    </div>
+    <div class="page-head">
+      <h1 class="page-title">豬病學期末專題 Final Topics</h1>
+      <p class="page-subtitle">期末複習時問到的跨章節概念集中整理，加上各週讀書補充Note 的索引</p>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">科目</div><div class="meta-value">豬病學（大四上・期末）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">本學期期末講義與本站第 9–15 週筆記、期末考古、歷屆國考；講義以外的解釋標「補充」</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-24</div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">1 個專題</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">總覽</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 這頁怎麼用</a>
+    <div class="section-label" style="margin-top:8px;">專題</div>
+    <a onclick="showSection('mycotoxin')" id="nav-mycotoxin"><span class="nav-icon">🌾</span> 黴菌毒素與產毒黴菌</a>
+    <div class="section-label" style="margin-top:8px;">索引</div>
+    <a onclick="showSection('notes')" id="nav-notes"><span class="nav-icon">📒</span> 各週讀書補充Note 索引</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>這頁怎麼用</h2></div>
+      
+<div class="overview"><div class="overview__title overview__title--kp">KEY POINTS</div><ul>
+<li>這頁放期末複習時問到、需要<strong>整理成總表或跨章節</strong>的概念，一題一節；只跟單一章節有關的問題，做成該週筆記的黃框讀書補充Note（最後一節有索引，目前 5 則）。</li>
+<li>內容以講義為主；講義以外的解釋標「補充」。每節附期末考古原題與國考原題（預設收起，先自己作答）。</li>
+</ul></div>
+<h3>目前的專題</h3><ol><li><a href="#section-mycotoxin">黴菌毒素與產毒黴菌：誰產什麼毒、打哪裡</a>：四個屬、八種毒素，用標的器官記；黴菌病與黴菌毒素中毒分開（牽涉：第 15 週黴菌毒素、黴菌病；2026-12-24）</li></ol>
+      <footer class="note-footer">內容以本學期講義為主，講義以外的解釋標「補充」。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-mycotoxin">
+      <div class="section-head"><div class="section-num">2</div><h2>黴菌毒素與產毒黴菌：誰產什麼毒、打哪裡</h2></div>
+      <p class="section-desc">四個屬、八種毒素，用標的器官記；黴菌病與黴菌毒素中毒分開（牽涉：第 15 週黴菌毒素、黴菌病；整理日期 2026-12-24）</p>
+
+<div class="overview"><div class="overview__title overview__title--kp">KEY POINTS</div><ol>
+<li><strong>先分清楚兩件事</strong>：黴菌<strong>病</strong>是黴菌長在豬身上（錢癬、念珠菌）；黴菌<strong>毒素</strong>中毒是豬吃到黴菌在飼料裡產生的毒，豬身上沒有黴菌。</li>
+<li><strong>四個屬、八種毒素</strong>：<em>Aspergillus</em>（黃麴、赭麴）、<em>Penicillium</em>（赭麴、citrinin）、<em>Claviceps</em>（麥角）、<em>Fusarium</em>（DON、T-2、DAS、zearalenone；國考另考 fumonisin）。</li>
+<li><strong>用標的器官記最快</strong>：肝＝黃麴；腎＝赭麴與 citrinin；末梢血管＝麥角；動情素受體＝zearalenone；不吃與嘔吐＝DON；皮膚黏膜刺激＝T-2、DAS。</li>
+<li><strong>有黴不代表有毒，沒看到黴也不代表沒毒</strong>；確診要病理變化＋飼料中驗到毒素（講義 p.133；國考 105-2 #17）。</li>
+<li>期末考古 6 題（111 Q2、Q6、Q20、Q28；108 Q8、Q26）全都考「毒素 ↔ 表現」或「毒素 ↔ 黴菌」配對。</li>
+</ol></div>
+
+<h3>0. 先看懂名詞</h3>
+<div class="table-wrap"><table><thead><tr><th>名詞</th><th>中文（英文）</th><th>白話</th></tr></thead><tbody><tr><td>黴菌毒素</td><td>黴菌毒素（mycotoxin）</td><td>黴菌在特定溫度、濕度下產生的有毒代謝物；豬吃進含毒的穀物而中毒（p.133）</td></tr><tr><td>黴菌毒素中毒</td><td>mycotoxicosis</td><td>吃到毒素造成的病，不會傳染</td></tr><tr><td>黴菌病</td><td>mycosis</td><td>黴菌本身感染身體，例如錢癬（ringworm）、念珠菌症（candidiasis）</td></tr><tr><td>菌核</td><td>sclerotium</td><td>麥角菌在穀穗上長成的深色長條硬塊，生物鹼就在這裡（p.141）</td></tr><tr><td>生物鹼</td><td>alkaloid</td><td>麥角產生的 ergotamine、ergotoxine、ergometrine，會讓平滑肌收縮</td></tr><tr><td>環氧化物</td><td>epoxide</td><td>黃麴毒素 B1 在肝臟被代謝成的活性產物，會和 DNA、蛋白質結合 → 肝癌（p.134）</td></tr><tr><td>DON</td><td>去氧雪腐鐮刀菌烯醇（deoxynivalenol），俗稱嘔吐毒素（vomitoxin）</td><td><em>Fusarium</em> 的新月毒素之一，豬吃到就不吃、嘔吐</td></tr><tr><td>T-2、DAS</td><td>T-2 毒素（T-2 toxin）、二乙酸藨草鐮刀菌烯醇（diacetoxyscirpenol, DAS）</td><td>同屬新月毒素，刺激皮膚與腸胃黏膜</td></tr><tr><td>新月毒素</td><td>trichothecenes</td><td>DON、T-2、DAS 這一群的總稱，抑制蛋白質合成（p.146）</td></tr><tr><td>F-2 毒素</td><td>zearalenone（玉米赤黴烯酮）</td><td>長得像動情素（estrogen），結合動情素受體</td></tr></tbody></table></div>
+
+<h3>1. 黴菌 → 毒素 → 打哪裡：一張總表<span class="lv lv-must">必考</span></h3>
+<div class="table-wrap"><table><thead><tr><th>黴菌（屬／種）</th><th>產生的毒素</th><th>常見原料</th><th>主要標的</th><th>豬的表現</th><th>出處</th></tr></thead><tbody><tr><td><em>Aspergillus flavus</em>、<em>A. parasiticus</em></td><td><strong>黃麴毒素（aflatoxin）</strong>B1、B2、G1、G2，<strong>B1 最多也最毒</strong></td><td>穀物、油籽（收穫前與儲存中都會）</td><td><strong>肝</strong></td><td>肝細胞壞死、膽管增生、肝腫大轉為縮小纖維化、腹水黃疸；<strong>免疫抑制</strong>；急性中毒少見</td><td><a class="pdf-link" href="pdf/寄生蟲黴菌與黴菌毒素.pdf#page=134">p.134</a>–<a class="pdf-link" href="pdf/寄生蟲黴菌與黴菌毒素.pdf#page=135">p.135</a></td></tr><tr><td><em>Aspergillus ochraceus</em>、<em>Penicillium viridicatum</em></td><td><strong>赭麴毒素（ochratoxin）</strong>，<strong>A 型最毒</strong></td><td>玉米、大麥、黑麥、小麥</td><td><strong>腎</strong>（近端腎小管）</td><td>腎臟腫大蒼白、生長與飼料效率下降</td><td><a class="pdf-link" href="pdf/寄生蟲黴菌與黴菌毒素.pdf#page=137">p.137</a></td></tr><tr><td><em>Penicillium citrinum</em></td><td><strong>citrinin</strong></td><td>同上（常和赭麴一起出現）</td><td><strong>腎</strong></td><td>同赭麴，常一起討論</td><td><a class="pdf-link" href="pdf/寄生蟲黴菌與黴菌毒素.pdf#page=137">p.137</a></td></tr><tr><td><em>Claviceps purpurea</em>（麥角菌）</td><td><strong>麥角生物鹼</strong>：ergotamine、ergotoxine、ergometrine</td><td><strong>黑麥、燕麥、小麥</strong>（不是玉米）</td><td><strong>血管平滑肌</strong>、泌乳素</td><td>血管收縮 → 尾、耳、蹄、後肢末端<strong>壞疽脫落</strong>；抑制泌乳素 → 母豬<strong>無乳</strong></td><td><a class="pdf-link" href="pdf/寄生蟲黴菌與黴菌毒素.pdf#page=141">p.141</a>、<a class="pdf-link" href="pdf/寄生蟲黴菌與黴菌毒素.pdf#page=143">p.143</a></td></tr><tr><td><em>Fusarium graminearum</em>、<em>F. sporotrichioides</em></td><td><strong>DON（嘔吐毒素）</strong></td><td>玉米、小麥等</td><td>採食中樞與腸胃</td><td><strong>拒食、嘔吐</strong>、生長下降；豬最敏感</td><td><a class="pdf-link" href="pdf/寄生蟲黴菌與黴菌毒素.pdf#page=145">p.145</a>–<a class="pdf-link" href="pdf/寄生蟲黴菌與黴菌毒素.pdf#page=146">p.146</a></td></tr><tr><td>同上</td><td><strong>T-2、DAS</strong></td><td>同上</td><td>皮膚、口腔與腸胃黏膜、淋巴組織</td><td>口腔腸胃<strong>刺激潰瘍</strong>、皮膚刺激、免疫抑制</td><td><a class="pdf-link" href="pdf/寄生蟲黴菌與黴菌毒素.pdf#page=146">p.146</a></td></tr><tr><td><em>Fusarium graminearum</em></td><td><strong>zearalenone（F-2）</strong></td><td><strong>發霉玉米</strong>、製粒飼料</td><td><strong>動情素受體</strong></td><td>女豬外陰紅腫、陰道（直腸）脫出、乳腺早熟；3–10 ppm 在發情中段使母豬乏情；公豬包皮腫大、睪丸變小</td><td><a class="pdf-link" href="pdf/寄生蟲黴菌與黴菌毒素.pdf#page=150">p.150</a>–<a class="pdf-link" href="pdf/寄生蟲黴菌與黴菌毒素.pdf#page=152">p.152</a></td></tr><tr><td><em>Fusarium verticillioides</em>（補充）</td><td><strong>fumonisin</strong>（今年講義沒有）</td><td>玉米</td><td>肺、肝</td><td>豬<strong>肺水腫</strong>、肝毒性（馬是腦白質軟化）</td><td>國考 103-1 #9、109-1 #10</td></tr></tbody></table></div>
+<div class="alert alert-info"><div class="alert-label">重點</div><p>兩個要特別注意的「交叉」：<strong>同一個屬會產好幾種效果完全不同的毒</strong>（<em>Fusarium</em> 產 DON、T-2、zearalenone、fumonisin）；<strong>同一種毒可以由不同屬產生</strong>（赭麴毒素由 <em>Aspergillus</em> 和 <em>Penicillium</em> 產生）。所以題目給黴菌屬名時，還要看題幹描述的表現才能選出毒素。</p></div>
+
+<h3>2. 從症狀反查毒素</h3>
+<div class="table-wrap"><table><thead><tr><th>看到什麼</th><th>先想</th><th>為什麼不是其他</th></tr></thead><tbody><tr><td>肝腫大、黃疸、膽管增生；群體免疫力差、一直繼發感染</td><td><strong>黃麴毒素</strong></td><td>其他毒素主要不打肝；國考 102-1 #16 陷阱：黃麴毒素是免疫抑制，不是「淋巴結和脾臟腫大」</td></tr><tr><td>腎臟腫大蒼白、生長慢</td><td><strong>赭麴毒素 A／citrinin</strong></td><td>唯一主打腎的一組</td></tr><tr><td>尾、耳、蹄乾性壞疽脫落；母豬沒奶</td><td><strong>麥角</strong></td><td>壞疽是血管平滑肌收縮造成缺血（國考 101-1 #8、113-2 #17）</td></tr><tr><td>女豬外陰紅腫、陰道脫出、假發情、母豬乏情</td><td><strong>zearalenone</strong></td><td>唯一有動情素作用；<strong>不會</strong>造成黃疸或肝病變（國考 107-2 #9、102-2 #8）</td></tr><tr><td>整群豬突然不吃、嘔吐</td><td><strong>DON</strong></td><td>DON 不造成神經症狀（國考 108-1 #8）</td></tr><tr><td>口腔、皮膚、腸胃黏膜發炎潰瘍</td><td><strong>T-2、DAS</strong></td><td>國考 100-2 #7 答 T-2、HT-2</td></tr><tr><td>肺水腫（今年講義沒有）</td><td><strong>fumonisin</strong>（補充）</td><td>只有它打肺</td></tr></tbody></table></div>
+
+<h3>3. 黴菌病和黴菌毒素不要混在一起</h3>
+<div class="table-wrap"><table><thead><tr><th></th><th>黴菌病（mycosis）</th><th>黴菌毒素中毒（mycotoxicosis）</th></tr></thead><tbody><tr><td>黴菌在哪</td><td>長在豬的皮膚、毛</td><td>長在飼料穀物上，豬身上沒有</td></tr><tr><td>會不會傳染</td><td>會（接觸傳染）</td><td>不會；換掉飼料就停</td></tr><tr><td>豬的病原</td><td><em>Microsporum nanum</em>（最常見）、<em>Trichophyton mentagrophytes</em>：錢癬；<em>Candida albicans</em>：念珠菌症（<a href="week15_寄生蟲黴菌與黴菌毒素.html#section-fungal">第 15 週黴菌病</a>）</td><td>上表的四個屬</td></tr><tr><td>怎麼處理</td><td>環境清潔、治療病豬</td><td>移除或稀釋汙染飼料、換乾淨飼料；zearalenone 可用活性碳或 cholestyramine 減少吸收（p.152）</td></tr></tbody></table></div>
+
+<h3>4. 診斷與控制（通則）</h3>
+<ul>
+<li>黴菌只在特定溫度、濕度下產毒：<strong>有黴不代表有毒素，沒看到黴也不代表沒有毒素</strong>（<a class="pdf-link" href="pdf/寄生蟲黴菌與黴菌毒素.pdf#page=133">p.133</a>）。</li>
+<li>所以<strong>確診要組織病理＋飼料中驗到毒素殘留</strong>；只分離到黴菌不夠（國考 105-2 #17）。</li>
+<li>有些毒素會<strong>經母豬乳汁傳給仔豬</strong>（<a class="pdf-link" href="pdf/寄生蟲黴菌與黴菌毒素.pdf#page=133">p.133</a>）：例如 zearalenone 使哺乳仔豬也出現動情素效應（<a class="pdf-link" href="pdf/寄生蟲黴菌與黴菌毒素.pdf#page=152">p.152</a>）。</li>
+<li>控制的核心都一樣：<strong>移除或稀釋汙染飼料、換乾淨飼料</strong>，並改善穀物乾燥與儲存（<a class="pdf-link" href="pdf/寄生蟲黴菌與黴菌毒素.pdf#page=146">p.146</a>、<a class="pdf-link" href="pdf/寄生蟲黴菌與黴菌毒素.pdf#page=152">p.152</a>）。</li>
+</ul>
+<p>各毒素的完整筆記：<a href="week15_寄生蟲黴菌與黴菌毒素.html#section-myco">黃麴、赭麴與 citrinin</a>、<a href="week15_寄生蟲黴菌與黴菌毒素.html#section-ergot">麥角與新月毒素</a>、<a href="week15_寄生蟲黴菌與黴菌毒素.html#section-zea">zearalenone 與黴菌毒素一張表</a>。</p>
+
+<h3>5. 期末考古怎麼考</h3>
+<p>六題都是配對題：陰戶腫大圖 → zearalenone（111 Q2、108 Q2）；名畫〈乞食者〉→ 麥角（111 Q6 問菌核產毒、108 Q8 問麥角生物鹼）；皮膚刺激與嘔吐下痢 → trichothecenes（111 Q20）；肝細胞壞死與膽管增生 → aflatoxin（111 Q28、108 Q26）。</p>
+<h4>容易搞混：麥角 vs zearalenone（111 學年 Q6 的陷阱）</h4>
+<p>兩個都會影響繁殖、都長在穀物上，考古把它們放在同一題：111 Q6 問麥角，但 A、B、D 三個選項都在描述 zearalenone。逐項對照：</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>麥角（ergot）</th><th>Zearalenone（F-2 毒素）</th></tr></thead><tbody><tr><td>黴菌</td><td><em>Claviceps purpurea</em>（麥角菌）</td><td><em>Fusarium graminearum</em>（選項 B）</td></tr><tr><td>長在哪</td><td><strong>黑麥、燕麥、小麥</strong>的穗上，長成黑色長條菌核（sclerotium，選項 C）</td><td><strong>發霉玉米</strong>（選項 D）、其他穀物、製粒飼料</td></tr><tr><td>毒素</td><td>生物鹼：ergotamine、ergotoxine、ergometrine</td><td>zearalenone，結構像動情素</td></tr><tr><td>機轉</td><td>血管平滑肌收縮＋內皮損傷 → 末端缺血；抑制泌乳素</td><td>結合動情素受體（選項 A 的「動情素作用」）</td></tr><tr><td>豬的表現</td><td>跛行；尾、耳、蹄、後肢末端<strong>壞疽脫落</strong>；母豬<strong>無乳</strong></td><td>女豬外陰紅腫、陰道脫出、乳腺早熟；母豬乏情；公豬睪丸變小</td></tr><tr><td>期末考古</td><td>111 Q6、108 Q8（名畫〈乞食者〉）</td><td>111 Q2、108 Q2（陰戶腫大照片）</td></tr><tr><td>講義</td><td>p.141、p.143</td><td>p.150–152</td></tr></tbody></table></div>
+      <details class="kaogu-qs auto" style="margin:1rem 0 1.2rem;font-size:.92em">
+        <summary style="cursor:pointer;font-weight:700;color:var(--green-700)">期末考古原題（5 題，108／111 學年葉光勝老師）：先自己作答，再點「顯示答案」</summary>
+        <div style="margin-top:.6rem">
+      <div class="quiz-item exam-card">
+        <span class="quiz-type quiz-type-mcq">111 學年 Q2・108 學年 Q2 同題（單選，2 分）</span>
+        <div class="quiz-q">若在豬場看到許多仔豬有陰戶腫大等症狀，如下圖所示。可合理懷疑餵飼母豬的飼料可能污染了某一種黴菌毒素（mycotoxin），下列相關敘述何者正確？</div>
+        <div class="figure"><img src="img/期末考古/fig_vulva.jpg" alt="考卷附圖" loading="lazy"><div class="figure-caption">考卷附圖</div><div class="figure-source">來源：111 學年期末考卷照片（學長姐提供）</div></div>
+        <ul class="quiz-options">
+          <li>(A) 此黴菌毒素應該是 ochratoxin</li>
+          <li>(B) 此黴菌毒素應該是 trichothecenes</li>
+          <li>(C) 該黴菌毒素會造成平滑肌收縮</li>
+          <li>(D) 此黴菌毒素具有類似動情素（estrogen）的功能</li>
+        </ul>
+        <details class="quiz-reveal">
+          <summary></summary>
+          <div class="quiz-answer correct">答案（非官方）：(D)</div>
+          <p class="quiz-explain">考卷 A、B、C 被叉掉。(D) 對：zearalenone（F-2）有動情素作用；母豬吃到時仔豬外陰水腫（<a class="pdf-link" href="pdf/寄生蟲黴菌與黴菌毒素.pdf#page=151">p.151</a>–<a class="pdf-link" href="pdf/寄生蟲黴菌與黴菌毒素.pdf#page=153">p.153</a>；<a href="week15_寄生蟲黴菌與黴菌毒素.html#section-zea">第 15 週</a>）。(A) ochratoxin 是腎毒素。(B) trichothecenes 是拒食、皮膚黏膜刺激。(C) 平滑肌收縮是麥角。</p>
+        </details>
+      </div>
+      <div class="quiz-item exam-card">
+        <span class="quiz-type quiz-type-mcq">111 學年 Q6（單選，2 分）</span>
+        <div class="quiz-q">法國巴黎羅浮宮內有一幅「乞食者（The beggars）」，為荷蘭畫家 Pieter Bruegel de Oude 的作品。其實畫作描述了在「聖安東尼之火（Saint Anthony's fire）」中的倖存者乞討為生的悲慘生活。其實「聖安東尼之火」，就是吃的東西受到一種黴菌毒素的污染。若我們觀察到豬隻有跛行、四肢末端缺血等現象，仔豬尾巴、耳朵與後肢自膝關節以下因壞疽而掉落，與此畫作內的人物也有類似之處。請問與此黴菌或其毒素相關的敘述，下列何者正確？</div>
+        <div class="figure"><img src="img/期末考古/fig_beggars.jpg" alt="考卷附圖" loading="lazy"><div class="figure-caption">考卷附圖</div><div class="figure-source">來源：111 學年期末考卷照片（學長姐提供）</div></div>
+        <ul class="quiz-options">
+          <li>(A) 此黴菌毒素會刺激動情素（estrogen）釋放</li>
+          <li>(B) 此黴菌為 <em>Fusarium graminearum</em></li>
+          <li>(C) 此黴菌黑色狹長的 sclerotium 會產生黴菌毒素</li>
+          <li>(D) 此黴菌主要感染的農作物為玉米（corn）</li>
+        </ul>
+        <details class="quiz-reveal">
+          <summary></summary>
+          <div class="quiz-answer correct">答案（非官方）：(C)</div>
+          <p class="quiz-explain">考卷 A、B 被叉掉。<strong>題目在講麥角中毒（ergotism）</strong>：中世紀歐洲人吃到被麥角菌汙染的黑麥麵包，四肢血管收縮、劇痛發黑（像被火燒）而壞疽脫落，當時稱「聖安東尼之火」；畫中拄拐杖、截肢的乞丐就是倖存者（背景為補充）。豬的表現一樣：跛行、四肢末端缺血，尾、耳、後肢末端壞疽掉落（<a class="pdf-link" href="pdf/寄生蟲黴菌與黴菌毒素.pdf#page=143">p.143</a>）。<br>(A) 錯：「刺激動情素」是 <strong>zearalenone</strong> 的特徵，麥角不會。<br>(B) 錯：<em>Fusarium graminearum</em> 是產生 zearalenone（和 DON）的黴菌；麥角菌是 <em>Claviceps purpurea</em>。<br>(C) 對（本題答案）：<em>Claviceps purpurea</em> 侵入穀物子房，長成深色長條的菌核（sclerotium），生物鹼（ergotamine、ergotoxine、ergometrine）就在菌核裡（<a class="pdf-link" href="pdf/寄生蟲黴菌與黴菌毒素.pdf#page=141">p.141</a>；<a href="week15_寄生蟲黴菌與黴菌毒素.html#section-ergot">第 15 週</a>）。<br>(D) 錯：麥角主要感染<strong>黑麥、燕麥、小麥</strong>（<a class="pdf-link" href="pdf/寄生蟲黴菌與黴菌毒素.pdf#page=141">p.141</a>）；玉米是 zearalenone（和補充的 fumonisin）的原料。<br>這題的陷阱是把兩個都會影響繁殖的黴菌毒素混在一起：A、B、D 三個選項其實都在描述 zearalenone。</p><div class="table-wrap"><table><thead><tr><th></th><th>麥角（ergot）</th><th>Zearalenone（F-2 毒素）</th></tr></thead><tbody><tr><td>黴菌</td><td><em>Claviceps purpurea</em>（麥角菌）</td><td><em>Fusarium graminearum</em>（選項 B）</td></tr><tr><td>長在哪</td><td><strong>黑麥、燕麥、小麥</strong>的穗上，長成黑色長條菌核（sclerotium，選項 C）</td><td><strong>發霉玉米</strong>（選項 D）、其他穀物、製粒飼料</td></tr><tr><td>毒素</td><td>生物鹼：ergotamine、ergotoxine、ergometrine</td><td>zearalenone，結構像動情素</td></tr><tr><td>機轉</td><td>血管平滑肌收縮＋內皮損傷 → 末端缺血；抑制泌乳素</td><td>結合動情素受體（選項 A 的「動情素作用」）</td></tr><tr><td>豬的表現</td><td>跛行；尾、耳、蹄、後肢末端<strong>壞疽脫落</strong>；母豬<strong>無乳</strong></td><td>女豬外陰紅腫、陰道脫出、乳腺早熟；母豬乏情；公豬睪丸變小</td></tr><tr><td>期末考古</td><td>111 Q6、108 Q8（名畫〈乞食者〉）</td><td>111 Q2、108 Q2（陰戶腫大照片）</td></tr><tr><td>講義</td><td>p.141、p.143</td><td>p.150–152</td></tr></tbody></table></div><p class="quiz-explain"></p>
+        </details>
+      </div>
+      <div class="quiz-item exam-card">
+        <span class="quiz-type quiz-type-mcq">111 學年 Q20（單選，2 分）</span>
+        <div class="quiz-q">下列何種黴菌毒素會刺激皮膚（skin irritation）、造成豬隻嘔吐或下痢症狀（vomiting or diarrhea）？</div>
+        <ul class="quiz-options">
+          <li>(A) aflatoxin</li>
+          <li>(B) ochratoxin A</li>
+          <li>(C) zearalenone</li>
+          <li>(D) trichothecenes</li>
+        </ul>
+        <details class="quiz-reveal">
+          <summary></summary>
+          <div class="quiz-answer correct">答案（非官方）：(D)</div>
+          <p class="quiz-explain">(D) 對：trichothecenes（DON 嘔吐拒食；T-2 刺激皮膚黏膜、胃腸炎）（<a class="pdf-link" href="pdf/寄生蟲黴菌與黴菌毒素.pdf#page=145">p.145</a>–<a class="pdf-link" href="pdf/寄生蟲黴菌與黴菌毒素.pdf#page=146">p.146</a>）。</p>
+        </details>
+      </div>
+      <div class="quiz-item exam-card">
+        <span class="quiz-type quiz-type-mcq">108 學年 Q8（單選，2 分）</span>
+        <div class="quiz-q">下圖是在法國巴黎羅浮宮內的一幅「乞食者（The beggars）」，畫作描述了在「聖安東尼之火」中的倖存者乞討為生的悲慘生活。想想看，若觀察到豬隻有跛行、四肢末端缺血等現象。仔豬後肢自膝關節以下因壞疽而掉落，是否與此畫作也有類似之處。其實「聖安東尼之火」，就是吃的東西受到下列何者的污染？</div>
+        <div class="figure"><img src="img/期末考古/fig_beggars.jpg" alt="考卷附圖" loading="lazy"><div class="figure-caption">考卷附圖</div><div class="figure-source">來源：108 學年期末考卷照片（學長姐提供）</div></div>
+        <ul class="quiz-options">
+          <li>(A) aflatoxin</li>
+          <li>(B) ergot alkaloids</li>
+          <li>(C) ochratoxin</li>
+          <li>(D) trichothecenes</li>
+        </ul>
+        <details class="quiz-reveal">
+          <summary></summary>
+          <div class="quiz-answer correct">答案（非官方）：(B)</div>
+          <p class="quiz-explain">(B) 對：麥角生物鹼（<a class="pdf-link" href="pdf/寄生蟲黴菌與黴菌毒素.pdf#page=143">p.143</a>）。111 學年 Q6 同畫改問麥角的特性。</p>
+        </details>
+      </div>
+      <div class="quiz-item exam-card">
+        <span class="quiz-type quiz-type-mcq">111 學年 Q28・108 學年 Q26 同題（單選，2 分）</span>
+        <div class="quiz-q">下列何者黴菌毒素會造成肝臟細胞壞死與膽管增生？</div>
+        <ul class="quiz-options">
+          <li>(A) aflatoxin</li>
+          <li>(B) ochratoxin A</li>
+          <li>(C) T-2 toxin</li>
+          <li>(D) zearalenone</li>
+        </ul>
+        <details class="quiz-reveal">
+          <summary></summary>
+          <div class="quiz-answer correct">答案（非官方）：(A)</div>
+          <p class="quiz-explain">(A) 對（<a class="pdf-link" href="pdf/寄生蟲黴菌與黴菌毒素.pdf#page=135">p.135</a>；國考 107-1 #11 同題）。</p>
+        </details>
+      </div>
+        </div>
+        <p style="font-size:.9em;color:var(--fg-muted)">答案非官方，依今年講義判斷；完整考卷見<a href="期末考古.html">期末考古</a>。</p>
+      </details>
+<h3>6. 國考怎麼考</h3>
+<p>常見考法：B1 最毒（98-1 #4）、赭麴 A 型最毒（106-2 #10、98-1 #28）、確診證據（105-2 #17）、麥角壞疽機轉（113-2 #17、101-1 #8）、zearalenone 的動情素作用與「不是它的特徵」（112-2 #13、107-2 #9、102-2 #8）、DON 不造成神經症狀（108-1 #8）、fumonisin 的病變（109-1 #10）。</p>
+      <details class="trap-qs" style="margin:-.4rem 0 1.2rem;font-size:.92em">
+        <summary style="cursor:pointer;font-weight:700;color:var(--rust-700)">國考原題（12 題）：先自己作答，再點「顯示答案」</summary>
+        <div style="margin-top:.6rem">
+      <div class="quiz-item exam-card">
+        <span class="quiz-type quiz-type-mcq">98-1 #4</span>
+        <div class="quiz-q">下列有關黃麴毒素之敘述，何者錯誤？</div>
+        <ul class="quiz-options">
+          <li>(A) 有致癌性</li>
+          <li>(B) 在肝臟代謝，造成肝臟病變</li>
+          <li>(C) 會造成動物急性或慢性中毒</li>
+          <li>(D) 毒素中以G2 的毒性最強</li>
+        </ul>
+        <details class="quiz-reveal">
+          <summary></summary>
+          <div class="quiz-answer correct">答案：(D)</div>
+          <p class="quiz-explain">黃麴毒素有致癌性（B1 代謝成環氧化物與核酸結合），在肝臟代謝並造成肝病變，可急性或慢性中毒；四種中 B1 毒性最強、最多，不是 G2（豬病學講義 15 p.134–135）。<br>(A) 錯誤：有致癌性，敘述正確。<br>(B) 錯誤：在肝代謝造成肝病變，敘述正確。<br>(C) 錯誤：可急性或慢性中毒，敘述正確。<br>(D) 錯誤（本題答案）：毒性最強的是 B1，「G2 最強」錯誤。</p>
+        </details>
+      </div>
+      <div class="quiz-item exam-card">
+        <span class="quiz-type quiz-type-mcq">106-2 #10</span>
+        <div class="quiz-q">下列那一型赭麴毒素（ochratoxin）對動物之毒性最強？</div>
+        <ul class="quiz-options">
+          <li>(A) A</li>
+          <li>(B) B</li>
+          <li>(C) C</li>
+          <li>(D) D</li>
+        </ul>
+        <details class="quiz-reveal">
+          <summary></summary>
+          <div class="quiz-answer correct">答案：(A)</div>
+          <p class="quiz-explain">赭麴毒素以 A 型毒性最強（豬病學講義 15 p.137，p.139 附此題）。<br>(A) 正確（本題答案）：A。<br>(B) 錯誤：B 型較弱。<br>(C) 錯誤：C 型不是代表。<br>(D) 錯誤：D 型不是代表。</p>
+        </details>
+      </div>
+      <div class="quiz-item exam-card">
+        <span class="quiz-type quiz-type-mcq">105-2 #17</span>
+        <div class="quiz-q">某養豬場疑似有飼料所引起之黃麴毒素中毒案例，下列何項證據最足以支持此推測？</div>
+        <ul class="quiz-options">
+          <li>(A) 觀察動物的臨床症狀和分離飼料中黴菌種類</li>
+          <li>(B) 分離鑑定飼料中所含黴菌及檢測毒素殘留</li>
+          <li>(C) 血液學和組織病理學檢查</li>
+          <li>(D) 組織病理學檢查和飼料中毒素殘留檢測</li>
+        </ul>
+        <details class="quiz-reveal">
+          <summary></summary>
+          <div class="quiz-answer correct">答案：(D)</div>
+          <p class="quiz-explain">確診黃麴毒素中毒需組織病理學（肝）與飼料毒素殘留檢測。<br>(A) 只看臨床症狀與黴菌種類不足。<br>(B) 黴菌分離不等於毒素存在。<br>(C) 血液／病理不涉及飼料毒素。<br>(D) 正確：病理＋毒素殘留。</p>
+        </details>
+      </div>
+      <div class="quiz-item exam-card">
+        <span class="quiz-type quiz-type-mcq">102-1 #16</span>
+        <div class="quiz-q">下列有關動物黴菌毒素中毒所造成病變之敘述，何者錯誤？</div>
+        <ul class="quiz-options">
+          <li>(A) 黃麴毒素會造成肝細胞脂肪變性、腫大、變黃</li>
+          <li>(B) Ochratoxin A會造成間質性腎炎及腎腫大、蒼白</li>
+          <li>(C) F-2毒素的中毒常會造成乳房和會陰的腫脹</li>
+          <li>(D) 黃麴毒素常會造成淋巴結和脾臟腫大</li>
+        </ul>
+        <details class="quiz-reveal">
+          <summary></summary>
+          <div class="quiz-answer correct">答案：(D)</div>
+          <p class="quiz-explain">黃麴毒素：肝細胞脂肪變性、腫大、變黃；Ochratoxin A：間質性腎炎、腎腫大蒼白；F-2（zearalenone）：乳房與會陰腫脹；黃麴毒素是免疫抑制（淋巴組織萎縮），不是淋巴結與脾臟腫大（豬病學講義 15 p.135、p.137、p.150–151，p.157 附此題）。<br>(A) 錯誤：敘述正確。<br>(B) 錯誤：敘述正確。<br>(C) 錯誤：敘述正確。<br>(D) 錯誤（本題答案）：黃麴毒素造成免疫抑制，不是淋巴結與脾臟腫大。</p>
+        </details>
+      </div>
+      <div class="quiz-item exam-card">
+        <span class="quiz-type quiz-type-mcq">113-2 #17</span>
+        <div class="quiz-q">下列何者為麥角毒素造成動物四肢末端發生壞死之主要原因？</div>
+        <ul class="quiz-options">
+          <li>(A) 心臟衰弱</li>
+          <li>(B) 骨骼肌收縮</li>
+          <li>(C) 血管收縮</li>
+          <li>(D) 破壞末梢神經</li>
+        </ul>
+        <details class="quiz-reveal">
+          <summary></summary>
+          <div class="quiz-answer correct">答案：(C)</div>
+          <p class="quiz-explain">麥角中毒的壞疽型是血管收縮加上內皮損傷，四肢末端（尾、耳、蹄）長期缺血而壞死（豬病學講義 15 p.143）。<br>(A) 錯誤：不是心臟衰弱。<br>(B) 錯誤：不是骨骼肌收縮。<br>(C) 正確（本題答案）：血管收縮。<br>(D) 錯誤：不是末梢神經破壞。</p>
+        </details>
+      </div>
+      <div class="quiz-item exam-card">
+        <span class="quiz-type quiz-type-mcq">101-1 #8</span>
+        <div class="quiz-q">下列何者為麥角毒素造成動物四肢末端發生壞死之主要原因？</div>
+        <ul class="quiz-options">
+          <li>(A) 心臟衰弱</li>
+          <li>(B) 骨骼肌收縮</li>
+          <li>(C) 平滑肌收縮</li>
+          <li>(D) 破壞末梢神經</li>
+        </ul>
+        <details class="quiz-reveal">
+          <summary></summary>
+          <div class="quiz-answer correct">答案：(C)</div>
+          <p class="quiz-explain">麥角生物鹼（ergotamine 等）使血管平滑肌收縮並傷害內皮，四肢末端長期缺血 → 壞疽（豬病學講義 15 p.143，p.148 附此題）。<br>(A) 錯誤：不是心臟衰弱。<br>(B) 錯誤：不是骨骼肌收縮。<br>(C) 正確（本題答案）：平滑肌（血管）收縮。<br>(D) 錯誤：不是破壞末梢神經。</p>
+        </details>
+      </div>
+      <div class="quiz-item exam-card">
+        <span class="quiz-type quiz-type-mcq">112-2 #13</span>
+        <div class="quiz-q">下列何種黴菌毒素具有類似動情激素的作用，可造成母豬生殖道水腫？</div>
+        <ul class="quiz-options">
+          <li>(A) fumonisins</li>
+          <li>(B) zearalenone</li>
+          <li>(C) T-2 toxin</li>
+          <li>(D) ochratoxin A</li>
+        </ul>
+        <details class="quiz-reveal">
+          <summary></summary>
+          <div class="quiz-answer correct">答案：(B)</div>
+          <p class="quiz-explain">玉米赤霉烯酮（zearalenone）類似動情激素，造成陰戶水腫、陰道脫垂。<br>(A) Fumonisin 為肺水腫。<br>(B) 正確：Zearalenone。<br>(C) T-2 為皮膚壞死。<br>(D) Ochratoxin 為腎毒。</p>
+        </details>
+      </div>
+      <div class="quiz-item exam-card">
+        <span class="quiz-type quiz-type-mcq">107-2 #9</span>
+        <div class="quiz-q">下列何者不是母豬zearalenone毒素中毒的可能特徵？</div>
+        <ul class="quiz-options">
+          <li>(A) 交配前乳腺發育</li>
+          <li>(B) 陰戶紅腫</li>
+          <li>(C) 脫肛</li>
+          <li>(D) 黃疸</li>
+        </ul>
+        <details class="quiz-reveal">
+          <summary></summary>
+          <div class="quiz-answer correct">答案：(D)</div>
+          <p class="quiz-explain">Zearalenone 有雌激素作用：乳腺發育、陰戶紅腫、脫肛／陰道脫垂；不造成黃疸。<br>(A) 是特徵。<br>(B) 是特徵。<br>(C) 是特徵。<br>(D) 不是特徵（正解）：黃疸。</p>
+        </details>
+      </div>
+      <div class="quiz-item exam-card">
+        <span class="quiz-type quiz-type-mcq">102-2 #8</span>
+        <div class="quiz-q">下列對Zearalenone毒素之敘述，何項錯誤？</div>
+        <ul class="quiz-options">
+          <li>(A) 會造成雌性動物的假發情</li>
+          <li>(B) 主要由Fusarium graminearum所產生</li>
+          <li>(C) 對雞造成產蛋率下降，輸卵管囊腫</li>
+          <li>(D) 主要引起肝病變</li>
+        </ul>
+        <details class="quiz-reveal">
+          <summary></summary>
+          <div class="quiz-answer correct">答案：(D)</div>
+          <p class="quiz-explain">Zearalenone 由 Fusarium graminearum 產生，動情素作用造成雌性假發情，雞產蛋下降、輸卵管囊腫；不以肝病變為主（豬病學講義 15 p.150–151）。<br>(A) 錯誤：會造成假發情，敘述正確。<br>(B) 錯誤：主要由 F. graminearum 產生，敘述正確。<br>(C) 錯誤：雞產蛋率下降、輸卵管囊腫，敘述正確。<br>(D) 錯誤（本題答案）：zearalenone 主要是生殖毒性，「主要引起肝病變」錯誤。</p>
+        </details>
+      </div>
+      <div class="quiz-item exam-card">
+        <span class="quiz-type quiz-type-mcq">108-1 #8</span>
+        <div class="quiz-q">下列何者不是豬deoxynivalenol毒素中毒的臨床特徵？</div>
+        <ul class="quiz-options">
+          <li>(A) 拒食</li>
+          <li>(B) 神經症狀</li>
+          <li>(C) 嘔吐</li>
+          <li>(D) 下痢</li>
+        </ul>
+        <details class="quiz-reveal">
+          <summary></summary>
+          <div class="quiz-answer correct">答案：(B)</div>
+          <p class="quiz-explain">DON（嘔吐毒素）造成拒食、嘔吐、下痢，不引起神經症狀。<br>(A) 是特徵。<br>(B) 不是特徵（正解）。<br>(C) 是特徵。<br>(D) 是特徵。</p>
+        </details>
+      </div>
+      <div class="quiz-item exam-card">
+        <span class="quiz-type quiz-type-mcq">100-2 #7</span>
+        <div class="quiz-q">下列何種黴菌毒素對皮膚和消化道會有嚴重的刺激發炎，甚或潰瘍？</div>
+        <ul class="quiz-options">
+          <li>(A) Aflatoxin</li>
+          <li>(B) Penicillium roqueforti（PR）toxin</li>
+          <li>(C) Slaframine</li>
+          <li>(D) T-2、HT-2 toxin</li>
+        </ul>
+        <details class="quiz-reveal">
+          <summary></summary>
+          <div class="quiz-answer correct">答案：(D)</div>
+          <p class="quiz-explain">T-2、HT-2（trichothecenes，新月毒素）對皮膚與口腔、胃腸黏膜有強烈刺激，造成發炎、潰瘍（豬病學講義 15 p.146，p.149 附此題）。<br>(A) 錯誤：黃麴毒素以肝毒性為主。<br>(B) 錯誤：PR toxin（藍黴乳酪青黴毒素）不是代表。<br>(C) 錯誤：slaframine 造成反芻獸流涎（副交感作用）。<br>(D) 正確（本題答案）：T-2、HT-2 toxin。</p>
+        </details>
+      </div>
+      <div class="quiz-item exam-card">
+        <span class="quiz-type quiz-type-mcq">109-1 #10</span>
+        <div class="quiz-q">下列何者不是豬fumonisins中毒可能造成的病變？</div>
+        <ul class="quiz-options">
+          <li>(A) 肺水腫</li>
+          <li>(B) 肝臟壞死</li>
+          <li>(C) 黃疸</li>
+          <li>(D) 皮膚壞死</li>
+        </ul>
+        <details class="quiz-reveal">
+          <summary></summary>
+          <div class="quiz-answer correct">答案：(D)</div>
+          <p class="quiz-explain">Fumonisin 中毒：肺水腫、肝壞死、黃疸；皮膚壞死不是。<br>(A) 是病變。<br>(B) 是病變。<br>(C) 是病變。<br>(D) 不是病變（正解）。</p>
+        </details>
+      </div>
+        </div>
+      </details>
+
+<h3>7. 自己練習</h3>
+<div class="quiz-item"><span class="quiz-type quiz-type-mcq">練習 1</span>
+  <div class="quiz-q">某批飼料驗出 <em>Fusarium</em> 汙染。下列何者<strong>不是</strong> <em>Fusarium</em> 產生的毒素？</div>
+  <ul class="quiz-options"><li>(A) Deoxynivalenol（DON）</li><li>(B) Zearalenone</li><li>(C) T-2 toxin</li><li>(D) Ochratoxin A</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(D)</div><p class="quiz-explain">(A) 是：<em>Fusarium</em> 的新月毒素（p.145）。<br>(B) 是：<em>F. graminearum</em> 產生（p.150）。<br>(C) 是：新月毒素（p.145）。<br>(D) 不是（本題答案）：赭麴毒素由 <em>Aspergillus ochraceus</em> 與 <em>Penicillium viridicatum</em> 產生（p.137）。</p></details>
+</div>
+<div class="quiz-item"><span class="quiz-type quiz-type-mcq">練習 2</span>
+  <div class="quiz-q">一群生長豬腎臟腫大蒼白，組織見近端腎小管損傷。飼料中最可能驗到哪一組毒素？</div>
+  <ul class="quiz-options"><li>(A) Aflatoxin B1</li><li>(B) Ochratoxin A 與 citrinin</li><li>(C) Zearalenone</li><li>(D) Ergotamine</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(B)</div><p class="quiz-explain">(A) 錯誤：黃麴毒素打肝。<br>(B) 正確（本題答案）：兩者都是腎毒素，常一起出現（p.137）。<br>(C) 錯誤：動情素作用。<br>(D) 錯誤：麥角是血管收縮壞疽。</p></details>
+</div>
+<div class="quiz-item"><span class="quiz-type quiz-type-mcq">練習 3</span>
+  <div class="quiz-q">母豬分娩後完全沒有乳汁，部分仔豬尾巴末端乾黑壞死。最可能的原因是？</div>
+  <ul class="quiz-options"><li>(A) 飼料中的黑麥受麥角菌汙染</li><li>(B) 發霉玉米中的 zearalenone</li><li>(C) 花生粕中的黃麴毒素</li><li>(D) 小麥中的 DON</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(A)</div><p class="quiz-explain">(A) 正確（本題答案）：麥角生物鹼抑制泌乳素 → 無乳；血管收縮 → 末端壞疽（p.143）。<br>(B) 錯誤：zearalenone 是動情素效應，不造成壞疽。<br>(C) 錯誤：黃麴毒素打肝、免疫抑制。<br>(D) 錯誤：DON 是拒食、嘔吐。</p></details>
+</div>
+<div class="quiz-item"><span class="quiz-type quiz-type-mcq">練習 4</span>
+  <div class="quiz-q">下列哪一項證據<strong>最足以</strong>證明豬場發生的是黃麴毒素中毒？</div>
+  <ul class="quiz-options"><li>(A) 飼料上看得到大量黴菌</li><li>(B) 從飼料分離到 <em>Aspergillus flavus</em></li><li>(C) 肝臟組織病理變化，加上飼料中驗出黃麴毒素</li><li>(D) 豬隻食慾下降</li></ul>
+  <details class="quiz-reveal"><summary></summary><div class="quiz-answer correct">答案：(C)</div><p class="quiz-explain">(A) 錯誤：有黴不代表有毒素（p.133）。<br>(B) 錯誤：分離到黴菌不代表有產毒。<br>(C) 正確（本題答案）：國考 105-2 #17。<br>(D) 錯誤：非特異。</p></details>
+</div>
+
+      <footer class="note-footer">內容以本學期講義為主，講義以外的解釋標「補充」。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+    <div class="section" id="section-notes">
+      <div class="section-head"><div class="section-num">3</div><h2>各週讀書補充Note 索引</h2></div>
+      
+<div class="table-wrap"><table><thead><tr><th>週次</th><th>節</th><th>讀書補充Note</th></tr></thead><tbody><tr><td>第 9 週</td><td><a href="week09_細菌性疾病III.html#section-cpa">type A 與 C. difficile</a></td><td>type A 腸炎和氣性壞疽是同一隻菌嗎？</td></tr><tr><td>第 9 週</td><td><a href="week09_細菌性疾病III.html#section-sd">豬赤痢</a></td><td>「耐氧厭氧」和「強 β 溶血」是什麼意思？</td></tr><tr><td>第 9 週</td><td><a href="week09_細菌性疾病III.html#section-sd">豬赤痢</a></td><td>Valnemulin、lincomycin 是什麼藥？</td></tr><tr><td>第 10 週</td><td><a href="week10_細菌性疾病IV.html#section-petx">治療與預防</a></td><td>Tiamulin、tylosin 是什麼藥？</td></tr><tr><td>第 14 週</td><td><a href="week14_營養與其他原因疾病.html#section-ulcer">胃潰瘍</a></td><td>「其他」這一欄在講什麼？</td></tr></tbody></table></div>
+      <footer class="note-footer">內容以本學期講義為主，講義以外的解釋標「補充」。本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  'abstract': '這頁怎麼用',
+  'mycotoxin': '黴菌毒素與產毒黴菌',
+  'notes': '各週讀書補充Note 索引',
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+
+</script>
+<div id="pdfPanel" aria-label="講義 PDF">
+  <div id="pdfDrag" title="拖曳調整寬度"></div>
+  <div class="pdfbar">
+    <strong id="pdfTitle">講義</strong>
+    <button type="button" id="pdfPrev" title="上一頁">‹</button>
+    <button type="button" id="pdfNext" title="下一頁">›</button>
+    <a id="pdfNewTab" href="#" target="_blank" rel="noopener" title="在新分頁開啟">↗</a>
+    <button type="button" id="pdfClose" title="關閉">✕</button>
+  </div>
+  <iframe id="pdfFrame" title="講義 PDF"></iframe>
+</div>
+<script>
+(function () {
+  var panel = document.getElementById('pdfPanel'), frame = document.getElementById('pdfFrame');
+  var cur = { file: '', page: 1 };
+  function show(file, page) {
+    cur.file = file; cur.page = page;
+    var url = file + '#page=' + page;
+    // 同一份 PDF 只改 #page 時 Safari 不會跳頁，先清空再載入
+    if (frame.dataset.file === file) { frame.src = 'about:blank'; setTimeout(function () { frame.src = url; }, 30); }
+    else { frame.src = url; frame.dataset.file = file; }
+    document.getElementById('pdfTitle').textContent = '講義 p.' + page;
+    document.getElementById('pdfNewTab').href = url;
+    document.body.classList.add('pdf-open');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.pdf-link, a.pdf-open-link');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    var m = a.getAttribute('href').match(/^(.*?)(?:#page=(\d+))?$/);
+    show(m[1], parseInt(m[2] || '1', 10));
+  });
+  document.getElementById('pdfClose').onclick = function () { document.body.classList.remove('pdf-open'); };
+  document.getElementById('pdfPrev').onclick = function () { if (cur.page > 1) show(cur.file, cur.page - 1); };
+  document.getElementById('pdfNext').onclick = function () { show(cur.file, cur.page + 1); };
+  var drag = document.getElementById('pdfDrag');
+  drag.addEventListener('mousedown', function (e) {
+    e.preventDefault(); document.body.classList.add('pdf-dragging');
+    function mv(ev) { var w = Math.min(Math.max(window.innerWidth - ev.clientX, 320), window.innerWidth - 360); document.documentElement.style.setProperty('--pdfw', w + 'px'); }
+    function up() { document.body.classList.remove('pdf-dragging'); removeEventListener('mousemove', mv); removeEventListener('mouseup', up);
+      try { localStorage.setItem('pdfw', getComputedStyle(document.documentElement).getPropertyValue('--pdfw')); } catch (_) {} }
+    addEventListener('mousemove', mv); addEventListener('mouseup', up);
+  });
+  try { var w = localStorage.getItem('pdfw'); if (w) document.documentElement.style.setProperty('--pdfw', w); } catch (_) {}
+})();
+</script>
+
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+
+</body>
+</html>

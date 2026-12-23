@@ -5,6 +5,7 @@
 - 題目資料來自 swine_page_builder/kaogu/build_kaogu_final.py（Y111、Y108、ESS111、ESS108），改題目請改那裡。
 - 108 學年與 111 學年同題的只放一張卡，標「108 學年 Qn 同題」。
 - 生殖、屠宰衛生題（標「今年講義尚未涵蓋」）今年不在期末範圍，不插。
+- 但題目屬生殖／屠宰、答案選項在今年講義的（標「答案選項在今年講義」，PART）照插：111 Q12（＝108 Q15）、108 Q28。
 """
 import re, sys
 from pathlib import Path
@@ -19,13 +20,15 @@ MAP = {
     (111, 3): ('week15', 'cocci'), (111, 7): ('week10', 'strepcl'), (111, 13): ('week09', 'mps'), (111, 14): ('week15', 'toxo'),
     (111, 17): ('week15', 'ascaris'), (111, 18): ('week14', 'othervit'), (111, 20): ('week15', 'ergot'), (111, 21): ('week15', 'cocci'),
     (111, 23): ('week09', 'lepto'), (111, 24): ('week09', 'mycoother'), (111, 26): ('week09', 'sd'), (111, 27): ('week15', 'kidney'),
-    (111, 28): ('week15', 'myco'), (111, 29): ('week14', 'ulcer'),
+    (111, 28): ('week15', 'myco'), (111, 29): ('week14', 'ulcer'), (111, 12): ('week14', 'maternal'),
     (108, 5): ('week10', 'pelesion'), (108, 8): ('week15', 'ergot'), (108, 11): ('week10', 'strepcl'), (108, 12): ('week14', 'tailbite'),
     (108, 13): ('week14', 'minerals'), (108, 16): ('week15', 'cocci'), (108, 19): ('week15', 'kidney'), (108, 21): ('week15', 'ascaris'),
-    (108, 24): ('week15', 'cocci'), (108, 25): ('week15', 'kidney'), (108, 30): ('week14', 'behavior'),
+    (108, 24): ('week15', 'cocci'), (108, 25): ('week15', 'kidney'), (108, 30): ('week14', 'behavior'), (108, 28): ('week10', 'campy'),
     ('E111', '1'): ('week14', 'ulcer'), ('E111', '2'): ('week14', 'tailbite'), ('E111', '3'): ('week15', 'cocci'),
     ('E111', '4'): ('week11', 'biosec'), ('E108', '4'): ('week09', 'mps'),
 }
+# 原本由詳解裡的週次連結推得；詳解改成不放連結後固定寫在這裡
+MAP.update({(111, 1): ('week15', 'mange'), (111, 2): ('week15', 'zea'), (111, 5): ('week10', 'pe'), (111, 6): ('week15', 'ergot'), (111, 9): ('week09', 'myco'), (111, 10): ('week14', 'minerals'), (111, 11): ('week14', 'salt'), (111, 15): ('week14', 'vite'), (111, 22): ('week11', 'env'), (108, 6): ('week11', 'nursery')})
 ESS_DUP = {'1': '1', '2': '2', '3': '3'}   # 108 問答 1–3 與 111 問答 1–3 同一題（108-1 要三類都寫）
 
 def target(key, exp):
@@ -37,10 +40,8 @@ def target(key, exp):
 def collect():
     """回傳 {(週, 節): [卡片 HTML]}。"""
     dup108 = {}
-    for q in K.Y108:
-        m = re.match(r'同 111 學年 Q(\d+)', q[4])
-        if m:
-            dup108.setdefault(int(m.group(1)), []).append(q[0])
+    for n108, n111 in K.DUP108.items():
+        dup108.setdefault(n111, []).append(n108)
     out, skipped = {}, []
     def put(tg, html):
         out.setdefault(tg, []).append(html)
@@ -56,7 +57,7 @@ def collect():
     for q in K.Y108:
         if K.NOT in q[4]:
             skipped.append(f'108 Q{q[0]}'); continue
-        if re.match(r'同 111 學年 Q\d+', q[4]):
+        if q[0] in K.DUP108:
             continue
         tg = target((108, q[0]), q[4]); assert tg, ('108', q[0])
         put(tg, K.card(108, q))
