@@ -420,7 +420,7 @@ def quick():
         ('Ping', '左：LDA、rumen gas cap、peritoneal cavity；右：RDA／RTA、spiral colon、cecum、uterus、rectum'),
         ('DA 四種', 'right-flank omentopexy、ventral paramedian abomasopexy、left-flank abomasopexy、right-flank abomasopexy'),
         ('懷孕', 'fetal membrane slip、amniotic vesicle、placentomes、fetus'),
-        ('胎位', 'presentation＝哪端先進產道；position＝背朝哪；posture＝頭與四肢彎不彎'),
+        ('胎位', 'presentation（哪端先進產道）、position（背朝哪）、posture（頭與四肢彎不彎）'),
         ('臍疝氣', 'intestines、abomasum（最常見）、omentum'),
         ('臍感染', 'A umbilical vein、B umbilical artery、C urachus'),
         ('Joint ill', 'inadequate hygiene、not disinfecting the umbilicus、passive immunity transfer failure；meningitis'),
@@ -428,8 +428,9 @@ def quick():
         ('輸血', '10–15 % PCV；4–6 L；respiratory distress、edematous swellings、tachycardia、hiccupping、thrashing、sweating'),
         ('Peterson', 'oculomotor、trochlear、trigeminal（ophthalmic＋maxillary）、abducens，optic 除外；zygomatic arch、supraorbital process、coronoid process'),
     ]
-    b = ''.join(f'<tr><td><b>{a}</b></td><td>{c}</td></tr>' for a, c in rows)
-    return f'<div class="table-wrap"><table><thead><tr><th>主題</th><th>空格答案（英文）</th></tr></thead><tbody>{b}</tbody></table></div>'
+    ZH_QUICK = {'蹄病': '1 趾皮炎（草莓蹄）、2 蹄底潰瘍、3 白線分離＋膿瘍、4 趾間壞死桿菌病（腐蹄病）、5 蹄踵糜爛、6 趾間皮膚炎、7 蹄葉炎、8 趾間增生、9 穿刺傷、10 蹄尖潰瘍', '遠觀': '正常、瘤胃鼓脹（左上）、腹水（兩側下）、迷走神經性消化不良（左上＋右下）、氣腹（兩側上）', '脊椎旁': '阻斷第 13 胸神經、第 1、2 腰神經；針刺第 1、2、4 腰椎橫突末端（18G、1.5 吋）', 'Ping': '左：皺胃左方變位、瘤胃氣帽、腹腔游離氣體（氣腹）；右：皺胃右方變位／扭轉、旋迴結腸、盲腸、子宮（產後）、直腸', 'DA 四種': '右膁部大網膜固定術、腹側旁中線皺胃固定術、左膁部皺胃固定術、右膁部皺胃固定術', '懷孕': '胎膜滑動、羊膜囊、子葉（胎盤節）、胎兒', '胎位': '胎位＝胎兒縱軸與產道的關係（頭位、尾位…）；胎向＝胎兒背部朝哪（上、下、側胎向）；胎勢＝頭與四肢伸直或彎曲', '臍疝氣': '腸（腸疝）、皺胃（最常見）、網膜', '臍感染': 'A 臍靜脈、B 臍動脈、C 臍尿管', 'Joint ill': '衛生不佳、出生後沒有消毒臍帶、被動免疫轉移失敗；腦膜炎', '肌腱切斷': '淺屈肌腱、深屈肌腱、懸韌帶（骨間肌）', '輸血': 'PCV 10–15 %；輸 4–6 L 全血；呼吸窘迫、水腫性腫脹、心搏過速、打嗝、掙扎、流汗', 'Peterson': '動眼神經、滑車神經、三叉神經（眼支＋上頜支）、外展神經，視神經除外；顴弓、眶上突、下頜骨冠狀突'}
+    b = ''.join(f'<tr><td><b>{a}</b></td><td><div>{c}</div><div class="qk-zh">{ZH_QUICK[a]}</div></td></tr>' for a, c in rows)
+    return f'<div class="table-wrap"><table><thead><tr><th>主題</th><th>空格答案（上：英文／下：中文）</th></tr></thead><tbody>{b}</tbody></table></div>'
 
 
 FOOT = '      <footer class="note-footer">本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>\n'
@@ -451,11 +452,12 @@ BODY = (
       <div class="alert alert-warn"><div class="alert-label">注意</div><p>答案來自 2022 參考答案、學長姐整理與本站筆記，<b>非官方</b>。期中的遠觀、ping、懷孕、胎位在今年大外講義裡沒有（出自 2020 許凱程〈牛隻理學檢查〉〈繁殖檢查〉）；2025 期末照片只拍到前 3 題，後面可能還有 joint ill、肌腱、輸血、Peterson。2018、2019 原卷有學生姓名，沒有放圖。</p></div>''')
     + section('mid', 2, '期中題（7 題）', '原卷圖在題目下方；答案與詳解預設收起，先自己寫再點開。', ''.join(card(q) for q in MID))
     + section('fin', 3, '期末題（6 題＋2025 脊椎旁）', '2015 與 2020 是同一份，2022 把 Peterson 改問解剖邊界，2025 第 1 題換成脊椎旁麻醉（見期中 3）。', ''.join(card(q) for q in FIN))
-    + section('quick', 4, '考前速查：所有空格的英文答案', '只列答案，適合考前最後看一次。', quick())
+    + section('quick', 4, '考前速查：所有空格的答案（中英對照）', '只列答案，適合考前最後看一次。', quick())
 )
 
 XB_CSS = """<style>
 .xq p{line-height:2.1}
+.qk-zh{margin-top:.3rem;padding-top:.3rem;border-top:1px dashed var(--line,#ddd);color:var(--muted,#6b5d52);font-size:.92em}
 .xb{display:inline-block;min-width:3.2em;margin:0 .15em;padding:0 .45em;border:0;border-bottom:2px solid var(--brand,#8a5a3b);border-radius:4px 4px 0 0;background:rgba(138,90,59,.08);font:inherit;line-height:1.6;cursor:pointer;vertical-align:baseline}
 .xb span{visibility:hidden}
 .xb:hover{background:rgba(138,90,59,.16)}
