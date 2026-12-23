@@ -27,8 +27,18 @@
   }
 
   function renderIndex() {
-    var st = load(), h = '<div class="qz-chap">', totalWrong = 0;
-    LIST.forEach(function (c) {
+    var st = load(), h = '', totalWrong = 0, range = '';
+    // 依週次分期中（第 1–8 週＋期中考古）、期末（第 9 週起）兩段
+    var RANGES = { mid: ['期中範圍', '第 1–8 週講義＋期中考古'], fin: ['期末範圍', '第 9 週起講義＋期末考古'] };
+    function rangeOf(id) { if (/^期末/.test(id)) return 'fin'; var m = id.match(/^week(\d+)/); return m && +m[1] >= 9 ? 'fin' : 'mid'; }
+    var order = LIST.filter(function (c) { return rangeOf(c.id) === 'mid'; }).concat(LIST.filter(function (c) { return rangeOf(c.id) === 'fin'; }));
+    order.forEach(function (c) {
+      var r = rangeOf(c.id);
+      if (r !== range) {
+        var cnt = LIST.filter(function (x) { return rangeOf(x.id) === r; });
+        h += (range ? '</div>' : '') + '<div class="qz-range qz-range--' + r + '"><span class="qz-range__tag">' + RANGES[r][0] + '</span><span class="qz-range__desc">' + RANGES[r][1] + '・' + cnt.length + ' 章 ' + cnt.reduce(function (n, x) { return n + x.n; }, 0) + ' 題</span></div><div class="qz-chap">';
+        range = r;
+      }
       var w = (st.wrong && st.wrong[c.id] || []).length; totalWrong += w;
       var best = st.best && st.best[c.id];
       h += '<a href="quiz.html?c=' + encodeURIComponent(c.id) + '"><span><strong>' + esc(c.title) + '</strong></span><span class="meta">' + c.n + ' 題' + (best != null ? '　上次 ' + best + ' 分' : '') + (w ? '　錯題 ' + w : '') + '</span></a>';

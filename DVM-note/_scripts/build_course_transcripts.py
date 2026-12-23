@@ -12,6 +12,7 @@
     chapters：[起始時間, 章名, 筆記節 id, [[pdf key, 起頁, 迄頁]], 中文提要]
     fixes：[正規式, 改成, ("guess")]
 錄音：放在 out_dir/錄音/（隨 repo 上傳，網站上可播放；2026-12-17 使用者同意）。
+  audio_public: false → 錄音只放本機：out_dir/錄音/ 會放一個 .gitignore（忽略整個資料夾），網站上只有文字，頁面顯示「錄音只放在本機」（2026-12-23 大外起）。
 用法：python3 DVM-note/_scripts/build_course_transcripts.py [設定檔 …]（不給就全部重建）"""
 import glob, json, os, re, sys, urllib.parse
 
@@ -39,6 +40,11 @@ def build(spec_path):
     adir = os.path.join(out_dir, '錄音'); os.makedirs(adir, exist_ok=True)
     if not os.path.exists(os.path.join(adir, spec['audio'])):
         shutil.copy2(os.path.join(src, spec['audio']), adir)
+    public = spec.get('audio_public', True)
+    if not public:
+        gi = os.path.join(adir, '.gitignore')
+        if not os.path.exists(gi):
+            open(gi, 'w').write('# 錄音只放本機，不上傳（使用者 2026-12-23 指示）\n*\n!.gitignore\n')
     up = os.path.relpath(REPO, out_dir) + '/'
     note = url(spec['note'])
     chapters = [[F.secs(c[0])] + c[1:] for c in spec['chapters']]
@@ -86,10 +92,14 @@ def build(spec_path):
         return re.sub(r'\\[bs]\+?', ' ', p).replace('\\', '').strip()
     fix_rows = ''.join(f'<tr><td>{esc(shown(r[0]))}</td><td>{esc(r[1])}{"（推測）" if len(r) > 2 else ""}</td><td>{c}</td></tr>'
                        for c, r in fixes)
-    tpl = (F.TEMPLATE
-           .replace('<a href="{fasava}">FASAVA 2026 課表</a>', '<a href="{fasava}">{crumb}</a>')
-           .replace('錄音只放在本機，公開網站只有文字。', '點時間或句子可以從那裡開始播放錄音。轉錄錯字很多，請以筆記頁整理過的內容為準。')
-           .replace('錄音只放在本機，這裡只能讀文字；要邊聽邊看，請在自己的電腦用「開啟筆記網站.command」開啟。', '錄音載入失敗，這裡只能讀文字；請重新整理頁面再試一次。')
+    tpl = F.TEMPLATE.replace('<a href="{fasava}">FASAVA 2026 課表</a>', '<a href="{fasava}">{crumb}</a>')
+    if public:
+        tpl = (tpl.replace('錄音只放在本機，公開網站只有文字。', '點時間或句子可以從那裡開始播放錄音。轉錄錯字很多，請以筆記頁整理過的內容為準。')
+               .replace('錄音只放在本機，這裡只能讀文字；要邊聽邊看，請在自己的電腦用「開啟筆記網站.command」開啟。', '錄音載入失敗，這裡只能讀文字；請重新整理頁面再試一次。'))
+    else:
+        tpl = (tpl.replace('錄音只放在本機，公開網站只有文字。', '錄音只放在本機，公開網站只有文字；轉錄錯字很多，請以筆記頁整理過的內容為準。')
+               .replace('錄音只放在本機，這裡只能讀文字；要邊聽邊看，請在自己的電腦用「開啟筆記網站.command」開啟。', '錄音只放在本機，網站上只能讀文字；在自己的電腦用「開啟筆記網站.command」開啟就可以邊聽邊看。'))
+    tpl = (tpl
            .replace('逐字稿為講者演講內容的自動轉錄，僅供個人複習；未經講者同意請勿公開或轉傳。',
                     '逐字稿為老師上課內容的自動轉錄（含錯字），僅供個人複習；未經老師同意請勿轉傳。'))
     page = tpl.format(

@@ -639,8 +639,8 @@ const SEARCH_INDEX = [
   },
   {
     subject: "大動物外科手術及實習", semester: "大四上", week: 9, weekTitle: "馬匹照護與護理技術・上課錄音逐字稿",
-    url: "大四上/大動物外科手術及實習/week09_馬匹照護與護理技術_逐字稿.html",
-    section: "about", sectionName: "怎麼讀這份逐字稿",
+    url: "大四上/大動物外科手術及實習/逐字稿/大外_馬匹照護1_1104第一段_逐字稿閱讀版.html",
+    section: "ch-1", sectionName: "逐字稿閱讀版（11/4 第一段）",
     keywords: "馬匹 逐字稿 上課錄音 羅筱茜 錄音 轉寫 11/4 11/11",
     snippet: "羅筱茜獸醫師 11/4、11/11 兩堂課錄音的逐字稿（4 段、約 3 小時），繁體、依停頓分段並有主題跳轉；語音辨識未逐句校對。"
   },
@@ -692,6 +692,90 @@ const SEARCH_INDEX = [
     section: "transfusion", sectionName: "牛輸血",
     keywords: "輸血 blood transfusion 牛焦蟲 檸檬酸鈉 供血牛 交叉配血 休克 BLV BVDV",
     snippet: "血量 7–9% 體重；PCV 10–15% 輸血；3.8% 檸檬酸鈉；採 4–5 L 約 5–10 分鐘；前幾分鐘慢輸；供血牛年輕健康離分娩遠。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: null, weekTitle: "牛解剖位置與手術地圖",
+    url: "大四上/大動物外科手術及實習/牛解剖位置與手術地圖.html",
+    section: "map", sectionName: "互動地圖：點部位看位置與手術",
+    keywords: "牛 解剖位置 左側 右側 器官位置 瘤胃 網胃 脾臟 皺胃 瓣胃 肝臟 膽囊 十二指腸 大網膜 盲腸 腎臟 腰旁窩 LDA RDA 地圖 互動圖",
+    snippet: "左側、右側、體表三張互動牛圖：點器官看解剖位置與期末講義哪些手術會碰到它，附講義圖。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: null, weekTitle: "牛解剖位置與手術地圖",
+    url: "大四上/大動物外科手術及實習/牛解剖位置與手術地圖.html",
+    section: "side", sectionName: "左邊 vs 右邊 vs 腹底：一張表比較",
+    keywords: "左脅腹 右脅腹 腹旁中線 仰躺 入路 探查性剖腹 大網膜固定 瘤胃切開 瘤胃開窗 套鎖針 ping",
+    snippet: "左側被瘤胃佔滿；大多腸胃道手術走右側；LDA 仍從右側做大網膜固定；腹底仰躺做腹旁中線與套鎖針。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: null, weekTitle: "牛解剖位置與手術地圖",
+    url: "大四上/大動物外科手術及實習/牛解剖位置與手術地圖.html",
+    section: "text", sectionName: "文字版：依部位列出位置與手術",
+    keywords: "牛 器官位置 對照表 手術 解剖",
+    snippet: "依部位列出位置描述與相關手術的文字版對照表。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: null, weekTitle: "許凱程考古統整",
+    url: "大四上/大動物外科手術及實習/許凱程考古.html",
+    section: "overview", sectionName: "總覽：許凱程出過的題目",
+    keywords: "許凱程 考古 期中 期末 大外 填空 填圖",
+    snippet: "許凱程期中 7 題與期末 6 題的總覽與出現年份。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: null, weekTitle: "許凱程考古統整",
+    url: "大四上/大動物外科手術及實習/許凱程考古.html",
+    section: "mid", sectionName: "期中題（7 題）",
+    keywords: "蹄病 hoof digital dermatitis sole ulcer 遠觀 observation at a distance ruminal bloat ascites vagal indigestion pneumoperitoneum 脊椎旁 paravertebral T13 L1 L2 L4 ping LDA RDA rumen gas cap spiral colon cecum omentopexy abomasopexy 懷孕 positive signs fetal membrane slip amniotic vesicle placentomes 胎位 presentation position posture",
+    snippet: "期中原題、原卷圖、中英答案與詳解：蹄病十病灶、遠觀五圖、脊椎旁、左右 ping、皺胃四術式、懷孕四徵象、胎位胎向胎勢。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: null, weekTitle: "許凱程考古統整",
+    url: "大四上/大動物外科手術及實習/許凱程考古.html",
+    section: "fin", sectionName: "期末題（6 題＋2025 脊椎旁）",
+    keywords: "臍疝氣 umbilical hernia abomasum omentum 臍感染 umbilical vein artery urachus joint ill meningitis 肌腱切斷 tenotomy SDFT DDFT suspensory ligament 輸血 PCV transfusion reactions Peterson oculomotor trochlear abducens zygomatic arch supraorbital coronoid",
+    snippet: "期末原題、原卷圖、中英答案與詳解：臍疝氣內容物、臍感染三處、joint ill、肌腱切斷三條、輸血、Peterson 神經與邊界。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: null, weekTitle: "許凱程考古統整",
+    url: "大四上/大動物外科手術及實習/許凱程考古.html",
+    section: "quick", sectionName: "考前速查：所有空格的英文答案",
+    keywords: "許凱程 答案 速查 空格",
+    snippet: "許凱程所有填空題的英文答案一覽。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: null, weekTitle: "期末考古",
+    url: "大四上/大動物外科手術及實習/期末考古.html",
+    section: "overview", sectionName: "總覽：年份 × 老師",
+    keywords: "期末考古 大外 季昭華 許凱程 余品奐 2025 2022 2020 2015",
+    snippet: "大外期末三位老師各出一部分：季昭華馬、許凱程英文填空、余品奐泌尿結石與豬麻醉；題目幾乎年年相同。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: null, weekTitle: "期末考古",
+    url: "大四上/大動物外科手術及實習/期末考古.html",
+    section: "ji", sectionName: "季昭華：馬的疝痛、結腸走向、齒科、圓鋸術",
+    keywords: "馬 疝痛 colic 易疝痛原因 疝痛手術適應症 結腸走向 胸骨曲 骨盤曲 橫膈曲 齒科 圓鋸 前頭洞 大顎洞 小顎洞 甲介洞 喘鳴症",
+    snippet: "結腸走向：盲腸→右腹→胸骨曲→左腹→骨盤曲→左背→橫膈曲→右背→小結腸→直腸；圓鋸四洞位置；齒科 7 點；2025 新題疝痛手術適應症。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: null, weekTitle: "期末考古",
+    url: "大四上/大動物外科手術及實習/期末考古.html",
+    section: "xu", sectionName: "許凱程：英文填空",
+    keywords: "臍疝氣 urachus omphalophlebitis joint ill meningitis tenotomy 輸血 Peterson zygomatic arch supraorbital coronoid paravertebral T13 L1 L2",
+    snippet: "英文填空照講義原句：臍疝氣內容物、三處感染、joint ill 三因素、肌腱切斷、輸血、Peterson、脊椎旁麻醉。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: null, weekTitle: "期末考古",
+    url: "大四上/大動物外科手術及實習/期末考古.html",
+    section: "yu", sectionName: "余品奐：泌尿道結石手術與豬麻醉",
+    keywords: "泌尿道結石 urolithiasis urethral process sigmoid flexure tube cystostomy marsupialization 尿道造口 Foley BUN creatinine 豬麻醉 zoletil xylazine",
+    snippet: "公羊導尿困難三構造；tube cystostomy vs marsupialization；BUN 不可靠看 Creatinine；2025 五題選擇題推定答案。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: null, weekTitle: "期末考古",
+    url: "大四上/大動物外科手術及實習/期末考古.html",
+    section: "freq", sectionName: "跨年高頻主題",
+    keywords: "高頻 結腸走向 圓鋸 齒科 臍疝氣 tube cystostomy 豬麻醉併發症",
+    snippet: "跨年重複最多的是結腸走向、圓鋸、齒科、臍疝氣與三處感染、tube cystostomy。"
   },
   {
     subject: "大動物外科手術及實習", semester: "大四上", week: 12, weekTitle: "牛消化道外科",
@@ -748,6 +832,13 @@ const SEARCH_INDEX = [
     section: "bandage", sectionName: "包紮",
     keywords: "包紮 三層 傷口接觸層 彈性繃帶 棉捲 屈肌肌腱 蹄冠 八字纏繞 腕關節",
     snippet: "三層：接觸層、中間層、外層；彈性繃帶不超過棉捲邊緣；palmar／plantar 不拉緊；蹄部不壓蹄冠；腕關節八字纏繞。"
+  },
+  {
+    subject: "大動物外科手術及實習", semester: "大四上", week: 9, weekTitle: "馬匹外傷照護與包紮技術・上課錄音逐字稿",
+    url: "大四上/大動物外科手術及實習/逐字稿/大外_馬匹外傷照護與包紮_逐字稿閱讀版.html",
+    section: "ch-1", sectionName: "逐字稿閱讀版",
+    keywords: "馬匹 外傷 包紮 逐字稿 錄音 羅筱茜 傷口 實習",
+    snippet: "羅筱茜獸醫師實習課前講解錄音（約 48 分鐘）：依章節分段、中文提要、可點時間播放。"
   },
   {
     subject: "大動物外科手術及實習", semester: "大四上", week: null, weekTitle: "期中考古",
