@@ -425,7 +425,16 @@ def _h(t): return f'<p style="margin:.8rem 0 .3rem"><strong>{t}</strong></p>'
 
 ULCER_NUT = _ol(
   f'<strong>飼料粒徑太細（最重要）</strong>：用槌磨機（hammer mill）粉碎比滾壓機（roller mill）容易打出細粉；小麥比燕麥、大麥容易碎成細粉；<strong>製粒（pelleting）</strong>也會增加風險（{pg(P14,72)}–{pg(P14,73)}）。',
-  f'<strong>機轉</strong>：飼料太細 → 胃內容物很稀 → 排空變快 → 胃近端（中性）到遠端（酸性）的 <strong>pH 梯度消失</strong>（{pg(P14,73)}）→ 胃酸接觸<strong>胃食道部（pars oesophagea，沒有腺體保護的鱗狀上皮）</strong> → 上皮增生、角化，從 1–20 層增厚到 60–80 層以上；細胞長太快、不成熟，又長得比血液供應還厚 → 細胞間緊密連接破壞 → 消化液進入下層組織 → 先糜爛，持續下去深達固有層、黏膜肌層、黏膜下層而成潰瘍（{pg(P14,79)}–{pg(P14,80)}）。',
+  f'<strong>機轉</strong>：飼料太細 → 胃內容物很稀 → 排空變快 → 胃近端（中性）到遠端（酸性）的 <strong>pH 梯度消失</strong>（{pg(P14,73)}）→ 胃酸接觸<strong>胃食道部（pars oesophagea，沒有腺體保護的鱗狀上皮）</strong> → 上皮增生、角化，從 1–20 層增厚到 60–80 層以上；細胞長太快、不成熟，又長得比血液供應還厚 → 細胞間緊密連接破壞 → 消化液進入下層組織 → 先糜爛，持續下去深達固有層、黏膜肌層、黏膜下層而成潰瘍（{pg(P14,79)}–{pg(P14,80)}）。'
+  '<div class="alert alert-info" style="margin:.6rem 0 .2rem"><div class="alert-label">簡單版</div>'
+  '<p style="margin:.2rem 0"><strong>一句話：飼料太細 → 胃酸跑到沒有保護的那一區 → 黏膜越補越不牢 → 破洞。</strong></p>'
+  '<ol style="margin:.3rem 0 0">'
+  '<li>正常的胃內容物比較硬實，前段偏中性、後段才是強酸，胃酸碰不太到胃入口。</li>'
+  '<li>飼料磨太細，胃內容物變得很稀、整團混在一起，這個前後分層就沒了，胃酸可以流到胃入口的<strong>胃食道部</strong>。</li>'
+  '<li>胃食道部跟食道一樣是鱗狀上皮，沒有腺體、沒有黏液保護，一直被酸泡著。</li>'
+  '<li>上皮被刺激後拚命增生變厚，但新細胞長得太快、不成熟，太厚的地方血液也供應不到，細胞之間就接不牢。</li>'
+  '<li>酸和消化液從縫隙滲進下面的組織，先是表淺的糜爛，持續下去越爛越深，就變成潰瘍。</li>'
+  '</ol></div>',
   f'<strong>穀物種類</strong>：<strong>玉米、小麥</strong>較容易致潰瘍；<strong>燕麥、大麥</strong>有保護作用（{pg(P14,72)}）。',
   f'其他營養因子：缺乏纖維、維生素 E／硒缺乏、油脂酸敗、加熱處理、餵飼方式（{pg(P14,77)}）。',
   f'總原則：<strong>讓胃內容物變硬實的因子有保護作用，讓內容物變稀的因子增加風險</strong>（{pg(P14,72)}）。')
@@ -545,7 +554,21 @@ ESS108 = [
  ('2', '請說明有哪些原因可能會造成豬隻的咬尾巴（tail biting）的行為？以及有哪些方法可預防減少這種行為？（10 分）', ANS_TAIL),
  ('3', '在豬隻球蟲的診斷上，請分別就臨床症狀、顯微組織病理檢查、以及糞便檢查三項，說明您預期可以看到那些現象。（10 分）', ANS_COCCI),
  ('4', '請說明豬黴漿菌肺炎（Mycoplasmal pneumonia of swine, MPS）的特性（5 分）。',
-  f'細菌 III 講義 {pg(P9,6)} 的七點：慢性呼吸道病、空氣散佈、所有年齡、30–90% 高感染率低死亡率、降低生長與換肉率、破壞纖毛上皮、易二次感染；可補充無細胞壁 → β-lactam 無效（{L(W9,"mps","第 9 週")}）。'),
+  _ans(
+   _h(f'核心答案：講義「豬黴漿菌肺炎特性」七點（{pg(P9,6)}），5 分題寫滿這七點就夠'),
+   _ol(
+    f'<strong>病原與病程</strong>：由<strong>豬肺炎黴漿菌（<em>Mycoplasma hyopneumoniae</em>）</strong>引起的<strong>慢性呼吸道疾病</strong>；主要症狀是持續數週到數月的<strong>慢性、乾咳（nonproductive cough）</strong>，環境粉塵多時咳得更厲害（{pg(P9,15)}）。',
+    f'<strong>空氣散佈，範圍廣</strong>：經飛沫、空氣與直接接觸傳播，豬隻飼養密集、交流頻繁時很容易擴散；台灣場內感染範圍 25–93%，屠宰場肺臟檢出率 20–80%（{pg(P9,7)}）。',
+    '<strong>所有年齡的豬都可能感染</strong>。',
+    f'<strong>高感染率、低死亡率</strong>：感染率 30–90%，但單純感染很少致死（morbidity high, mortality low，{pg(P9,15)}）。',
+    f'<strong>降低生長速度與飼料換肉率</strong>：豬不太會死，但長得慢、吃得多長得少，是主要經濟損失來源（美國估計每年逾 20 億元，{pg(P9,7)}）。',
+    f'<strong>破壞呼吸道的天然防禦——纖毛上皮</strong>：菌以 P97、P102、P159 等黏附蛋白附著在氣管、支氣管上皮的<strong>纖毛</strong>，造成纖毛停止擺動、聚集、脫落，上皮細胞與杯狀細胞流失（{pg(P9,9)}–{pg(P9,10)}）。',
+    f'<strong>容易受到二次感染</strong>：纖毛清除功能壞了，其他細菌（<em>Pasteurella multocida</em>、<em>Streptococcus suis</em>、<em>Glaesserella parasuis</em>、<em>Actinobacillus pleuropneumoniae</em>）容易跟著感染，合併感染稱為<strong>地方性肺炎（enzootic pneumonia）</strong>（{pg(P9,5)}、{pg(P9,9)}）。'),
+   _h('時間夠可以加分的補充'),
+   _ol(
+    f'<strong>病變</strong>：肺臟<strong>尖葉、心葉（與中間葉、膈葉前腹側）的前腹面</strong>出現紫紅到灰色（梅乾色）實質化區，較周圍正常組織塌陷；氣道有卡他性滲出物、所屬淋巴結腫大（{pg(P9,16)}–{pg(P9,17)}、{pg(P9,21)}）。組織學可見支氣管、細支氣管與血管周圍<strong>淋巴濾泡增生（lymphoid hyperplasia）</strong>形成袖套（{pg(P9,19)}–{pg(P9,20)}）。',
+    f'<strong>沒有細胞壁</strong>（{pg(P9,4)}）：所以 <strong>penicillin 等 β-lactam 類抗生素無效</strong>（國考 104 年考過「分離出的單一病原對 penicillin 無感受性」，{pg(P9,38)}）。',
+    f'<strong>預防</strong>：提供良好環境——空氣品質、通風、適當溫度、不過度擁擠；並廣泛使用 <em>M. hyopneumoniae</em> 疫苗控制臨床症狀（{pg(P9,25)}）。'))),
  ('5', '危害分析與重點管制（hazard analysis and critical control point, HACCP）有 7 項要點，請敘述之（5 分）。',
   f'{NOT}考卷題號被打叉，可能當年不考。HACCP 七原則（考卷旁紅字相同；出處：<a href="https://www.fda.gov/food/hazard-analysis-critical-control-point-haccp/haccp-principles-application-guidelines" target="_blank" rel="noopener">FDA HACCP Principles &amp; Application Guidelines</a>，與 Codex 相同）：<br>1. <strong>進行危害分析</strong>（hazard analysis）：列出各步驟可能的生物、化學、物理性危害。<br>2. <strong>決定重要管制點</strong>（critical control points, CCP）：能預防、消除或降低危害到可接受程度的步驟，例如屠體冷卻。<br>3. <strong>建立管制界限</strong>（critical limits）：每個 CCP 必須達到的數值，例如溫度、時間。<br>4. <strong>建立監測程序</strong>（monitoring）：怎麼量、多久量、誰量。<br>5. <strong>建立矯正措施</strong>（corrective actions）：監測發現偏離管制界限時怎麼處理。<br>6. <strong>建立確認程序</strong>（verification）：確認整個 HACCP 計畫有效，例如抽驗、檢查紀錄、大腸桿菌檢測。<br>7. <strong>建立紀錄與文件</strong>（record-keeping and documentation）。'),
 ]

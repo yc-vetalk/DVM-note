@@ -18401,6 +18401,55 @@ const SEARCH_INDEX = [
     snippet: "學名 字根 → 字義 對應特徵 Mycoplasma myco-（菌）＋ plasma（成形之物） 沒有細胞壁、形狀不固定 hyopneumoniae ／ hy…"
   },
   {
+    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
+    url: "大四上/豬病學/期末考古.html",
+    section: "abstract", sectionName: "總覽與出題特色",
+    keywords: "總覽與出題特色 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
+    snippet: "KEY POINTS 兩場都是葉光勝老師出題： 單選 30 題 × 2 分＝60 分＋問答 40 分 ；題目多為中英對照，選擇題常附照片（陰戶腫大、腸黏膜腺瘤樣…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
+    url: "大四上/豬病學/期末考古.html",
+    section: "y111", sectionName: "111 學年選擇題",
+    keywords: "111 學年選擇題 111 學年期末考：選擇題（60 分） 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
+    snippet: "展開原卷照片（6 頁） 第 1 頁 第 2 頁 第 3 頁 第 4 頁 第 5 頁 第 6 頁 111 學年 Q1（單選，2 分） 豬隻的疥癬（sarcopti…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
+    url: "大四上/豬病學/期末考古.html",
+    section: "y111e", sectionName: "111 學年問答題",
+    keywords: "111 學年問答題 111 學年期末考：問答題（40 分） 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
+    snippet: "111 學年 問答 1（手寫） 豬隻胃潰瘍（胃食道區潰瘍）的危險因子可區分為 nutrition、housing/management 以及 other 三大成…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
+    url: "大四上/豬病學/期末考古.html",
+    section: "y108", sectionName: "108 學年選擇題",
+    keywords: "108 學年選擇題 108 學年期末考：選擇題（60 分） 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
+    snippet: "展開原卷照片（5 頁） 第 1 頁 第 2 頁 第 3 頁 第 4 頁 第 5 頁 資訊 108 學年卷上的手寫答案是學長姐寫的，不是官方答案；本頁逐題依講義核…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
+    url: "大四上/豬病學/期末考古.html",
+    section: "y108e", sectionName: "108 學年問答題",
+    keywords: "108 學年問答題 108 學年期末考：問答題（40 分） 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
+    snippet: "108 學年 問答 1（手寫） 請說明造成豬隻胃潰瘍（胃食道區潰瘍）的危險因子（risk factors）有哪些？（10 分） 答題骨架（非官方） 108 學年…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
+    url: "大四上/豬病學/期末考古.html",
+    section: "other", sectionName: "其他年份片段",
+    keywords: "其他年份片段 其他年份片段（年份不明） 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
+    snippet: "108 學年檔案最後三頁是學長姐整理的「光勝考古」參考答案與其他年份考卷截圖拼貼，年份不明，題目多和上面兩場相同： 選擇：食因性肝病缺 Vit E／硒 ；過多植…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
+    url: "大四上/豬病學/期末考古.html",
+    section: "repeat", sectionName: "重複考點表",
+    keywords: "重複考點表 108 與 111 學年重複考點 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
+    snippet: "考點 111 學年 108 學年 疥癬刮取部位：內耳表面 Q1 Q1 陰戶腫大 → zearalenone Q2 Q2 球蟲發病日齡 7–14 日 Q3 Q3 …"
+  },
+  {
     subject: "豬病學", semester: "大四上", week: 9, weekTitle: "細菌性疾病 III（黴漿菌、梭菌、鉤端螺旋體、豬赤痢）",
     url: "大四上/豬病學/week09_細菌性疾病III.html",
     section: "abstract", sectionName: "大方向與重點摘要",
@@ -18639,132 +18688,6 @@ const SEARCH_INDEX = [
     snippet: "相關國考題 本講義沒有附國考題。六科題庫中直接相關的只有普通疾病學的 初乳吸收時限、母豬乳汁免疫球蛋白、仔豬去勢 等題，整理在 期末國考複習 的「豬隻生產醫學」…"
   },
   {
-    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
-    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
-    section: "abstract", sectionName: "大方向與重點摘要",
-    keywords: "大方向與重點摘要 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
-    snippet: "KEY POINTS 這份講義在講什麼 兩大部分（p.2–3）： 寄生蟲性疾病 ——球蟲症、弓蟲症、疥癬蟲症、豬腎蟲、豬蛔蟲； 黴菌性疾病與黴菌毒素 ——錢癬與…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
-    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
-    section: "cocci", sectionName: "球蟲症",
-    keywords: "球蟲症 球蟲症（Coccidiosis）： Cystoisospora suis 定義與病原 流行病學 生活史 臨床症狀 病變 診斷 治療與控制 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
-    snippet: "分娩欄的溫度剛好讓卵囊最快變成感染型：越現代的分娩舍，球蟲越重要。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
-    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
-    section: "toxo", sectionName: "弓蟲症",
-    keywords: "弓蟲症 弓蟲症（Toxoplasmosis） 病原與傳播 生活史階段 流行病學 臨床症狀與病變 診斷 治療與控制 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
-    snippet: "貓是唯一的源頭，豬是中間宿主；控制豬的弓蟲，是為了人的食品安全。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
-    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
-    section: "mange", sectionName: "疥癬",
-    keywords: "疥癬 疥癬（Sarcoptic mange） 病原與重要性 生活史 經濟損失與流行病學 致病機制 臨床與病變 診斷 控制 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
-    snippet: "豬最重要的外寄生蟲；母豬耳朵裡的痂皮就是整場的蟎倉庫。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
-    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
-    section: "kidney", sectionName: "豬腎蟲",
-    keywords: "豬腎蟲 豬腎蟲（Kidney worm）： Stephanurus dentatus 定義與病原 流行病學與移行 病理與診斷 控制 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
-    snippet: "在肝臟繞一大圈才到腎周，卵從尿排出，要 9–12 個月才成熟。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
-    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
-    section: "ascaris", sectionName: "豬蛔蟲",
-    keywords: "豬蛔蟲 豬蛔蟲（Ascariasis）： Ascaris suum 定義與病原 生活史與流行病學 致病機制與病變 臨床與診斷 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
-    snippet: "最普遍、最重要的內寄生蟲；肝上的白斑是牠走過的腳印。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
-    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
-    section: "fungal", sectionName: "黴菌性疾病",
-    keywords: "黴菌性疾病 黴菌性疾病：錢癬與念珠菌 錢癬（Ringworm） 念珠菌症（Candidiasis） 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
-    snippet: "錢癬（Ringworm） 必考 豬的黴菌病多為 淺層黴菌病 ，只侵犯角化上皮與毛（p.126）。 小芽孢菌病（Microsporosis） ： Microspo…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
-    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
-    section: "myco", sectionName: "黴菌毒素總論、黃麴、赭麴",
-    keywords: "黴菌毒素總論、黃麴、赭麴 黴菌毒素總論、黃麴毒素、赭麴毒素與 citrinin 黴菌毒素中毒總論 黃麴毒素（Aflatoxin） 赭麴毒素（Ochratoxin）與 citrinin 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
-    snippet: "黴菌毒素中毒總論 必考 吃進含某些黴菌有毒代謝物的穀物或草料造成的中毒（p.133）。 黴菌常只在特定的 溫度、濕度 下產毒； 有黴不代表有毒素，沒看到黴也不代…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
-    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
-    section: "ergot", sectionName: "麥角與新月毒素",
-    keywords: "麥角與新月毒素 麥角（Ergot）與新月毒素（Trichothecenes） 麥角 新月毒素（Trichothecenes） 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
-    snippet: "麥角 必考 Claviceps purpurea （麥角菌）寄生在穀物，尤其 黑麥、燕麥、小麥 （p.141）。 侵入禾草子房，形成深色長條的 菌核（scler…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
-    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
-    section: "zea", sectionName: "玉米黴菌毒素",
-    keywords: "玉米黴菌毒素 玉米黴菌毒素（Zearalenone, F-2 toxin） 黴菌毒素一張表 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
-    snippet: "吃的是發霉玉米，表現的卻是「動情」：女豬外陰紅腫、乳腺提早發育。"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
-    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
-    section: "exam", sectionName: "國考考點與問答方向",
-    keywords: "國考考點與問答方向 講義附的國考題考點與問答方向 依講義與考古推測的問答題方向 推測 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
-    snippet: "相關國考題 本講的歷屆國考題（傳染病學最多，另有病理、公衛、藥理）整理在 期末國考複習 的「寄生蟲、黴菌與黴菌毒素」章；旋毛蟲、囊蟲、鞭蟲等講義沒教的豬寄生蟲在…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
-    url: "大四上/豬病學/期末考古.html",
-    section: "abstract", sectionName: "總覽與出題特色",
-    keywords: "總覽與出題特色 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
-    snippet: "KEY POINTS 兩場都是葉光勝老師出題： 單選 30 題 × 2 分＝60 分＋問答 40 分 ；題目多為中英對照，選擇題常附照片（陰戶腫大、腸黏膜腺瘤樣…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
-    url: "大四上/豬病學/期末考古.html",
-    section: "y111", sectionName: "111 學年選擇題",
-    keywords: "111 學年選擇題 111 學年期末考：選擇題（60 分） 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
-    snippet: "展開原卷照片（6 頁） 第 1 頁 第 2 頁 第 3 頁 第 4 頁 第 5 頁 第 6 頁 111 學年 Q1（單選，2 分） 豬隻的疥癬（sarcopti…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
-    url: "大四上/豬病學/期末考古.html",
-    section: "y111e", sectionName: "111 學年問答題",
-    keywords: "111 學年問答題 111 學年期末考：問答題（40 分） 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
-    snippet: "111 學年 問答 1（手寫） 豬隻胃潰瘍（胃食道區潰瘍）的危險因子可區分為 nutrition、housing/management 以及 other 三大成…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
-    url: "大四上/豬病學/期末考古.html",
-    section: "y108", sectionName: "108 學年選擇題",
-    keywords: "108 學年選擇題 108 學年期末考：選擇題（60 分） 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
-    snippet: "展開原卷照片（5 頁） 第 1 頁 第 2 頁 第 3 頁 第 4 頁 第 5 頁 資訊 108 學年卷上的手寫答案是學長姐寫的，不是官方答案；本頁逐題依講義核…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
-    url: "大四上/豬病學/期末考古.html",
-    section: "y108e", sectionName: "108 學年問答題",
-    keywords: "108 學年問答題 108 學年期末考：問答題（40 分） 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
-    snippet: "108 學年 問答 1（手寫） 請說明造成豬隻胃潰瘍（胃食道區潰瘍）的危險因子（risk factors）有哪些？（10 分） 答題骨架（非官方） 108 學年…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
-    url: "大四上/豬病學/期末考古.html",
-    section: "other", sectionName: "其他年份片段",
-    keywords: "其他年份片段 其他年份片段（年份不明） 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
-    snippet: "108 學年檔案最後三頁是學長姐整理的「光勝考古」參考答案與其他年份考卷截圖拼貼，年份不明，題目多和上面兩場相同： 選擇：食因性肝病缺 Vit E／硒 ；過多植…"
-  },
-  {
-    subject: "豬病學", semester: "大四上", week: 16, weekTitle: "期末考古（108、111 學年）",
-    url: "大四上/豬病學/期末考古.html",
-    section: "repeat", sectionName: "重複考點表",
-    keywords: "重複考點表 108 與 111 學年重複考點 期末考古 考古題 葉光勝 108 111 學年 單選 問答 疥癬 zearalenone 球蟲 Lawsonia 麥角 乞食者 S. suis 鋅 角化不全 食鹽中毒 桑葚心 蛔蟲 乳斑肝 腎蟲 胃潰瘍 咬尾 生物安全 HACCP 黴漿菌肺炎 WEI leptin 淘汰女豬",
-    snippet: "考點 111 學年 108 學年 疥癬刮取部位：內耳表面 Q1 Q1 陰戶腫大 → zearalenone Q2 Q2 球蟲發病日齡 7–14 日 Q3 Q3 …"
-  },
-  {
     subject: "豬病學", semester: "大四上", week: 14, weekTitle: "營養與其他原因疾病（行為問題、胃潰瘍、營養缺乏與過量）",
     url: "大四上/豬病學/week14_營養與其他原因疾病.html",
     section: "abstract", sectionName: "大方向與重點摘要",
@@ -18854,6 +18777,83 @@ const SEARCH_INDEX = [
     section: "exam", sectionName: "國考考點與問答方向",
     keywords: "國考考點與問答方向 講義附的國考題考點與問答方向 依講義與考古推測的問答題方向 推測 行為問題 攻擊 aggression 優勢階層 怕人 fear of humans ProHand 咬尾 tail biting 斷尾 環境豐富化 膿血症 脊椎膿瘍 咬耳 咬側腹 咬外陰 belly nosing 弄髒豬舍 pen fouling 刻板行為 stereotypy bar biting sham chewing 母性行為 咬仔 savaging 壓死 overlying back-pressure test 胃潰瘍 胃食道部 pars oesophagea 飼料顆粒 hammer mill roller mill 黑便 omeprazole 營養缺乏 碘缺乏 無毛 甲狀腺腫 鐵缺乏 仔豬貧血 iron dextran 小球性低染色性 鋅缺乏 角化不全 parakeratosis 植酸 鈣過高 佝僂病 rickets 骨軟化症 osteomalacia 維生素E 硒 桑葚心 mulberry heart disease 食因性肝病 hepatosis dietetica 白肌病 鐵劑中毒 biotin 蹄裂 維生素A 小眼症 泛酸 鵝步 核黃素 維生素K 食鹽中毒 water deprivation 嗜酸性球腦膜腦炎",
     snippet: "相關國考題 本講的歷屆國考題（病理學最多，另有普通疾病、藥理、實驗診斷）整理在 期末國考複習 的「營養與其他原因疾病」章。 主題 考點 答案 國考 行為 較不易…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
+    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
+    section: "abstract", sectionName: "大方向與重點摘要",
+    keywords: "大方向與重點摘要 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
+    snippet: "KEY POINTS 這份講義在講什麼 兩大部分（p.2–3）： 寄生蟲性疾病 ——球蟲症、弓蟲症、疥癬蟲症、豬腎蟲、豬蛔蟲； 黴菌性疾病與黴菌毒素 ——錢癬與…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
+    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
+    section: "cocci", sectionName: "球蟲症",
+    keywords: "球蟲症 球蟲症（Coccidiosis）： Cystoisospora suis 定義與病原 流行病學 生活史 臨床症狀 病變 診斷 治療與控制 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
+    snippet: "分娩欄的溫度剛好讓卵囊最快變成感染型：越現代的分娩舍，球蟲越重要。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
+    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
+    section: "toxo", sectionName: "弓蟲症",
+    keywords: "弓蟲症 弓蟲症（Toxoplasmosis） 病原與傳播 生活史階段 流行病學 臨床症狀與病變 診斷 治療與控制 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
+    snippet: "貓是唯一的源頭，豬是中間宿主；控制豬的弓蟲，是為了人的食品安全。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
+    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
+    section: "mange", sectionName: "疥癬",
+    keywords: "疥癬 疥癬（Sarcoptic mange） 病原與重要性 生活史 經濟損失與流行病學 致病機制 臨床與病變 診斷 控制 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
+    snippet: "豬最重要的外寄生蟲；母豬耳朵裡的痂皮就是整場的蟎倉庫。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
+    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
+    section: "kidney", sectionName: "豬腎蟲",
+    keywords: "豬腎蟲 豬腎蟲（Kidney worm）： Stephanurus dentatus 定義與病原 流行病學與移行 病理與診斷 控制 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
+    snippet: "在肝臟繞一大圈才到腎周，卵從尿排出，要 9–12 個月才成熟。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
+    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
+    section: "ascaris", sectionName: "豬蛔蟲",
+    keywords: "豬蛔蟲 豬蛔蟲（Ascariasis）： Ascaris suum 定義與病原 生活史與流行病學 致病機制與病變 臨床與診斷 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
+    snippet: "最普遍、最重要的內寄生蟲；肝上的白斑是牠走過的腳印。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
+    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
+    section: "fungal", sectionName: "黴菌性疾病",
+    keywords: "黴菌性疾病 黴菌性疾病：錢癬與念珠菌 錢癬（Ringworm） 念珠菌症（Candidiasis） 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
+    snippet: "錢癬（Ringworm） 必考 豬的黴菌病多為 淺層黴菌病 ，只侵犯角化上皮與毛（p.126）。 小芽孢菌病（Microsporosis） ： Microspo…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
+    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
+    section: "myco", sectionName: "黴菌毒素總論、黃麴、赭麴",
+    keywords: "黴菌毒素總論、黃麴、赭麴 黴菌毒素總論、黃麴毒素、赭麴毒素與 citrinin 黴菌毒素中毒總論 黃麴毒素（Aflatoxin） 赭麴毒素（Ochratoxin）與 citrinin 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
+    snippet: "黴菌毒素中毒總論 必考 吃進含某些黴菌有毒代謝物的穀物或草料造成的中毒（p.133）。 黴菌常只在特定的 溫度、濕度 下產毒； 有黴不代表有毒素，沒看到黴也不代…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
+    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
+    section: "ergot", sectionName: "麥角與新月毒素",
+    keywords: "麥角與新月毒素 麥角（Ergot）與新月毒素（Trichothecenes） 麥角 新月毒素（Trichothecenes） 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
+    snippet: "麥角 必考 Claviceps purpurea （麥角菌）寄生在穀物，尤其 黑麥、燕麥、小麥 （p.141）。 侵入禾草子房，形成深色長條的 菌核（scler…"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
+    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
+    section: "zea", sectionName: "玉米黴菌毒素",
+    keywords: "玉米黴菌毒素 玉米黴菌毒素（Zearalenone, F-2 toxin） 黴菌毒素一張表 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
+    snippet: "吃的是發霉玉米，表現的卻是「動情」：女豬外陰紅腫、乳腺提早發育。"
+  },
+  {
+    subject: "豬病學", semester: "大四上", week: 15, weekTitle: "寄生蟲、黴菌與黴菌毒素（球蟲、弓蟲、疥癬、腎蟲、蛔蟲、錢癬、黃麴、赭麴、麥角、新月毒素、zearalenone）",
+    url: "大四上/豬病學/week15_寄生蟲黴菌與黴菌毒素.html",
+    section: "exam", sectionName: "國考考點與問答方向",
+    keywords: "國考考點與問答方向 講義附的國考題考點與問答方向 依講義與考古推測的問答題方向 推測 球蟲 coccidiosis Cystoisospora suis Isospora suis hazy body 第一型裂殖子 toltrazuril 弓蟲 Toxoplasma gondii 速殖體 tachyzoite 緩殖體 bradyzoite 組織囊體 卵囊 終宿主 貓 疥癬 Sarcoptes scabiei var suis 角化過度 過敏 耳朵 ivermectin 腎蟲 Stephanurus dentatus 蚯蚓 腎周脂肪 輸尿管 尿液 蛔蟲 Ascaris suum 乳斑肝 milk spot 幼蟲移行 錢癬 ringworm Microsporum nanum Trichophyton mentagrophytes 念珠菌 Candida 黴菌毒素 mycotoxin 黃麴毒素 aflatoxin B1 環氧化物 赭麴毒素 ochratoxin A citrinin 腎毒性 麥角 ergot Claviceps purpurea 壞疽 無乳 新月毒素 trichothecenes DON vomitoxin T-2 zearalenone F-2 動情素 外陰紅腫",
+    snippet: "相關國考題 本講的歷屆國考題（傳染病學最多，另有病理、公衛、藥理）整理在 期末國考複習 的「寄生蟲、黴菌與黴菌毒素」章；旋毛蟲、囊蟲、鞭蟲等講義沒教的豬寄生蟲在…"
   },
   {
     subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "專題：低血糖與胰島素過量急救",
