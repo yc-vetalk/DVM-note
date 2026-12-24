@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>獸醫臨床及影像診斷學：骨骼與骨科疾病地圖 - yc._vetalk</title>
+<link rel="stylesheet" href="../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/ah.css?v=4">
+<style>
+.pdf-link{color:inherit;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}
+.pdf-link:hover{color:var(--accent)}
+.exam-card .figure img{max-width:460px}
+.exam-card .quiz-type{white-space:nowrap}
+:root{--pdfw:46vw}
+#pdfPanel{position:fixed;top:0;right:0;bottom:0;width:var(--pdfw);z-index:900;display:none;flex-direction:column;background:var(--bg,#fff);border-left:1px solid var(--line,#ddd);box-shadow:-6px 0 18px rgba(0,0,0,.08)}
+body.pdf-open #pdfPanel{display:flex}
+body.pdf-open{padding-right:var(--pdfw)}
+#pdfPanel .pdfbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line,#ddd);font-size:.85rem;background:var(--bg-soft,#f7f4ef)}
+#pdfPanel .pdfbar strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdfPanel .pdfbar button,#pdfPanel .pdfbar a{font:inherit;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:var(--fg,#333);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none}
+#pdfPanel iframe{flex:1;width:100%;border:0;background:#525659}
+#pdfDrag{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2}
+#pdfDrag::after{content:"";position:absolute;left:4px;top:50%;width:2px;height:48px;margin-top:-24px;border-radius:2px;background:var(--line,#bbb)}
+body.pdf-dragging iframe{pointer-events:none}
+body.pdf-dragging{user-select:none;cursor:col-resize}
+@media (max-width:900px){:root{--pdfw:100vw}body.pdf-open{padding-right:0}}
+</style>
+
+</head>
+<body class="ah">
+
+<header>
+  <a class="header-brand" href="../../index.html">
+    <h1>yc._vetalk</h1>
+    <div class="subtitle">DVM Course Notes · 大一～大四</div>
+  </a>
+  <div class="site-nav" id="siteNav" data-base="../../" data-current="大四"></div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋本頁內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切換深色/淺色模式">🌙</button>
+  </div>
+</header>
+<div class="nav-panel" id="navPanel"></div>
+
+<section class="pagehead">
+  <div class="pagehead__inner">
+    <div class="breadcrumb">
+      <a href="../../index.html">網頁筆記首頁</a><span class="sep">›</span><a href="index.html">獸醫臨床及影像診斷學</a><span class="sep">›</span><span class="current">骨骼與骨科疾病地圖</span>
+    </div>
+    <div class="page-head">
+      <h1 class="page-title">骨骼與骨科疾病地圖 Canine Skeleton &amp; Orthopedic Disease Map</h1>
+      <p class="page-subtitle">狗全身骨骼的側位與腹背位（VD）互動圖：點骨頭或關節，看中英名稱、重要構造、在這裡做的骨科檢查與好發疾病；點疾病，看它出現在哪裡</p>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-item"><div class="meta-label">科目</div><div class="meta-value">獸醫臨床及影像診斷學（大四上・課堂）</div></div>
+      <div class="meta-item"><div class="meta-label">資料來源</div><div class="meta-value">劉以立〈Locomotor system〉講義（骨科理學檢查 p.1–72、骨骼影像與骨科疾病 p.74–164）；骨頭名稱與構造對照一般獸醫解剖學；圖為示意圖</div></div>
+      <div class="meta-item"><div class="meta-label">最後更新</div><div class="meta-value">2026-12-24</div></div>
+      <div class="meta-item"><div class="meta-label">講義 PDF</div><div class="meta-value"><a class="pdf-open-link" href="pdf/骨科Locomotor.pdf#page=1">在右側開啟講義</a></div></div>
+      <div class="meta-item"><div class="meta-label">整理狀態</div><div class="meta-value">完整筆記</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pagewrap">
+  <nav class="toc">
+    <div class="section-label">地圖</div>
+    <a class="active" onclick="showSection('abstract')" id="nav-abstract"><span class="nav-icon">⭐</span> 怎麼用這頁</a>
+    <a onclick="showSection('map')" id="nav-map"><span class="nav-icon">🦴</span> 互動骨骼地圖</a>
+    <div class="section-label" style="margin-top:8px;">文字版</div>
+    <a onclick="showSection('table')" id="nav-table"><span class="nav-icon">📋</span> 疾病位置總表</a>
+    <a onclick="showSection('exams')" id="nav-exams"><span class="nav-icon">🖐️</span> 骨科檢查位置</a>
+    <a onclick="showSection('bones')" id="nav-bones"><span class="nav-icon">🔤</span> 骨頭名稱中英</a>
+  </nav>
+
+  <main class="pagebody" id="mainContent">
+
+    <!-- ABSTRACT -->
+    <div class="section" id="section-abstract">
+      <div class="section-head"><div class="section-num">1</div><h2>怎麼用這頁</h2></div>
+      <div class="overview">
+        <div class="overview__title overview__title--kp">KEY POINTS</div>
+        <dl>
+          <dt>這頁是什麼</dt><dd>把劉以立骨科講義裡的<strong>骨頭、關節、骨科檢查、疾病</strong>放到同一隻狗身上：側位與腹背位兩張圖並排，點哪裡就看哪裡。</dd>
+          <dt>考試怎麼用</dt><dd>看圖題要先說出<strong>是哪一根骨頭、哪個關節</strong>，再想那個位置的好發病：例如「小型犬成長期後肢」→ 股骨頭（LCP）、膝蓋骨（MPL）；「大型犬成長期前肢」→ 肩（OCD）、肘（FMCP、UAP、OCD）。</dd>
+          <dt>前肢、後肢由近到遠</dt><dd>前肢：肩胛骨 → 肩關節 → 肱骨 → 肘關節 → 橈骨＋尺骨 → 腕關節 → 掌骨、指骨。後肢：骨盆 → 髖關節 → 股骨 → 膝關節（膝蓋骨）→ 脛骨＋腓骨 → 跗關節 → 蹠骨、趾骨。</dd>
+          <dt>對應筆記</dt><dd><a href="week10_骨科理學檢查.html">骨科理學檢查</a>、<a href="week10_骨骼影像與骨科疾病.html">骨骼影像與骨科疾病</a>、<a href="期末考古.html#section-liu">期末考古・劉以立</a>。</dd>
+        </dl>
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div class="section" id="section-map">
+      <div class="section-head"><div class="section-num">2</div><h2>互動骨骼地圖（側位＋腹背位）</h2></div>
+<style>
+.bm-bar{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.2rem 0 .6rem}
+.bm-bar .lab{font-size:.8rem;color:var(--fg-muted,#777)}
+.bm-chip{font:inherit;font-size:.82rem;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:inherit;border-radius:999px;padding:2px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem}
+.bm-chip i{width:9px;height:9px;border-radius:50%;background:var(--c);display:inline-block}
+.bm-chip.on{background:var(--c,#9a6b3f);border-color:var(--c,#9a6b3f);color:#fff}.bm-chip.on i{background:#fff}
+.bm-dbox{border:1px solid var(--line,#ddd);border-radius:10px;padding:.45rem .7rem;margin:0 0 .8rem;background:var(--bg,#fff)}
+.bm-drow{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;padding:.15rem 0}
+.bm-dcat{font-size:.72rem;font-weight:700;color:var(--c);min-width:4.6em}
+.bm-dchip{font:inherit;font-size:.8rem;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 7%,transparent);color:inherit;border-radius:999px;padding:1px 9px;cursor:pointer}
+.bm-dchip.on{background:var(--c);border-color:var(--c);color:#fff;font-weight:700}
+.bm-figs{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:.6rem;border:1px solid var(--line,#ddd);border-radius:10px;background:var(--bg-soft,#f7f4ef);padding:.5rem .6rem .7rem}
+@media (max-width:640px){.bm-figs{grid-template-columns:1fr}}
+.bm-figs figure{margin:0}.bm-figs figcaption{font-size:.8rem;font-weight:700;color:var(--fg-muted,#777);text-align:center;margin-bottom:.2rem}
+.bm-svg{display:block;width:100%;height:auto}
+.bm-tools{grid-column:1/-1;display:flex;gap:.8rem;align-items:center;font-size:.8rem;color:var(--fg-muted,#777);flex-wrap:wrap}
+.bm-tools label{cursor:pointer;display:inline-flex;gap:.25rem;align-items:center}
+.bm-svg .bm-sil{fill:#f6efe4;stroke:#b7a58f;stroke-width:1.3;stroke-dasharray:5 4}
+.bm-svg .bm-bone{fill:#efe6d2;stroke:#7d6a50;stroke-width:1.5}
+.bm-svg .bm-hole{fill:#f6efe4;stroke:#9c8a72;stroke-width:1}
+.bm-svg .bm-line,.bm-svg .bm-sp2{fill:none;stroke:#9c8a72;stroke-width:1.2}
+.bm-svg .bm-b{stroke:#efe6d2;stroke-linecap:round;filter:drop-shadow(0 0 .8px #6e5c44)}
+.bm-svg .bm-e{fill:#efe6d2;stroke:#7d6a50;stroke-width:1}
+.bm-svg .bm-v{stroke:#e9dec7;stroke-linecap:round;filter:drop-shadow(0 0 .8px #6e5c44)}
+.bm-svg .bm-sp{stroke:#cbbd9f;stroke-width:3;stroke-linecap:round}
+.bm-svg .bm-r{fill:none;stroke:#e3d6bb;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 .6px #6e5c44)}
+.bm-svg .bm-st{fill:none;stroke:#d8c9a8;stroke-width:6;stroke-dasharray:9 4;stroke-linecap:round}
+.bm-svg .bm-tail{fill:none;stroke:#e3d6bb;stroke-width:6;stroke-dasharray:7 3;stroke-linecap:round}
+.bm-svg .bm-toe{fill:none;stroke:#e3d6bb;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 .6px #6e5c44)}
+.bm-svg .bm-ten{fill:none;stroke:#d98b6a;stroke-width:4;stroke-linecap:round;stroke-dasharray:6 3}
+.bm-svg .bm-j{fill:#f4c56b;stroke:#9b6d16;stroke-width:1.5}
+.bm-svg .bm-rl{font:700 22px system-ui,sans-serif;fill:#b7a58f}
+.bm-svg .bm-l{font:600 12px system-ui,sans-serif;fill:#4a3e33;paint-order:stroke;stroke:#fbf7ef;stroke-width:3px;cursor:pointer}
+.bm-nolab .bm-labs{display:none}
+.bm-svg .bm-o{cursor:pointer;transition:opacity .15s}
+.bm-svg .bm-o:hover{filter:drop-shadow(0 0 3px rgba(230,126,34,.95))}
+.bm-svg .bm-o.dim{opacity:.25}
+.bm-svg .bm-o.hit{filter:drop-shadow(0 0 3px #e67e22) drop-shadow(0 0 6px rgba(230,126,34,.9))}
+.bm-svg .bm-o.hit .bm-b,.bm-svg .bm-o.hit .bm-v,.bm-svg .bm-o.hit .bm-r{stroke:#f6b26b}
+.bm-svg .bm-o.hit .bm-bone,.bm-svg .bm-o.hit .bm-e,.bm-svg .bm-o.hit .bm-j{fill:#f6b26b}
+.bm-svg .bm-l.hit{fill:#c0581a}
+.bm-panel{position:fixed;right:14px;top:80px;bottom:14px;width:min(420px,94vw);overflow:auto;z-index:1500;border:1px solid var(--line,#ddd);border-radius:12px;padding:.8rem .95rem;background:var(--bg,#fff);box-shadow:0 10px 30px rgba(0,0,0,.18);transform:translateX(110%);transition:transform .22s ease}
+.bm-panel.open{transform:none}
+@media (max-width:700px){.bm-panel{top:auto;left:8px;right:8px;width:auto;height:62vh;transform:translateY(110%)}.bm-panel.open{transform:none}}
+.bm-close{position:sticky;top:0;float:right;font:inherit;border:1px solid var(--line,#ccc);background:var(--bg,#fff);border-radius:999px;width:30px;height:30px;cursor:pointer;color:inherit}
+.bm-help{font-size:.88rem;color:var(--fg-muted,#666);line-height:1.7;margin:.6rem 0 0}
+.bm-ph{border-bottom:1px solid var(--line,#ddd);padding-bottom:.45rem;margin-bottom:.55rem}
+.bm-ph h4{margin:0;font-size:1.08rem}.bm-ph .en{font-size:.85rem;color:var(--fg-muted,#777)}
+.bm-sub{font-size:.8rem;font-weight:700;color:var(--fg-muted,#777);margin:.7rem 0 .3rem;letter-spacing:.04em}
+.bm-lm{display:flex;flex-wrap:wrap;gap:.3rem}
+.bm-lm span{font-size:.8rem;background:var(--bg-soft,#f3efe8);border-radius:5px;padding:1px 7px}
+.bm-lm span em{font-style:normal;color:var(--fg-muted,#777);margin-left:.25rem}
+.bm-tip{font-size:.85rem;color:var(--fg-muted,#666);margin:.4rem 0 0}
+.bm-item{border-left:4px solid var(--c);padding:.3rem 0 .45rem .65rem;margin:0 0 .55rem}
+.bm-ih{display:flex;flex-wrap:wrap;gap:.35rem;align-items:baseline;font-size:.92rem}
+.bm-ih .cat{font-size:.68rem;color:#fff;background:var(--c);border-radius:4px;padding:0 5px}
+.bm-ih b{cursor:pointer}.bm-ih .en{font-size:.76rem;color:var(--fg-muted,#777)}
+.bm-item dl{margin:.25rem 0 0;font-size:.86rem;line-height:1.6;display:grid;grid-template-columns:auto 1fr;gap:.1rem .5rem}
+.bm-item dt{font-weight:700;color:var(--fg-muted,#666);white-space:nowrap}.bm-item dd{margin:0}
+.bm-at{font:inherit;font-size:.74rem;border:0;background:var(--bg-soft,#f3efe8);border-radius:4px;padding:1px 6px;cursor:pointer;color:inherit;margin:0 .15rem .15rem 0}
+.bm-pg a{font-size:.8rem;margin-right:.3rem}
+.bm-thumbs{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.3rem}
+.bm-thumbs button{border:1px solid var(--line,#ddd);padding:0;background:#fff;border-radius:6px;overflow:hidden;cursor:zoom-in;width:92px;height:68px}
+.bm-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.bm-ex{font-size:.86rem;border:1px dashed var(--line,#ccc);border-radius:8px;padding:.35rem .55rem;margin:0 0 .4rem}
+.bm-ex b{margin-right:.3rem}
+.bm-hint{font-size:.9rem;color:var(--fg-muted,#666);line-height:1.7}.bm-hint ol{margin:.3rem 0 .2rem 1.2rem;padding:0}
+#bmLb{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;flex-direction:column;padding:2.5rem 1rem 1rem}
+#bmLb.open{display:flex}
+#bmLb img{max-width:min(1100px,96vw);max-height:76vh;object-fit:contain;background:#fff;border-radius:6px}
+#bmLb .cap{color:#f3f3f3;max-width:min(1000px,94vw);font-size:.9rem;line-height:1.6;margin-top:.6rem;text-align:center}
+#bmLb .cap a{color:#ffd27a}
+#bmLb .x{position:absolute;top:12px;right:14px;background:rgba(255,255,255,.15);color:#fff;border:0;font-size:1.4rem;border-radius:50%;width:42px;height:42px;cursor:pointer}
+</style>
+      <div class="bm" id="bmBox">
+        <div class="bm-bar"><span class="lab">類別</span><button type="button" class="bm-chip" data-cat="all">全部</button><button type="button" class="bm-chip" data-cat="dev" style="--c:#c0392b"><i></i>發育期</button><button type="button" class="bm-chip" data-cat="tra" style="--c:#2e6da4"><i></i>外傷</button><button type="button" class="bm-chip" data-cat="soft" style="--c:#6d7f1f"><i></i>肌腱韌帶</button><button type="button" class="bm-chip" data-cat="djd" style="--c:#8e44ad"><i></i>退化</button><button type="button" class="bm-chip" data-cat="inf" style="--c:#b9770e"><i></i>炎症免疫</button><button type="button" class="bm-chip" data-cat="tum" style="--c:#5d6d7e"><i></i>腫瘤</button><button type="button" class="bm-chip" id="bmReset" style="margin-left:auto">清除選擇</button></div>
+        <div class="bm-dbox"><div id="bmDList"></div></div>
+          <div class="bm-figs">
+            <figure><figcaption>側位 Lateral view（頭朝左）</figcaption><svg class="bm-svg" id="bmLat" viewBox="20 90 860 410" role="img" aria-label="狗骨骼側位圖">
+  <path class="bm-sil" d="M40 166 C60 120 150 104 205 130 C250 150 270 180 300 186 C380 178 500 176 610 190 C660 196 690 205 700 230 C700 250 690 262 680 270 L680 300 L700 380 L690 450 L680 484 L612 486 L640 470 L630 400 L600 370 L585 330 C540 345 470 350 450 350 L330 352 L320 400 L320 470 L310 486 L262 486 L296 470 L290 400 L280 330 C250 300 225 230 200 196 L60 190 Z"/>
+  <g class="bm-o" data-k="skull"><title>頭骨與下顎 Skull & mandible</title><path class="bm-bone" d="M40 166 C45 140 90 120 150 118 C190 118 210 140 206 168 C200 185 170 188 140 182 L62 178 Z"/><circle class="bm-hole" cx="150" cy="146" r="10"/><path class="bm-bone" d="M50 182 L150 194 C176 197 190 190 194 178 L186 176 C180 186 166 188 150 186 L56 176 Z"/></g>
+  <g class="bm-o" data-k="cerv"><title>頸椎（7 節） Cervical vertebrae (C1–C7)</title><line class="bm-v" x1="208.0" y1="168.0" x2="217.1" y2="172.1" stroke-width="11"/><line class="bm-sp" x1="212.6" y1="170.1" x2="210.6" y2="164.1"/><line class="bm-v" x1="219.4" y1="173.1" x2="228.6" y2="177.3" stroke-width="11"/><line class="bm-sp" x1="224.0" y1="175.2" x2="222.0" y2="169.2"/><line class="bm-v" x1="230.9" y1="178.3" x2="240.0" y2="182.4" stroke-width="11"/><line class="bm-sp" x1="235.4" y1="180.3" x2="233.4" y2="174.3"/><line class="bm-v" x1="242.3" y1="183.4" x2="251.4" y2="187.5" stroke-width="11"/><line class="bm-sp" x1="246.9" y1="185.5" x2="244.9" y2="179.5"/><line class="bm-v" x1="253.7" y1="188.6" x2="262.9" y2="192.7" stroke-width="11"/><line class="bm-sp" x1="258.3" y1="190.6" x2="256.3" y2="184.6"/><line class="bm-v" x1="265.1" y1="193.7" x2="274.3" y2="197.8" stroke-width="11"/><line class="bm-sp" x1="269.7" y1="195.8" x2="267.7" y2="189.8"/><line class="bm-v" x1="276.6" y1="198.9" x2="285.7" y2="203.0" stroke-width="11"/><line class="bm-sp" x1="281.1" y1="200.9" x2="279.1" y2="194.9"/></g>
+  <g class="bm-o" data-k="thor"><title>胸椎（13 節） Thoracic vertebrae (T1–T13)</title><line class="bm-v" x1="292.0" y1="203.0" x2="303.7" y2="202.4" stroke-width="9"/><line class="bm-sp" x1="297.8" y1="202.7" x2="295.8" y2="186.7"/><line class="bm-v" x1="306.6" y1="202.2" x2="318.3" y2="201.6" stroke-width="9"/><line class="bm-sp" x1="312.5" y1="201.9" x2="310.5" y2="185.9"/><line class="bm-v" x1="321.2" y1="201.5" x2="332.9" y2="200.8" stroke-width="9"/><line class="bm-sp" x1="327.1" y1="201.2" x2="325.1" y2="185.2"/><line class="bm-v" x1="335.8" y1="200.7" x2="347.5" y2="200.1" stroke-width="9"/><line class="bm-sp" x1="341.7" y1="200.4" x2="339.7" y2="184.4"/><line class="bm-v" x1="350.5" y1="199.9" x2="362.2" y2="199.3" stroke-width="9"/><line class="bm-sp" x1="356.3" y1="199.6" x2="354.3" y2="183.6"/><line class="bm-v" x1="365.1" y1="199.2" x2="376.8" y2="198.5" stroke-width="9"/><line class="bm-sp" x1="370.9" y1="198.8" x2="368.9" y2="182.8"/><line class="bm-v" x1="379.7" y1="198.4" x2="391.4" y2="197.8" stroke-width="9"/><line class="bm-sp" x1="385.5" y1="198.1" x2="383.5" y2="182.1"/><line class="bm-v" x1="394.3" y1="197.6" x2="406.0" y2="197.0" stroke-width="9"/><line class="bm-sp" x1="400.2" y1="197.3" x2="398.2" y2="181.3"/><line class="bm-v" x1="408.9" y1="196.8" x2="420.6" y2="196.2" stroke-width="9"/><line class="bm-sp" x1="414.8" y1="196.5" x2="412.8" y2="180.5"/><line class="bm-v" x1="423.5" y1="196.1" x2="435.2" y2="195.5" stroke-width="9"/><line class="bm-sp" x1="429.4" y1="195.8" x2="427.4" y2="179.8"/><line class="bm-v" x1="438.2" y1="195.3" x2="449.8" y2="194.7" stroke-width="9"/><line class="bm-sp" x1="444.0" y1="195.0" x2="442.0" y2="179.0"/><line class="bm-v" x1="452.8" y1="194.5" x2="464.5" y2="193.9" stroke-width="9"/><line class="bm-sp" x1="458.6" y1="194.2" x2="456.6" y2="178.2"/><line class="bm-v" x1="467.4" y1="193.8" x2="479.1" y2="193.2" stroke-width="9"/><line class="bm-sp" x1="473.2" y1="193.5" x2="471.2" y2="177.5"/></g>
+  <g class="bm-o" data-k="lumb"><title>腰椎（7 節） Lumbar vertebrae (L1–L7)</title><line class="bm-v" x1="486.0" y1="193.0" x2="500.4" y2="194.4" stroke-width="11"/><line class="bm-sp" x1="493.2" y1="193.7" x2="491.2" y2="183.7"/><line class="bm-v" x1="504.0" y1="194.7" x2="518.4" y2="196.1" stroke-width="11"/><line class="bm-sp" x1="511.2" y1="195.4" x2="509.2" y2="185.4"/><line class="bm-v" x1="522.0" y1="196.4" x2="536.4" y2="197.8" stroke-width="11"/><line class="bm-sp" x1="529.2" y1="197.1" x2="527.2" y2="187.1"/><line class="bm-v" x1="540.0" y1="198.1" x2="554.4" y2="199.5" stroke-width="11"/><line class="bm-sp" x1="547.2" y1="198.8" x2="545.2" y2="188.8"/><line class="bm-v" x1="558.0" y1="199.9" x2="572.4" y2="201.2" stroke-width="11"/><line class="bm-sp" x1="565.2" y1="200.5" x2="563.2" y2="190.5"/><line class="bm-v" x1="576.0" y1="201.6" x2="590.4" y2="202.9" stroke-width="11"/><line class="bm-sp" x1="583.2" y1="202.3" x2="581.2" y2="192.3"/><line class="bm-v" x1="594.0" y1="203.3" x2="608.4" y2="204.7" stroke-width="11"/><line class="bm-sp" x1="601.2" y1="204.0" x2="599.2" y2="194.0"/></g>
+  <g class="bm-o" data-k="sacr"><title>薦椎與尾椎 Sacrum & caudal vertebrae</title><line class="bm-v" x1="615.0" y1="206.0" x2="624.9" y2="207.6" stroke-width="11"/><line class="bm-v" x1="627.3" y1="208.0" x2="637.2" y2="209.6" stroke-width="11"/><line class="bm-v" x1="639.7" y1="210.0" x2="649.5" y2="211.6" stroke-width="11"/><path class="bm-tail" d="M656 214 C700 232 760 246 860 196"/></g>
+  <g class="bm-o" data-k="rib"><title>肋骨（13 對） Ribs</title><path class="bm-r" d="M300 206 C286 255 298 305 314 333"/><path class="bm-r" d="M314 206 C300 255 312 305 328 333"/><path class="bm-r" d="M328 206 C314 255 326 305 342 333"/><path class="bm-r" d="M342 206 C328 255 340 305 356 333"/><path class="bm-r" d="M356 206 C342 255 354 305 370 333"/><path class="bm-r" d="M370 206 C356 255 368 305 384 333"/><path class="bm-r" d="M384 206 C370 255 382 305 398 333"/><path class="bm-r" d="M398 206 C384 255 396 305 412 333"/><path class="bm-r" d="M412 206 C398 255 410 305 426 333"/><path class="bm-r" d="M426 206 C412 255 424 305 440 333"/><path class="bm-r" d="M440 206 C426 255 438 305 454 333"/><path class="bm-r" d="M454 206 C440 255 452 305 468 333"/><path class="bm-r" d="M468 206 C454 255 466 305 482 333"/></g>
+  <g class="bm-o" data-k="stern"><title>胸骨 Sternum</title><line class="bm-v" x1="300.0" y1="336.0" x2="317.0" y2="336.4" stroke-width="7"/><line class="bm-v" x1="321.2" y1="336.5" x2="338.2" y2="336.9" stroke-width="7"/><line class="bm-v" x1="342.5" y1="337.0" x2="359.5" y2="337.4" stroke-width="7"/><line class="bm-v" x1="363.8" y1="337.5" x2="380.8" y2="337.9" stroke-width="7"/><line class="bm-v" x1="385.0" y1="338.0" x2="402.0" y2="338.4" stroke-width="7"/><line class="bm-v" x1="406.2" y1="338.5" x2="423.2" y2="338.9" stroke-width="7"/><line class="bm-v" x1="427.5" y1="339.0" x2="444.5" y2="339.4" stroke-width="7"/><line class="bm-v" x1="448.8" y1="339.5" x2="465.8" y2="339.9" stroke-width="7"/></g>
+  <g class="bm-o" data-k="scap"><title>肩胛骨 Scapula</title><path class="bm-bone" d="M296 172 L350 176 L330 286 L314 288 Z"/><line class="bm-sp2" x1="322" y1="176" x2="322" y2="284"/></g>
+  <g class="bm-o" data-k="hum"><title>肱骨 Humerus</title><line class="bm-b" x1="322" y1="300" x2="300" y2="384" stroke-width="13"/><circle class="bm-e" cx="322" cy="300" r="8.1"/><circle class="bm-e" cx="300" cy="384" r="8.1"/></g>
+  <g class="bm-o" data-k="uln"><title>尺骨 Ulna</title><line class="bm-b" x1="290" y1="374" x2="314" y2="456" stroke-width="6"/><circle class="bm-e" cx="290" cy="374" r="3.7"/><circle class="bm-e" cx="314" cy="456" r="3.7"/></g>
+  <g class="bm-o" data-k="rad"><title>橈骨 Radius</title><line class="bm-b" x1="300" y1="392" x2="304" y2="458" stroke-width="9"/><circle class="bm-e" cx="300" cy="392" r="5.6"/><circle class="bm-e" cx="304" cy="458" r="5.6"/></g>
+  <g class="bm-o" data-k="manus"><title>掌骨與指骨 Metacarpals & phalanges</title><line class="bm-b" x1="306" y1="470" x2="298" y2="480" stroke-width="6"/><circle class="bm-e" cx="306" cy="470" r="3.7"/><circle class="bm-e" cx="298" cy="480" r="3.7"/><path class="bm-toe" d="M298 481 L268 485 M298 481 L276 489"/></g>
+  <g class="bm-o" data-k="pelvis"><title>骨盆 Pelvis</title><path class="bm-bone" d="M600 196 L652 196 L660 232 L668 258 L702 252 L708 270 L664 280 L640 276 L636 236 Z"/></g>
+  <g class="bm-o" data-k="fem"><title>股骨 Femur</title><line class="bm-b" x1="646" y1="268" x2="614" y2="360" stroke-width="14"/><circle class="bm-e" cx="646" cy="268" r="8.7"/><circle class="bm-e" cx="614" cy="360" r="8.7"/></g>
+  <g class="bm-o" data-k="tib"><title>脛骨 Tibia</title><line class="bm-b" x1="618" y1="372" x2="656" y2="444" stroke-width="11"/><circle class="bm-e" cx="618" cy="372" r="6.8"/><circle class="bm-e" cx="656" cy="444" r="6.8"/></g>
+  <g class="bm-o" data-k="fib"><title>腓骨 Fibula</title><line class="bm-b" x1="630" y1="373" x2="664" y2="438" stroke-width="4"/><circle class="bm-e" cx="630" cy="373" r="2.5"/><circle class="bm-e" cx="664" cy="438" r="2.5"/></g>
+  <g class="bm-o" data-k="pat"><title>膝蓋骨（髕骨） Patella</title><ellipse class="bm-bone" cx="601" cy="356" rx="6" ry="9"/></g>
+  <g class="bm-o" data-k="achil"><title>阿基里斯腱 Achilles tendon (common calcanean tendon)</title><path class="bm-ten" d="M640 318 C665 360 676 400 682 424"/></g>
+  <g class="bm-o" data-k="pes"><title>蹠骨與趾骨 Metatarsals & phalanges</title><line class="bm-b" x1="658" y1="456" x2="646" y2="478" stroke-width="7"/><circle class="bm-e" cx="658" cy="456" r="4.3"/><circle class="bm-e" cx="646" cy="478" r="4.3"/><path class="bm-toe" d="M646 479 L616 485 M646 479 L624 489"/></g>
+  <g class="bm-o" data-k="shoulder"><title>肩關節 Shoulder joint</title><circle class="bm-j" cx="320" cy="294" r="9"/></g>
+  <g class="bm-o" data-k="elbow"><title>肘關節 Elbow joint</title><circle class="bm-j" cx="300" cy="388" r="9"/></g>
+  <g class="bm-o" data-k="carp"><title>腕關節 Carpal joint (carpus)</title><circle class="bm-j" cx="306" cy="464" r="7"/></g>
+  <g class="bm-o" data-k="hip"><title>髖關節 Hip joint (coxofemoral joint)</title><circle class="bm-j" cx="646" cy="264" r="10"/></g>
+  <g class="bm-o" data-k="stifle"><title>膝關節 Stifle joint</title><circle class="bm-j" cx="615" cy="366" r="10"/></g>
+  <g class="bm-o" data-k="hock"><title>跗關節（踝） Hock joint (tarsus)</title><circle class="bm-j" cx="658" cy="450" r="8"/><line class="bm-b" x1="662" y1="446" x2="684" y2="424" stroke-width="7"/><circle class="bm-e" cx="662" cy="446" r="4.3"/><circle class="bm-e" cx="684" cy="424" r="4.3"/></g>
+  <g class="bm-labs"><text class="bm-l" x="122" y="108" text-anchor="middle" data-k="skull">頭骨與下顎</text><text class="bm-l" x="236" y="160" text-anchor="middle" data-k="cerv">頸椎</text><text class="bm-l" x="390" y="178" text-anchor="middle" data-k="thor">胸椎</text><text class="bm-l" x="548" y="184" text-anchor="middle" data-k="lumb">腰椎</text><text class="bm-l" x="770" y="214" text-anchor="middle" data-k="sacr">薦椎與尾椎</text><text class="bm-l" x="392" y="274" text-anchor="middle" data-k="rib">肋骨</text><text class="bm-l" x="385" y="360" text-anchor="middle" data-k="stern">胸骨</text><text class="bm-l" x="354" y="228" text-anchor="start" data-k="scap">肩胛骨</text><text class="bm-l" x="338" y="300" text-anchor="start" data-k="shoulder">肩關節</text><text class="bm-l" x="278" y="340" text-anchor="end" data-k="hum">肱骨</text><text class="bm-l" x="282" y="392" text-anchor="end" data-k="elbow">肘關節</text><text class="bm-l" x="320" y="430" text-anchor="start" data-k="rad">橈骨</text><text class="bm-l" x="326" y="468" text-anchor="start" data-k="carp">腕關節</text><text class="bm-l" x="272" y="478" text-anchor="end" data-k="manus">掌骨與指骨</text><text class="bm-l" x="672" y="200" text-anchor="start" data-k="pelvis">骨盆</text><text class="bm-l" x="668" y="268" text-anchor="start" data-k="hip">髖關節</text><text class="bm-l" x="600" y="310" text-anchor="end" data-k="fem">股骨</text><text class="bm-l" x="588" y="352" text-anchor="end" data-k="pat">膝蓋骨</text><text class="bm-l" x="632" y="372" text-anchor="start" data-k="stifle">膝關節</text><text class="bm-l" x="618" y="412" text-anchor="end" data-k="tib">脛骨</text><text class="bm-l" x="674" y="392" text-anchor="start" data-k="fib">腓骨</text><text class="bm-l" x="692" y="428" text-anchor="start" data-k="achil">阿基里斯腱</text><text class="bm-l" x="676" y="456" text-anchor="start" data-k="hock">跗關節</text><text class="bm-l" x="614" y="476" text-anchor="end" data-k="pes">蹠骨與趾骨</text></g>
+</svg></figure>
+            <figure><figcaption>腹背位 VD view（頭朝上，R＝動物右側）</figcaption><svg class="bm-svg" id="bmVd" viewBox="0 0 600 770" role="img" aria-label="狗骨骼腹背位圖">
+  <path class="bm-sil" d="M300 4 C350 4 360 60 350 120 L380 190 C400 260 396 380 372 470 L360 560 L350 760 L250 760 L240 560 L228 470 C204 380 200 260 220 190 L250 120 C240 60 250 4 300 4 Z"/>
+  <text class="bm-rl" x="18" y="40">R</text><text class="bm-rl" x="566" y="40">L</text>
+  <g class="bm-o" data-k="skull"><title>頭骨與下顎 Skull & mandible</title><ellipse class="bm-bone" cx="300" cy="74" rx="44" ry="62"/><ellipse class="bm-hole" cx="282" cy="66" rx="9" ry="11"/><ellipse class="bm-hole" cx="318" cy="66" rx="9" ry="11"/><path class="bm-line" d="M266 110 C280 132 320 132 334 110"/></g>
+  <g class="bm-o" data-k="cerv"><title>頸椎（7 節） Cervical vertebrae (C1–C7)</title><line class="bm-v" x1="300.0" y1="138.0" x2="300.0" y2="145.8" stroke-width="12"/><line class="bm-v" x1="300.0" y1="147.7" x2="300.0" y2="155.5" stroke-width="12"/><line class="bm-v" x1="300.0" y1="157.4" x2="300.0" y2="165.2" stroke-width="12"/><line class="bm-v" x1="300.0" y1="167.1" x2="300.0" y2="174.9" stroke-width="12"/><line class="bm-v" x1="300.0" y1="176.9" x2="300.0" y2="184.6" stroke-width="12"/><line class="bm-v" x1="300.0" y1="186.6" x2="300.0" y2="194.3" stroke-width="12"/><line class="bm-v" x1="300.0" y1="196.3" x2="300.0" y2="204.1" stroke-width="12"/></g>
+  <g class="bm-o" data-k="thor"><title>胸椎（13 節） Thoracic vertebrae (T1–T13)</title><line class="bm-v" x1="300.0" y1="210.0" x2="300.0" y2="220.6" stroke-width="10"/><line class="bm-v" x1="300.0" y1="223.2" x2="300.0" y2="233.8" stroke-width="10"/><line class="bm-v" x1="300.0" y1="236.5" x2="300.0" y2="247.0" stroke-width="10"/><line class="bm-v" x1="300.0" y1="249.7" x2="300.0" y2="260.3" stroke-width="10"/><line class="bm-v" x1="300.0" y1="262.9" x2="300.0" y2="273.5" stroke-width="10"/><line class="bm-v" x1="300.0" y1="276.2" x2="300.0" y2="286.7" stroke-width="10"/><line class="bm-v" x1="300.0" y1="289.4" x2="300.0" y2="300.0" stroke-width="10"/><line class="bm-v" x1="300.0" y1="302.6" x2="300.0" y2="313.2" stroke-width="10"/><line class="bm-v" x1="300.0" y1="315.8" x2="300.0" y2="326.4" stroke-width="10"/><line class="bm-v" x1="300.0" y1="329.1" x2="300.0" y2="339.7" stroke-width="10"/><line class="bm-v" x1="300.0" y1="342.3" x2="300.0" y2="352.9" stroke-width="10"/><line class="bm-v" x1="300.0" y1="355.5" x2="300.0" y2="366.1" stroke-width="10"/><line class="bm-v" x1="300.0" y1="368.8" x2="300.0" y2="379.4" stroke-width="10"/></g>
+  <g class="bm-o" data-k="lumb"><title>腰椎（7 節） Lumbar vertebrae (L1–L7)</title><line class="bm-v" x1="300.0" y1="386.0" x2="300.0" y2="396.5" stroke-width="13"/><line class="bm-v" x1="300.0" y1="399.1" x2="300.0" y2="409.7" stroke-width="13"/><line class="bm-v" x1="300.0" y1="412.3" x2="300.0" y2="422.8" stroke-width="13"/><line class="bm-v" x1="300.0" y1="425.4" x2="300.0" y2="435.9" stroke-width="13"/><line class="bm-v" x1="300.0" y1="438.6" x2="300.0" y2="449.1" stroke-width="13"/><line class="bm-v" x1="300.0" y1="451.7" x2="300.0" y2="462.2" stroke-width="13"/><line class="bm-v" x1="300.0" y1="464.9" x2="300.0" y2="475.4" stroke-width="13"/></g>
+  <g class="bm-o" data-k="sacr"><title>薦椎與尾椎 Sacrum & caudal vertebrae</title><line class="bm-v" x1="300.0" y1="482.0" x2="300.0" y2="488.9" stroke-width="14"/><line class="bm-v" x1="300.0" y1="490.7" x2="300.0" y2="497.6" stroke-width="14"/><line class="bm-v" x1="300.0" y1="499.3" x2="300.0" y2="506.3" stroke-width="14"/><path class="bm-tail" d="M300 512 C302 600 296 680 300 750"/></g>
+  <g class="bm-o" data-k="rib"><title>肋骨（13 對） Ribs</title><path class="bm-r" d="M296 214 C226 216 200 248 286 272"/><path class="bm-r" d="M296 227 C226 229 200 261 286 285"/><path class="bm-r" d="M296 240 C226 242 200 274 286 298"/><path class="bm-r" d="M296 253 C226 255 200 287 286 311"/><path class="bm-r" d="M296 266 C226 268 200 300 286 324"/><path class="bm-r" d="M296 279 C226 281 200 313 286 337"/><path class="bm-r" d="M296 292 C226 294 200 326 286 350"/><path class="bm-r" d="M296 305 C226 307 200 339 286 363"/><path class="bm-r" d="M296 318 C226 320 200 352 286 376"/><path class="bm-r" d="M296 331 C226 333 200 365 286 389"/><path class="bm-r" d="M296 344 C226 346 200 378 286 402"/><path class="bm-r" d="M296 357 C226 359 200 391 286 415"/><path class="bm-r" d="M296 370 C226 372 200 404 286 428"/><path class="bm-r" d="M304 214 C374 216 400 248 314 272"/><path class="bm-r" d="M304 227 C374 229 400 261 314 285"/><path class="bm-r" d="M304 240 C374 242 400 274 314 298"/><path class="bm-r" d="M304 253 C374 255 400 287 314 311"/><path class="bm-r" d="M304 266 C374 268 400 300 314 324"/><path class="bm-r" d="M304 279 C374 281 400 313 314 337"/><path class="bm-r" d="M304 292 C374 294 400 326 314 350"/><path class="bm-r" d="M304 305 C374 307 400 339 314 363"/><path class="bm-r" d="M304 318 C374 320 400 352 314 376"/><path class="bm-r" d="M304 331 C374 333 400 365 314 389"/><path class="bm-r" d="M304 344 C374 346 400 378 314 402"/><path class="bm-r" d="M304 357 C374 359 400 391 314 415"/><path class="bm-r" d="M304 370 C374 372 400 404 314 428"/></g>
+  <g class="bm-o" data-k="stern"><title>胸骨 Sternum</title><path class="bm-st" d="M306 226 L306 372"/></g>
+  <g class="bm-o" data-k="scap"><title>肩胛骨 Scapula</title><path class="bm-bone" d="M232 214 L262 210 L266 300 L246 304 Z"/><path class="bm-bone" d="M368 214 L338 210 L334 300 L354 304 Z"/></g>
+  <g class="bm-o" data-k="pelvis"><title>骨盆 Pelvis</title><path class="bm-bone" d="M262 470 L338 470 L344 510 L336 560 L310 568 L290 568 L264 560 L256 510 Z"/><ellipse class="bm-hole" cx="282" cy="546" rx="10" ry="12"/><ellipse class="bm-hole" cx="318" cy="546" rx="10" ry="12"/></g>
+  <g class="bm-o" data-k="hum"><title>肱骨 Humerus</title><line class="bm-b" x1="246" y1="200" x2="232" y2="138" stroke-width="12"/><circle class="bm-e" cx="246" cy="200" r="7.4"/><circle class="bm-e" cx="232" cy="138" r="7.4"/><line class="bm-b" x1="354" y1="200" x2="368" y2="138" stroke-width="12"/><circle class="bm-e" cx="354" cy="200" r="7.4"/><circle class="bm-e" cx="368" cy="138" r="7.4"/></g><g class="bm-o" data-k="uln"><title>尺骨 Ulna</title><line class="bm-b" x1="240" y1="140" x2="236" y2="80" stroke-width="5"/><circle class="bm-e" cx="240" cy="140" r="3.1"/><circle class="bm-e" cx="236" cy="80" r="3.1"/><line class="bm-b" x1="360" y1="140" x2="364" y2="80" stroke-width="5"/><circle class="bm-e" cx="360" cy="140" r="3.1"/><circle class="bm-e" cx="364" cy="80" r="3.1"/></g><g class="bm-o" data-k="rad"><title>橈骨 Radius</title><line class="bm-b" x1="230" y1="136" x2="228" y2="78" stroke-width="8"/><circle class="bm-e" cx="230" cy="136" r="5.0"/><circle class="bm-e" cx="228" cy="78" r="5.0"/><line class="bm-b" x1="370" y1="136" x2="372" y2="78" stroke-width="8"/><circle class="bm-e" cx="370" cy="136" r="5.0"/><circle class="bm-e" cx="372" cy="78" r="5.0"/></g><g class="bm-o" data-k="manus"><title>掌骨與指骨 Metacarpals & phalanges</title><line class="bm-b" x1="228" y1="70" x2="228" y2="46" stroke-width="6"/><circle class="bm-e" cx="228" cy="70" r="3.7"/><circle class="bm-e" cx="228" cy="46" r="3.7"/><path class="bm-toe" d="M228 44 L220 26 M228 44 L232 24"/><line class="bm-b" x1="372" y1="70" x2="372" y2="46" stroke-width="6"/><circle class="bm-e" cx="372" cy="70" r="3.7"/><circle class="bm-e" cx="372" cy="46" r="3.7"/><path class="bm-toe" d="M372 44 L380 26 M372 44 L368 24"/></g><g class="bm-o" data-k="fem"><title>股骨 Femur</title><line class="bm-b" x1="266" y1="528" x2="254" y2="614" stroke-width="13"/><circle class="bm-e" cx="266" cy="528" r="8.1"/><circle class="bm-e" cx="254" cy="614" r="8.1"/><line class="bm-b" x1="334" y1="528" x2="346" y2="614" stroke-width="13"/><circle class="bm-e" cx="334" cy="528" r="8.1"/><circle class="bm-e" cx="346" cy="614" r="8.1"/></g><g class="bm-o" data-k="tib"><title>脛骨 Tibia</title><line class="bm-b" x1="254" y1="626" x2="252" y2="702" stroke-width="10"/><circle class="bm-e" cx="254" cy="626" r="6.2"/><circle class="bm-e" cx="252" cy="702" r="6.2"/><line class="bm-b" x1="346" y1="626" x2="348" y2="702" stroke-width="10"/><circle class="bm-e" cx="346" cy="626" r="6.2"/><circle class="bm-e" cx="348" cy="702" r="6.2"/></g><g class="bm-o" data-k="fib"><title>腓骨 Fibula</title><line class="bm-b" x1="240" y1="628" x2="240" y2="698" stroke-width="4"/><circle class="bm-e" cx="240" cy="628" r="2.5"/><circle class="bm-e" cx="240" cy="698" r="2.5"/><line class="bm-b" x1="360" y1="628" x2="360" y2="698" stroke-width="4"/><circle class="bm-e" cx="360" cy="628" r="2.5"/><circle class="bm-e" cx="360" cy="698" r="2.5"/></g><g class="bm-o" data-k="pat"><title>膝蓋骨（髕骨） Patella</title><ellipse class="bm-bone" cx="254" cy="618" rx="6" ry="8"/><ellipse class="bm-bone" cx="346" cy="618" rx="6" ry="8"/></g><g class="bm-o" data-k="achil"><title>阿基里斯腱 Achilles tendon (common calcanean tendon)</title><path class="bm-ten" d="M262 640 C258 672 256 690 252 704"/><path class="bm-ten" d="M338 640 C342 672 344 690 348 704"/></g><g class="bm-o" data-k="pes"><title>蹠骨與趾骨 Metatarsals & phalanges</title><line class="bm-b" x1="252" y1="714" x2="252" y2="744" stroke-width="6"/><circle class="bm-e" cx="252" cy="714" r="3.7"/><circle class="bm-e" cx="252" cy="744" r="3.7"/><path class="bm-toe" d="M252 746 L244 764 M252 746 L258 764"/><line class="bm-b" x1="348" y1="714" x2="348" y2="744" stroke-width="6"/><circle class="bm-e" cx="348" cy="714" r="3.7"/><circle class="bm-e" cx="348" cy="744" r="3.7"/><path class="bm-toe" d="M348 746 L356 764 M348 746 L342 764"/></g><g class="bm-o" data-k="shoulder"><title>肩關節 Shoulder joint</title><circle class="bm-j" cx="248" cy="206" r="9"/><circle class="bm-j" cx="352" cy="206" r="9"/></g><g class="bm-o" data-k="elbow"><title>肘關節 Elbow joint</title><circle class="bm-j" cx="234" cy="140" r="8"/><circle class="bm-j" cx="366" cy="140" r="8"/></g><g class="bm-o" data-k="carp"><title>腕關節 Carpal joint (carpus)</title><circle class="bm-j" cx="228" cy="74" r="7"/><circle class="bm-j" cx="372" cy="74" r="7"/></g><g class="bm-o" data-k="hip"><title>髖關節 Hip joint (coxofemoral joint)</title><circle class="bm-j" cx="268" cy="522" r="10"/><circle class="bm-j" cx="332" cy="522" r="10"/></g><g class="bm-o" data-k="stifle"><title>膝關節 Stifle joint</title><circle class="bm-j" cx="254" cy="620" r="9"/><circle class="bm-j" cx="346" cy="620" r="9"/></g><g class="bm-o" data-k="hock"><title>跗關節（踝） Hock joint (tarsus)</title><circle class="bm-j" cx="252" cy="708" r="8"/><circle class="bm-j" cx="348" cy="708" r="8"/></g>
+  <g class="bm-labs"><text class="bm-l" x="300" y="30" text-anchor="middle" data-k="skull">頭骨與下顎</text><text class="bm-l" x="322" y="172" text-anchor="start" data-k="cerv">頸椎</text><text class="bm-l" x="322" y="300" text-anchor="start" data-k="thor">胸椎</text><text class="bm-l" x="322" y="436" text-anchor="start" data-k="lumb">腰椎</text><text class="bm-l" x="408" y="260" text-anchor="start" data-k="rib">肋骨</text><text class="bm-l" x="316" y="362" text-anchor="start" data-k="stern">胸骨</text><text class="bm-l" x="196" y="262" text-anchor="end" data-k="scap">肩胛骨</text><text class="bm-l" x="270" y="206" text-anchor="start" data-k="shoulder">肩關節</text><text class="bm-l" x="206" y="172" text-anchor="end" data-k="hum">肱骨</text><text class="bm-l" x="206" y="140" text-anchor="end" data-k="elbow">肘關節</text><text class="bm-l" x="206" y="108" text-anchor="end" data-k="rad">橈骨</text><text class="bm-l" x="206" y="76" text-anchor="end" data-k="carp">腕關節</text><text class="bm-l" x="206" y="50" text-anchor="end" data-k="manus">掌骨與指骨</text><text class="bm-l" x="300" y="462" text-anchor="middle" data-k="pelvis">骨盆</text><text class="bm-l" x="232" y="520" text-anchor="end" data-k="hip">髖關節</text><text class="bm-l" x="234" y="578" text-anchor="end" data-k="fem">股骨</text><text class="bm-l" x="232" y="622" text-anchor="end" data-k="stifle">膝關節</text><text class="bm-l" x="276" y="614" text-anchor="start" data-k="pat">膝蓋骨</text><text class="bm-l" x="232" y="666" text-anchor="end" data-k="tib">脛骨</text><text class="bm-l" x="276" y="676" text-anchor="start" data-k="achil">阿基里斯腱</text><text class="bm-l" x="232" y="712" text-anchor="end" data-k="hock">跗關節</text><text class="bm-l" x="232" y="748" text-anchor="end" data-k="pes">蹠骨與趾骨</text><text class="bm-l" x="310" y="700" text-anchor="start" data-k="sacr">薦椎與尾椎</text></g>
+</svg></figure>
+            <div class="bm-tools"><label><input type="checkbox" id="bmLab" checked> 顯示名稱</label><span>黃色圓點＝關節；虛線紅＝阿基里斯腱</span></div>
+          </div>
+          <p class="bm-help">點圖上的骨頭、關節（黃點）或名稱，右側會滑出說明：中英名稱、重要構造、在這裡做的骨科檢查與好發疾病（附講義截圖）。點上方疾病名稱，圖上會亮出它的位置。VD 的慣例是頭朝上、<strong>動物的右邊在畫面左邊</strong>。骨頭是示意圖，比例簡化過。</p>
+          <div class="bm-panel" id="bmPanel"></div>
+      </div>
+      <div id="bmLb"><button type="button" class="x" aria-label="關閉">×</button><div class="cap"></div></div>
+<script>const BM_DATA = {"cats": {"dev": {"n": "發育期", "c": "#c0392b"}, "tra": {"n": "外傷", "c": "#2e6da4"}, "soft": {"n": "肌腱韌帶", "c": "#6d7f1f"}, "djd": {"n": "退化", "c": "#8e44ad"}, "inf": {"n": "炎症免疫", "c": "#b9770e"}, "tum": {"n": "腫瘤", "c": "#5d6d7e"}}, "b": {"skull": {"n": "頭骨與下顎", "en": "Skull & mandible", "r": "axial", "lm": [["顱骨", "cranium"], ["下顎骨", "mandible"], ["鼓室泡", "tympanic bulla"]], "tip": "本講義不談頭骨疾病；軟骨肉瘤有時發生在頭骨。"}, "cerv": {"n": "頸椎（7 節）", "en": "Cervical vertebrae (C1–C7)", "r": "axial", "lm": [["寰椎 C1", "atlas"], ["樞椎 C2", "axis"]], "tip": "脊椎疾病在另一份〈脊椎影像〉講義。"}, "thor": {"n": "胸椎（13 節）", "en": "Thoracic vertebrae (T1–T13)", "r": "axial", "lm": [["棘突", "spinous process"]], "tip": "每一節胸椎接一對肋骨。"}, "lumb": {"n": "腰椎（7 節）", "en": "Lumbar vertebrae (L1–L7)", "r": "axial", "lm": [["橫突", "transverse process"]], "tip": "腎臟大小用 L2 椎體長度當尺（泌尿講義）。"}, "sacr": {"n": "薦椎與尾椎", "en": "Sacrum & caudal vertebrae", "r": "axial", "lm": [["薦椎（3 節癒合）", "sacrum"], ["尾椎", "caudal (coccygeal) vertebrae"]], "tip": ""}, "rib": {"n": "肋骨（13 對）", "en": "Ribs", "r": "axial", "lm": [["肋骨", "rib"], ["肋軟骨", "costal cartilage"]], "tip": "軟骨肉瘤常見於肋骨（講義）。"}, "stern": {"n": "胸骨", "en": "Sternum", "r": "axial", "lm": [["胸骨節（8 節）", "sternebrae"]], "tip": ""}, "scap": {"n": "肩胛骨", "en": "Scapula", "r": "fore", "lm": [["肩胛棘", "spine of the scapula"], ["關節盂", "glenoid cavity"], ["盂上結節", "supraglenoid tubercle"], ["棘上肌／棘下肌", "supraspinatus / infraspinatus m."]], "tip": "肩關節抽屜試驗時一手抓肩胛棘（講義）。"}, "shoulder": {"n": "肩關節", "en": "Shoulder joint", "r": "fore", "lm": [["肱骨頭", "humeral head"], ["關節盂", "glenoid"], ["二頭肌腱", "biceps tendon"], ["內外側盂肱韌帶", "medial & lateral glenohumeral ligaments"], ["肱骨橫支持帶", "transverse humeral retinaculum"]], "tip": "肩胛骨與肱骨之間。"}, "hum": {"n": "肱骨", "en": "Humerus", "r": "fore", "lm": [["肱骨頭", "humeral head"], ["大結節", "greater tubercle"], ["結節間溝（二頭肌腱經過）", "intertubercular groove"], ["內／外側上髁", "medial / lateral epicondyle"], ["肱骨髁", "humeral condyle"]], "tip": "側位的標準：兩側肱骨髁重疊（講義）。"}, "elbow": {"n": "肘關節", "en": "Elbow joint", "r": "fore", "lm": [["肱骨髁", "humeral condyle"], ["肘突", "anconeal process"], ["內側冠狀突", "medial coronoid process"], ["滑車切跡", "trochlear notch"], ["內外側副韌帶", "medial & lateral collateral ligaments"]], "tip": "肱骨、橈骨、尺骨三根骨頭組成；ROM 屈曲時可放進食指與中指、伸展 170–180°（講義）。"}, "rad": {"n": "橈骨", "en": "Radius", "r": "fore", "lm": [["橈骨頭", "radial head"], ["橈骨遠端關節面", "distal radial articular surface"]], "tip": "前臂前側、負重的主要骨頭。"}, "uln": {"n": "尺骨", "en": "Ulna", "r": "fore", "lm": [["鷹嘴", "olecranon"], ["肘突", "anconeal process"], ["內側冠狀突", "medial coronoid process"], ["尺骨遠端成長板", "distal ulnar physis"], ["莖突", "styloid process"]], "tip": "前臂後側；鷹嘴是肘後面摸得到的突起。"}, "carp": {"n": "腕關節", "en": "Carpal joint (carpus)", "r": "fore", "lm": [["副腕骨", "accessory carpal bone"], ["橈腕骨", "radial carpal bone"], ["尺腕骨", "ulnar carpal bone"], ["內外側副韌帶", "medial & lateral collateral ligaments"]], "tip": "ROM：屈曲時腳墊碰得到皮膚、伸展 180°＋10–20°（講義）。"}, "manus": {"n": "掌骨與指骨", "en": "Metacarpals & phalanges", "r": "fore", "lm": [["掌骨", "metacarpal bones"], ["指骨", "phalanges"], ["籽骨", "sesamoid bones"]], "tip": ""}, "pelvis": {"n": "骨盆", "en": "Pelvis", "r": "hind", "lm": [["髂骨（髂骨嵴）", "ilium (crest of ilium)"], ["坐骨（坐骨結節）", "ischium (ischiatic tuberosity)"], ["恥骨", "pubis"], ["髖臼", "acetabulum"]], "tip": "三角試驗的兩個點（髂骨嵴、坐骨結節）在這裡（講義）。"}, "hip": {"n": "髖關節", "en": "Hip joint (coxofemoral joint)", "r": "hind", "lm": [["股骨頭", "femoral head"], ["髖臼", "acetabulum"], ["圓韌帶", "round ligament of the femoral head"]], "tip": "正常股骨頭至少一半坐在髖臼內（共筆）。"}, "fem": {"n": "股骨", "en": "Femur", "r": "hind", "lm": [["股骨頭", "femoral head"], ["股骨頸", "femoral neck"], ["大轉子", "greater trochanter"], ["小轉子", "lesser trochanter"], ["內／外側髁", "medial / lateral condyle"], ["滑車溝", "trochlear groove"], ["股骨遠端成長板", "distal femoral physis"]], "tip": "大轉子是三角試驗與 thumb test 的定位點；側位標準是兩側股骨髁重疊（講義）。"}, "stifle": {"n": "膝關節", "en": "Stifle joint", "r": "hind", "lm": [["前十字韌帶", "cranial (anterior) cruciate ligament"], ["後十字韌帶", "caudal cruciate ligament"], ["半月板", "menisci"], ["內外側副韌帶", "medial & lateral collateral ligaments"], ["髕下脂肪墊", "infrapatellar fat pad"], ["腓腸肌籽骨", "fabella"]], "tip": "股骨、脛骨、膝蓋骨組成；X 光看脂肪墊有沒有被積液往前推（講義）。"}, "pat": {"n": "膝蓋骨（髕骨）", "en": "Patella", "r": "hind", "lm": [["膝蓋骨", "patella"], ["髕韌帶", "patellar ligament (tendon)"], ["滑車溝", "trochlear groove"]], "tip": "全身最大的籽骨；正位片上應在兩個股骨髁中間（講義）。"}, "tib": {"n": "脛骨", "en": "Tibia", "r": "hind", "lm": [["脛骨粗隆", "tibial tuberosity"], ["脛骨嵴", "tibial crest"], ["內外側髁", "medial & lateral condyles"], ["內踝", "medial malleolus"]], "tip": "小腿內側、負重的主要骨頭；cranial drawer 時食指放在脛骨粗隆（講義）。"}, "fib": {"n": "腓骨", "en": "Fibula", "r": "hind", "lm": [["腓骨頭", "fibular head"], ["外踝", "lateral malleolus"]], "tip": "小腿外側細長的骨頭，不太負重；cranial drawer 時拇指放腓骨頭（講義）。"}, "hock": {"n": "跗關節（踝）", "en": "Hock joint (tarsus)", "r": "hind", "lm": [["跟骨（跟結節）", "calcaneus (tuber calcanei)"], ["距骨", "talus"], ["長蹠側韌帶", "long plantar ligament"], ["內外側副韌帶（長短部）", "medial & lateral collateral ligaments"]], "tip": "狗的「腳跟」；跟骨往後突出，阿基里斯腱止在這裡。"}, "achil": {"n": "阿基里斯腱", "en": "Achilles tendon (common calcanean tendon)", "r": "hind", "lm": [["腓腸肌腱", "tendon of gastrocnemius"], ["淺趾屈肌腱", "tendon of superficial digital flexor"]], "tip": "止於跟骨；兩條都斷→蹠行，只斷腓腸肌腱→墊腳尖樣（錄音）。"}, "pes": {"n": "蹠骨與趾骨", "en": "Metatarsals & phalanges", "r": "hind", "lm": [["蹠骨", "metatarsal bones"], ["趾骨", "phalanges"]], "tip": ""}}, "d": {"ocd": {"n": "分離性骨軟骨炎", "en": "Osteochondritis dissecans (OCD)", "cat": "dev", "at": ["shoulder", "hum", "elbow", "stifle", "hock"], "sig": "大型犬、成長期；好發肩、肘、膝、跗關節；公：母＝3：1；約 50% 兩側。軟骨內骨化異常 → 軟骨增厚易脆 → 剝離成軟骨瓣（關節鼠）→ 滑膜炎、續發 DJD。", "xr": "關節面（肩：肱骨頭尾側）出現扁平或凹陷的透亮缺損，周圍軟骨下骨硬化，可見游離碎片。", "ex": "肩關節伸展（extension）會痛。", "pg": [12, 46, 49, 114, 115, 116, 117], "img": [{"s": "img/week10_骨骼影像與骨科疾病/ld_p115.jpg", "c": "p.​115：OCD 的肩關節 X 光。", "w": "week10_骨骼影像與骨科疾病.html"}, {"s": "img/week10_骨骼影像與骨科疾病/ld_p117.jpg", "c": "p.​117：OCD 影像與病灶位置——A 肩（肱骨頭尾側）、B 肘（肱骨內髁）、C 膝（股骨髁）。", "w": "week10_骨骼影像與骨科疾病.html"}, {"s": "img/week10_骨科理學檢查/lm_p049.jpg", "c": "p.​49：肩關節伸展檢查；右圖 X 光箭頭示肩 OCD 的缺損。", "w": "week10_骨科理學檢查.html"}], "w": "diseases", "url": "week10_骨骼影像與骨科疾病.html#section-diseases"}, "fmcp": {"n": "內側冠狀突斷裂", "en": "Fragmented medial coronoid process (FMCP)", "cat": "dev", "at": ["elbow", "uln"], "sig": "肘關節發育不良的一種；大型犬成長期（講義寫 4–7 月齡與 7–10 月齡兩處），通常兩側；伯恩山、黃金、拉布拉多、德國狼犬。造成嚴重 DJD 與慢性疼痛。", "xr": "X 光不容易看到碎片，常只看到續發 DJD；確診靠 CT 或關節鏡。", "ex": "肘屈 90°，在肱骨內側髁遠端一指寬的凹陷處加壓，同時內外旋前肢 → 疼痛。", "pg": [44, 118, 119, 120, 121], "img": [{"s": "img/week10_骨科理學檢查/lm_p044.jpg", "c": "p.​44：FMCP 的壓痛位置（肘彎曲 90°，肱骨內側髁遠端一指寬的凹處）。", "w": "week10_骨科理學檢查.html"}, {"s": "img/week10_骨骼影像與骨科疾病/ld_p120.jpg", "c": "p.​120：FMCP 的 X 光攝影與示意。", "w": "week10_骨骼影像與骨科疾病.html"}], "w": "diseases", "url": "week10_骨骼影像與骨科疾病.html#section-diseases"}, "uap": {"n": "肘突癒合不良", "en": "Ununited anconeal process (UAP)", "cat": "dev", "at": ["elbow", "uln"], "sig": "肘關節發育不良的一種；多見於德國狼犬（遺傳？）。肘突沒有和尺骨癒合。", "xr": "肘關節側位（屈曲）上，肘突與尺骨之間有透亮線。", "ex": "肘關節疼痛、ROM 下降。", "pg": [39, 114, 118], "img": [{"s": "img/week10_骨骼影像與骨科疾病/ld_p118.jpg", "c": "p.​118：UAP 的 X 光（肘突起未與尺骨癒合）。", "w": "week10_骨骼影像與骨科疾病.html"}], "w": "diseases", "url": "week10_骨骼影像與骨科疾病.html#section-diseases"}, "rcc": {"n": "留存性軟骨核", "en": "Retained cartilage core (ulna)", "cat": "dev", "at": ["uln", "carp"], "sig": "大型犬；尺骨遠端成長板的軟骨內骨化中斷、肥大軟骨細胞留存 → 前肢角度變形。", "xr": "尺骨遠端成長板中央有往近端延伸的透亮錐形區。", "ex": "前肢角度變形（外翻等）。", "pg": [39, 114, 122], "img": [{"s": "img/week10_骨骼影像與骨科疾病/ld_p122.jpg", "c": "p.​122（圖 15-18）：遠端尺骨內的留存性軟骨核——尺骨遠端幹骺端可見一個三角形透明區（白箭頭），鄰近透明區處有一圈薄的骨質硬化邊；右下 A、B 為前臂角度變形的示意。", "w": "week10_骨骼影像與骨科疾病.html"}], "w": "diseases", "url": "week10_骨骼影像與骨科疾病.html#section-diseases"}, "dupc": {"n": "尺骨遠端成長板早期閉鎖", "en": "Premature closure of the distal ulnar physis", "cat": "dev", "at": ["uln", "rad"], "sig": "成長期前肢跛行的鑑別之一：尺骨停止生長、橈骨還在長 → 橈骨被拉彎、腕外翻、肘關節不一致（機轉為補充）。", "xr": "尺骨遠端成長板提早消失、橈骨彎曲（補充）。", "ex": "前肢變形、肘或腕疼痛。", "pg": [12], "img": [], "w": "ddx", "url": "week10_骨科理學檢查.html#section-ddx"}, "rufx": {"n": "橈尺骨遠端骨折", "en": "Distal radius & ulna fracture", "cat": "tra", "at": ["rad", "uln"], "sig": "小型犬成長期前肢跛行的代表（從高處跳下）。", "xr": "橈骨、尺骨遠端 1/3 骨折線。", "ex": "患肢不負重、前臂遠端腫脹疼痛。", "pg": [12], "img": [], "w": "ddx", "url": "week10_骨科理學檢查.html#section-ddx"}, "cslux": {"n": "先天性肩關節脫臼", "en": "Congenital shoulder luxation", "cat": "dev", "at": ["shoulder"], "sig": "小型犬成長期前肢跛行的鑑別之一。", "xr": "肱骨頭不在關節盂內（多往內側）。", "ex": "肩關節抽屜試驗、外展角度 &gt;50° 表示不穩定（麻醉下）。", "pg": [12, 39, 50, 51], "img": [{"s": "img/week10_骨科理學檢查/lm_p050.jpg", "c": "p.​50：肩關節抽屜試驗。", "w": "week10_骨科理學檢查.html"}, {"s": "img/week10_骨科理學檢查/lm_p051.jpg", "c": "p.​51：肩關節外展角度測量（正常 30°，> 50° 不穩）。", "w": "week10_骨科理學檢查.html"}], "w": "ddx", "url": "week10_骨科理學檢查.html#section-ddx"}, "celux": {"n": "先天性肘關節脫臼", "en": "Congenital elbow luxation", "cat": "dev", "at": ["elbow"], "sig": "小型犬成長期前肢跛行的鑑別之一。", "xr": "橈骨頭或尺骨與肱骨髁對不上。", "ex": "肘關節 ROM 異常。", "pg": [12], "img": [], "w": "ddx", "url": "week10_骨科理學檢查.html#section-ddx"}, "bici": {"n": "二頭肌腱鞘炎", "en": "Bicipital tenosynovitis", "cat": "soft", "at": ["shoulder", "hum"], "sig": "中老年、中大型犬；運動過度 → 進行性發炎，運動後跛行變嚴重。", "xr": "結節間溝周圍新骨、肌腱鈣化；超音波看肌腱與腱鞘積液。", "ex": "二頭肌腱試驗：肘伸展＋肩用力屈曲，在肱骨內側（結節間溝）壓二頭肌腱 → 疼痛；兩側都做。", "pg": [39, 47, 48, 153, 155, 156], "img": [{"s": "img/week10_骨科理學檢查/lm_p048.jpg", "c": "p.​48：二頭肌腱試驗：肘伸展、肩屈曲，壓二頭肌腱。", "w": "week10_骨科理學檢查.html"}, {"s": "img/week10_骨骼影像與骨科疾病/ld_p153.jpg", "c": "p.​153（圖 18-41）：二頭肌腱炎的 X 光。A：肱骨近端前近—前遠側照（craniproximal-craniodistal view），二頭肌溝可見骨贅（白箭頭）、溝的軟骨下骨硬化（黑箭頭）及二頭肌腱礦化點（黑箭號）；B：增生的新骨與二頭肌溝重疊並沿肱骨大結節邊緣生長，肱骨頭後側也有大型骨贅。右為探頭／照射方向示意與二頭肌腱的解剖。", "w": "week10_骨骼影像與骨科疾病.html"}], "w": "shoulder", "url": "week10_骨骼影像與骨科疾病.html#section-shoulder"}, "supra": {"n": "棘上肌腱鈣化", "en": "Calcification of the supraspinatus tendon", "cat": "soft", "at": ["shoulder", "scap"], "sig": "肩關節的肌腱病變之一。", "xr": "大結節前方（棘上肌腱止點）的礦化影。", "ex": "肩關節疼痛。", "pg": [157], "img": [{"s": "img/week10_骨骼影像與骨科疾病/ld_p157.jpg", "c": "p.​157（Figure 9-16）：棘上肌腱鈣化。此例是 2 歲 Rottweiler，這側鈣化沒有症狀；有症狀的在對側，X 光反而較不明顯。可見多個礦化小灶位於肱骨大結節上與表面（箭頭）。右為肩部肌肉外側與內側的解剖。", "w": "week10_骨骼影像與骨科疾病.html"}], "w": "shoulder", "url": "week10_骨骼影像與骨科疾病.html#section-shoulder"}, "contr": {"n": "棘下肌／棘上肌攣縮", "en": "Contracture of infraspinatus or supraspinatus muscle", "cat": "soft", "at": ["scap", "shoulder"], "sig": "肩部肌肉纖維化縮短，前肢呈固定外旋、外展的姿勢（姿勢描述為補充）。", "xr": "骨頭通常正常。", "ex": "肩關節 ROM 受限。", "pg": [158], "img": [{"s": "img/week10_骨骼影像與骨科疾病/ld_p158.jpg", "c": "p.​158：棘下肌與棘上肌攣縮頁（肌肉解剖：左為外側，右為外側與內側）。", "w": "week10_骨骼影像與骨科疾病.html"}], "w": "shoulder", "url": "week10_骨骼影像與骨科疾病.html#section-shoulder"}, "carpinj": {"n": "腕關節過度伸展、脫臼、韌帶斷裂", "en": "Carpal hyperextension / luxation / ligament rupture", "cat": "tra", "at": ["carp"], "sig": "外傷（跳下、墜落）。", "xr": "應力下拍攝可見關節間隙變寬、排列異常。", "ex": "腕伸展＋內收外展，檢查過度伸展、脫臼、疼痛、ROM 下降。", "pg": [39, 41], "img": [{"s": "img/week10_骨科理學檢查/lm_p041.jpg", "c": "p.​41：腕關節的內外側側副韌帶、短韌帶與伸展測試。", "w": "week10_骨科理學檢查.html"}], "w": "fore", "url": "week10_骨科理學檢查.html#section-fore"}, "colel": {"n": "肘關節副韌帶斷裂", "en": "Elbow collateral ligament rupture", "cat": "tra", "at": ["elbow"], "sig": "外傷。", "xr": "應力下關節間隙變寬。", "ex": "Campbell test：肘與腕都屈 90°，向外與向內旋轉腕部，看旋轉角度是否過大。", "pg": [42], "img": [{"s": "img/week10_骨科理學檢查/lm_p042.jpg", "c": "p.​42：肘關節 ROM、屈曲與伸展的測法，以及 Campbell test 的描述。", "w": "week10_骨科理學檢查.html"}], "w": "fore", "url": "week10_骨科理學檢查.html#section-fore"}, "shins": {"n": "肩關節不穩定", "en": "Shoulder instability", "cat": "tra", "at": ["shoulder"], "sig": "內外側盂肱韌帶受傷。", "xr": "X 光多正常；進一步做關節鏡。", "ex": "麻醉下肩外展：正常約 30°，&gt;50° 為不穩定，兩側比較；肩抽屜試驗看肱骨近端前後移動。", "pg": [50, 51], "img": [{"s": "img/week10_骨科理學檢查/lm_p050.jpg", "c": "p.​50：肩關節抽屜試驗。", "w": "week10_骨科理學檢查.html"}, {"s": "img/week10_骨科理學檢查/lm_p051.jpg", "c": "p.​51：肩關節外展角度測量（正常 30°，> 50° 不穩）。", "w": "week10_骨科理學檢查.html"}], "w": "fore", "url": "week10_骨科理學檢查.html#section-fore"}, "humfx": {"n": "肱骨骨折", "en": "Humerus fracture", "cat": "tra", "at": ["hum"], "sig": "外傷。", "xr": "骨折線、移位。", "ex": "患肢不負重。", "pg": [39], "img": [], "w": "fore", "url": "week10_骨科理學檢查.html#section-fore"}, "chd": {"n": "髖關節發育不良", "en": "Canine hip dysplasia (CHD)", "cat": "dev", "at": ["hip", "pelvis", "fem"], "sig": "大型犬、兩側、遺傳；關節鬆弛 → 軟骨受損 → 續發 DJD。", "xr": "股骨頭覆蓋不足、半脫位；久了股骨頭變扁、股骨頸骨贅增厚、髖臼變淺硬化。", "ex": "髖關節伸展痛；Ortolani test（麻醉下，推回去有喀一聲）；Barden test（6–8 週幼犬，大轉子位移 5–6 mm 為異常，正常 1–2 mm）。", "pg": [13, 66, 67, 68, 69, 114, 123, 124, 140], "img": [{"s": "img/week10_骨骼影像與骨科疾病/ld_p123.jpg", "c": "p.​123：髖關節發育不良與正常髖關節 X 光對照。", "w": "week10_骨骼影像與骨科疾病.html"}, {"s": "img/week10_骨骼影像與骨科疾病/ld_p124.jpg", "c": "p.​124：犬髖發育不良分級（Figure 4.146，A 正常 → D 重度）。", "w": "week10_骨骼影像與骨科疾病.html"}, {"s": "img/week10_骨科理學檢查/lm_p067.jpg", "c": "p.​67：Barden 試驗（拇指放大轉子、抬股骨體看大轉子位移）。", "w": "week10_骨科理學檢查.html"}, {"s": "img/week10_骨科理學檢查/lm_p068.jpg", "c": "p.​68：Ortolani test——股骨與骨盆成 90°，加壓並外展。", "w": "week10_骨科理學檢查.html"}], "w": "diseases", "url": "week10_骨骼影像與骨科疾病.html#section-diseases"}, "lcp": {"n": "股骨頭壞死（Legg-Calvé-Perthes 病）", "en": "Legg-Calvé-Perthes disease (LCP)", "cat": "dev", "at": ["fem", "hip"], "sig": "小型犬（馬爾濟斯、約克夏、玩具貴賓）、4–10 月齡、多單側；股骨頭缺血性壞死；不負重、進行性肌肉萎縮。", "xr": "股骨頭被吸收、變形，股骨頸變粗，股骨頭往外移（VD 上關節間隙變大），續發 DJD。", "ex": "髖關節沒有腫脹，但往後伸展會強烈疼痛、有捻髮音。", "pg": [13, 125, 126, 127, 128, 129, 130], "img": [{"s": "img/week10_骨骼影像與骨科疾病/ld_p128.jpg", "c": "p.​128：股骨頭缺血性壞死的 X 光進程（A 密度增加 → B 脫礦化 → C 塌陷）。", "w": "week10_骨骼影像與骨科疾病.html"}, {"s": "img/week10_骨骼影像與骨科疾病/ld_p130.jpg", "c": "p.​130：Legg-Calvé-Perthes 的 X 光攝影。", "w": "week10_骨骼影像與骨科疾病.html"}], "w": "diseases", "url": "week10_骨骼影像與骨科疾病.html#section-diseases"}, "hiplux": {"n": "髖關節脫臼", "en": "Hip (coxofemoral) luxation", "cat": "tra", "at": ["hip", "fem", "pelvis"], "sig": "外傷；最常往頭背側脫（補充）。", "xr": "股骨頭離開髖臼；側位看往背側或腹側（共筆）。", "ex": "三角試驗：坐骨結節、髂骨嵴、大轉子三點變一直線；thumb pinch test：拇指放在大轉子與坐骨結節之間，外旋時拇指不會被推開。", "pg": [38, 70, 71], "img": [{"s": "img/week10_骨科理學檢查/lm_p070.jpg", "c": "p.​70：三角試驗——坐骨結節、髂骨嵴、大轉子。", "w": "week10_骨科理學檢查.html"}, {"s": "img/week10_骨科理學檢查/lm_p071.jpg", "c": "p.​71：Thumb pinch test 的拇指位置。", "w": "week10_骨科理學檢查.html"}], "w": "hind", "url": "week10_骨科理學檢查.html#section-hind"}, "dfp": {"n": "股骨遠端成長板骨折", "en": "Distal femoral physeal fracture", "cat": "tra", "at": ["fem", "stifle"], "sig": "成長期後肢跛行的鑑別之一（成長板是最脆弱的地方）。", "xr": "股骨遠端成長板分離、骨骺移位。", "ex": "膝上方腫脹、疼痛。", "pg": [13], "img": [], "w": "ddx", "url": "week10_骨科理學檢查.html#section-ddx"}, "femfx": {"n": "股骨骨折", "en": "Femur fracture", "cat": "tra", "at": ["fem"], "sig": "外傷。", "xr": "骨折線、移位。", "ex": "患肢不負重。", "pg": [38], "img": [], "w": "hind", "url": "week10_骨科理學檢查.html#section-hind"}, "pl": {"n": "膝蓋骨脫臼", "en": "Patellar luxation (MPL / LPL)", "cat": "dev", "at": ["pat", "stifle", "fem", "tib"], "sig": "小型犬多內側脫臼（MPL），大型犬多外側（LPL）；跛行時好時壞、跳躍樣步行。分 4 級（第 1 級推得出去、放手會回去 … 第 4 級推不回去）。MPL 常沒有症狀——嚴重跛行要找其他原因。", "xr": "膝蓋骨不在滑車溝；嚴重時股骨與脛骨呈 S 形變形、關節面傾斜、續發 DJD。", "ex": "膝伸直、內旋脛骨同時往內推膝蓋骨（測 MPL），外旋往外推（測 LPL）。", "pg": [9, 13, 38, 58, 59, 60, 61, 131, 132, 133], "img": [{"s": "img/week10_骨科理學檢查/lm_p059.jpg", "c": "p.​59：膝蓋骨脫臼的分級（日文書）。表 1 對應各級的脫臼形式與臨床症狀。", "w": "week10_骨科理學檢查.html"}, {"s": "img/week10_骨科理學檢查/lm_p061.jpg", "c": "p.​61：偵測外側與內側膝蓋骨脫臼的觸診手法。", "w": "week10_骨科理學檢查.html"}, {"s": "img/week10_骨骼影像與骨科疾病/ld_p131.jpg", "c": "p.​131：MPL 的臨床與 X 光重點。", "w": "week10_骨骼影像與骨科疾病.html"}, {"s": "img/week10_骨骼影像與骨科疾病/ld_p132.jpg", "c": "p.​132：4 級內側膝蓋骨脫臼的 X 光（後肢呈 O 形）。", "w": "week10_骨骼影像與骨科疾病.html"}], "w": "diseases", "url": "week10_骨骼影像與骨科疾病.html#section-diseases"}, "ccl": {"n": "前十字韌帶斷裂", "en": "Cranial (anterior) cruciate ligament rupture", "cat": "soft", "at": ["stifle", "tib", "fem"], "sig": "中老年、肥胖、大型犬；脛骨會相對股骨往前滑。", "xr": "關節內軟組織／液體密度把髕下脂肪墊往前推；tibial compression 下拍攝可見脛骨前移；慢性有骨贅。", "ex": "Cranial drawer test（屈曲與伸直都做；手指放 patella、fabella、tibial tuberosity、fibular head）；tibial compression test（膝伸直、跗關節最大屈曲）。", "pg": [13, 38, 62, 63, 64, 134, 135], "img": [{"s": "img/week10_骨科理學檢查/lm_p063.jpg", "c": "p.​63：Cranial drawer test（屈曲與伸展姿勢）。", "w": "week10_骨科理學檢查.html"}, {"s": "img/week10_骨科理學檢查/lm_p064.jpg", "c": "p.​64：Tibial compression test（膝伸直、跗最大屈曲）。", "w": "week10_骨科理學檢查.html"}, {"s": "img/week10_骨骼影像與骨科疾病/ld_p134.jpg", "c": "p.​134：前十字韌帶斷裂——關節內軟組織與液體密度，將脂肪墊往頭側推（白箭頭）。", "w": "week10_骨骼影像與骨科疾病.html"}, {"s": "img/week10_骨骼影像與骨科疾病/ld_p135.jpg", "c": "p.​135：左（Figure 4.155）膝關節積液（側位）——股骨脛骨關節腔軟組織密度增加，髕下脂肪墊（infrapatellar fat pad）部分消失（白箭頭），關節囊尾側膨大（黑箭頭）。右（Figure 4.156）脛骨近端與股骨遠端的排列：A 正常；B 前十字韌帶受損使脛骨嚴重往頭側移位（tibial thrust／cranial drawer sign），膕窩種子骨往尾側與遠側移位。", "w": "week10_骨骼影像與骨科疾病.html"}], "w": "diseases", "url": "week10_骨骼影像與骨科疾病.html#section-diseases"}, "colst": {"n": "膝關節副韌帶損傷", "en": "Stifle collateral ligament injury", "cat": "tra", "at": ["stifle"], "sig": "外傷。", "xr": "應力下關節間隙一側變寬。", "ex": "膝伸直，內翻與外翻看是否過度開合。", "pg": [65], "img": [], "w": "hind", "url": "week10_骨科理學檢查.html#section-hind"}, "tibfx": {"n": "脛骨骨折／脛骨內翻", "en": "Tibia fracture / tibia varus", "cat": "tra", "at": ["tib", "fib"], "sig": "講義：脛骨骨折，或脛骨內翻合併外側膝蓋骨脫臼。", "xr": "骨折線；或脛骨往內彎。", "ex": "小腿腫脹疼痛。", "pg": [38], "img": [], "w": "hind", "url": "week10_骨科理學檢查.html#section-hind"}, "achil": {"n": "阿基里斯腱斷裂", "en": "Achilles tendon rupture", "cat": "soft", "at": ["achil", "hock"], "sig": "部分斷裂（只斷腓腸肌腱）→ 跗關節下沉、腳趾被拉彎像墊腳尖；完全斷裂 → 整個跗關節著地（蹠行 plantigrade）（後者兩點為上課內容）。", "xr": "跟骨周圍軟組織腫脹；X 光上的跗關節角度是擺位，不能用來判斷腱斷裂。", "ex": "看站立時跗關節角度；觸摸肌腱連續性並加壓確認張力。", "pg": [55], "img": [{"s": "img/week10_骨科理學檢查/lm_p055.jpg", "c": "p.​55：阿基里斯腱的觀察與觸診。", "w": "week10_骨科理學檢查.html"}], "w": "hind", "url": "week10_骨科理學檢查.html#section-hind"}, "hockinj": {"n": "跗關節骨折、脫臼、韌帶損傷", "en": "Hock fracture / luxation / ligament injury", "cat": "tra", "at": ["hock"], "sig": "講義：骨折、脫臼、肌腱斷裂、腫脹、發熱。", "xr": "骨折線、關節排列異常。", "ex": "跗關節最大伸展與 90° 屈曲時分別內收外展；檢查 ROM、疼痛、捻髮音。", "pg": [38, 54], "img": [{"s": "img/week10_骨科理學檢查/lm_p054.jpg", "c": "p.​54：跗關節側副韌帶與伸展／屈曲 90° 的外展內收檢查。", "w": "week10_骨科理學檢查.html"}], "w": "hind", "url": "week10_骨科理學檢查.html#section-hind"}, "djd": {"n": "退化性關節病（骨關節炎）", "en": "Degenerative joint disease (DJD) / osteoarthritis (OA)", "cat": "djd", "at": ["shoulder", "elbow", "carp", "hip", "stifle", "hock"], "sig": "原發：年齡、肥胖、每日負荷；繼發：所有關節疾病最後都走向 DJD。休息後跛行、早上或濕冷天氣惡化。軟骨受損無法再生。", "xr": "骨贅（osteophyte）、肌腱附著處骨贅（enthesophyte）、軟骨下骨硬化、關節面不平整、關節變形。", "ex": "ROM 下降、活動時疼痛、捻髮音。", "pg": [7, 9, 110, 111, 139, 140, 141, 142, 143, 144, 145, 146], "img": [{"s": "img/week10_骨骼影像與骨科疾病/ld_p142.jpg", "c": "p.​142：肩關節 DJD——A 正常、B 與 C 示骨贅（箭頭）；C 為 skyline view 的二頭肌溝。", "w": "week10_骨骼影像與骨科疾病.html"}, {"s": "img/week10_骨骼影像與骨科疾病/ld_p144.jpg", "c": "p.​144：膝關節 DJD（A 側位、B 頭尾位）——白色標示 osteophyte 與 enthesophyte 的位置。", "w": "week10_骨骼影像與骨科疾病.html"}, {"s": "img/week10_骨骼影像與骨科疾病/ld_p145.jpg", "c": "p.​145：DJD 的 X 光像（骨變形、關節面不平整、骨贅形成、軟骨下骨硬化）。", "w": "week10_骨骼影像與骨科疾病.html"}], "w": "diseases", "url": "week10_骨骼影像與骨科疾病.html#section-diseases"}, "ima": {"n": "免疫性關節炎", "en": "Immune-mediated arthritis", "cat": "inf", "at": ["carp", "elbow", "stifle", "hock"], "sig": "中高齡；風濕性關節炎、全身性紅斑狼瘡（SLE）；發燒、對稱性多關節腫脹；中午前較嚴重、過午改善。", "xr": "侵蝕型（類風濕）可見軟骨下溶骨；非侵蝕型 X 光只有軟組織腫脹（補充）。", "ex": "多關節腫脹、關節液檢查（白血球增加、黏稠度下降）。", "pg": [7, 9, 12, 13, 138, 150], "img": [{"s": "img/week10_骨骼影像與骨科疾病/ld_p138.jpg", "c": "p.​138：免疫介導關節炎——腕與掌指關節半脫位與軟骨下骨侵蝕。", "w": "week10_骨骼影像與骨科疾病.html"}], "w": "diseases", "url": "week10_骨骼影像與骨科疾病.html#section-diseases"}, "osa": {"n": "骨肉瘤", "en": "Osteosarcoma", "cat": "tum", "at": ["hum", "rad", "fem", "tib"], "sig": "大型犬較多；長骨末端（骨幹端），「close to the stifle, away from the elbow」——常見肱骨近端、橈骨遠端、股骨遠端、脛骨近端（四個位置為補充）；很少越過關節；轉移到肺、肝、腎。", "xr": "侵略性溶骨＋骨膜反應，約 50% 呈日芒狀（sunburst）；Codman 三角。", "ex": "患肢疼痛、局部腫脹；拍胸腔 X 光找轉移。", "pg": [39, 108, 147], "img": [{"s": "img/week10_骨骼影像與骨科疾病/ld_p147.jpg", "c": "p.​147：骨肉瘤與軟骨肉瘤的條列；右上兩張為骨肉瘤的 X 光（放射狀新骨、軟組織腫塊），右下為一張胸腔側位 X 光。", "w": "week10_骨骼影像與骨科疾病.html"}], "w": "diseases", "url": "week10_骨骼影像與骨科疾病.html#section-diseases"}, "csa": {"n": "軟骨肉瘤", "en": "Chondrosarcoma", "cat": "tum", "at": ["rib", "scap", "pelvis", "skull"], "sig": "第二常見的原發骨腫瘤；常見於肋骨，有時在肩胛骨、骨盆、頭骨；發展慢、不易轉移，切除後預後好。", "xr": "大範圍溶骨。", "ex": "局部硬塊。", "pg": [147], "img": [{"s": "img/week10_骨骼影像與骨科疾病/ld_p147.jpg", "c": "p.​147：骨肉瘤與軟骨肉瘤的條列；右上兩張為骨肉瘤的 X 光（放射狀新骨、軟組織腫塊），右下為一張胸腔側位 X 光。", "w": "week10_骨骼影像與骨科疾病.html"}], "w": "diseases", "url": "week10_骨骼影像與骨科疾病.html#section-diseases"}, "om": {"n": "骨髓炎", "en": "Osteomyelitis", "cat": "inf", "at": ["hum", "rad", "uln", "fem", "tib", "fib"], "sig": "任何骨頭；常見於外傷、咬傷、骨科植入物之後（補充）。會跨過關節、與正常骨界線較明顯；惡性腫瘤不容易和骨髓炎區分。", "xr": "早期骨結構模糊、骨小樑變粗糙；中期骨吸收＋有限新骨；死骨（sequestrum）、包殼（involucrum）、硬化邊緣。", "ex": "局部腫熱痛、可能發燒。", "pg": [148], "img": [{"s": "img/week10_骨骼影像與骨科疾病/ld_p148.jpg", "c": "p.​148：骨髓炎的重點條列與 X 光（長骨的骨膜反應與骨板周圍的吸收）。", "w": "week10_骨骼影像與骨科疾病.html"}], "w": "diseases", "url": "week10_骨骼影像與骨科疾病.html#section-diseases"}}, "e": {"campbell": {"n": "Campbell 試驗", "en": "Campbell test", "at": "elbow", "t": "肘與腕都屈 90°，向外、向內旋轉腕部 → 評估肘副韌帶。", "pg": [42], "img": {"s": "img/week10_骨科理學檢查/lm_p042.jpg", "c": "p.​42：肘關節 ROM、屈曲與伸展的測法，以及 Campbell test 的描述。", "w": "week10_骨科理學檢查.html"}}, "fmcpp": {"n": "內側冠狀突加壓", "en": "FMCP palpation", "at": "elbow", "t": "肘屈 90°，肱骨內側髁遠端一指寬處加壓＋內外旋 → 疼痛。", "pg": [44], "img": {"s": "img/week10_骨科理學檢查/lm_p044.jpg", "c": "p.​44：FMCP 的壓痛位置（肘彎曲 90°，肱骨內側髁遠端一指寬的凹處）。", "w": "week10_骨科理學檢查.html"}}, "bicep": {"n": "二頭肌腱試驗", "en": "Bicipital tendon test", "at": "shoulder", "t": "肘伸展、肩用力屈曲，壓肱骨內側的二頭肌腱。", "pg": [47, 48], "img": {"s": "img/week10_骨科理學檢查/lm_p048.jpg", "c": "p.​48：二頭肌腱試驗：肘伸展、肩屈曲，壓二頭肌腱。", "w": "week10_骨科理學檢查.html"}}, "shext": {"n": "肩關節伸展", "en": "Shoulder extension", "at": "shoulder", "t": "一手固定肩、一手握肱骨慢慢伸展 → OCD、肩胛盂尾側未癒合會痛。", "pg": [49], "img": {"s": "img/week10_骨科理學檢查/lm_p049.jpg", "c": "p.​49：肩關節伸展檢查；右圖 X 光箭頭示肩 OCD 的缺損。", "w": "week10_骨科理學檢查.html"}}, "shdraw": {"n": "肩關節抽屜試驗", "en": "Shoulder drawer test", "at": "shoulder", "t": "一手抓肩胛棘、一手抓肱骨近端，前後推看穩定度（麻醉或鎮靜）。", "pg": [50], "img": {"s": "img/week10_骨科理學檢查/lm_p050.jpg", "c": "p.​50：肩關節抽屜試驗。", "w": "week10_骨科理學檢查.html"}}, "shabd": {"n": "肩關節外展", "en": "Shoulder abduction test", "at": "shoulder", "t": "麻醉下壓住肩胛、外展前肢：正常約 30°，&gt;50° 不穩定。", "pg": [51], "img": {"s": "img/week10_骨科理學檢查/lm_p051.jpg", "c": "p.​51：肩關節外展角度測量（正常 30°，> 50° 不穩）。", "w": "week10_骨科理學檢查.html"}}, "carpus": {"n": "腕關節檢查", "en": "Carpal exam", "at": "carp", "t": "腕伸展＋內收外展；ROM：屈曲腳墊碰皮膚、伸展 180°＋10–20°。", "pg": [41], "img": {"s": "img/week10_骨科理學檢查/lm_p041.jpg", "c": "p.​41：腕關節的內外側側副韌帶、短韌帶與伸展測試。", "w": "week10_骨科理學檢查.html"}}, "hockx": {"n": "跗關節檢查", "en": "Hock exam", "at": "hock", "t": "最大伸展與 90° 屈曲時各做內收外展，查 ROM、疼痛、捻髮音。", "pg": [54], "img": {"s": "img/week10_骨科理學檢查/lm_p054.jpg", "c": "p.​54：跗關節側副韌帶與伸展／屈曲 90° 的外展內收檢查。", "w": "week10_骨科理學檢查.html"}}, "achx": {"n": "阿基里斯腱檢查", "en": "Achilles tendon exam", "at": "achil", "t": "看站立跗關節角度、觸摸肌腱並加壓確認張力。", "pg": [55], "img": {"s": "img/week10_骨科理學檢查/lm_p055.jpg", "c": "p.​55：阿基里斯腱的觀察與觸診。", "w": "week10_骨科理學檢查.html"}}, "patx": {"n": "膝蓋骨脫臼檢查", "en": "Patellar luxation test", "at": "pat", "t": "膝伸直，內旋脛骨＋往內推（MPL）、外旋＋往外推（LPL）；分 4 級。", "pg": [58, 59, 60, 61], "img": {"s": "img/week10_骨科理學檢查/lm_p061.jpg", "c": "p.​61：偵測外側與內側膝蓋骨脫臼的觸診手法。", "w": "week10_骨科理學檢查.html"}}, "drawer": {"n": "前抽屜試驗", "en": "Cranial drawer test", "at": "stifle", "t": "固定股骨（patella、fabella），推脛骨（tibial tuberosity、fibular head）往前；屈曲與伸直都做。", "pg": [63], "img": {"s": "img/week10_骨科理學檢查/lm_p063.jpg", "c": "p.​63：Cranial drawer test（屈曲與伸展姿勢）。", "w": "week10_骨科理學檢查.html"}}, "tcomp": {"n": "脛骨壓迫試驗", "en": "Tibial compression test", "at": "stifle", "t": "膝伸直，跗關節最大屈曲而膝不動，摸脛骨粗隆是否往前跑。", "pg": [64], "img": {"s": "img/week10_骨科理學檢查/lm_p064.jpg", "c": "p.​64：Tibial compression test（膝伸直、跗最大屈曲）。", "w": "week10_骨科理學檢查.html"}}, "colx": {"n": "膝副韌帶檢查", "en": "Stifle collateral ligament test", "at": "stifle", "t": "膝伸直，內翻、外翻看是否過度開合。", "pg": [65], "img": null}, "hipext": {"n": "髖關節伸展", "en": "Hip extension", "at": "hip", "t": "站立或側躺，一手放骨盆背側、一手握股骨慢慢往後伸＋外旋 → 疼痛。", "pg": [66], "img": null}, "barden": {"n": "Barden 試驗", "en": "Barden test (hip laxity)", "at": "hip", "t": "麻醉、側躺、6–8 週幼犬；拇指放大轉子、抬股骨：位移 1–2 mm 正常、5–6 mm 異常。", "pg": [67], "img": {"s": "img/week10_骨科理學檢查/lm_p067.jpg", "c": "p.​67：Barden 試驗（拇指放大轉子、抬股骨體看大轉子位移）。", "w": "week10_骨科理學檢查.html"}}, "ortolani": {"n": "Ortolani 試驗", "en": "Ortolani test", "at": "hip", "t": "麻醉、側躺；股骨與骨盆呈 90° 往上推、再外展，半脫位推回去時有喀一聲。", "pg": [68, 69], "img": {"s": "img/week10_骨科理學檢查/lm_p068.jpg", "c": "p.​68：Ortolani test——股骨與骨盆成 90°，加壓並外展。", "w": "week10_骨科理學檢查.html"}}, "tri": {"n": "三角試驗", "en": "Triangle test", "at": "hip", "t": "坐骨結節、髂骨嵴、大轉子：正常三角形，脫臼時變一直線。", "pg": [70], "img": {"s": "img/week10_骨科理學檢查/lm_p070.jpg", "c": "p.​70：三角試驗——坐骨結節、髂骨嵴、大轉子。", "w": "week10_骨科理學檢查.html"}}, "thumb": {"n": "拇指試驗", "en": "Thumb pinch test", "at": "hip", "t": "拇指放大轉子與坐骨結節之間，外旋大腿：正常拇指被推開，脫臼時不會。", "pg": [71], "img": {"s": "img/week10_骨科理學檢查/lm_p071.jpg", "c": "p.​71：Thumb pinch test 的拇指位置。", "w": "week10_骨科理學檢查.html"}}}};</script>
+<script>
+(function(){
+const D = BM_DATA, S = {cat:'all', dis:'', b:null};
+const box = document.getElementById('bmBox'), panel = document.getElementById('bmPanel');
+const PDF = 'pdf/骨科Locomotor.pdf#page=';
+const catOrder = Object.keys(D.cats);
+const pgs = a => '<span class="bm-pg">' + a.map(n => `<a class="pdf-link" href="${PDF}${n}">p${'.'}${n}</a>`).join('') + '</span>';
+const passCat = k => S.cat==='all' || D.d[k].cat===S.cat;
+const disAt = b => Object.keys(D.d).filter(k => D.d[k].at.includes(b) && passCat(k));
+const exAt = b => Object.keys(D.e).filter(k => D.e[k].at===b);
+let LB = [];
+box.querySelector('#bmDList').innerHTML = catOrder.map(c => `<div class="bm-drow" data-row="${c}" style="--c:${D.cats[c].c}"><span class="bm-dcat">${D.cats[c].n}</span>` +
+  Object.keys(D.d).filter(k => D.d[k].cat===c).map(k => `<button type="button" class="bm-dchip" data-dis="${k}" title="${D.d[k].en}">${D.d[k].n}</button>`).join('') + '</div>').join('');
+function thumbs(list){ return list.length ? '<div class="bm-thumbs">' + list.map(im => { LB.push(im); return `<button type="button" data-lb="${LB.length-1}" title="${im.c.replace(/"/g,'&quot;')}"><img loading="lazy" src="${im.s}" alt=""></button>`; }).join('') + '</div>' : ''; }
+function disItem(k, full){
+  const d = D.d[k], c = D.cats[d.cat];
+  const at = d.at.map(b => `<button type="button" class="bm-at" data-go="${b}">${D.b[b].n.split('（')[0]}</button>`).join('');
+  return `<div class="bm-item" style="--c:${c.c}"><div class="bm-ih"><span class="cat">${c.n}</span><b data-dis="${k}">${d.n}</b><span class="en">${d.en}</span></div>
+  <dl><dt>部位</dt><dd>${at}</dd><dt>好發／特徵</dt><dd>${d.sig}</dd><dt>X 光</dt><dd>${d.xr}</dd><dt>檢查</dt><dd>${d.ex}</dd><dt>講義</dt><dd>${pgs(d.pg)} <a href="${d.url}">筆記 ↗</a></dd></dl>${full ? thumbs(d.img) : thumbs(d.img.slice(0,2))}</div>`;
+}
+function render(){
+  LB = [];
+  const hitSet = new Set(S.dis ? D.d[S.dis].at : []);
+  box.querySelectorAll('.bm-o').forEach(el => {
+    const k = el.dataset.k, n = disAt(k).length + (S.cat==='all' ? exAt(k).length : 0);
+    el.classList.toggle('hit', S.dis ? hitSet.has(k) : S.b===k);
+    el.classList.toggle('dim', S.dis ? !hitSet.has(k) : (S.cat!=='all' && !disAt(k).length));
+  });
+  box.querySelectorAll('.bm-l').forEach(el => el.classList.toggle('hit', S.dis ? hitSet.has(el.dataset.k) : S.b===el.dataset.k));
+  box.querySelectorAll('.bm-chip[data-cat]').forEach(b => b.classList.toggle('on', b.dataset.cat===S.cat));
+  box.querySelectorAll('.bm-dchip').forEach(b => b.classList.toggle('on', b.dataset.dis===S.dis));
+  box.querySelectorAll('.bm-drow').forEach(r => r.style.display = (S.cat==='all' || r.dataset.row===S.cat) ? '' : 'none');
+  let h = '';
+  if (S.dis) {
+    h = `<div class="bm-ph"><h4>${D.d[S.dis].n}</h4><span class="en">${D.d[S.dis].en}</span></div>` + disItem(S.dis, true) + '<div class="bm-tip">圖上發亮的是這個病會出現的部位；點部位按鈕看那裡還有哪些病。</div>';
+  } else if (S.b) {
+    const b = D.b[S.b], ds = disAt(S.b), es = exAt(S.b);
+    const reg = {fore:'前肢 Forelimb', hind:'後肢 Hindlimb', axial:'中軸骨骼 Axial skeleton'}[b.r];
+    h = `<div class="bm-ph"><h4>${b.n}</h4><span class="en">${b.en}｜${reg}</span></div>`;
+    h += `<div class="bm-sub">重要構造（中英）</div><div class="bm-lm">${b.lm.map(x => `<span>${x[0]}<em>${x[1]}</em></span>`).join('')}</div>`;
+    if (b.tip) h += `<div class="bm-tip">${b.tip}</div>`;
+    if (es.length) h += '<div class="bm-sub">這裡做的骨科檢查</div>' + es.map(k => { const e = D.e[k]; return `<div class="bm-ex"><b>${e.n}</b><span class="en" style="font-size:.78rem;color:var(--fg-muted,#777)">${e.en}</span><br>${e.t} ${pgs(e.pg)}${e.img ? thumbs([e.img]) : ''}</div>`; }).join('');
+    h += `<div class="bm-sub">好發疾病（${ds.length}${S.cat!=='all'?'，已篩選':''}）</div>` + (ds.length ? ds.map(k => disItem(k, false)).join('') : '<p class="bm-hint">講義沒有列出這個部位的疾病（或被類別篩掉了）。</p>');
+  }
+  panel.innerHTML = h ? '<button type="button" class="bm-close" id="bmClose" aria-label="關閉">×</button>' + h : '';
+  panel.classList.toggle('open', !!h);
+}
+box.addEventListener('click', e => {
+  const t = e.target.closest('[data-k],[data-go],[data-cat],[data-dis],[data-lb],#bmReset,#bmClose');
+  if (!t) return;
+  if (t.dataset.lb !== undefined) { const im = LB[+t.dataset.lb]; const lb = document.getElementById('bmLb'); if (!lb.querySelector('img')) lb.insertBefore(document.createElement('img'), lb.querySelector('.cap')); lb.querySelector('img').src = im.s; lb.querySelector('.cap').innerHTML = `${im.c}　<a href="${im.w}">看筆記 ↗</a>`; lb.classList.add('open'); return; }
+  if (t.id==='bmClose') { S.dis=''; S.b=null; render(); return; }
+  if (t.id==='bmReset') { S.cat='all'; S.dis=''; S.b=null; render(); return; }
+  if (t.dataset.dis) { S.dis = S.dis===t.dataset.dis && !t.closest('.bm-ih') ? '' : t.dataset.dis; S.b=null; render(); return; }
+  if (t.dataset.cat) { S.cat=t.dataset.cat; render(); return; }
+  const k = t.dataset.k || t.dataset.go;
+  if (k) { S.dis=''; S.b = (S.b===k && t.dataset.k) ? null : k; render(); }
+});
+document.getElementById('bmLab').addEventListener('change', e => box.classList.toggle('bm-nolab', !e.target.checked));
+const lb = document.getElementById('bmLb');
+lb.addEventListener('click', e => { if (e.target===lb || e.target.classList.contains('x')) lb.classList.remove('open'); });
+document.addEventListener('keydown', e => { if (e.key!=='Escape') return; if (lb.classList.contains('open')) lb.classList.remove('open'); else if (S.b || S.dis) { S.dis=''; S.b=null; render(); } });
+render();
+})();
+</script>
+    </div>
+
+    <!-- TABLE -->
+    <div class="section" id="section-table">
+      <div class="section-head"><div class="section-num">3</div><h2>疾病 × 位置 × 檢查總表</h2></div>
+      <p class="section-desc">和地圖同一份資料的文字版，依類別排列。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:22%;">疾病</th><th style="width:9%;">類別</th><th style="width:17%;">部位</th><th>檢查／臨床</th><th style="width:13%;">講義</th></tr></thead>
+        <tbody>
+<tr><td><strong>分離性骨軟骨炎</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Osteochondritis dissecans (OCD)</span></td><td>發育期</td><td>肩關節、肱骨、肘關節、膝關節、跗關節</td><td>肩關節伸展（extension）會痛。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=12">p.12</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=46">p.46</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=49">p.49</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=114">p.114</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=115">p.115</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=116">p.116</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=117">p.117</a></td></tr>
+<tr><td><strong>內側冠狀突斷裂</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Fragmented medial coronoid process (FMCP)</span></td><td>發育期</td><td>肘關節、尺骨</td><td>肘屈 90°，在肱骨內側髁遠端一指寬的凹陷處加壓，同時內外旋前肢 → 疼痛。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=44">p.44</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=118">p.118</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=119">p.119</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=120">p.120</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=121">p.121</a></td></tr>
+<tr><td><strong>肘突癒合不良</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Ununited anconeal process (UAP)</span></td><td>發育期</td><td>肘關節、尺骨</td><td>肘關節疼痛、ROM 下降。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=39">p.39</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=114">p.114</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=118">p.118</a></td></tr>
+<tr><td><strong>留存性軟骨核</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Retained cartilage core (ulna)</span></td><td>發育期</td><td>尺骨、腕關節</td><td>前肢角度變形（外翻等）。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=39">p.39</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=114">p.114</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=122">p.122</a></td></tr>
+<tr><td><strong>尺骨遠端成長板早期閉鎖</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Premature closure of the distal ulnar physis</span></td><td>發育期</td><td>尺骨、橈骨</td><td>前肢變形、肘或腕疼痛。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=12">p.12</a></td></tr>
+<tr><td><strong>先天性肩關節脫臼</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Congenital shoulder luxation</span></td><td>發育期</td><td>肩關節</td><td>肩關節抽屜試驗、外展角度 &gt;50° 表示不穩定（麻醉下）。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=12">p.12</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=39">p.39</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=50">p.50</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=51">p.51</a></td></tr>
+<tr><td><strong>先天性肘關節脫臼</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Congenital elbow luxation</span></td><td>發育期</td><td>肘關節</td><td>肘關節 ROM 異常。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=12">p.12</a></td></tr>
+<tr><td><strong>髖關節發育不良</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Canine hip dysplasia (CHD)</span></td><td>發育期</td><td>髖關節、骨盆、股骨</td><td>髖關節伸展痛；Ortolani test（麻醉下，推回去有喀一聲）；Barden test（6–8 週幼犬，大轉子位移 5–6 mm 為異常，正常 1–2 mm）。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=13">p.13</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=66">p.66</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=67">p.67</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=68">p.68</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=69">p.69</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=114">p.114</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=123">p.123</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=124">p.124</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=140">p.140</a></td></tr>
+<tr><td><strong>股骨頭壞死（Legg-Calvé-Perthes 病）</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Legg-Calvé-Perthes disease (LCP)</span></td><td>發育期</td><td>股骨、髖關節</td><td>髖關節沒有腫脹，但往後伸展會強烈疼痛、有捻髮音。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=13">p.13</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=125">p.125</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=126">p.126</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=127">p.127</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=128">p.128</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=129">p.129</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=130">p.130</a></td></tr>
+<tr><td><strong>膝蓋骨脫臼</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Patellar luxation (MPL / LPL)</span></td><td>發育期</td><td>膝蓋骨、膝關節、股骨、脛骨</td><td>膝伸直、內旋脛骨同時往內推膝蓋骨（測 MPL），外旋往外推（測 LPL）。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=9">p.9</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=13">p.13</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=38">p.38</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=58">p.58</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=59">p.59</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=60">p.60</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=61">p.61</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=131">p.131</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=132">p.132</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=133">p.133</a></td></tr>
+<tr><td><strong>橈尺骨遠端骨折</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Distal radius & ulna fracture</span></td><td>外傷</td><td>橈骨、尺骨</td><td>患肢不負重、前臂遠端腫脹疼痛。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=12">p.12</a></td></tr>
+<tr><td><strong>腕關節過度伸展、脫臼、韌帶斷裂</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Carpal hyperextension / luxation / ligament rupture</span></td><td>外傷</td><td>腕關節</td><td>腕伸展＋內收外展，檢查過度伸展、脫臼、疼痛、ROM 下降。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=39">p.39</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=41">p.41</a></td></tr>
+<tr><td><strong>肘關節副韌帶斷裂</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Elbow collateral ligament rupture</span></td><td>外傷</td><td>肘關節</td><td>Campbell test：肘與腕都屈 90°，向外與向內旋轉腕部，看旋轉角度是否過大。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=42">p.42</a></td></tr>
+<tr><td><strong>肩關節不穩定</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Shoulder instability</span></td><td>外傷</td><td>肩關節</td><td>麻醉下肩外展：正常約 30°，&gt;50° 為不穩定，兩側比較；肩抽屜試驗看肱骨近端前後移動。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=50">p.50</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=51">p.51</a></td></tr>
+<tr><td><strong>肱骨骨折</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Humerus fracture</span></td><td>外傷</td><td>肱骨</td><td>患肢不負重。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=39">p.39</a></td></tr>
+<tr><td><strong>髖關節脫臼</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Hip (coxofemoral) luxation</span></td><td>外傷</td><td>髖關節、股骨、骨盆</td><td>三角試驗：坐骨結節、髂骨嵴、大轉子三點變一直線；thumb pinch test：拇指放在大轉子與坐骨結節之間，外旋時拇指不會被推開。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=38">p.38</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=70">p.70</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=71">p.71</a></td></tr>
+<tr><td><strong>股骨遠端成長板骨折</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Distal femoral physeal fracture</span></td><td>外傷</td><td>股骨、膝關節</td><td>膝上方腫脹、疼痛。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=13">p.13</a></td></tr>
+<tr><td><strong>股骨骨折</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Femur fracture</span></td><td>外傷</td><td>股骨</td><td>患肢不負重。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=38">p.38</a></td></tr>
+<tr><td><strong>膝關節副韌帶損傷</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Stifle collateral ligament injury</span></td><td>外傷</td><td>膝關節</td><td>膝伸直，內翻與外翻看是否過度開合。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=65">p.65</a></td></tr>
+<tr><td><strong>脛骨骨折／脛骨內翻</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Tibia fracture / tibia varus</span></td><td>外傷</td><td>脛骨、腓骨</td><td>小腿腫脹疼痛。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=38">p.38</a></td></tr>
+<tr><td><strong>跗關節骨折、脫臼、韌帶損傷</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Hock fracture / luxation / ligament injury</span></td><td>外傷</td><td>跗關節</td><td>跗關節最大伸展與 90° 屈曲時分別內收外展；檢查 ROM、疼痛、捻髮音。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=38">p.38</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=54">p.54</a></td></tr>
+<tr><td><strong>二頭肌腱鞘炎</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Bicipital tenosynovitis</span></td><td>肌腱韌帶</td><td>肩關節、肱骨</td><td>二頭肌腱試驗：肘伸展＋肩用力屈曲，在肱骨內側（結節間溝）壓二頭肌腱 → 疼痛；兩側都做。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=39">p.39</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=47">p.47</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=48">p.48</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=153">p.153</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=155">p.155</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=156">p.156</a></td></tr>
+<tr><td><strong>棘上肌腱鈣化</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Calcification of the supraspinatus tendon</span></td><td>肌腱韌帶</td><td>肩關節、肩胛骨</td><td>肩關節疼痛。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=157">p.157</a></td></tr>
+<tr><td><strong>棘下肌／棘上肌攣縮</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Contracture of infraspinatus or supraspinatus muscle</span></td><td>肌腱韌帶</td><td>肩胛骨、肩關節</td><td>肩關節 ROM 受限。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=158">p.158</a></td></tr>
+<tr><td><strong>前十字韌帶斷裂</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Cranial (anterior) cruciate ligament rupture</span></td><td>肌腱韌帶</td><td>膝關節、脛骨、股骨</td><td>Cranial drawer test（屈曲與伸直都做；手指放 patella、fabella、tibial tuberosity、fibular head）；tibial compression test（膝伸直、跗關節最大屈曲）。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=13">p.13</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=38">p.38</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=62">p.62</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=63">p.63</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=64">p.64</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=134">p.134</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=135">p.135</a></td></tr>
+<tr><td><strong>阿基里斯腱斷裂</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Achilles tendon rupture</span></td><td>肌腱韌帶</td><td>阿基里斯腱、跗關節</td><td>看站立時跗關節角度；觸摸肌腱連續性並加壓確認張力。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=55">p.55</a></td></tr>
+<tr><td><strong>退化性關節病（骨關節炎）</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Degenerative joint disease (DJD) / osteoarthritis (OA)</span></td><td>退化</td><td>肩關節、肘關節、腕關節、髖關節、膝關節、跗關節</td><td>ROM 下降、活動時疼痛、捻髮音。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=7">p.7</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=9">p.9</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=110">p.110</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=111">p.111</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=139">p.139</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=140">p.140</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=141">p.141</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=142">p.142</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=143">p.143</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=144">p.144</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=145">p.145</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=146">p.146</a></td></tr>
+<tr><td><strong>免疫性關節炎</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Immune-mediated arthritis</span></td><td>炎症免疫</td><td>腕關節、肘關節、膝關節、跗關節</td><td>多關節腫脹、關節液檢查（白血球增加、黏稠度下降）。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=7">p.7</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=9">p.9</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=12">p.12</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=13">p.13</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=138">p.138</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=150">p.150</a></td></tr>
+<tr><td><strong>骨髓炎</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Osteomyelitis</span></td><td>炎症免疫</td><td>肱骨、橈骨、尺骨、股骨、脛骨、腓骨</td><td>局部腫熱痛、可能發燒。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=148">p.148</a></td></tr>
+<tr><td><strong>骨肉瘤</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Osteosarcoma</span></td><td>腫瘤</td><td>肱骨、橈骨、股骨、脛骨</td><td>患肢疼痛、局部腫脹；拍胸腔 X 光找轉移。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=39">p.39</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=108">p.108</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=147">p.147</a></td></tr>
+<tr><td><strong>軟骨肉瘤</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Chondrosarcoma</span></td><td>腫瘤</td><td>肋骨、肩胛骨、骨盆、頭骨與下顎</td><td>局部硬塊。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=147">p.147</a></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- EXAMS -->
+    <div class="section" id="section-exams">
+      <div class="section-head"><div class="section-num">4</div><h2>骨科檢查做在哪裡</h2></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:22%;">檢查</th><th style="width:14%;">部位</th><th>做法</th><th style="width:13%;">講義</th></tr></thead>
+        <tbody>
+<tr><td><strong>Campbell 試驗</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Campbell test</span></td><td>肘關節</td><td>肘與腕都屈 90°，向外、向內旋轉腕部 → 評估肘副韌帶。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=42">p.42</a></td></tr>
+<tr><td><strong>內側冠狀突加壓</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">FMCP palpation</span></td><td>肘關節</td><td>肘屈 90°，肱骨內側髁遠端一指寬處加壓＋內外旋 → 疼痛。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=44">p.44</a></td></tr>
+<tr><td><strong>二頭肌腱試驗</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Bicipital tendon test</span></td><td>肩關節</td><td>肘伸展、肩用力屈曲，壓肱骨內側的二頭肌腱。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=47">p.47</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=48">p.48</a></td></tr>
+<tr><td><strong>肩關節伸展</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Shoulder extension</span></td><td>肩關節</td><td>一手固定肩、一手握肱骨慢慢伸展 → OCD、肩胛盂尾側未癒合會痛。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=49">p.49</a></td></tr>
+<tr><td><strong>肩關節抽屜試驗</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Shoulder drawer test</span></td><td>肩關節</td><td>一手抓肩胛棘、一手抓肱骨近端，前後推看穩定度（麻醉或鎮靜）。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=50">p.50</a></td></tr>
+<tr><td><strong>肩關節外展</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Shoulder abduction test</span></td><td>肩關節</td><td>麻醉下壓住肩胛、外展前肢：正常約 30°，&gt;50° 不穩定。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=51">p.51</a></td></tr>
+<tr><td><strong>腕關節檢查</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Carpal exam</span></td><td>腕關節</td><td>腕伸展＋內收外展；ROM：屈曲腳墊碰皮膚、伸展 180°＋10–20°。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=41">p.41</a></td></tr>
+<tr><td><strong>跗關節檢查</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Hock exam</span></td><td>跗關節（踝）</td><td>最大伸展與 90° 屈曲時各做內收外展，查 ROM、疼痛、捻髮音。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=54">p.54</a></td></tr>
+<tr><td><strong>阿基里斯腱檢查</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Achilles tendon exam</span></td><td>阿基里斯腱</td><td>看站立跗關節角度、觸摸肌腱並加壓確認張力。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=55">p.55</a></td></tr>
+<tr><td><strong>膝蓋骨脫臼檢查</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Patellar luxation test</span></td><td>膝蓋骨（髕骨）</td><td>膝伸直，內旋脛骨＋往內推（MPL）、外旋＋往外推（LPL）；分 4 級。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=58">p.58</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=59">p.59</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=60">p.60</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=61">p.61</a></td></tr>
+<tr><td><strong>前抽屜試驗</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Cranial drawer test</span></td><td>膝關節</td><td>固定股骨（patella、fabella），推脛骨（tibial tuberosity、fibular head）往前；屈曲與伸直都做。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=63">p.63</a></td></tr>
+<tr><td><strong>脛骨壓迫試驗</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Tibial compression test</span></td><td>膝關節</td><td>膝伸直，跗關節最大屈曲而膝不動，摸脛骨粗隆是否往前跑。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=64">p.64</a></td></tr>
+<tr><td><strong>膝副韌帶檢查</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Stifle collateral ligament test</span></td><td>膝關節</td><td>膝伸直，內翻、外翻看是否過度開合。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=65">p.65</a></td></tr>
+<tr><td><strong>髖關節伸展</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Hip extension</span></td><td>髖關節</td><td>站立或側躺，一手放骨盆背側、一手握股骨慢慢往後伸＋外旋 → 疼痛。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=66">p.66</a></td></tr>
+<tr><td><strong>Barden 試驗</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Barden test (hip laxity)</span></td><td>髖關節</td><td>麻醉、側躺、6–8 週幼犬；拇指放大轉子、抬股骨：位移 1–2 mm 正常、5–6 mm 異常。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=67">p.67</a></td></tr>
+<tr><td><strong>Ortolani 試驗</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Ortolani test</span></td><td>髖關節</td><td>麻醉、側躺；股骨與骨盆呈 90° 往上推、再外展，半脫位推回去時有喀一聲。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=68">p.68</a>、<a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=69">p.69</a></td></tr>
+<tr><td><strong>三角試驗</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Triangle test</span></td><td>髖關節</td><td>坐骨結節、髂骨嵴、大轉子：正常三角形，脫臼時變一直線。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=70">p.70</a></td></tr>
+<tr><td><strong>拇指試驗</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Thumb pinch test</span></td><td>髖關節</td><td>拇指放大轉子與坐骨結節之間，外旋大腿：正常拇指被推開，脫臼時不會。</td><td><a class="pdf-link" href="pdf/骨科Locomotor.pdf#page=71">p.71</a></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- BONES -->
+    <div class="section" id="section-bones">
+      <div class="section-head"><div class="section-num">5</div><h2>骨頭與重要構造中英對照</h2></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="width:24%;">骨頭／關節</th><th>重要構造（中文＋English）</th></tr></thead>
+        <tbody>
+<tr><td><strong>頭骨與下顎</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Skull & mandible</span></td><td>顱骨（cranium）、下顎骨（mandible）、鼓室泡（tympanic bulla）</td></tr>
+<tr><td><strong>頸椎（7 節）</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Cervical vertebrae (C1–C7)</span></td><td>寰椎 C1（atlas）、樞椎 C2（axis）</td></tr>
+<tr><td><strong>胸椎（13 節）</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Thoracic vertebrae (T1–T13)</span></td><td>棘突（spinous process）</td></tr>
+<tr><td><strong>腰椎（7 節）</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Lumbar vertebrae (L1–L7)</span></td><td>橫突（transverse process）</td></tr>
+<tr><td><strong>薦椎與尾椎</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Sacrum & caudal vertebrae</span></td><td>薦椎（3 節癒合）（sacrum）、尾椎（caudal (coccygeal) vertebrae）</td></tr>
+<tr><td><strong>肋骨（13 對）</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Ribs</span></td><td>肋骨（rib）、肋軟骨（costal cartilage）</td></tr>
+<tr><td><strong>胸骨</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Sternum</span></td><td>胸骨節（8 節）（sternebrae）</td></tr>
+<tr><td><strong>肩胛骨</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Scapula</span></td><td>肩胛棘（spine of the scapula）、關節盂（glenoid cavity）、盂上結節（supraglenoid tubercle）、棘上肌／棘下肌（supraspinatus / infraspinatus m.）</td></tr>
+<tr><td><strong>肩關節</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Shoulder joint</span></td><td>肱骨頭（humeral head）、關節盂（glenoid）、二頭肌腱（biceps tendon）、內外側盂肱韌帶（medial & lateral glenohumeral ligaments）、肱骨橫支持帶（transverse humeral retinaculum）</td></tr>
+<tr><td><strong>肱骨</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Humerus</span></td><td>肱骨頭（humeral head）、大結節（greater tubercle）、結節間溝（二頭肌腱經過）（intertubercular groove）、內／外側上髁（medial / lateral epicondyle）、肱骨髁（humeral condyle）</td></tr>
+<tr><td><strong>肘關節</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Elbow joint</span></td><td>肱骨髁（humeral condyle）、肘突（anconeal process）、內側冠狀突（medial coronoid process）、滑車切跡（trochlear notch）、內外側副韌帶（medial & lateral collateral ligaments）</td></tr>
+<tr><td><strong>橈骨</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Radius</span></td><td>橈骨頭（radial head）、橈骨遠端關節面（distal radial articular surface）</td></tr>
+<tr><td><strong>尺骨</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Ulna</span></td><td>鷹嘴（olecranon）、肘突（anconeal process）、內側冠狀突（medial coronoid process）、尺骨遠端成長板（distal ulnar physis）、莖突（styloid process）</td></tr>
+<tr><td><strong>腕關節</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Carpal joint (carpus)</span></td><td>副腕骨（accessory carpal bone）、橈腕骨（radial carpal bone）、尺腕骨（ulnar carpal bone）、內外側副韌帶（medial & lateral collateral ligaments）</td></tr>
+<tr><td><strong>掌骨與指骨</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Metacarpals & phalanges</span></td><td>掌骨（metacarpal bones）、指骨（phalanges）、籽骨（sesamoid bones）</td></tr>
+<tr><td><strong>骨盆</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Pelvis</span></td><td>髂骨（髂骨嵴）（ilium (crest of ilium)）、坐骨（坐骨結節）（ischium (ischiatic tuberosity)）、恥骨（pubis）、髖臼（acetabulum）</td></tr>
+<tr><td><strong>髖關節</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Hip joint (coxofemoral joint)</span></td><td>股骨頭（femoral head）、髖臼（acetabulum）、圓韌帶（round ligament of the femoral head）</td></tr>
+<tr><td><strong>股骨</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Femur</span></td><td>股骨頭（femoral head）、股骨頸（femoral neck）、大轉子（greater trochanter）、小轉子（lesser trochanter）、內／外側髁（medial / lateral condyle）、滑車溝（trochlear groove）、股骨遠端成長板（distal femoral physis）</td></tr>
+<tr><td><strong>膝關節</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Stifle joint</span></td><td>前十字韌帶（cranial (anterior) cruciate ligament）、後十字韌帶（caudal cruciate ligament）、半月板（menisci）、內外側副韌帶（medial & lateral collateral ligaments）、髕下脂肪墊（infrapatellar fat pad）、腓腸肌籽骨（fabella）</td></tr>
+<tr><td><strong>膝蓋骨（髕骨）</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Patella</span></td><td>膝蓋骨（patella）、髕韌帶（patellar ligament (tendon)）、滑車溝（trochlear groove）</td></tr>
+<tr><td><strong>脛骨</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Tibia</span></td><td>脛骨粗隆（tibial tuberosity）、脛骨嵴（tibial crest）、內外側髁（medial & lateral condyles）、內踝（medial malleolus）</td></tr>
+<tr><td><strong>腓骨</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Fibula</span></td><td>腓骨頭（fibular head）、外踝（lateral malleolus）</td></tr>
+<tr><td><strong>跗關節（踝）</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Hock joint (tarsus)</span></td><td>跟骨（跟結節）（calcaneus (tuber calcanei)）、距骨（talus）、長蹠側韌帶（long plantar ligament）、內外側副韌帶（長短部）（medial & lateral collateral ligaments）</td></tr>
+<tr><td><strong>阿基里斯腱</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Achilles tendon (common calcanean tendon)</span></td><td>腓腸肌腱（tendon of gastrocnemius）、淺趾屈肌腱（tendon of superficial digital flexor）</td></tr>
+<tr><td><strong>蹠骨與趾骨</strong><br><span style="font-size:.8em;color:var(--fg-muted,#777)">Metatarsals & phalanges</span></td><td>蹠骨（metatarsal bones）、趾骨（phalanges）</td></tr>
+        </tbody>
+      </table></div>
+      <p style="color:var(--fg-muted,#777);font-size:.88em">（骨頭數目與構造名稱為一般獸醫解剖學補充；講義用到的構造見各疾病與檢查的頁碼。）</p>
+      <footer class="note-footer">本頁為個人課堂筆記整理，僅供學習與複習使用，不作為正式診斷依據。</footer>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function showSection(id) {
+  const el = document.getElementById('section-' + id);
+  if (el) el.scrollIntoView({ block: 'start' });
+  setActive(id);
+}
+function setActive(id) {
+  document.querySelectorAll('nav.toc a').forEach(a => a.classList.remove('active'));
+  const a = document.getElementById('nav-' + id);
+  if (a) a.classList.add('active');
+}
+(function () {
+  const secs = [...document.querySelectorAll('.section[id^="section-"]')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) setActive(e.target.id.replace('section-', '')); });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  secs.forEach(sec => io.observe(sec));
+})();
+function toggleTheme() {
+  const html = document.documentElement, btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btn.textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+}
+(function(){ const t=localStorage.getItem('theme'); if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙'; } })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (location.hash && location.hash.indexOf('#section-') === 0) {
+    const id = location.hash.replace('#section-', '');
+    if (document.getElementById('section-' + id)) showSection(id);
+  }
+});
+
+const SECTION_NAMES = {
+  abstract: '怎麼用這頁',
+  map: '互動骨骼地圖',
+  table: '疾病位置總表',
+  exams: '骨科檢查位置',
+  bones: '骨頭名稱中英',
+};
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.search-wrap')) closeSearch();
+});
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('open');
+  document.getElementById('searchInput').classList.remove('has-results');
+}
+
+function doSearch(q) {
+  const resultsBox = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  q = q.trim();
+
+  if (!q) { closeSearch(); resultsBox.innerHTML = ''; return; }
+
+  const reg = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  const results = [];
+
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionId = section.id.replace('section-', '');
+    const sectionName = SECTION_NAMES[sectionId] || sectionId;
+
+    section.querySelectorAll('td, li, p, h3, h4, .step-text, .card-title, .quiz-q, .quiz-explain, .figure-caption').forEach(el => {
+      if (el.closest('script') || el.closest('style')) return;
+      const text = el.textContent.trim();
+      reg.lastIndex = 0;
+      if (text && reg.test(text)) {
+        reg.lastIndex = 0;
+        const idx = text.search(reg);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(text.length, idx + 60);
+        let snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        snippet = snippet.replace(reg, '<mark>$1</mark>');
+        results.push({ sectionId, sectionName, snippet });
+        reg.lastIndex = 0;
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    resultsBox.innerHTML = '<div class="sr-empty">找不到「' + q + '」相關結果</div>';
+    resultsBox.classList.add('open');
+    input.classList.add('has-results');
+    return;
+  }
+
+  const bySection = {};
+  results.forEach(r => {
+    if (!bySection[r.sectionId]) bySection[r.sectionId] = { name: r.sectionName, items: [] };
+    if (bySection[r.sectionId].items.length < 4) bySection[r.sectionId].items.push(r.snippet);
+  });
+
+  let html = '';
+  let total = 0;
+  Object.keys(bySection).forEach(sid => {
+    const group = bySection[sid];
+    total += group.items.length;
+    html += '<div class="sr-header">' + group.name + '</div>';
+    group.items.forEach(snippet => {
+      html += '<div class="sr-item" onclick="showSection(\'' + sid + '\'); closeSearch();"><span class="sr-section">' + group.name + '</span><span class="sr-text">' + snippet + '</span></div>';
+    });
+  });
+  html += '<div class="sr-count">共 ' + total + ' 筆結果</div>';
+
+  resultsBox.innerHTML = html;
+  resultsBox.classList.add('open');
+  input.classList.add('has-results');
+}
+</script>
+<div id="pdfPanel" aria-label="講義 PDF">
+  <div id="pdfDrag" title="拖曳調整寬度"></div>
+  <div class="pdfbar">
+    <strong id="pdfTitle">講義</strong>
+    <button type="button" id="pdfPrev" title="上一頁">‹</button>
+    <button type="button" id="pdfNext" title="下一頁">›</button>
+    <a id="pdfNewTab" href="#" target="_blank" rel="noopener" title="在新分頁開啟">↗</a>
+    <button type="button" id="pdfClose" title="關閉">✕</button>
+  </div>
+  <iframe id="pdfFrame" title="講義 PDF"></iframe>
+</div>
+<script>
+(function () {
+  var panel = document.getElementById('pdfPanel'), frame = document.getElementById('pdfFrame');
+  var cur = { file: '', page: 1 };
+  function show(file, page) {
+    cur.file = file; cur.page = page;
+    var url = file + '#page=' + page;
+    // 同一份 PDF 只改 #page 時 Safari 不會跳頁，先清空再載入
+    if (frame.dataset.file === file) { frame.src = 'about:blank'; setTimeout(function () { frame.src = url; }, 30); }
+    else { frame.src = url; frame.dataset.file = file; }
+    document.getElementById('pdfTitle').textContent = '講義 p.' + page;
+    document.getElementById('pdfNewTab').href = url;
+    document.body.classList.add('pdf-open');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.pdf-link, a.pdf-open-link');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    var m = a.getAttribute('href').match(/^(.*?)(?:#page=(\d+))?$/);
+    show(m[1], parseInt(m[2] || '1', 10));
+  });
+  document.getElementById('pdfClose').onclick = function () { document.body.classList.remove('pdf-open'); };
+  document.getElementById('pdfPrev').onclick = function () { if (cur.page > 1) show(cur.file, cur.page - 1); };
+  document.getElementById('pdfNext').onclick = function () { show(cur.file, cur.page + 1); };
+  var drag = document.getElementById('pdfDrag');
+  drag.addEventListener('mousedown', function (e) {
+    e.preventDefault(); document.body.classList.add('pdf-dragging');
+    function mv(ev) { var w = Math.min(Math.max(window.innerWidth - ev.clientX, 320), window.innerWidth - 360); document.documentElement.style.setProperty('--pdfw', w + 'px'); }
+    function up() { document.body.classList.remove('pdf-dragging'); removeEventListener('mousemove', mv); removeEventListener('mouseup', up);
+      try { localStorage.setItem('pdfw', getComputedStyle(document.documentElement).getPropertyValue('--pdfw')); } catch (_) {} }
+    addEventListener('mousemove', mv); addEventListener('mouseup', up);
+  });
+  try { var w = localStorage.getItem('pdfw'); if (w) document.documentElement.style.setProperty('--pdfw', w); } catch (_) {}
+})();
+</script>
+
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+initSiteNav('siteNav', 'navPanel');
+</script>
+
+</body>
+</html>
