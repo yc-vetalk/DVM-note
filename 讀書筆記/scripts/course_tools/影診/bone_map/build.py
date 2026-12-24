@@ -155,9 +155,35 @@ CSS = r'''<style>
 .bm-dcat{font-size:.72rem;font-weight:700;color:var(--c);min-width:4.6em}
 .bm-dchip{font:inherit;font-size:.8rem;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 7%,transparent);color:inherit;border-radius:999px;padding:1px 9px;cursor:pointer}
 .bm-dchip.on{background:var(--c);border-color:var(--c);color:#fff;font-weight:700}
-.bm-figs{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:.6rem;border:1px solid var(--line,#ddd);border-radius:10px;background:var(--bg-soft,#f7f4ef);padding:.5rem .6rem .7rem}
+.bm-view{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:0 0 .5rem}
+.bm-seg{display:inline-flex;border:1px solid var(--line,#ccc);border-radius:8px;overflow:hidden}
+.bm-seg button{font:inherit;font-size:.84rem;border:0;background:var(--bg,#fff);color:inherit;padding:4px 12px;cursor:pointer}
+.bm-seg button+button{border-left:1px solid var(--line,#ccc)}
+.bm-seg button.on{background:var(--fg,#333);color:var(--bg,#fff)}
+.bm-view label{font-size:.82rem;color:var(--fg-muted,#777);cursor:pointer;display:inline-flex;gap:.25rem;align-items:center}
+.bm-fsbtn{margin-left:auto;font:inherit;font-size:.84rem;border:1px solid #e67e22;background:#fff7ef;color:#a5520f;border-radius:8px;padding:4px 12px;cursor:pointer;font-weight:700}
+.bm-stage{display:grid;grid-template-columns:1fr;gap:.8rem}
+.bm-figs{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:.6rem;border:1px solid var(--line,#ddd);border-radius:10px;background:var(--bg-soft,#f7f4ef);padding:.5rem .6rem .6rem}
+.bm-figs.v-lat,.bm-figs.v-vd{grid-template-columns:1fr}
+.bm-figs.v-lat .bm-fig[data-f="vd"],.bm-figs.v-vd .bm-fig[data-f="lat"]{display:none}
+.bm-figs.v-vd .bm-fig[data-f="vd"] .bm-svg{max-height:78vh}
 @media (max-width:640px){.bm-figs{grid-template-columns:1fr}}
-.bm-figs figure{margin:0}.bm-figs figcaption{font-size:.8rem;font-weight:700;color:var(--fg-muted,#777);text-align:center;margin-bottom:.2rem}
+.bm-fig{margin:0;position:relative;min-width:0}
+.bm-fig figcaption{font-size:.8rem;font-weight:700;color:var(--fg-muted,#777);text-align:center;margin-bottom:.2rem}
+.bm-zw{position:relative;overflow:hidden;border-radius:8px;background:var(--bg,#fffdf9);touch-action:pan-y}
+.bm-zw.zoomed{touch-action:none;cursor:grab}.bm-zw.dragging{cursor:grabbing}
+.bm-zc{position:absolute;right:6px;top:6px;display:flex;flex-direction:column;gap:4px;z-index:2}
+.bm-zc button{font:700 15px/1 system-ui,sans-serif;width:30px;height:30px;border:1px solid var(--line,#ccc);background:rgba(255,255,255,.92);color:#3b3029;border-radius:7px;cursor:pointer}
+.bm-zc output{font-size:.68rem;text-align:center;color:var(--fg-muted,#777);background:rgba(255,255,255,.85);border-radius:4px}
+.bm-side{min-width:0}
+.bm.fs{position:fixed;inset:0;z-index:1600;background:var(--bg,#fff);padding:.7rem 1rem;display:flex;flex-direction:column;overflow:hidden}
+.bm.fs .bm-dbox{max-height:22vh;overflow:auto}
+.bm.fs .bm-stage{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) minmax(320px,420px)}
+.bm.fs .bm-figs{min-height:0;overflow:auto;align-content:start}
+.bm.fs .bm-svg{max-height:calc(100vh - 230px)}
+.bm.fs .bm-side{min-height:0;overflow:auto}
+@media (max-width:900px){.bm.fs .bm-stage{grid-template-columns:1fr;grid-template-rows:minmax(0,1.2fr) minmax(0,1fr)}}
+.bm.fs .bm-help{display:none}
 .bm-svg{display:block;width:100%;height:auto}
 .bm-tools{grid-column:1/-1;display:flex;gap:.8rem;align-items:center;font-size:.8rem;color:var(--fg-muted,#777);flex-wrap:wrap}
 .bm-tools label{cursor:pointer;display:inline-flex;gap:.25rem;align-items:center}
@@ -185,9 +211,8 @@ CSS = r'''<style>
 .bm-svg .bm-o.hit .bm-b,.bm-svg .bm-o.hit .bm-v,.bm-svg .bm-o.hit .bm-r{stroke:#f6b26b}
 .bm-svg .bm-o.hit .bm-bone,.bm-svg .bm-o.hit .bm-e,.bm-svg .bm-o.hit .bm-j{fill:#f6b26b}
 .bm-svg .bm-l.hit{fill:#c0581a}
-.bm-panel{position:fixed;right:14px;top:80px;bottom:14px;width:min(420px,94vw);overflow:auto;z-index:1500;border:1px solid var(--line,#ddd);border-radius:12px;padding:.8rem .95rem;background:var(--bg,#fff);box-shadow:0 10px 30px rgba(0,0,0,.18);transform:translateX(110%);transition:transform .22s ease}
-.bm-panel.open{transform:none}
-@media (max-width:700px){.bm-panel{top:auto;left:8px;right:8px;width:auto;height:62vh;transform:translateY(110%)}.bm-panel.open{transform:none}}
+.bm-panel{border:1px solid var(--line,#ddd);border-radius:12px;padding:.8rem .95rem;background:var(--bg,#fff);scroll-margin-top:90px}
+.bm.fs .bm-panel{height:100%;overflow:auto;box-sizing:border-box}
 .bm-close{position:sticky;top:0;float:right;font:inherit;border:1px solid var(--line,#ccc);background:var(--bg,#fff);border-radius:999px;width:30px;height:30px;cursor:pointer;color:inherit}
 .bm-help{font-size:.88rem;color:var(--fg-muted,#666);line-height:1.7;margin:.6rem 0 0}
 .bm-ph{border-bottom:1px solid var(--line,#ddd);padding-bottom:.45rem;margin-bottom:.55rem}
@@ -211,6 +236,8 @@ CSS = r'''<style>
 .bm-ex{font-size:.86rem;border:1px dashed var(--line,#ccc);border-radius:8px;padding:.35rem .55rem;margin:0 0 .4rem}
 .bm-ex b{margin-right:.3rem}
 .bm-hint{font-size:.9rem;color:var(--fg-muted,#666);line-height:1.7}.bm-hint ol{margin:.3rem 0 .2rem 1.2rem;padding:0}
+#bmToast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:1500;font:inherit;font-size:.88rem;border:0;border-radius:999px;padding:8px 16px;background:#3b3029;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;transition:transform .2s}
+#bmToast.on{transform:translate(-50%,0)}
 #bmLb{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;flex-direction:column;padding:2.5rem 1rem 1rem}
 #bmLb.open{display:flex}
 #bmLb img{max-width:min(1100px,96vw);max-height:76vh;object-fit:contain;background:#fff;border-radius:6px}
@@ -263,41 +290,88 @@ function render(){
     if (es.length) h += '<div class="bm-sub">這裡做的骨科檢查</div>' + es.map(k => { const e = D.e[k]; return `<div class="bm-ex"><b>${e.n}</b><span class="en" style="font-size:.78rem;color:var(--fg-muted,#777)">${e.en}</span><br>${e.t} ${pgs(e.pg)}${e.img ? thumbs([e.img]) : ''}</div>`; }).join('');
     h += `<div class="bm-sub">好發疾病（${ds.length}${S.cat!=='all'?'，已篩選':''}）</div>` + (ds.length ? ds.map(k => disItem(k, false)).join('') : '<p class="bm-hint">講義沒有列出這個部位的疾病（或被類別篩掉了）。</p>');
   }
-  panel.innerHTML = h ? '<button type="button" class="bm-close" id="bmClose" aria-label="關閉">×</button>' + h : '';
-  panel.classList.toggle('open', !!h);
+  if (!h) h = `<div class="bm-ph"><h4>怎麼用</h4></div><div class="bm-hint"><ol>
+    <li>點圖上的<b>骨頭、關節（黃點）或名稱</b>，這裡顯示中英名稱、重要構造、在這裡做的骨科檢查與好發疾病（附講義截圖，點圖放大）。兩張圖同一個部位會一起發亮。</li>
+    <li>點上方<b>疾病名稱</b>，圖上會亮出它出現的位置。</li>
+    <li>圖太小：用上方<b>側位／腹背位</b>單獨看，或右上角 <b>＋</b> 放大後拖曳；<b>全螢幕</b>時圖和這欄左右並排。</li></ol></div>`;
+  else h = '<button type="button" class="bm-close" id="bmClose" aria-label="清除選擇">×</button>' + h;
+  panel.innerHTML = h;
+  panel.scrollTop = 0;
 }
 box.addEventListener('click', e => {
-  const t = e.target.closest('[data-k],[data-go],[data-cat],[data-dis],[data-lb],#bmReset,#bmClose');
+  if (DRAG.moved) { DRAG.moved = false; return; }
+  const t = e.target.closest('[data-k],[data-go],[data-cat],[data-dis],[data-lb],[data-view],[data-z],#bmReset,#bmClose,#bmFs');
   if (!t) return;
+  if (t.id==='bmFs') { setFs(!box.classList.contains('fs')); return; }
+  if (t.dataset.view) { box.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('on', b===t)); const f = document.getElementById('bmFigs'); f.classList.remove('v-lat','v-vd'); if (t.dataset.view!=='both') f.classList.add('v-'+t.dataset.view); return; }
+  if (t.dataset.z) { const z = Z.get(t.closest('.bm-zw')); if (t.dataset.z==='reset') z.reset(); else z.zoom(t.dataset.z==='in' ? 1.4 : 1/1.4); return; }
   if (t.dataset.lb !== undefined) { const im = LB[+t.dataset.lb]; const lb = document.getElementById('bmLb'); if (!lb.querySelector('img')) lb.insertBefore(document.createElement('img'), lb.querySelector('.cap')); lb.querySelector('img').src = im.s; lb.querySelector('.cap').innerHTML = `${im.c}　<a href="${im.w}">看筆記 ↗</a>`; lb.classList.add('open'); return; }
   if (t.id==='bmClose') { S.dis=''; S.b=null; render(); return; }
   if (t.id==='bmReset') { S.cat='all'; S.dis=''; S.b=null; render(); return; }
   if (t.dataset.dis) { S.dis = S.dis===t.dataset.dis && !t.closest('.bm-ih') ? '' : t.dataset.dis; S.b=null; render(); return; }
   if (t.dataset.cat) { S.cat=t.dataset.cat; render(); return; }
   const k = t.dataset.k || t.dataset.go;
-  if (k) { S.dis=''; S.b = (S.b===k && t.dataset.k) ? null : k; render(); }
+  if (k) { S.dis=''; S.b = (S.b===k && t.dataset.k) ? null : k; render(); revealPanel(); }
 });
 document.getElementById('bmLab').addEventListener('change', e => box.classList.toggle('bm-nolab', !e.target.checked));
 const lb = document.getElementById('bmLb');
 lb.addEventListener('click', e => { if (e.target===lb || e.target.classList.contains('x')) lb.classList.remove('open'); });
-document.addEventListener('keydown', e => { if (e.key!=='Escape') return; if (lb.classList.contains('open')) lb.classList.remove('open'); else if (S.b || S.dis) { S.dis=''; S.b=null; render(); } });
+document.addEventListener('keydown', e => { if (e.key!=='Escape') return; if (lb.classList.contains('open')) lb.classList.remove('open'); else if (box.classList.contains('fs')) setFs(false); else if (S.b || S.dis) { S.dis=''; S.b=null; render(); } });
+function setFs(on){ box.classList.toggle('fs', on); document.documentElement.style.overflow = on ? 'hidden' : ''; document.getElementById('bmFs').textContent = on ? '✕ 離開全螢幕（Esc）' : '⤢ 全螢幕（圖＋說明並排）'; Z.forEach(z => z.apply()); }
+function revealPanel(){ if (box.classList.contains('fs')) return; const r = panel.getBoundingClientRect(); if (r.top > window.innerHeight - 80) { const t = document.getElementById('bmToast'); t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 3500); } }
+document.getElementById('bmToast').addEventListener('click', () => { panel.scrollIntoView({behavior:'smooth', block:'start'}); document.getElementById('bmToast').classList.remove('on'); });
+
+// ── 縮放與平移（改 viewBox）──
+const DRAG = {moved:false};
+const Z = new Map();
+box.querySelectorAll('.bm-zw').forEach(w => {
+  const svg = w.querySelector('svg'), out = w.querySelector('output');
+  const [bx, by, bw, bh] = svg.getAttribute('viewBox').split(/\s+/).map(Number);
+  let s = 1, cx = bx + bw/2, cy = by + bh/2;
+  const z = {
+    apply(){ const vw = bw/s, vh = bh/s; cx = Math.min(Math.max(cx, bx + vw/2), bx + bw - vw/2); cy = Math.min(Math.max(cy, by + vh/2), by + bh - vh/2);
+      svg.setAttribute('viewBox', `${(cx-vw/2).toFixed(1)} ${(cy-vh/2).toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`); out.textContent = Math.round(s*100) + '%'; w.classList.toggle('zoomed', s > 1.01); },
+    zoom(f, px, py){ const ns = Math.min(Math.max(s*f, 1), 6); if (px !== undefined) { cx = px + (cx - px) * s / ns; cy = py + (cy - py) * s / ns; } s = ns; z.apply(); },
+    reset(){ s = 1; cx = bx + bw/2; cy = by + bh/2; z.apply(); },
+    pan(dx, dy){ const r = svg.getBoundingClientRect(); cx -= dx * (bw/s) / r.width; cy -= dy * (bh/s) / r.height; z.apply(); },
+    pt(e){ const r = svg.getBoundingClientRect(), vw = bw/s, vh = bh/s; return [cx - vw/2 + (e.clientX - r.left) / r.width * vw, cy - vh/2 + (e.clientY - r.top) / r.height * vh]; }
+  };
+  Z.set(w, z);
+  w.addEventListener('wheel', e => { if (!(e.ctrlKey || e.metaKey || box.classList.contains('fs'))) return; e.preventDefault(); const [px, py] = z.pt(e); z.zoom(e.deltaY < 0 ? 1.15 : 1/1.15, px, py); }, {passive:false});
+  const P = new Map(); let last = null, pinch = 0;
+  w.addEventListener('pointerdown', e => { if (e.target.closest('.bm-zc')) return; P.set(e.pointerId, [e.clientX, e.clientY]); last = [e.clientX, e.clientY]; DRAG.moved = false; DRAG.d = 0;
+    if (P.size === 2) { const [a, b] = [...P.values()]; pinch = Math.hypot(a[0]-b[0], a[1]-b[1]); } });
+  w.addEventListener('pointermove', e => { if (!P.has(e.pointerId)) return; P.set(e.pointerId, [e.clientX, e.clientY]);
+    if (P.size === 2) { const [a, b] = [...P.values()], d = Math.hypot(a[0]-b[0], a[1]-b[1]); if (pinch) { const [px, py] = z.pt({clientX:(a[0]+b[0])/2, clientY:(a[1]+b[1])/2}); z.zoom(d / pinch, px, py); } pinch = d; DRAG.moved = true; e.preventDefault(); return; }
+    if (s <= 1.01) return;
+    const dx = e.clientX - last[0], dy = e.clientY - last[1]; DRAG.d += Math.abs(dx) + Math.abs(dy); last = [e.clientX, e.clientY];
+    if (DRAG.d > 5) { DRAG.moved = true; w.classList.add('dragging'); if (!w.hasPointerCapture(e.pointerId)) w.setPointerCapture(e.pointerId); z.pan(dx, dy); e.preventDefault(); } });
+  const up = e => { P.delete(e.pointerId); if (P.size < 2) pinch = 0; w.classList.remove('dragging'); };
+  w.addEventListener('pointerup', up); w.addEventListener('pointercancel', up);
+  z.apply();
+});
 render();
 })();
 </script>'''
 
+ZC = '<div class="bm-zc"><button type="button" data-z="in" aria-label="放大">＋</button><button type="button" data-z="out" aria-label="縮小">－</button><button type="button" data-z="reset" aria-label="重置">⟲</button><output>100%</output></div>'
 cat_chips = ''.join(f'<button type="button" class="bm-chip" data-cat="{k}" style="--c:{v[1]}"><i></i>{v[0]}</button>' for k, v in CATS.items())
 MAP = f'''{CSS}
       <div class="bm" id="bmBox">
         <div class="bm-bar"><span class="lab">類別</span><button type="button" class="bm-chip" data-cat="all">全部</button>{cat_chips}<button type="button" class="bm-chip" id="bmReset" style="margin-left:auto">清除選擇</button></div>
         <div class="bm-dbox"><div id="bmDList"></div></div>
-          <div class="bm-figs">
-            <figure><figcaption>側位 Lateral view（頭朝左）</figcaption>{LAT}</figure>
-            <figure><figcaption>腹背位 VD view（頭朝上，R＝動物右側）</figcaption>{VD}</figure>
-            <div class="bm-tools"><label><input type="checkbox" id="bmLab" checked> 顯示名稱</label><span>黃色圓點＝關節；虛線紅＝阿基里斯腱</span></div>
+        <div class="bm-view"><span class="bm-seg"><button type="button" data-view="both" class="on">並排</button><button type="button" data-view="lat">側位 Lateral</button><button type="button" data-view="vd">腹背位 VD</button></span><label><input type="checkbox" id="bmLab" checked> 顯示名稱</label><button type="button" class="bm-fsbtn" id="bmFs">⤢ 全螢幕（圖＋說明並排）</button></div>
+        <div class="bm-stage">
+          <div class="bm-figs" id="bmFigs">
+            <figure class="bm-fig" data-f="lat"><figcaption>側位 Lateral view（頭朝左）</figcaption><div class="bm-zw">{ZC}{LAT}</div></figure>
+            <figure class="bm-fig" data-f="vd"><figcaption>腹背位 VD view（頭朝上，R＝動物右側）</figcaption><div class="bm-zw">{ZC}{VD}</div></figure>
+            <div class="bm-tools"><span>縮放：右上角 ＋／－（⟲ 重置）、Ctrl／⌘＋滾輪、觸控雙指；放大後拖曳平移</span><span>黃色圓點＝關節；虛線紅＝阿基里斯腱</span></div>
           </div>
-          <p class="bm-help">點圖上的骨頭、關節（黃點）或名稱，右側會滑出說明：中英名稱、重要構造、在這裡做的骨科檢查與好發疾病（附講義截圖）。點上方疾病名稱，圖上會亮出它的位置。VD 的慣例是頭朝上、<strong>動物的右邊在畫面左邊</strong>。骨頭是示意圖，比例簡化過。</p>
-          <div class="bm-panel" id="bmPanel"></div>
+          <div class="bm-side"><div class="bm-panel" id="bmPanel"></div></div>
+        </div>
+        <p class="bm-help">VD 的慣例是頭朝上、<strong>動物的右邊在畫面左邊</strong>（講義 Reading of radiograph）。骨頭是示意圖，比例簡化過。</p>
       </div>
+      <button type="button" id="bmToast">說明在下方 ↓（點這裡跳過去）</button>
       <div id="bmLb"><button type="button" class="x" aria-label="關閉">×</button><div class="cap"></div></div>
 <script>const BM_DATA = {J};</script>
 {JS}
@@ -328,6 +402,8 @@ SRC = f'''@@meta dir=DVM-note/大四上/獸醫臨床及影像診斷學
 @@meta prefix=ld
 @@meta date=2026-12-24
 @@group 地圖
+@@sec map|🦴|互動骨骼地圖|互動骨骼地圖（側位＋腹背位）
+{MAP}
 @@sec abstract|⭐|怎麼用這頁|怎麼用這頁
       <div class="overview">
         <div class="overview__title overview__title--kp">KEY POINTS</div>
@@ -338,8 +414,6 @@ SRC = f'''@@meta dir=DVM-note/大四上/獸醫臨床及影像診斷學
           <dt>對應筆記</dt><dd><a href="{PE}.html">骨科理學檢查</a>、<a href="{BI}.html">骨骼影像與骨科疾病</a>、<a href="期末考古.html#section-liu">期末考古・劉以立</a>。</dd>
         </dl>
       </div>
-@@sec map|🦴|互動骨骼地圖|互動骨骼地圖（側位＋腹背位）
-{MAP}
 @@group 文字版
 @@sec table|📋|疾病位置總表|疾病 × 位置 × 檢查總表
       <p class="section-desc">和地圖同一份資料的文字版，依類別排列。</p>
