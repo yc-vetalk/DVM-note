@@ -18961,5 +18961,75 @@ const SEARCH_INDEX = [
     section: "calc", sectionName: "計算機",
     keywords: "計算機 胰島素 U/kg 倍數 葡萄糖 bolus mL glucagon CRI mL/h 2.4 kg",
     snippet: "輸入體重與預計／實際胰島素劑量，算 U/kg 與倍數，並換算葡萄糖與 glucagon 劑量。"
-  }
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "病例：涼真 小細胞淋巴瘤化療中類固醇誘發糖尿病",
+    url: "上群/2026-12-25_涼真-小細胞淋巴瘤化療中類固醇誘發糖尿病.html",
+    section: "quick", sectionName: "30 秒複習",
+    keywords: "涼真 貓 小細胞淋巴瘤 糖尿病 類固醇誘發 果糖胺 FRU Chlorambucil Prednisolone Lantus",
+    snippet: "十二指腸小細胞淋巴瘤用 Chlorambucil＋Prednisolone 半年，體重 +17%，GLU 295、FRU 656 → 類固醇誘發糖尿病，降類固醇＋Glargine。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "病例：涼真 小細胞淋巴瘤化療中類固醇誘發糖尿病",
+    url: "上群/2026-12-25_涼真-小細胞淋巴瘤化療中類固醇誘發糖尿病.html",
+    section: "timeline", sectionName: "病程時間軸",
+    keywords: "時間軸 Prednisolone 減量 體重 血糖 胃鏡 水晶體結晶",
+    snippet: "Prednisolone 3→2→1.77→1.5→0.48 mg/kg，體重一路上升，9/22 GLU 175 是第一個警訊。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "病例：涼真 小細胞淋巴瘤化療中類固醇誘發糖尿病",
+    url: "上群/2026-12-25_涼真-小細胞淋巴瘤化療中類固醇誘發糖尿病.html",
+    section: "path", sectionName: "病理報告",
+    keywords: "病理 小細胞 黏膜型 epitheliotropism 親上皮性 EATL type 2 LGAL 淋巴漿細胞性胃炎 1.5倍紅血球",
+    snippet: "胃是淋巴漿細胞性＋肉芽腫性胃炎，十二指腸是小細胞黏膜型淋巴瘤（EATL type 2）。附病理切片圖。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "病例：涼真 小細胞淋巴瘤化療中類固醇誘發糖尿病",
+    url: "上群/2026-12-25_涼真-小細胞淋巴瘤化療中類固醇誘發糖尿病.html",
+    section: "drugs", sectionName: "用藥清單",
+    keywords: "Chlorambucil 15 mg/m2 4天 q3w BSA Maropitant Omeprazole Famotidine Gabapentin 冷藏 手套",
+    snippet: "Chlorambucil 5 mg PO SID×4 天 q3w（15 mg/m²）；貓用 prednisolone 不用 prednisone。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "病例：涼真 小細胞淋巴瘤化療中類固醇誘發糖尿病",
+    url: "上群/2026-12-25_涼真-小細胞淋巴瘤化療中類固醇誘發糖尿病.html",
+    section: "labs", sectionName: "血檢三次對照",
+    keywords: "MCHC 假性升高 脂血 溶血 Heinz ALP 貓 同工酶 球蛋白 A/G FIP CREA 肌肉量 淋巴球減少",
+    snippet: "MCHC 46.7 為脂血／溶血假象；貓 ALP 上升不能用類固醇解釋；GLOB 6.2、A/G 0.3 要追。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "病例：涼真 小細胞淋巴瘤化療中類固醇誘發糖尿病",
+    url: "上群/2026-12-25_涼真-小細胞淋巴瘤化療中類固醇誘發糖尿病.html",
+    section: "steroid", sectionName: "Q1 類固醇副作用與糖尿病",
+    keywords: "類固醇副作用 貓 糖尿病 胰島素阻抗 葡萄糖毒性 緩解 remission 1.9 mg/kg Budesonide",
+    snippet: "Prednisolone ≥1.9 mg/kg 超過 3 週約 9.7% 誘發糖尿病；停藥有機會緩解但不保證，早打胰島素保留緩解機會。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "病例：涼真 小細胞淋巴瘤化療中類固醇誘發糖尿病",
+    url: "上群/2026-12-25_涼真-小細胞淋巴瘤化療中類固醇誘發糖尿病.html",
+    section: "insulin", sectionName: "Q2 糖尿病處置與胰島素",
+    keywords: "胰島素 Glargine Lantus PZI NPH 70/30 Humulin Regular Detemir U-40 U-100 血糖曲線 nadir Somogyi SGLT2",
+    snippet: "貓 Glargine U100 起始 1 U/cat SC q12h；最低點 80–100 mg/dL；NPH 太短、70/30 不適合犬貓。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "病例：涼真 小細胞淋巴瘤化療中類固醇誘發糖尿病",
+    url: "上群/2026-12-25_涼真-小細胞淋巴瘤化療中類固醇誘發糖尿病.html",
+    section: "chemo", sectionName: "Q3 化療藥與血檢、鉀",
+    keywords: "Chlorambucil 骨髓抑制 延遲 最低點 腫瘤溶解症候群 高血鉀 低血鉀 胰島素 鉀",
+    snippet: "Chlorambucil 骨髓抑制延遲 1–2 週；K 6.0 多為缺胰島素＋高滲，打胰島素後要追低血鉀。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "病例：涼真 小細胞淋巴瘤化療中類固醇誘發糖尿病",
+    url: "上群/2026-12-25_涼真-小細胞淋巴瘤化療中類固醇誘發糖尿病.html",
+    section: "lympho", sectionName: "Q4 類固醇為何能治淋巴瘤",
+    keywords: "糖皮質素受體 GR 凋亡 Bim NF-κB 溶淋巴 lympholytic",
+    snippet: "類固醇結合 GR → 促凋亡基因↑、NF-κB↓ → 淋巴球凋亡。"
+  },
+  {
+    subject: "住院醫師筆記", semester: "上群", week: null, weekTitle: "病例：涼真 小細胞淋巴瘤化療中類固醇誘發糖尿病",
+    url: "上群/2026-12-25_涼真-小細胞淋巴瘤化療中類固醇誘發糖尿病.html",
+    section: "ask", sectionName: "疑點與想問醫師",
+    keywords: "PPI H2RA 併用 ACVIM 貓 糖尿病白內障 醛糖還原酶 葡萄膜炎 驗尿 尿酮",
+    snippet: "PPI 與 H2RA 不建議併用；貓糖尿病白內障少見；要驗尿糖、尿酮、尿培養。"
+  },
 ];
